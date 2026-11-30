@@ -135,11 +135,11 @@ Verwende nach Einrichtung und Aktivierung der gemeinsamen Build-Umgebung `python
 
 | Zweck | Aufruf aus dem Repository-Stamm | Erwartete Ausgabe |
 |-------|--------------------------------|-------------------|
-| Website und Vorträge mit Notizen nur in der Speaker View | `python3 scripts/build-materials.py website` | u. a. `_site/vorlesungen/01_kickoff.html` |
-| Reguläre PDF-Handouts mit Folieninhalt und Lernnotizen | `python3 scripts/build-materials.py handouts` | u. a. `_site/vorlesungen/01_kickoff-handout.pdf`; zusätzlich `_handout/vorlesungen/01_kickoff.pdf` |
-| Übungsblätter und Musterlösungen | `python3 scripts/build-materials.py labs` | u. a. `_site/labs/lab_01_beispiel.pdf` und `lab_01_beispiel-musterloesung.pdf`; zusätzlich `labs/_output/*-{studierende,musterloesung}.pdf` |
+| Website und Vorträge mit Notizen nur in der Speaker View | `python3 scripts/build-materials.py website` | u. a. `_site/vorlesungen/01_einfuehrung_zahlensysteme.html` |
+| Reguläre PDF-Handouts mit Folieninhalt und Lernnotizen | `python3 scripts/build-materials.py handouts` | u. a. `_site/vorlesungen/01_einfuehrung_zahlensysteme-handout.pdf`; zusätzlich `_handout/vorlesungen/01_einfuehrung_zahlensysteme.pdf` |
+| Übungsblätter und Musterlösungen | `python3 scripts/build-materials.py labs` | u. a. `_site/labs/lab_01_zahlensysteme.pdf` und `lab_01_zahlensysteme-musterloesung.pdf`; zusätzlich `labs/_output/*-{studierende,musterloesung}.pdf` |
 | Programmierprojekte einschließlich Startzustand, Referenzlösung und entpacktem Paket | `python3 scripts/build-materials.py code` | `_site/labs/<lab_id>-startcode.zip` für vorhandene Manifeste |
-| Optionales HTML-Handout mit sichtbaren Notizen | `quarto render vorlesungen/01_kickoff.qmd --profile handout --to revealjs` | `_handout/vorlesungen/01_kickoff.html` |
+| Optionales HTML-Handout mit sichtbaren Notizen | `quarto render vorlesungen/01_einfuehrung_zahlensysteme.qmd --profile handout --to revealjs` | `_handout/vorlesungen/01_einfuehrung_zahlensysteme.html` |
 
 Der gemeinsame Build verarbeitet Vorlesungen und nummerierte Übungsblätter bzw. `probeklausur.qmd` auch in Unterordnern, schließt Vorlagen aus und übernimmt nur frisch erfolgreich gerenderte Ergebnisse. Verwende alte PDFs im Quellordner nicht als Erfolgsnachweis. Fehlende oder leere Pflichtausgaben und Renderfehler dürfen nicht übersprungen werden; ein fehlgeschlagener Build darf keine Veröffentlichung auslösen. Die Veröffentlichung verwendet ausschließlich die geprüften Dateien aus `_site/`.
 

@@ -196,6 +196,11 @@ $mermaid-font-family: $font-family-sans-serif;
   display: block;
 }
 
+// Folien, deren Kern eine Abbildung ist: mehr Höhe zulassen (Klasse .fig-tall am Bild)
+.reveal .slides section img.fig-tall {
+  max-height: min(74vh, 540px);
+}
+
 // Falls lokal doch r-stretch gesetzt wird: nicht auf Höhe 0 kollabieren
 .reveal .slides section img.r-stretch {
   max-height: min(52vh, 480px) !important;
@@ -267,6 +272,11 @@ $mermaid-font-family: $font-family-sans-serif;
 
 .reveal .column {
   text-align: left;
+}
+
+// Textspalten oben ausrichten (Klasse .align-top am Spaltencontainer)
+.reveal .columns.align-top {
+  align-items: flex-start;
 }
 
 .reveal .column ul,
