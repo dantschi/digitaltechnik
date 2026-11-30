@@ -22,7 +22,7 @@ Jeder Termin umfasst 4 UE. Pro Termin: Folien (Reveal.js) und Handout-PDF in der
 
 | Termin | Thema | Schwerpunkte | Vorlesung | Übung |
 |-------:|-------|--------------|:---------:|:-----:|
-| 1 | Einführung & Zahlensysteme | Analog/digital, Abtastung, Quantisierung, Dual-, Oktal-, Hexadezimalsystem | [Folien](vorlesungen/01_einfuehrung_zahlensysteme.html) · [Handout](vorlesungen/01_einfuehrung_zahlensysteme-handout.pdf) | [Blatt](labs/lab_01_zahlensysteme.pdf) · [Lösung](labs/lab_01_zahlensysteme-musterloesung.pdf) |
+| 1 | Einführung & Zahlensysteme | Historischer Überblick, analog/digital, Abtastung, Quantisierung, Dual-, Oktal-, Hexadezimalsystem | [Folien](vorlesungen/01_einfuehrung_zahlensysteme.html) · [Handout](vorlesungen/01_einfuehrung_zahlensysteme-handout.pdf) | [Blatt](labs/lab_01_zahlensysteme.pdf) · [Lösung](labs/lab_01_zahlensysteme-musterloesung.pdf) |
 | 2 | Binäre Arithmetik & Codes | Zweierkomplement, Addition und Subtraktion, BCD, ASCII | [Folien](vorlesungen/02_arithmetik_codes.html) · [Handout](vorlesungen/02_arithmetik_codes-handout.pdf) | [Blatt](labs/lab_02_arithmetik_codes.pdf) · [Lösung](labs/lab_02_arithmetik_codes-musterloesung.pdf) |
 | 3 | Fehlererkennung & Boolesche Algebra | Gray-Code, Parität, Hamming-Distanz, CRC, Axiome, De Morgan | — | — |
 | 4 | Logische Funktionen & Normalformen | Wahrheitstabelle, DNF, KNF, Gatter, NAND/NOR-Universalität | — | — |

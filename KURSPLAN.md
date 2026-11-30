@@ -35,7 +35,7 @@ Alle Termine haben denselben Umfang. Die Schwerpunkte der Gliederung zeigen sich
 | Nr. | Thema | Quiz | Einstieg | Theorie | Übungen | Abschluss | Summe (min) |
 |----:|-------|-----:|---------:|--------:|--------:|----------:|------------:|
 | | **Kapitel 1: Grundlagen und kombinatorische Logik (28 UE)** | | | | | | |
-| 1 | Einführung & Zahlensysteme | 15 (Org.) | 10 | 85 | 55 | 15 | 180 |
+| 1 | Einführung & Zahlensysteme | 20 (Rückblick, Org.) | 10 | 80 | 55 | 15 | 180 |
 | 2 | Binäre Arithmetik & Codes | 15 | 10 | 65 | 75 | 15 | 180 |
 | 3 | Fehlererkennung & Boolesche Algebra | 15 | 10 | 85 | 55 | 15 | 180 |
 | 4 | Logische Funktionen & Normalformen | 15 | 10 | 70 | 70 | 15 | 180 |
@@ -52,7 +52,7 @@ Alle Termine haben denselben Umfang. Die Schwerpunkte der Gliederung zeigen sich
 | 13 | Programmierbare Logik | 15 | 10 | 80 | 60 | 15 | 180 |
 | 14 | Schaltkreisfamilien & Pegel | 15 | 10 | 80 | 60 | 15 | 180 |
 | 15 | Bussysteme & Abschluss | 15 | 10 | 55 | 35 | 65 | 180 |
-| | **Gesamt** | **225** | **150** | **1060** | **990** | **275** | **2700** |
+| | **Gesamt** | **230** | **150** | **1055** | **990** | **275** | **2700** |
 
 Der Abschluss von Termin 15 umfasst rund 50 min Besprechung der Probeklausur; dieser Anteil dient zugleich als Zeitpuffer. Bei Verzug wird die Besprechung gekürzt und die Musterlösung im Selbststudium bearbeitet.
 
@@ -105,10 +105,10 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 
 #### Termin 1 – Einführung & Zahlensysteme
 
-- **Ablauf:** Einstiegsfrage 10 · Kursorganisation 15 · Theorie 85 · Übungen 55 · Abschluss 15 min (Einstiegsfrage als erste Folie, danach Organisation)
+- **Ablauf:** Einstiegsfrage 10 · historischer Rückblick 10 · Kursorganisation 10 · Theorie 80 · Übungen 55 · Abschluss 15 min (Einstiegsfrage als erste Folie, danach „Was ist Digitaltechnik?“, Rückblick und Organisation)
 - **Materialien:** [Folien](vorlesungen/01_einfuehrung_zahlensysteme.qmd), [Übungsblatt 1](labs/lab_01_zahlensysteme.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
 - **Voraussetzungen:** Schulmathematik (Potenzen, Logarithmen)
-- **Inhalte:** Analog vs. Digital, Quantisierung, Abtastung (Nyquist grob), Dual-, Oktal-, Hexadezimalsystem, Umrechnungen
+- **Inhalte:** Historischer Überblick (von mechanischen Rechenmaschinen bis zum Mikroprozessor; Dualsystem, Boolesche Algebra, Schaltalgebra, Mooresches Gesetz), Analog vs. Digital, Quantisierung, Abtastung (Nyquist grob), Dual-, Oktal-, Hexadezimalsystem, Umrechnungen
 - **Lernziele:** Die Studierenden können
   - analoge und digitale Signale unterscheiden und für eine geforderte Auflösung die benötigte Bitanzahl sowie den maximalen Quantisierungsfehler berechnen;
   - das Abtasttheorem anwenden und die Frequenz bestimmen, als die ein zu hoher Signalanteil erscheint (Aliasing);
@@ -118,9 +118,9 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - Auflösung: $\frac{70\,\mathrm{K}}{0{,}5\,\mathrm{K}} + 1 = 141$ Werte; wegen $2^7 = 128 < 141 \le 256 = 2^8$ sind 8 Bit nötig. Unter der Annahme, dass auf den nächsten Anzeigewert gerundet wird, beträgt der maximale Quantisierungsfehler $\pm 0{,}25\,\mathrm{K}$.
   - Typische Fehlvorstellungen: 140 statt 141 Werte (Intervalle statt Stützstellen gezählt); $\log_2 141 \approx 7{,}14$ auf 7 Bit abgerundet.
 - **Theorie mit eingestreuten Übungen:**
-  1. Analog und digital mit Kurzcheck, Logikpegel und Bits, Abtastung mit Abtasttheorem und Kurzcheck, Quantisierung (50 min) → Übung A, Übungsblatt 1 Aufgabe 1: Stufen, Bitanzahl und Quantisierungsfehler eines Füllstandssensors (20 min)
-  2. Stellenwertsysteme, Umrechnung dual ↔ dezimal (17 min) → Übung B, Aufgabe 2: Divisionsrestverfahren, Horner-Schema, Stellenzahl (15 min)
-  3. Oktal und hexadezimal, binäre Vorsätze, Ausblick Nachkommastellen (18 min; Vorsätze und Ausblick bei Zeitmangel kürzen) → Übung C, Aufgabe 3: Gruppieren, Statusregister, hexadezimal ↔ dezimal (20 min)
+  1. Analog und digital mit Kurzcheck, Logikpegel und Bits, Abtastung mit Abtasttheorem und Kurzcheck, Quantisierung (47 min) → Übung A, Übungsblatt 1 Aufgabe 1: Stufen, Bitanzahl und Quantisierungsfehler eines Füllstandssensors (20 min)
+  2. Stellenwertsysteme, Umrechnung dual ↔ dezimal (16 min) → Übung B, Aufgabe 2: Divisionsrestverfahren, Horner-Schema, Stellenzahl (15 min)
+  3. Oktal und hexadezimal, binäre Vorsätze, Ausblick Nachkommastellen (17 min; Vorsätze und Ausblick bei Zeitmangel kürzen) → Übung C, Aufgabe 3: Gruppieren, Statusregister, hexadezimal ↔ dezimal (20 min)
 - **Selbststudium:** Übungsblatt 1, Aufgaben 4–9, etwa 2,5 h (Zweierpotenzen und Speichergrößen, andere Basen, Vertiefung Nachkommastellen, Abtastung und Aliasing, Fehlersuche, Vertiefung Thermometercodes und Messbereich)
 - **Literatur:** Fricke, „Einleitung“ und „Codierung und Zahlensysteme“ (S. 1–14); Gehrke/Winzker, „Einführung“ und „Digitale Codierung von Informationen“ (S. 1–50), zur Quantisierung „Analog-Digital- und Digital-Analog-Umsetzer“ (S. 363–407)
 - **Prüfungsbezug:** Umrechnungen und Quantisierung als kurze Rechenteilaufgaben.

@@ -1,6 +1,6 @@
 ---
 title: "Termin 2 · Binäre Arithmetik & Codes"
-subtitle: "Digitaltechnik (T4EIT1010) · DHBW Stuttgart"
+subtitle: "Digitaltechnik · DHBW Stuttgart"
 author: "Prof. Dr.-Ing. Daniel Klünder"
 # Vortrag:  quarto preview vorlesungen/02_arithmetik_codes.qmd
 #           (Notizen nur mit Taste S)
@@ -44,30 +44,29 @@ Erstens: Mit $n$ Bit gibt es genau $2^n$ verschiedene Bitmuster. In einem digita
 Bisher haben wir mit diesen Werkzeugen nur natürliche Zahlen dargestellt, also ganze Zahlen ab null. Viele Größen sind aber negativ, etwa Temperaturen, Differenzen oder Regelabweichungen. Der erste Abschnitt zeigt, wie man negative Zahlen so darstellt, dass ein Rechenwerk mit ihnen genauso einfach rechnen kann wie mit positiven.
 :::
 
-## Termin 2: Lernweg und Lernziele
+## Termin 2: Lernweg
 
-:::: {.columns .align-top}
-::: {.column width="52%"}
 1. Negative Zahlen → Übung A
 2. Addieren und Subtrahieren → Übung B
 3. Codes für Ziffern und Zeichen → Übung C
 4. Abschluss
-:::
-::: {.column width="48%"}
-Am Ende können Sie
-
-- ganze Zahlen im Zweierkomplement darstellen, addieren und subtrahieren,
-- Übertrag und Überlauf erkennen und beurteilen,
-- Ziffern in BCD und Zeichen in ASCII codieren und decodieren.
-:::
-::::
 
 ::: notes
 Der Termin hat drei Abschnitte. Im ersten entwickeln wir die Darstellung negativer Zahlen mit fester Wortbreite und landen beim Zweierkomplement. Im zweiten rechnen wir damit: Wir addieren und subtrahieren und klären, wie man erkennt, dass ein Ergebnis nicht mehr in die Wortbreite passt. Dabei unterscheiden wir sorgfältig zwei Begriffe, die oft verwechselt werden: den Übertrag (englisch carry) und den Überlauf (englisch overflow). Im dritten Abschnitt geht es um Codes, die keine Zahlen im mathematischen Sinn darstellen, sondern Dezimalziffern und Schriftzeichen.
 
 Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 2, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 10 sind für das Selbststudium vorgesehen.
+:::
 
-Die Lernziele rechts beschreiben, was Sie am Ende tun können sollen. Das Rechnen im Zweierkomplement mit Überlauferkennung gehört zu den typischen Klausuraufgaben; deshalb hat Übung B mit 35 Minuten den größten Zeitanteil dieses Termins. Wie in Termin 1 gilt: Alle Rechnungen sind ohne Taschenrechner lösbar, und Bitbreite sowie Interpretation werden in jeder Aufgabe ausdrücklich angegeben.
+## Termin 2: Lernziele
+
+Am Ende dieses Termins können Sie
+
+- ganze Zahlen im Zweierkomplement darstellen, addieren und subtrahieren,
+- Übertrag und Überlauf erkennen und beurteilen,
+- Ziffern in BCD und Zeichen in ASCII codieren und decodieren.
+
+::: notes
+Die Lernziele beschreiben, was Sie am Ende tun können sollen. Das Rechnen im Zweierkomplement mit Überlauferkennung gehört zu den typischen Klausuraufgaben; deshalb hat Übung B mit 35 Minuten den größten Zeitanteil dieses Termins. Wie in Termin 1 gilt: Alle Rechnungen sind ohne Taschenrechner lösbar, und Bitbreite sowie Interpretation werden in jeder Aufgabe ausdrücklich angegeben.
 :::
 
 ## Abschnitt 1: Negative Zahlen
@@ -402,26 +401,16 @@ Am Ende des Abschnitts bearbeiten Sie in Übung B mehrere Additionen und Subtrak
 
 ## Binäre Addition
 
-:::: {.columns .align-top}
-::: {.column width="34%"}
-| | Summe | Übertrag |
-|---|:-:|:-:|
-| $0 + 0$ | 0 | 0 |
-| $0 + 1$ | 1 | 0 |
-| $1 + 1$ | 0 | 1 |
-| $1 + 1 + 1$ | 1 | 1 |
-:::
-::: {.column width="66%"}
+$0 + 0 = 0 \qquad 0 + 1 = 1 \qquad 1 + 1 = 10_2 \qquad 1 + 1 + 1 = 11_2$
+
 $$\begin{array}{rrl} & 0010\,1101 & (45)\\ + & 0001\,1100 & (28)\\ \text{Überträge} & 0111\,1000 & \\ \hline & 0100\,1001 & (73) \end{array}$$
-:::
-::::
 
 Wie im Dezimalsystem: stellenweise von rechts, Übertrag in die nächste Stelle
 
 ::: notes
-Die Addition von Dualzahlen haben Sie in Abschnitt 1 schon mehrfach benutzt, etwa bei $0011 + 1011$ oder beim Addieren von 1 nach dem Invertieren. Jetzt sehen wir das Verfahren genauer an. Es funktioniert wie die schriftliche Addition im Dezimalsystem, nur mit zwei Ziffern statt zehn. Man addiert stellenweise von rechts nach links. Ist die Summe einer Stelle größer als 1, entsteht ein Übertrag in die nächsthöhere Stelle. Die Tabelle links fasst alle Fälle zusammen: $1 + 1 = 10_2$ liefert die Summe 0 und einen Übertrag 1. Kommt zu zwei Einsen noch ein Übertrag aus der vorherigen Stelle hinzu, ergibt sich $1 + 1 + 1 = 11_2$, also Summe 1 und Übertrag 1. Mehr als drei Einsen können in einer Stelle nicht zusammenkommen.
+Die Addition von Dualzahlen haben Sie in Abschnitt 1 schon mehrfach benutzt, etwa bei $0011 + 1011$ oder beim Addieren von 1 nach dem Invertieren. Jetzt sehen wir das Verfahren genauer an. Es funktioniert wie die schriftliche Addition im Dezimalsystem, nur mit zwei Ziffern statt zehn. Man addiert stellenweise von rechts nach links. Ist die Summe einer Stelle größer als 1, entsteht ein Übertrag in die nächsthöhere Stelle. Die erste Zeile der Folie fasst alle Fälle zusammen: $0 + 0$ und $0 + 1$ erzeugen keinen Übertrag; $1 + 1 = 10_2$ liefert die Summe 0 und einen Übertrag 1. Kommt zu zwei Einsen noch ein Übertrag aus der vorherigen Stelle hinzu, ergibt sich $1 + 1 + 1 = 11_2$, also Summe 1 und Übertrag 1. Mehr als drei Einsen können in einer Stelle nicht zusammenkommen.
 
-Im Beispiel rechts werden 45 und 28 mit 8 Bit addiert. In den beiden rechten Stellen entsteht kein Übertrag. In Stelle 2 ergibt $1 + 1$ die Summe 0 und einen Übertrag. Dieser wandert in Stelle 3 und erzeugt dort mit $1 + 1 + 1$ die Summe 1 und einen weiteren Übertrag. So läuft eine Kette von Überträgen bis Stelle 6. Die Zeile „Überträge“ zeigt für jede Stelle den Übertrag, der aus der rechten Nachbarstelle hereinkommt. Das Ergebnis ist $0100\,1001_2 = 64 + 8 + 1 = 73$.
+Im Beispiel darunter werden 45 und 28 mit 8 Bit addiert. In den beiden rechten Stellen entsteht kein Übertrag. In Stelle 2 ergibt $1 + 1$ die Summe 0 und einen Übertrag. Dieser wandert in Stelle 3 und erzeugt dort mit $1 + 1 + 1$ die Summe 1 und einen weiteren Übertrag. So läuft eine Kette von Überträgen bis Stelle 6. Die Zeile „Überträge“ zeigt für jede Stelle den Übertrag, der aus der rechten Nachbarstelle hereinkommt. Das Ergebnis ist $0100\,1001_2 = 64 + 8 + 1 = 73$.
 
 Schreiben Sie die Überträge bei eigenen Rechnungen immer mit; sie sind die häufigste Fehlerquelle und werden gleich für die Überlauferkennung gebraucht. In Termin 6 sehen Sie, wie ein Addierwerk genau dieses Verfahren mit Gattern umsetzt: Pro Stelle verarbeitet ein Volladdierer zwei Operandenbits und den hereinkommenden Übertrag.
 :::
@@ -444,29 +433,18 @@ Das passt zum Zahlenkreis: Das Rechenwerk rechnet modulo $2^8 = 256$, und $300 -
 Im Kursmodell hat das Addierwerk dafür einen eigenen Ausgang $C$ für carry; viele Prozessoren speichern dieses Bit nach einer Addition in einem eigenen Statusbit, dem Übertragsflag. Ein Programm kann dieses Bit abfragen und reagieren, etwa eine Fehlermeldung ausgeben oder mit größerer Wortbreite weiterrechnen. Mit dem Übertrag als zusätzlicher Stelle lassen sich auch Zahlen addieren, die breiter als ein Register sind: Man addiert zuerst die unteren Bytes und nimmt den Übertrag in die Addition der oberen Bytes mit.
 :::
 
-## Dasselbe Addierwerk im Zweierkomplement
+## Addierwerk im Zweierkomplement
 
-:::: {.columns .align-top}
-::: {.column width="50%"}
-$$\begin{array}{rrl} & 1111\,1010 & (-6)\\ + & 0000\,0101 & (+5)\\ \hline & 1111\,1111 & (-1) \end{array}$$
-
-kein Übertrag, Ergebnis richtig
-:::
-::: {.column width="50%"}
-$$\begin{array}{rrl} & 1111\,1010 & (-6)\\ + & 0000\,1001 & (+9)\\ \hline 1 & 0000\,0011 & (+3) \end{array}$$
-
-$C = 1$, Ergebnis trotzdem richtig
-:::
-::::
+$$\begin{array}{rrl} & 1111\,1010 & (-6)\\ + & 0000\,0101 & (+5)\\ \hline & 1111\,1111 & (-1)\quad \text{kein Übertrag, richtig}\\[0.6em] & 1111\,1010 & (-6)\\ + & 0000\,1001 & (+9)\\ \hline 1 & 0000\,0011 & (+3)\quad C = 1\text{, trotzdem richtig} \end{array}$$
 
 Im Zweierkomplement sagt der Übertrag $C$ nichts über die Gültigkeit.
 
 ::: notes
 Jetzt prüfen wir das Versprechen aus dem ersten Abschnitt. Wir addieren Zahlen im 8-Bit-Zweierkomplement mit genau demselben Verfahren wie bisher, ohne jede Fallunterscheidung.
 
-Links wird $-6$ zu $+5$ addiert. $-6$ ist $1111\,1010$, $+5$ ist $0000\,0101$. Die stellenweise Addition liefert $1111\,1111$, also $-1$. Das ist richtig, und es entsteht kein Übertrag. Rechts wird $-6$ zu $+9$ addiert. Die Addition erzeugt einen Übertrag aus der höchsten Stelle, der nicht ins Register passt. Die unteren acht Bit lauten $0000\,0011$, also $+3$, und das ist ebenfalls richtig. Auf dem Zahlenkreis hat das Ergebnis die Grenze zwischen 1111 und 0000 überschritten, also den Übergang von $-1$ zu 0, und dieser Übergang ist im Zweierkomplement unkritisch.
+Im oberen Beispiel wird $-6$ zu $+5$ addiert. $-6$ ist $1111\,1010$, $+5$ ist $0000\,0101$. Die stellenweise Addition liefert $1111\,1111$, also $-1$. Das ist richtig, und es entsteht kein Übertrag. Im unteren Beispiel wird $-6$ zu $+9$ addiert. Die Addition erzeugt einen Übertrag aus der höchsten Stelle, der nicht ins Register passt. Die unteren acht Bit lauten $0000\,0011$, also $+3$, und das ist ebenfalls richtig. Auf dem Zahlenkreis hat das Ergebnis die Grenze zwischen 1111 und 0000 überschritten, also den Übergang von $-1$ zu 0, und dieser Übergang ist im Zweierkomplement unkritisch.
 
-Daraus folgt eine wichtige Unterscheidung: Im Zweierkomplement ist der Übertrag aus der höchsten Stelle kein Fehlerkennzeichen. Er entsteht bei vielen richtigen Rechnungen, etwa immer dann, wenn zu einer negativen Zahl eine positive Zahl mit mindestens gleichem Betrag addiert wird. Liest man dieselben Bitmuster vorzeichenlos, ergeben sich links $250 + 5 = 255$, richtig, und rechts $250 + 9 = 259$, gespeichert 3, falsch. Dasselbe Bitmuster, dieselbe Addition: Ob $C = 1$ einen Fehler anzeigt, hängt allein von der Interpretation ab.
+Daraus folgt eine wichtige Unterscheidung: Im Zweierkomplement ist der Übertrag aus der höchsten Stelle kein Fehlerkennzeichen. Er entsteht bei vielen richtigen Rechnungen, etwa immer dann, wenn zu einer negativen Zahl eine positive Zahl mit mindestens gleichem Betrag addiert wird. Liest man dieselben Bitmuster vorzeichenlos, ergeben sich oben $250 + 5 = 255$, richtig, und unten $250 + 9 = 259$, gespeichert 3, falsch. Dasselbe Bitmuster, dieselbe Addition: Ob $C = 1$ einen Fehler anzeigt, hängt allein von der Interpretation ab.
 :::
 
 ## Subtrahieren durch Addieren
