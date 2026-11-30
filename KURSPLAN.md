@@ -1,67 +1,67 @@
 # Kursplan Digitaltechnik (T4EIT1010)
 
-Planungsentwurf für Lehrende, Stand 30.11.2026. Die Kursstartseite fasst Kursrahmen, Lernziele und Einheitenfolge zusammen ([README.md](README.md#kursrahmen-und-lernziele)); dieses Dokument enthält die Einheitenplanung mit Zeitbudget, Einstiegsfragen, Übungs- und Prüfungsbezug.
+Planungsentwurf für Lehrende, Stand 30.11.2026. Die Kursstartseite fasst Kursrahmen, Lernziele und Terminfolge zusammen ([README.md](README.md#kursrahmen-und-lernziele)); dieses Dokument enthält die Planung der 15 Termine mit Ablauf, Quiz, Einstiegsfragen, eingestreuten Übungen, Literaturbezug und Prüfungsbezug.
 
 ## Grundlagen der Planung
 
 | Quelle bzw. Entscheidung | Inhalt | Status |
 |--------------------------|--------|--------|
 | Modulhandbuch T4EIT1010 „Digitaltechnik“, Studienbereich Technik, Elektrotechnik und Informationstechnik, Studienrichtung Elektronik, DHBW Stuttgart | Workload 150 h (5 ECTS), davon Präsenz 60 und Selbststudium 90 h; Lehrformen Vorlesung, Übung, Labor; Klausur 120 min, benotet; Qualifikationsziele, Inhaltsliste, Literatur; begleitetes Selbststudium bis 12 h möglich | Verbindliche Vorgabe; Fassung bzw. Stand im vorliegenden Auszug nicht angegeben |
-| Angabe des Lehrenden | Alle 60 Präsenzstunden als Unterrichtseinheiten (UE) à 45 min im 1. Semester, abweichend von der Moduldauer von zwei Semestern im Modulhandbuch | Verbindliche Vorgabe für diesen Kurs |
+| Angaben des Lehrenden | 15 Termine à 4 Unterrichtseinheiten (UE) à 45 min, alle im 1. Semester. Jeder Termin enthält Quizfragen, Theorie und Übungsaufgaben: zuerst ein Quiz zur Wiederholung des vorherigen Termins, dann Theorie mit eingestreuten Übungsaufgaben. Klausurhilfsmittel: eine zweiseitige Formelsammlung, kein Taschenrechner. Simulationswerkzeug: Digital. Zentrale Literatur: Fricke sowie Gehrke/Winzker. Inhaltliche Abweichungen und andere Gewichtungen als im Modulhandbuch sind zulässig. | Verbindliche Vorgabe für diesen Kurs |
 | Gliederung des Vorjahres (Vorlesungsplan Digitaltechnik, bereitgestellte Tabelle) | Drei Kapitel, 15 Termine mit Themen, Inhalten, Übungsvorschlägen und Anpassungshinweisen; bisher Termine 1–9 im 1. und 10–15 im 2. Semester | Verbindliche Struktur; Themen, Inhalte und Reihenfolge unverändert übernommen |
-| Gewichtung der Einheiten, Lernziele, Einstiegsfragen, Zeitaufteilung, Selbststudium | Ausarbeitung in diesem Dokument | Didaktische Planung, anpassbar |
+| Lernziele, Einstiegsfragen, Quizthemen, Zeitaufteilung, Literaturzuordnung, Selbststudium | Ausarbeitung in diesem Dokument | Didaktische Planung, anpassbar |
 
-Die Anpassungshinweise der Gliederung sind Teil der Planung: PAL/GAL nur konzeptionell als Vorläufer von CPLD/FPGA, Hardwarebeschreibungssprachen nur als Konzept, Schwerpunkt CMOS statt TTL-Transistorschaltungen, Reflexionen nur phänomenologisch, ein Simulationswerkzeug ab Einheit 6 sowie die Arbeit mit dem Datenblatt eines 74HC00 in Einheit 14.
+Die Anpassungshinweise der Gliederung sind Teil der Planung: PAL/GAL nur konzeptionell als Vorläufer von CPLD/FPGA, Hardwarebeschreibungssprachen nur als Konzept, Schwerpunkt CMOS statt TTL-Transistorschaltungen, Reflexionen nur phänomenologisch, ein Simulationswerkzeug ab Termin 6 sowie die Arbeit mit dem Datenblatt eines 74HC00 in Termin 14.
 
-## Zeitmodell
+## Terminablauf
 
-- Präsenz: 60 UE × 45 min = 2700 min = 45 Zeitstunden.
-- Die Nummern 1–15 der Einheiten entsprechen den Terminen der Gliederung. Die Einheiten sind unterschiedlich lang und werden nach Vorliegen des Stundenplans auf die tatsächlichen Termine verteilt; eine Einheit darf über eine Termingrenze reichen.
-- Jede Einheit beginnt mit einer aktivierenden Einstiegsfrage (10 min einschließlich Denk- und Austauschphase). Die übrige Zeit teilt sich in Erarbeitung, aktive Übung in Präsenz sowie Besprechung und Fragen.
-- Selbststudium: 90 h laut Modulhandbuch, Aufteilung siehe [Selbststudium](#selbststudium-90-h).
+Jeder Termin umfasst 4 UE = 180 min reine Lehrzeit; Pausen sind nicht eingerechnet (Annahme). Der Ablauf folgt demselben Muster:
 
-## Einheiten und Zeitbudget
+| Phase | Dauer | Inhalt |
+|-------|------:|--------|
+| Wiederholungsquiz | 15 min | 4–5 Quizfragen in QuizAcademy zum vorherigen Termin, anschließend kurze Besprechung der häufigsten Fehler. In Termin 1 stattdessen Kursorganisation. |
+| Einstiegsfrage | 10 min | Aktivierende Frage zum neuen Thema; Antworten mit Begründung sammeln, Auflösung im Verlauf oder im Abschluss |
+| Theorie mit eingestreuten Übungen | 140 min | Zwei bis drei Blöcke aus Theorie und unmittelbar folgender Übungsaufgabe mit Besprechung |
+| Abschluss | 15 min | Rückgriff auf die Einstiegsfrage, Zusammenfassung, Fragen, Hinweis auf Übungsblatt und Inhalte für die Formelsammlung |
 
-| Nr. | Thema | UE | min | Einstieg | Erarbeitung | Übung | Besprechung | Selbststudium (h) |
-|----:|-------|---:|----:|---------:|------------:|------:|------------:|------------------:|
-| | **Kapitel 1: Grundlagen und kombinatorische Logik** | | | | | | | |
-| 1 | Einführung & Zahlensysteme | 3 | 135 | 10 | 65 | 40 | 20 | 3 |
-| 2 | Binäre Arithmetik & Codes | 5 | 225 | 10 | 85 | 95 | 35 | 5 |
-| 3 | Fehlererkennung & Boolesche Algebra | 4 | 180 | 10 | 85 | 60 | 25 | 4 |
-| 4 | Logische Funktionen & Normalformen | 4 | 180 | 10 | 75 | 65 | 30 | 4 |
-| 5 | Systematische Vereinfachung | 5 | 225 | 10 | 70 | 110 | 35 | 5 |
-| 6 | Kombinatorische Schaltungskomponenten I | 3 | 135 | 10 | 55 | 50 | 20 | 3 |
-| 7 | Kombinatorische Schaltungskomponenten II | 4 | 180 | 10 | 75 | 65 | 30 | 4 |
-| | *Summe Kapitel 1* | *28* | *1260* | | | | | *28* |
-| | **Kapitel 2: Sequenzielle Logik (Schaltwerke)** | | | | | | | |
-| 8 | Speicherelemente (Flip-Flops I) | 4 | 180 | 10 | 80 | 60 | 30 | 4 |
-| 9 | Flip-Flops II & Zeitverhalten | 4 | 180 | 10 | 80 | 60 | 30 | 4 |
-| 10 | Register & Zähler | 5 | 225 | 10 | 90 | 90 | 35 | 5 |
-| 11 | Zustandsautomaten (FSM) I | 3 | 135 | 10 | 60 | 45 | 20 | 3 |
-| 12 | Zustandsautomaten (FSM) II | 5 | 225 | 10 | 65 | 115 | 35 | 5 |
-| | *Summe Kapitel 2* | *21* | *945* | | | | | *21* |
-| | **Kapitel 3: Hardware, PLD und Systemaspekte** | | | | | | | |
-| 13 | Programmierbare Logik | 3 | 135 | 10 | 65 | 40 | 20 | 3 |
-| 14 | Schaltkreisfamilien & Pegel | 4 | 180 | 10 | 85 | 60 | 25 | 4 |
-| 15 | Bussysteme & Abschluss | 4 | 180 | 10 | 60 | 40 | 70 | 4 |
-| | *Summe Kapitel 3* | *11* | *495* | | | | | *11* |
-| | **Gesamt** | **60** | **2700** | **150** | **1095** | **995** | **460** | **60** |
+Das Quiz läuft in QuizAcademy, bevor die Folien des neuen Termins beginnen; die Foliensätze beginnen damit wie in den [Folienregeln](vorlesungen/AGENTS.md#aktivierende-einstiegsfrage-je-vorlesung) vorgesehen mit der Einstiegsfrage. Die Quizdatei eines Termins enthält Fragen zu dessen Inhalten und wird zu Beginn des folgenden Termins eingesetzt (Vorschlag: `quizacademy/termin_NN.csv`). Das Quiz zu Termin 15 bearbeiten die Studierenden im Selbststudium.
 
-Die Besprechung in Einheit 15 umfasst rund 50 min für die Besprechung der Probeklausur und dient zugleich als Zeitpuffer. Die übrigen 30 h Selbststudium sind keiner einzelnen Einheit zugeordnet.
+Da kein Taschenrechner zugelassen ist, sind Zahlenwerte in Übungen, Quizfragen und Klausuraufgaben so zu wählen, dass sie von Hand lösbar sind: kleine Bitbreiten bis 8 Bit, Zweierpotenzen, Zehnerpotenzen mit kleinen Faktoren.
 
-### Begründung der Gewichtung
+## Termine und Zeitbudget
 
-Ausgangspunkt ist die gleichmäßige Verteilung von 4 UE je Einheit (60 UE / 15 Einheiten).
+Alle Termine haben denselben Umfang. Die Schwerpunkte der Gliederung zeigen sich im Übungsanteil: Termine mit typischen Klausuraufgaben (Zweierkomplement, KV-Diagramm, Automatenentwurf) erhalten mehr Übungszeit, theorielastige Termine mehr Erarbeitung.
 
-- Je 1 UE mehr erhalten die rechen- und entwurfsintensiven Einheiten 2 (Zweierkomplement), 5 (KV-Diagramm), 10 (Zähler) und 12 (Automatenentwurf). Die Gliederung nennt Zweierkomplement-Rechnung, KV-Diagramme und FSM-Entwurf ausdrücklich als typische Klausuraufgaben; der Synchronzähler-Entwurf ist das erste vollständige Schaltwerksbeispiel und bereitet Einheit 12 vor.
-- Je 1 UE weniger erhalten Einheit 1 (Zahlensysteme sind teilweise aus der Schule bekannt; Umrechnungen werden in Einheit 2 fortlaufend geübt), Einheit 6 (kompakter Stoff; der Aufbau des 4-Bit-Addierers im Simulator wird im Selbststudium vertieft), Einheit 11 (Automatentheorie, deren Entwurfsübung in Einheit 12 fortgesetzt wird) und Einheit 13 (PAL/GAL laut Gliederung nur konzeptionell).
+| Nr. | Thema | Quiz | Einstieg | Theorie | Übungen | Abschluss | Summe (min) |
+|----:|-------|-----:|---------:|--------:|--------:|----------:|------------:|
+| | **Kapitel 1: Grundlagen und kombinatorische Logik (28 UE)** | | | | | | |
+| 1 | Einführung & Zahlensysteme | 15 (Org.) | 10 | 85 | 55 | 15 | 180 |
+| 2 | Binäre Arithmetik & Codes | 15 | 10 | 65 | 75 | 15 | 180 |
+| 3 | Fehlererkennung & Boolesche Algebra | 15 | 10 | 85 | 55 | 15 | 180 |
+| 4 | Logische Funktionen & Normalformen | 15 | 10 | 70 | 70 | 15 | 180 |
+| 5 | Systematische Vereinfachung | 15 | 10 | 55 | 85 | 15 | 180 |
+| 6 | Kombinatorische Schaltungskomponenten I | 15 | 10 | 65 | 75 | 15 | 180 |
+| 7 | Kombinatorische Schaltungskomponenten II | 15 | 10 | 70 | 70 | 15 | 180 |
+| | **Kapitel 2: Sequenzielle Logik (Schaltwerke) (20 UE)** | | | | | | |
+| 8 | Speicherelemente (Flip-Flops I) | 15 | 10 | 80 | 60 | 15 | 180 |
+| 9 | Flip-Flops II & Zeitverhalten | 15 | 10 | 75 | 65 | 15 | 180 |
+| 10 | Register & Zähler | 15 | 10 | 70 | 70 | 15 | 180 |
+| 11 | Zustandsautomaten (FSM) I | 15 | 10 | 75 | 65 | 15 | 180 |
+| 12 | Zustandsautomaten (FSM) II | 15 | 10 | 50 | 90 | 15 | 180 |
+| | **Kapitel 3: Hardware, PLD und Systemaspekte (12 UE)** | | | | | | |
+| 13 | Programmierbare Logik | 15 | 10 | 80 | 60 | 15 | 180 |
+| 14 | Schaltkreisfamilien & Pegel | 15 | 10 | 80 | 60 | 15 | 180 |
+| 15 | Bussysteme & Abschluss | 15 | 10 | 55 | 35 | 65 | 180 |
+| | **Gesamt** | **225** | **150** | **1060** | **990** | **275** | **2700** |
 
-Kapitel 1 erhält damit 28 UE (47 %), Kapitel 2 21 UE (35 %) und Kapitel 3 11 UE (18 %). Kapitel 3 deckt etwa die Hälfte der Stichpunkte des Modulhandbuchs ab; die Gewichtung folgt den Reduktionshinweisen der Gliederung (TTL, PAL/GAL, Leitungstheorie). Soll die Hardwareseite mehr Gewicht erhalten, wären die Kürzungen in Kapitel 1 vorzunehmen, etwa bei Einheit 3 (CRC) oder Einheit 7.
+Der Abschluss von Termin 15 umfasst rund 50 min Besprechung der Probeklausur; dieser Anteil dient zugleich als Zeitpuffer. Bei Verzug wird die Besprechung gekürzt und die Musterlösung im Selbststudium bearbeitet.
 
 ## Abdeckung des Modulhandbuchs
 
-| Inhalt laut Modulhandbuch | Einheit(en) | Hinweis |
-|---------------------------|-------------|---------|
+Abweichungen und andere Gewichtungen als im Modulhandbuch sind zulässig. Die Tabelle zeigt, wo die dort genannten Inhalte vorkommen.
+
+| Inhalt laut Modulhandbuch | Termin(e) | Hinweis |
+|---------------------------|-----------|---------|
 | Grundbegriffe, Quantisierung | 1 | |
 | Binäre Zahlensysteme | 1, 2 | |
 | Codes mit und ohne Fehlerkorrektur | 2, 3 | BCD, ASCII, Gray-Code, Parität, Hamming-Code, CRC als Konzept |
@@ -72,274 +72,359 @@ Kapitel 1 erhält damit 28 UE (47 %), Kapitel 2 21 UE (35 %) und Kapitel 3 11 UE
 | Speicherschaltungen, Schaltwerke | 8 | |
 | Flip Flop und Register | 8, 9, 10 | |
 | Entwurfstechniken für Schaltwerke | 10, 11, 12 | |
-| Anwendung (Zähler, Teiler, etc.) | 10 | „Teiler“ steht nicht wörtlich in der Gliederung; die Einstiegsfrage zu Einheit 10 behandelt den Asynchronzähler als Frequenzteiler. |
+| Anwendung (Zähler, Teiler, etc.) | 10 | „Teiler“ steht nicht wörtlich in der Gliederung; die Einstiegsfrage zu Termin 10 behandelt den Asynchronzähler als Frequenzteiler. |
 | Programmierbare Logik (nur PLD); Einführung in PAL, GAL | 13 | |
-| Rechnergestützter Entwurf | 6–12, 13 | Simulationsübungen ab Einheit 6; Entwurfsablauf heute als Ausblick in Einheit 13. Werkzeug noch festzulegen. |
+| Rechnergestützter Entwurf | 6–13 | Simulation, Testfälle und Automatenentwurf in Digital; JEDEC-Export für GAL16V8/GAL22V10 in Termin 13; Entwurfsablauf mit Hardwarebeschreibungssprachen als Ausblick |
 | Schaltkreistechnik und -familien (TTL, CMOS) | 14, 15 | Schwerpunkt CMOS; TTL für historische Pegel und Open Collector |
 | Pegel, Störspannungsabstand | 14 | |
-| Übergangskennlinie | 14 | In der Gliederung als Funktion des CMOS-Inverters und Schwellwerte enthalten; bei der Ausarbeitung ausdrücklich benennen |
+| Übergangskennlinie | 14 | |
 | Verlustleistung | 14 | |
-| Zeitverhalten | 6, 9, 10, 14 | Ripple-Laufzeit, Setup/Hold, Laufzeiten im Asynchronzähler; Vorschlag: Gatterlaufzeit aus dem Datenblatt in Einheit 14 ablesen |
+| Zeitverhalten | 6, 9, 10, 14 | Ripple-Laufzeit, Setup/Hold, Laufzeiten im Asynchronzähler, Gatterlaufzeit aus dem Datenblatt |
 | Hinweise zum Einsatz in der Schaltung | 14, 15 | Datenblattarbeit, Fan-Out, Busanschaltung |
 | Interfacetechniken, Bussysteme; Bustreiberschaltungen | 15 | |
 | Abschlüsse, Reflexionen | 15 | Phänomenologisch mit Grobkonzept Wellenwiderstand |
 
-Die Lehrform „Labor“ ist in der Gliederung nicht als eigener Termin vorgesehen. Vorschlag: Simulationsübungen in Präsenz und im begleiteten Selbststudium als Laboranteil nutzen (siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen)).
+Die Lehrform „Labor“ ist in der Gliederung nicht als eigener Termin vorgesehen. Vorschlag: Simulationsübungen mit Digital in Präsenz und im begleiteten Selbststudium als Laboranteil nutzen (siehe [Offene Punkte](#offene-punkte-und-nötige-entscheidungen)).
 
-## Einheiten im Detail
+## Literatur und Werkzeuge
 
-Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Einstiegsfragen, Selbststudium und Prüfungsbezug sind ergänzende Planung. Die Einstiegsfragen werden in der jeweiligen Einheit gestellt, Antworten mit Begründung gesammelt und im Verlauf bzw. am Ende fachlich aufgelöst.
+Zentrale Literatur (Angaben laut Verlagsseiten, geprüft am 30.11.2026; beide sind dort als aktuelle Auflage ausgewiesen):
+
+- Fricke, Klaus: *Digitaltechnik. Lehr- und Übungsbuch für Elektrotechniker und Informatiker.* 11. Auflage. Wiesbaden: Springer Vieweg, 2026. ISBN 978-3-658-52607-8, DOI [10.1007/978-3-658-52608-5](https://doi.org/10.1007/978-3-658-52608-5).
+- Gehrke, Winfried; Winzker, Marco: *Digitaltechnik. Grundlagen, VHDL, FPGAs, Mikrocontroller.* 8. Auflage. Berlin, Heidelberg: Springer Vieweg, 2022. ISBN 978-3-662-63953-5, DOI [10.1007/978-3-662-63954-2](https://doi.org/10.1007/978-3-662-63954-2).
+
+Die Literaturangaben je Termin ordnen die Kapitel anhand der Kapiteltitel und Seitenbereiche der Inhaltsverzeichnisse zu. Die genauen Abschnitte sind bei der Ausarbeitung der Termine zu prüfen. Die Seitenangaben bei Fricke gelten für die 11. Auflage; in der 10. Auflage (2023) weichen sie ab dem Kapitel „Digitale Zähler“ um bis zu zwei Seiten ab.
+
+Simulationswerkzeug: Digital von H. Neemann, [github.com/hneemann/Digital](https://github.com/hneemann/Digital), aktuelle Version v0.31 (veröffentlicht am 3. September 2024), benötigt eine Java-Laufzeitumgebung ab Version 8. Laut Projektbeschreibung unterstützt Digital Testfälle zur Prüfung von Schaltungen, einen Editor für Zustandsautomaten, die Synthese von Schaltnetzen und Schaltwerken aus Wahrheits- bzw. Zustandsübergangstabellen sowie den JEDEC-Export für GAL16V8 und GAL22V10. Die Logiksimulation zeigt die logische Funktion; sie belegt kein reales elektrisches oder zeitliches Verhalten.
+
+## Termine im Detail
+
+Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizthemen, Einstiegsfragen, Blockaufteilung, Literaturzuordnung und Prüfungsbezug sind ergänzende Planung.
 
 ### Kapitel 1: Grundlagen und kombinatorische Logik
 
-#### Einheit 1 – Einführung & Zahlensysteme
+#### Termin 1 – Einführung & Zahlensysteme
 
-- **Umfang:** 3 UE (Einstieg 10 · Erarbeitung 65 · Übung 40 · Besprechung 20 min)
+- **Ablauf:** Kursorganisation 15 · Einstiegsfrage 10 · Theorie 85 · Übungen 55 · Abschluss 15 min
 - **Voraussetzungen:** Schulmathematik (Potenzen, Logarithmen)
 - **Inhalte:** Analog vs. Digital, Quantisierung, Abtastung (Nyquist grob), Dual-, Oktal-, Hexadezimalsystem, Umrechnungen
 - **Lernziele:** Die Studierenden können
   - analoge und digitale Signale unterscheiden und für eine geforderte Auflösung die benötigte Bitanzahl sowie den maximalen Quantisierungsfehler berechnen;
   - natürliche Zahlen zwischen Dual-, Oktal-, Dezimal- und Hexadezimalsystem umrechnen.
+- **Kursorganisation:** Termin- und Ablaufstruktur, Klausur (120 min, zweiseitige Formelsammlung, kein Taschenrechner), Quiz in QuizAcademy, Installation von Digital bis Termin 6.
 - **Einstiegsfrage:** Ein digitales Thermometer zeigt Temperaturen von $-20\,^\circ\mathrm{C}$ bis $+50\,^\circ\mathrm{C}$ in Schritten von $0{,}5\,\mathrm{K}$ an. Wie viele verschiedene Anzeigewerte gibt es, und wie viele Ja/Nein-Speicherstellen braucht es mindestens?
   - Auflösung: $\frac{70\,\mathrm{K}}{0{,}5\,\mathrm{K}} + 1 = 141$ Werte; wegen $2^7 = 128 < 141 \le 256 = 2^8$ sind 8 Bit nötig. Unter der Annahme, dass auf den nächsten Anzeigewert gerundet wird, beträgt der maximale Quantisierungsfehler $\pm 0{,}25\,\mathrm{K}$.
   - Typische Fehlvorstellungen: 140 statt 141 Werte (Intervalle statt Stützstellen gezählt); $\log_2 141 \approx 7{,}14$ auf 7 Bit abgerundet.
-- **Übung:** Konvertierung zwischen den Systemen von Hand, auch Dual ↔ Hexadezimal über Vierergruppen; Abschätzen von Quantisierungsfehlern. Verständnisprüfung mit neuer Situation: Bitanzahl und Fehler für einen anderen Sensorbereich bestimmen.
+- **Theorie mit eingestreuten Übungen:**
+  1. Analog und digital, Quantisierung, Abtastung qualitativ mit Nyquist-Bedingung (35 min) → Übung: Bitanzahl und Quantisierungsfehler für einen anderen Sensorbereich bestimmen (20 min)
+  2. Stellenwertsysteme Dual, Oktal, Hexadezimal und Umrechnungsverfahren (50 min) → Übung: Konvertierung zwischen den Systemen von Hand, auch Dual ↔ Hexadezimal über Vierergruppen (35 min)
+- **Literatur:** Fricke, „Einleitung“ und „Codierung und Zahlensysteme“ (S. 1–14); Gehrke/Winzker, „Einführung“ und „Digitale Codierung von Informationen“ (S. 1–50), zur Quantisierung „Analog-Digital- und Digital-Analog-Umsetzer“ (S. 363–407)
 - **Prüfungsbezug:** Umrechnungen und Quantisierung als kurze Rechenteilaufgaben.
 
-#### Einheit 2 – Binäre Arithmetik & Codes
+#### Termin 2 – Binäre Arithmetik & Codes
 
-- **Umfang:** 5 UE (Einstieg 10 · Erarbeitung 85 · Übung 95 · Besprechung 35 min)
-- **Voraussetzungen:** Einheit 1
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 65 · Übungen 75 · Abschluss 15 min
+- **Voraussetzungen:** Termin 1
 - **Inhalte:** Vorzeichenbehaftete Zahlen (Zweierkomplement), Addition, Subtraktion; Codes: BCD, ASCII
 - **Lernziele:** Die Studierenden können
   - ganze Zahlen mit fester Bitbreite im Zweierkomplement darstellen, addieren und subtrahieren;
   - Übertrag und Überlauf unterscheiden und für vorzeichenlose bzw. vorzeichenbehaftete Interpretation beurteilen;
   - Dezimalziffern in BCD sowie Zeichen in ASCII codieren und decodieren.
+- **Wiederholungsquiz (Termin 1):** Bitanzahl für eine gegebene Zahl von Werten, Umrechnung Hexadezimal ↔ Dual, maximaler Quantisierungsfehler.
 - **Einstiegsfrage:** Ein vierstelliger mechanischer Kilometerzähler steht auf 0000. Das Fahrzeug fährt 1 km rückwärts. Was zeigt der Zähler an, und wie könnte man diese Anzeige als „minus 1“ deuten und damit weiterrechnen?
   - Auflösung: Anzeige 9999, weil der Zähler modulo $10^4$ rechnet. Deutet man 9999 als $-1$, liefert die gewöhnliche Addition richtige Ergebnisse (Zehnerkomplement); im Dualsystem mit 4 Bit entspricht dem 1111 als $-1$ im Zweierkomplement.
   - Typische Fehlvorstellung: Ein Vorzeichenbit vor dem Betrag genüge. Diese Darstellung hat zwei Nullen und erlaubt keine direkte Addition mit demselben Addierwerk.
-- **Übung:** Rechnen im Zweierkomplement mit 4 und 8 Bit, Überlauf vs. Übertrag erkennen; BCD-Codierung. Bitbreite und Interpretation sind in jeder Aufgabe anzugeben.
+- **Theorie mit eingestreuten Übungen:**
+  1. Vorzeichen-Betrag-Darstellung und Zweierkomplement, Wertebereich, Vorzeichenerweiterung (25 min) → Übung: Zahlen mit 4 und 8 Bit darstellen, Wertebereiche bestimmen (20 min)
+  2. Addition und Subtraktion, Übertrag und Überlauf (25 min) → Übung: Rechnen im Zweierkomplement mit Überlauferkennung (35 min)
+  3. BCD und ASCII (15 min) → Übung: BCD-Codierung, ASCII-Tabelle lesen (20 min)
+- **Fachliche Festlegungen:** Bitbreite und Interpretation (vorzeichenlos oder Zweierkomplement) in jeder Aufgabe angeben.
+- **Literatur:** Fricke, „Codierung und Zahlensysteme“ (S. 3–14), Rechenwerke in „Arithmetische Bausteine“ (S. 139–154); Gehrke/Winzker, „Digitale Codierung von Informationen“ (S. 17–50)
 - **Prüfungsbezug:** Zentraler Klausurinhalt laut Gliederung; im Selbststudium Aufgaben mit wechselnden Bitbreiten und ohne Zwischenschritte.
 
-#### Einheit 3 – Fehlererkennung & Boolesche Algebra
+#### Termin 3 – Fehlererkennung & Boolesche Algebra
 
-- **Umfang:** 4 UE (Einstieg 10 · Erarbeitung 85 · Übung 60 · Besprechung 25 min)
-- **Voraussetzungen:** Einheiten 1–2
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 85 · Übungen 55 · Abschluss 15 min
+- **Voraussetzungen:** Termine 1–2
 - **Inhalte:** Gray-Code (wichtig für KV-Diagramme), Parität, Hamming-Distanz, CRC (Konzept); Axiome der Schaltalgebra, De-Morgan-Regeln
 - **Lernziele:** Die Studierenden können
   - einen Gray-Code bilden und seinen Einsatz bei Positionsgebern begründen;
   - Paritätsbits berechnen und aus der minimalen Hamming-Distanz eines Codes ableiten, wie viele Bitfehler erkannt bzw. korrigiert werden können;
   - Ausdrücke mit den Axiomen der Schaltalgebra und den De-Morgan-Regeln umformen.
+- **Wiederholungsquiz (Termin 2):** Wertebereich im Zweierkomplement, Überlauf oder Übertrag an einem Rechenbeispiel erkennen, gültige und ungültige BCD-Codewörter.
 - **Einstiegsfrage:** Ein Drehgeber meldet seine Winkelposition über drei Schleifkontakte als Dualzahl. Was kann die Auswertung beim Übergang von Position 3 (011) zu Position 4 (100) kurzzeitig lesen, wenn die Kontakte nicht exakt gleichzeitig umschalten?
   - Auflösung: Alle drei Bits wechseln; je nach Schaltreihenfolge sind kurzzeitig beliebige andere Codewörter lesbar, etwa 111 (Position 7) oder 000. Beim Gray-Code ändert sich zwischen benachbarten Positionen genau ein Bit, sodass keine fremde Position entstehen kann.
   - Typische Fehlvorstellung: Mechanische Kontakte schalten gleichzeitig.
-- **Übung:** Gray-Code-Rad zeichnen, Hamming-Code-Beispiel rechnen, Terme mit De Morgan vereinfachen.
+- **Theorie mit eingestreuten Übungen:**
+  1. Gray-Code (20 min) → Übung: Gray-Code-Rad zeichnen (10 min)
+  2. Parität, Hamming-Distanz, Hamming-Code, CRC als Konzept (35 min) → Übung: Hamming-Code-Beispiel codieren und einen Einzelfehler korrigieren (25 min)
+  3. Axiome der Schaltalgebra, De-Morgan-Regeln (30 min) → Übung: Terme mit De Morgan vereinfachen (20 min)
 - **Fachliche Festlegungen:** Gerade oder ungerade Parität ausdrücklich festlegen. Für den Hamming-Code Variante und Bitpositionen festlegen. Bei mehr als zwei Eingängen Paritätsfunktion und Genau-eins-Funktion unterscheiden ([Fachregeln Digitaltechnik](FACHREGELN.md#digitaltechnik)). CRC nur konzeptionell.
+- **Literatur:** Fricke, „Codierung und Zahlensysteme“ (S. 3–14) und „Schaltalgebra“ (S. 15–30); Gehrke/Winzker, „Digitale Codierung von Informationen“ (S. 17–50) und „Kombinatorische Schaltungen“ (S. 85–114)
 - **Prüfungsbezug:** Hamming-Distanz und Parität als Kurzaufgabe; De-Morgan-Umformungen als Teil von Entwurfsaufgaben.
 
-#### Einheit 4 – Logische Funktionen & Normalformen
+#### Termin 4 – Logische Funktionen & Normalformen
 
-- **Umfang:** 4 UE (Einstieg 10 · Erarbeitung 75 · Übung 65 · Besprechung 30 min)
-- **Voraussetzungen:** Einheit 3 (Schaltalgebra)
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 70 · Übungen 70 · Abschluss 15 min
+- **Voraussetzungen:** Termin 3 (Schaltalgebra)
 - **Inhalte:** DNF, KNF, Wahrheitstabellen, Gatter (AND, OR, NOT, NAND, NOR, XOR), NAND/NOR-Universalität
 - **Lernziele:** Die Studierenden können
   - aus einer verbalen Spezifikation eine Wahrheitstabelle aufstellen und daraus DNF und KNF ableiten;
   - Gatterschaltungen mit Schaltzeichen nach IEC 60617 lesen und zeichnen;
   - eine gegebene Schaltung ausschließlich mit NAND- bzw. NOR-Gattern realisieren.
+- **Wiederholungsquiz (Termin 3):** Nächstes Codewort eines Gray-Codes, Erkennbarkeit von Fehlern bei gegebener Hamming-Distanz, korrekte De-Morgan-Umformung.
 - **Einstiegsfrage:** Eine Treppenhausbeleuchtung lässt sich unten und oben schalten. Beschreiben Sie vollständig, wann die Lampe leuchtet.
   - Auflösung: Die Lampe leuchtet genau dann, wenn die beiden Schalterstellungen ungleich (bzw. je nach Festlegung der Stellungen gleich) sind; das ist die XOR- bzw. XNOR-Funktion. Die Beschreibung über die Stellungen ist vollständig, ohne die Bedienreihenfolge zu kennen.
   - Typische Fehlvorstellung: Beschreibung über Vorgänge („wenn man umschaltet“) statt über die aktuellen Eingangszustände. Das bereitet die spätere Unterscheidung von Schaltnetz und Schaltwerk vor.
-- **Übung:** Wahrheitstabellen aus Textaufgaben erstellen; Schaltungen auf reine NAND-Logik umbauen. Gleichung, Tabelle und Schaltung über alle Eingangskombinationen gegeneinander prüfen.
+- **Theorie mit eingestreuten Übungen:**
+  1. Wahrheitstabelle, Grundgatter und Schaltzeichen (25 min) → Übung: Wahrheitstabellen aus Textaufgaben erstellen (25 min)
+  2. DNF und KNF (25 min) → Übung: DNF und KNF aus Wahrheitstabellen aufstellen (20 min)
+  3. NAND/NOR-Universalität (20 min) → Übung: Schaltung auf reine NAND-Logik umbauen und über alle Eingangskombinationen prüfen (25 min)
+- **Literatur:** Fricke, „Schaltalgebra“ (S. 15–30) und „Schaltnetze“ (S. 53–70); Gehrke/Winzker, „Kombinatorische Schaltungen“ (S. 85–114)
 - **Prüfungsbezug:** Text → Wahrheitstabelle als erster Schritt jeder Entwurfsaufgabe.
 
-#### Einheit 5 – Systematische Vereinfachung
+#### Termin 5 – Systematische Vereinfachung
 
-- **Umfang:** 5 UE (Einstieg 10 · Erarbeitung 70 · Übung 110 · Besprechung 35 min)
-- **Voraussetzungen:** Einheiten 3 (Gray-Code) und 4
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 55 · Übungen 85 · Abschluss 15 min
+- **Voraussetzungen:** Termine 3 (Gray-Code) und 4
 - **Inhalte:** KV-Diagramme (Karnaugh-Veitch) bis 4 Variablen, Bündelminimierung, Don't-Care-Zustände
 - **Lernziele:** Die Studierenden können
   - Schaltfunktionen bis vier Variablen mit dem KV-Diagramm minimieren und als minimale disjunktive bzw. konjunktive Form angeben;
   - Don't-Care-Zustände begründet nutzen;
   - bei Funktionen mit mehreren Ausgängen gemeinsame Terme erkennen (Bündelminimierung).
+- **Wiederholungsquiz (Termin 4):** DNF zu einer Wahrheitstabelle auswählen, NAND-Realisierung einer Grundfunktion, Wahrheitstabelle eines Gatternetzes.
 - **Einstiegsfrage:** Für dieselbe Alarmfunktion liegen zwei Ausdrücke vor: $y_1 = \overline{a}\,\overline{b}\,c + \overline{a}\,b\,c + a\,\overline{b}\,c + a\,b\,c$ und $y_2 = c$. Beschreiben beide dieselbe Funktion? Wie würden Sie bei einer größeren Funktion sicher die kürzeste Form finden?
   - Auflösung: Ja, durch Ausklammern von $c$ ergibt sich $y_1 = c\,(\overline{a}\,\overline{b} + \overline{a}\,b + a\,\overline{b} + a\,b) = c$. Die algebraische Vereinfachung hängt von Geschick ab; das KV-Diagramm macht zusammenfassbare Terme systematisch sichtbar.
   - Typische Fehlvorstellung: Die längere Form sei „genauer“.
-- **Übung:** Intensive Übung von der Textaufgabe zur Wahrheitstabelle, zum KV-Diagramm und zur minimalen Schaltung. Verwendete Don't-Care-Annahmen begründen, Ergebnis über alle Eingangskombinationen prüfen.
+- **Theorie mit eingestreuten Übungen:**
+  1. KV-Diagramm bis 4 Variablen, Blockbildung, minimale Formen (30 min) → Übung: Funktionen mit 3 und 4 Variablen minimieren (40 min)
+  2. Don't-Care-Zustände, Bündelminimierung (25 min) → Übung: von der Textaufgabe über Wahrheitstabelle und KV-Diagramm zur minimalen Schaltung (45 min)
+- **Fachliche Festlegungen:** Verwendete Don't-Care-Annahmen begründen; Ergebnis über alle Eingangskombinationen prüfen.
+- **Literatur:** Fricke, „Schaltalgebra“ (S. 15–30) und „Schaltnetze“ (S. 53–70); Gehrke/Winzker, „Kombinatorische Schaltungen“ (S. 85–114)
 - **Prüfungsbezug:** Zentraler Klausurinhalt laut Gliederung; im Selbststudium Aufgabenserie mit Don't-Cares und mehreren Ausgängen.
 
-#### Einheit 6 – Kombinatorische Schaltungskomponenten I
+#### Termin 6 – Kombinatorische Schaltungskomponenten I
 
-- **Umfang:** 3 UE (Einstieg 10 · Erarbeitung 55 · Übung 50 · Besprechung 20 min)
-- **Voraussetzungen:** Einheiten 2 und 5
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 65 · Übungen 75 · Abschluss 15 min
+- **Voraussetzungen:** Termine 2 und 5; Digital installiert
 - **Inhalte:** Halbaddierer, Volladdierer, Ripple-Carry-Addierer, Komparatoren
 - **Lernziele:** Die Studierenden können
   - Halb- und Volladdierer aus Wahrheitstabellen herleiten und zu einem n-Bit-Ripple-Carry-Addierer verschalten;
   - begründen, warum die Laufzeit eines Ripple-Carry-Addierers mit der Bitbreite wächst;
   - einen Komparator für kleine Bitbreiten analysieren bzw. entwerfen.
+- **Wiederholungsquiz (Termin 5):** Zulässige und unzulässige Blöcke im KV-Diagramm, Nutzen eines Don't-Cares, minimale Form zu einem KV-Diagramm.
 - **Einstiegsfrage:** Addieren Sie schriftlich 0110 + 0111. Welche Information muss von Stelle zu Stelle weitergegeben werden, und was folgt daraus für die Rechendauer bei 64 Bit?
   - Auflösung: Ergebnis 1101; der Übertrag wandert von Stelle zu Stelle. Im vereinfachten Modell mit gleicher Laufzeit je Stufe wächst die Rechendauer linear mit der Bitbreite.
   - Typische Fehlvorstellung: Alle Stellen sind gleichzeitig fertig.
-- **Übung:** Aufbau eines 4-Bit-Addierers auf Papier oder im Simulator; Einführung des Simulationswerkzeugs (Gliederungshinweis zu Termin 6 oder 7). Die ideale Simulation zeigt die logische Funktion, nicht das reale Zeitverhalten.
+- **Theorie mit eingestreuten Übungen:**
+  1. Halb- und Volladdierer (20 min) → Übung: Volladdierer aus der Wahrheitstabelle herleiten (20 min)
+  2. Ripple-Carry-Addierer und Laufzeit im Stufenmodell (20 min) → Übung: Einführung in Digital, 4-Bit-Addierer aufbauen und mit Testfällen prüfen (35 min)
+  3. Komparatoren (25 min) → Übung: 2-Bit-Komparator entwerfen (20 min)
+- **Literatur:** Fricke, „Arithmetische Bausteine“ (S. 139–154); Gehrke/Winzker, „Schaltungsstrukturen“ (S. 171–200)
 - **Prüfungsbezug:** Herleitung des Volladdierers als Entwurfsaufgabe.
 
-#### Einheit 7 – Kombinatorische Schaltungskomponenten II
+#### Termin 7 – Kombinatorische Schaltungskomponenten II
 
-- **Umfang:** 4 UE (Einstieg 10 · Erarbeitung 75 · Übung 65 · Besprechung 30 min)
-- **Voraussetzungen:** Einheiten 4 und 5
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 70 · Übungen 70 · Abschluss 15 min
+- **Voraussetzungen:** Termine 4 und 5
 - **Inhalte:** Multiplexer, Demultiplexer, Decoder/Encoder, 7-Segment-Ansteuerung
 - **Lernziele:** Die Studierenden können
   - die Funktion von Multiplexer, Demultiplexer, Decoder und Encoder anhand von Wahrheitstabelle und Schaltung erklären;
   - eine gegebene Schaltfunktion mit einem Multiplexer realisieren;
   - die Ansteuerfunktion eines Segments einer 7-Segment-Anzeige mit Don't-Cares entwerfen.
+- **Wiederholungsquiz (Termin 6):** Summen- und Übertragsausgang eines Volladdierers, Abhängigkeit der Ripple-Laufzeit von der Bitbreite, Ausgang eines Komparators.
 - **Einstiegsfrage:** Eine Aufzuganzeige zeigt die Stockwerke 0–9 auf einer 7-Segment-Anzeige. Wie viele Eingangsleitungen braucht die Ansteuerung mindestens, und nach welcher Regel leuchtet das Segment unten links?
-  - Auflösung: Mindestens 4 Leitungen (BCD). Das Segment unten links leuchtet bei den Ziffern 0, 2, 6 und 8; die Codes 1010–1111 kommen nicht vor und sind Don't-Cares (Bezug zu Einheit 5).
+  - Auflösung: Mindestens 4 Leitungen (BCD). Das Segment unten links leuchtet bei den Ziffern 0, 2, 6 und 8; die Codes 1010–1111 kommen nicht vor und sind Don't-Cares (Bezug zu Termin 5).
   - Typische Fehlvorstellung: Je Ziffer sei eine eigene Leitung nötig. Diese 1-aus-10-Codierung ist möglich, aber aufwendiger; die Umsetzung zwischen beiden Codes leisten Encoder und Decoder.
-- **Übung:** Multiplexer als Funktionsgenerator nutzen.
+- **Theorie mit eingestreuten Übungen:**
+  1. Multiplexer und Demultiplexer (25 min) → Übung: Multiplexer als Funktionsgenerator nutzen (25 min)
+  2. Decoder und Encoder (20 min) → Übung: Wahrheitstabelle und Schaltung eines 2-zu-4-Decoders aufstellen (20 min)
+  3. 7-Segment-Ansteuerung (25 min) → Übung: Ansteuerfunktion eines Segments mit Don't-Cares minimieren (25 min)
+- **Begriffe:** Fricke fasst Decoder und Encoder unter „Code-Umsetzer“ zusammen; diese Zuordnung bei der Einführung nennen.
+- **Literatur:** Fricke, „Multiplexer und Code-Umsetzer“ (S. 111–120); Gehrke/Winzker, „Schaltungsstrukturen“ (S. 171–200)
 - **Prüfungsbezug:** Realisierung einer Funktion mit Multiplexer als Klausuraufgabe.
 
 ### Kapitel 2: Sequenzielle Logik (Schaltwerke)
 
-#### Einheit 8 – Speicherelemente (Flip-Flops I)
+#### Termin 8 – Speicherelemente (Flip-Flops I)
 
-- **Umfang:** 4 UE (Einstieg 10 · Erarbeitung 80 · Übung 60 · Besprechung 30 min)
-- **Voraussetzungen:** Einheit 4 (NAND, NOR)
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 80 · Übungen 60 · Abschluss 15 min
+- **Voraussetzungen:** Termin 4 (NAND, NOR)
 - **Inhalte:** Rückkopplung, RS-Latch (NOR/NAND), zustandsgesteuert vs. flankengesteuert, das Taktproblem
 - **Lernziele:** Die Studierenden können
   - das Speicherverhalten eines RS-Latches aus NOR- bzw. NAND-Gattern in einem Zeitablaufdiagramm herleiten, einschließlich der kritischen Eingangskombination;
   - zustandsgesteuerte Latches und flankengesteuerte Flip-Flops unterscheiden und das Taktproblem erklären;
   - die Wirkung eines prellenden Tasters auf ein Speicherelement analysieren.
+- **Wiederholungsquiz (Termin 7):** Ausgang eines Multiplexers für gegebene Steuereingänge, Belegung der Dateneingänge für eine Funktion, aktive Ausgänge eines Decoders.
 - **Einstiegsfrage:** Ein Taster soll eine Lampe einschalten, ein zweiter sie ausschalten. Nach dem Loslassen beider Taster soll die Lampe ihren Zustand behalten. Lässt sich das mit den bisherigen Gattern ohne Rückführung bauen?
   - Auflösung: Nein. Bei losgelassenen Tastern sind die Eingänge gleich, der Ausgang soll aber je nach Vorgeschichte 0 oder 1 sein. Ein Schaltnetz hängt nur von den aktuellen Eingängen ab; erst die Rückkopplung ermöglicht Speicher und damit ein Schaltwerk.
   - Typische Fehlvorstellung: Mit genügend Gattern lasse sich jede Funktion als Schaltnetz bauen.
-- **Übung:** Zeitablaufdiagramme zeichnen; Verhalten bei prellenden Tastern untersuchen.
+- **Theorie mit eingestreuten Übungen:**
+  1. Rückkopplung, RS-Latch aus NOR und NAND, kritische Eingangskombination (35 min) → Übung: Zeitablaufdiagramm eines RS-Latches vervollständigen (25 min)
+  2. Zustands- und flankengesteuerte Speicherelemente, getaktetes Latch, Taktproblem (30 min) → Übung: Zeitablaufdiagramm eines getakteten Latches (20 min)
+  3. Prellen und Entprellung mit RS-Latch (15 min) → Übung: Wirkung eines prellenden Tasters analysieren (15 min)
 - **Fachliche Festlegungen:** Anfangszustand, aktive Pegel der Eingänge und Darstellung vor bzw. nach einer Flanke angeben ([Fachregeln Digitaltechnik](FACHREGELN.md#digitaltechnik)). Zeitablaufdiagramme in den Materialien mit WaveDrom.
+- **Literatur:** Fricke, „Asynchrone Schaltwerke“ (S. 71–92); Gehrke/Winzker, „Sequenzielle Schaltungen“ (S. 115–170)
 - **Prüfungsbezug:** Vervollständigen von Zeitablaufdiagrammen.
 
-#### Einheit 9 – Flip-Flops II & Zeitverhalten
+#### Termin 9 – Flip-Flops II & Zeitverhalten
 
-- **Umfang:** 4 UE (Einstieg 10 · Erarbeitung 80 · Übung 60 · Besprechung 30 min)
-- **Voraussetzungen:** Einheit 8
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 75 · Übungen 65 · Abschluss 15 min
+- **Voraussetzungen:** Termin 8
 - **Inhalte:** D-, JK-, T-Flip-Flop; Master-Slave-Prinzip (kurz); Setup- und Hold-Zeit
 - **Lernziele:** Die Studierenden können
   - das Verhalten von D-, JK- und T-Flip-Flops aus Funktionstabellen bzw. charakteristischen Gleichungen in Zeitablaufdiagrammen bestimmen;
   - das Master-Slave-Prinzip als Weg zur Flankensteuerung erklären;
   - Setup- und Hold-Zeit in einem Zeitablaufdiagramm ablesen und Verletzungen erkennen.
+- **Wiederholungsquiz (Termin 8):** Zustand eines RS-Latches nach einer Eingangsfolge, Unterschied zwischen Latch und Flip-Flop, Wirkung eines prellenden Tasters.
 - **Einstiegsfrage:** Ein zustandsgesteuertes D-Latch ist transparent, solange der Takt 1 ist, also die Hälfte der Zeit. Was speichert es, wenn sich D in dieser Phase mehrmals ändert? Was geschieht, wenn zwei solche Latches mit demselben Takt hintereinandergeschaltet werden?
   - Auflösung: Gespeichert wird der letzte Wert vor dem Ende der transparenten Phase. In der Kette laufen Daten während derselben Phase durch beide Latches; ein Schieberegister funktioniert so nicht. Flankensteuerung, etwa nach dem Master-Slave-Prinzip, löst das Problem.
   - Typische Fehlvorstellung: Ein Latch übernimmt genau einmal pro Takt einen Wert.
-- **Übung:** Analyse von Zeitablaufdiagrammen; Verletzung von Setup-Zeiten erkennen. Metastabilität nur qualitativ als Folge einer Verletzung.
+- **Theorie mit eingestreuten Übungen:**
+  1. D-Flip-Flop und Master-Slave-Prinzip (25 min) → Übung: Zeitablaufdiagramm von D-Latch und D-Flip-Flop vergleichen (20 min)
+  2. JK- und T-Flip-Flop, charakteristische Gleichungen (25 min) → Übung: Zeitablaufdiagramme für JK- und T-Flip-Flop (25 min)
+  3. Setup- und Hold-Zeit, Metastabilität qualitativ (25 min) → Übung: Setup-Verletzungen in Zeitablaufdiagrammen erkennen (20 min)
+- **Literatur:** Fricke, „Asynchrone Schaltwerke“ (S. 71–92) und „Synchrone Schaltwerke“ (S. 93–110); Gehrke/Winzker, „Sequenzielle Schaltungen“ (S. 115–170)
 - **Prüfungsbezug:** Zeitablaufdiagramme mit mehreren Flip-Flop-Typen.
 
-#### Einheit 10 – Register & Zähler
+#### Termin 10 – Register & Zähler
 
-- **Umfang:** 5 UE (Einstieg 10 · Erarbeitung 90 · Übung 90 · Besprechung 35 min)
-- **Voraussetzungen:** Einheiten 5 und 9
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 70 · Übungen 70 · Abschluss 15 min
+- **Voraussetzungen:** Termine 5 und 9
 - **Inhalte:** Schieberegister (PISO, SIPO), Asynchronzähler (Ripple Counter), Synchronzähler
 - **Lernziele:** Die Studierenden können
   - Aufbau und Zeitablauf von Schieberegistern (SIPO, PISO) beschreiben;
   - Asynchronzähler als Frequenzteiler analysieren und ihre Laufzeitprobleme (kurzzeitige Zwischenzustände) erklären;
   - einen synchronen Modulo-n-Zähler über Zustandstabelle, Ansteuergleichungen und KV-Diagramme entwerfen.
+- **Wiederholungsquiz (Termin 9):** Ausgang eines D-Flip-Flops in einem Zeitablaufdiagramm, Verhalten eines JK-Flip-Flops bei $J = K = 1$, Setup-Verletzung erkennen.
 - **Einstiegsfrage:** Der Quarz einer Armbanduhr schwingt mit $32\,768\,\mathrm{Hz}$. Wie kann eine Schaltung daraus einen Sekundentakt gewinnen?
   - Auflösung: $32\,768 = 2^{15}$; 15 hintereinandergeschaltete Frequenzhalbierungen, etwa durch T-Flip-Flops in einem Asynchronzähler, liefern $1\,\mathrm{Hz}$.
   - Typische Fehlvorstellung: Die Frequenz sei zufällig gewählt. Die Zweierpotenz ermöglicht den einfachen Teiler.
-- **Übung:** Entwurf eines Modulo-X-Zählers; Laufzeitprobleme beim Asynchronzähler analysieren; Zähler im Simulator aufbauen.
+- **Theorie mit eingestreuten Übungen:**
+  1. Schieberegister SIPO und PISO (20 min) → Übung: Registerinhalt über mehrere Takte bestimmen (15 min)
+  2. Asynchronzähler, Frequenzteiler, Laufzeitprobleme (20 min) → Übung: Zwischenzustände eines Asynchronzählers analysieren (20 min)
+  3. Entwurf von Synchronzählern (30 min) → Übung: Modulo-X-Zähler entwerfen und in Digital prüfen (35 min)
 - **Fachliche Festlegungen:** Anfangszustand, Reset (synchron oder asynchron, aktive Polarität), aktive Taktflanke und Verhalten in nicht vorgesehenen Zuständen angeben.
+- **Literatur:** Fricke, „Digitale Zähler“ (S. 121–128) und „Schieberegister“ (S. 129–138); Gehrke/Winzker, „Sequenzielle Schaltungen“ (S. 115–170)
 - **Prüfungsbezug:** Synchronzähler-Entwurf als Entwurfsaufgabe.
 
-#### Einheit 11 – Zustandsautomaten (FSM) I
+#### Termin 11 – Zustandsautomaten (FSM) I
 
-- **Umfang:** 3 UE (Einstieg 10 · Erarbeitung 60 · Übung 45 · Besprechung 20 min)
-- **Voraussetzungen:** Einheit 10
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 75 · Übungen 65 · Abschluss 15 min
+- **Voraussetzungen:** Termin 10
 - **Inhalte:** Moore- vs. Mealy-Automaten; Zustandsdiagramme entwerfen
 - **Lernziele:** Die Studierenden können
   - Moore- und Mealy-Automaten in Struktur und zeitlichem Verhalten der Ausgaben unterscheiden;
   - aus einer verbalen Spezifikation einen Zustandsgraphen mit Zuständen, Übergangsbedingungen und Ausgaben entwerfen.
+- **Wiederholungsquiz (Termin 10):** Inhalt eines Schieberegisters nach mehreren Takten, Teilerfaktor einer Flip-Flop-Kette, Zwischenzustand eines Asynchronzählers.
 - **Einstiegsfrage:** Ein Getränkeautomat nimmt 50-Cent- und 1-Euro-Münzen an und gibt bei 1,50 € ein Getränk aus. Was muss er sich merken, und wie viele verschiedene Situationen muss er unterscheiden?
   - Auflösung: Zu merken ist nur der bisher eingeworfene Betrag (0 €, 0,50 €, 1,00 €), nicht die Münzfolge. Wie viele Situationen es gibt, hängt von der Spezifikation ab, etwa vom Umgang mit Überzahlung; die Spezifikation muss daher präzisiert werden.
   - Typische Fehlvorstellung: Der Automat müsse die gesamte Münzfolge speichern.
-- **Übung:** Vom Text („Getränkeautomat“) zum Zustandsgraphen; Unterschied Moore/Mealy herausarbeiten.
+- **Theorie mit eingestreuten Übungen:**
+  1. Automatenmodell: Zustand, Übergang, Ausgabe, Zustandsgraph (30 min) → Übung: Zustandsgraph des Getränkeautomaten aus dem Text entwerfen (30 min)
+  2. Moore- und Mealy-Automat, zeitliches Verhalten der Ausgaben (45 min) → Übung: Unterschied Moore/Mealy an einem Zeitablaufdiagramm herausarbeiten (35 min)
+- **Literatur:** Fricke, „Synchrone Schaltwerke“ (S. 93–110); Gehrke/Winzker, „Sequenzielle Schaltungen“ (S. 115–170)
 - **Prüfungsbezug:** Zustandsgraph aus Textspezifikation als erster Teil der Automatenaufgabe.
 
-#### Einheit 12 – Zustandsautomaten (FSM) II
+#### Termin 12 – Zustandsautomaten (FSM) II
 
-- **Umfang:** 5 UE (Einstieg 10 · Erarbeitung 65 · Übung 115 · Besprechung 35 min)
-- **Voraussetzungen:** Einheiten 5, 9 und 11
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 50 · Übungen 90 · Abschluss 15 min
+- **Voraussetzungen:** Termine 5, 9 und 11
 - **Inhalte:** Systematischer Entwurf: Zustandstabelle → Zustandscodierung → Ansteuermatrix (KV) → Schaltung
 - **Lernziele:** Die Studierenden können
   - einen Automaten systematisch von der Zustandstabelle über die Zustandscodierung und die Ansteuergleichungen bis zur Schaltung entwerfen;
   - den Entwurf anhand einer Eingabefolge im Zeitablaufdiagramm überprüfen.
+- **Wiederholungsquiz (Termin 11):** Moore- oder Mealy-Automat an einem Zustandsgraphen erkennen, nötige Zustandszahl für eine Spezifikation, Zeitpunkt einer Ausgabeänderung.
 - **Einstiegsfrage:** Ein elektronisches Schloss öffnet nach der Eingabefolge 1-0-1. Wie viele Zustände braucht die Steuerung? Öffnet es nach der Eingabe 1-1-0-1?
   - Auflösung: Als Mealy-Automat genügen drei Zustände (nichts erkannt, „1“ erkannt, „10“ erkannt), als Moore-Automat ist ein vierter Zustand für die Ausgabe „offen“ nötig. Bei 1-1-0-1 ist die zweite 1 wieder der Anfang der gesuchten Folge; ein korrekter Entwurf öffnet.
   - Typische Fehlvorstellung: Nach einer falschen Eingabe beginne man immer im Anfangszustand. Dann wird die überlappende Folge verpasst.
-- **Übung:** Kompletter Entwurf eines kleinen Automaten, z. B. Ampelsteuerung oder Folgenerkennung. Zur Prüfungsvorbereitung zuletzt eine Aufgabe ohne vorgegebene Zwischenschritte.
-- **Fachliche Festlegungen:** Takt, Reset, Anfangszustand und Umgang mit unbenutzten Zustandscodes festlegen.
+- **Theorie mit eingestreuten Übungen:**
+  1. Zustandstabelle und Zustandscodierung (20 min) → Übung: Zustandstabelle und Codierung für die Folgenerkennung aufstellen (25 min)
+  2. Ansteuergleichungen mit KV-Diagrammen, Schaltung, unbenutzte Zustände (30 min) → Übung: kompletter Entwurf eines kleinen Automaten (Ampelsteuerung oder Folgenerkennung), Kontrolle mit dem Automateneditor und Testfällen in Digital (65 min)
+- **Fachliche Festlegungen:** Takt, Reset, Anfangszustand und Umgang mit unbenutzten Zustandscodes festlegen. Zur Prüfungsvorbereitung zuletzt eine Aufgabe ohne vorgegebene Zwischenschritte.
+- **Literatur:** Fricke, „Synchrone Schaltwerke“ (S. 93–110); Gehrke/Winzker, „Sequenzielle Schaltungen“ (S. 115–170)
 - **Prüfungsbezug:** Zentraler Klausurinhalt laut Gliederung.
 
 ### Kapitel 3: Hardware, PLD und Systemaspekte
 
-#### Einheit 13 – Programmierbare Logik
+#### Termin 13 – Programmierbare Logik
 
-- **Umfang:** 3 UE (Einstieg 10 · Erarbeitung 65 · Übung 40 · Besprechung 20 min)
-- **Voraussetzungen:** Einheiten 4 (DNF), 7 (Decoder) und 12
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 80 · Übungen 60 · Abschluss 15 min
+- **Voraussetzungen:** Termine 4 (DNF), 7 (Decoder) und 12
 - **Inhalte:** Von ROM/PROM zu PAL/GAL (Struktur); CPLD und FPGA (LUT-Struktur); Ausblick: rechnergestützter Entwurf heute
 - **Lernziele:** Die Studierenden können
   - ROM/PROM, PAL und GAL als UND-ODER-Strukturen mit festen bzw. programmierbaren Matrizen unterscheiden;
   - eine Schaltfunktion in DNF in eine PLD-Matrix eintragen;
   - den Aufbau von CPLD und FPGA mit Lookup-Tabellen erklären und den Ablauf des rechnergestützten Entwurfs skizzieren.
+- **Wiederholungsquiz (Termin 12):** Ansteuergleichung aus einer Zustandstabelle ablesen, Folgezustand bei einer Eingabe, Umgang mit unbenutzten Zustandscodes.
 - **Einstiegsfrage:** Nach der Fertigung einer Platine mit 20 Logikbausteinen fällt ein Fehler in der Logik auf. Welche Möglichkeiten haben Sie, und wie könnte man Hardware „umprogrammierbar“ machen?
   - Auflösung: Ohne programmierbare Bausteine bleibt nur die Änderung der Platine. PLDs legen Verbindungen in programmierbaren Matrizen fest; FPGAs speichern Wahrheitstabellen in Lookup-Tabellen, ähnlich einem kleinen ROM.
   - Typische Fehlvorstellung: „Programmierbar“ bedeute, dass Befehle nacheinander ausgeführt werden. Programmiert wird hier die Schaltungsstruktur.
-- **Übung:** Implementierung einer Logik in eine PLD-Matrix (Verbindungspunkte einzeichnen). PAL/GAL historisch-konzeptionell, Hardwarebeschreibungssprachen nur als Konzept.
+- **Theorie mit eingestreuten Übungen:**
+  1. ROM/PROM als gespeicherte Wahrheitstabelle, Struktur von PAL und GAL (35 min) → Übung: Logik in eine PLD-Matrix einzeichnen (30 min)
+  2. CPLD, FPGA mit Lookup-Tabellen, Entwurfsablauf heute mit Hardwarebeschreibungssprache, Synthese und Konfiguration (45 min) → Übung: Inhalt einer Lookup-Tabelle für eine Funktion angeben; Vorführung des JEDEC-Exports für einen GAL16V8 in Digital (30 min)
+- **Fachliche Festlegungen:** PAL/GAL historisch-konzeptionell; Hardwarebeschreibungssprachen nur als Konzept, kein Programmieren.
+- **Literatur:** Fricke, „Programmierbare Logikbausteine“ (S. 183–212), Ausblick „VHDL“ (S. 213–228); Gehrke/Winzker, „Programmierbare Logik“ (S. 267–293) und „Realisierung digitaler Systeme“ (S. 201–223)
 - **Prüfungsbezug:** Eintragen einer Funktion in eine PLD-Matrix.
 
-#### Einheit 14 – Schaltkreisfamilien & Pegel
+#### Termin 14 – Schaltkreisfamilien & Pegel
 
-- **Umfang:** 4 UE (Einstieg 10 · Erarbeitung 85 · Übung 60 · Besprechung 25 min)
-- **Voraussetzungen:** Einheit 4; Grundlagen der Elektrotechnik (ohmsches Gesetz, Kondensator, elektrische Leistung), voraussichtlich aus dem parallel laufenden Grundlagenmodul (Annahme)
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 80 · Übungen 60 · Abschluss 15 min
+- **Voraussetzungen:** Termin 4; Grundlagen der Elektrotechnik (ohmsches Gesetz, Kondensator, elektrische Leistung), voraussichtlich aus dem parallel laufenden Grundlagenmodul (Annahme)
 - **Inhalte:** Reale Gatter: CMOS-Inverter (Funktion und Verlustleistung), Pegel (High/Low, Schwellwerte), Störabstand
 - **Lernziele:** Die Studierenden können
   - die Funktion eines CMOS-Inverters im Schaltermodell erklären und seine Übergangskennlinie interpretieren;
   - aus Datenblattwerten Störspannungsabstände berechnen und die Verträglichkeit zweier Logikbausteine beurteilen;
   - statische und dynamische Verlustleistung unterscheiden und die dynamische Verlustleistung mit dem Modell $P_\mathrm{dyn} = C_L\,V_{DD}^2\,f$ abschätzen ($C_L$: umgeladene Lastkapazität, $f$: Frequenz vollständiger Umladezyklen).
+- **Wiederholungsquiz (Termin 13):** Feste und programmierbare Matrix bei ROM, PAL und GAL, Inhalt einer Lookup-Tabelle, Unterschied zwischen FPGA und Mikroprozessor.
 - **Einstiegsfrage:** Ein Logikausgang liefert „1“. Welche Spannung messen Sie – genau die Versorgungsspannung? Darf der Ausgang eines mit $3{,}3\,\mathrm{V}$ versorgten Bausteins den Eingang eines mit $5\,\mathrm{V}$ versorgten ansteuern?
   - Auflösung: Logikpegel sind Spannungsbereiche; der Ausgangspegel hängt von der Last ab. Ob die Ansteuerung zulässig ist, entscheidet der Vergleich des garantierten Ausgangspegels des Treibers mit dem geforderten Eingangspegel des Empfängers. Die Auflösung erfolgt mit konkreten Datenblattwerten; Bausteine und Dokumentversionen werden bei der Ausarbeitung festgelegt.
   - Typische Fehlvorstellung: „1“ bedeute eine feste Spannung, und gleiche Logikwerte seien automatisch verträglich.
-- **Übung:** Berechnung von Störabständen; statische und dynamische Verlustleistung abschätzen; Datenblatt eines 74HC00 lesen ($V_{IL}$, $V_{IH}$, Fan-Out). Vorschlag zur Abdeckung „Zeitverhalten“: Gatterlaufzeit aus dem Datenblatt ablesen.
+- **Theorie mit eingestreuten Übungen:**
+  1. CMOS-Inverter im Schaltermodell, Übergangskennlinie, TTL-Pegel als historischer Bezug (30 min) → Übung: Übergangskennlinie interpretieren, Schwellwerte ablesen (15 min)
+  2. Pegel und Störspannungsabstand, Datenblatt eines 74HC00 einschließlich Fan-Out und Gatterlaufzeit (30 min) → Übung: Störabstände berechnen, Verträglichkeit beurteilen (25 min)
+  3. Statische und dynamische Verlustleistung (20 min) → Übung: Verlustleistung mit Zehnerpotenzen von Hand abschätzen (20 min)
 - **Fachliche Festlegungen:** Datenblätter mit Hersteller, Dokumentkennung und Version zitieren. Ideales Schaltermodell und reale Kennwerte unterscheiden. TTL nur für Pegel und Open Collector, keine internen TTL-Transistorschaltungen (Gliederungshinweis).
-- **Prüfungsbezug:** Störabstands- und Verlustleistungsberechnung mit gegebenen Datenblattwerten.
+- **Literatur:** Fricke, „Verhalten logischer Gatter“ (S. 31–38) und „Schaltungstechnik“ (S. 39–52); Gehrke/Winzker, „Halbleitertechnik“ (S. 295–322)
+- **Prüfungsbezug:** Störabstands- und Verlustleistungsberechnung mit gegebenen Datenblattwerten und handrechenbaren Zahlen.
 
-#### Einheit 15 – Bussysteme & Abschluss
+#### Termin 15 – Bussysteme & Abschluss
 
-- **Umfang:** 4 UE (Einstieg 10 · Erarbeitung 60 · Übung 40 · Besprechung 70 min, davon etwa 50 min Probeklausur)
-- **Voraussetzungen:** Einheit 14
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 55 · Übungen 35 · Abschluss 65 min (davon etwa 50 min Probeklausur)
+- **Voraussetzungen:** Termin 14
 - **Inhalte:** Open Collector, Tri-State, Bustreiber; Leitungseffekte: Reflexionen (Grobkonzept Wellenwiderstand) und Terminierung; Puffer und Prüfungsvorbereitung
 - **Lernziele:** Die Studierenden können
   - Open-Collector- bzw. Open-Drain- und Tri-State-Ausgänge unterscheiden und begründen, warum gewöhnliche Gegentaktausgänge nicht parallel geschaltet werden dürfen;
   - eine Wired-AND-Verknüpfung mit Pull-up-Widerstand analysieren und den Widerstand innerhalb vorgegebener Grenzen dimensionieren;
   - Reflexionen auf Leitungen phänomenologisch erklären und einen zum Wellenwiderstand passenden Abschlusswiderstand wählen.
+- **Wiederholungsquiz (Termin 14):** Störspannungsabstand aus gegebenen Pegeln, Verträglichkeit zweier Bausteine, Änderung der dynamischen Verlustleistung bei verdoppelter Versorgungsspannung.
 - **Einstiegsfrage:** Mehrere Baugruppen sollen über eine gemeinsame Leitung senden. Was passiert, wenn zwei gewöhnliche Gatterausgänge verbunden sind und der eine 0, der andere 1 ausgibt?
   - Auflösung: Über die leitenden Transistoren beider Ausgänge fließt ein Querstrom von der Versorgung nach Masse; der Pegel ist undefiniert und die Bausteine können Schaden nehmen. Abhilfe schaffen Open-Drain- bzw. Open-Collector-Ausgänge mit Pull-up-Widerstand oder Tri-State-Ausgänge mit Buszuteilung.
   - Typische Fehlvorstellung: Ein Wert „gewinne“ ohne Folgen, oder es stelle sich harmlos ein Mittelwert ein.
-- **Übung:** Wired-AND/OR berechnen; Abschlusswiderstände dimensionieren; Probeklausur besprechen. Bei Zeitverzug der vorherigen Einheiten wird die Besprechung der Probeklausur gekürzt und die Musterlösung im Selbststudium bearbeitet.
+- **Theorie mit eingestreuten Übungen:**
+  1. Open Collector bzw. Open Drain, Wired-AND, Tri-State, Bustreiber (30 min) → Übung: Wired-AND/OR berechnen, Pull-up-Widerstand dimensionieren (20 min)
+  2. Reflexionen phänomenologisch, Wellenwiderstand, Terminierung (25 min) → Übung: Abschlusswiderstand wählen (15 min)
+- **Abschluss:** Besprechung der vorab im Selbststudium bearbeiteten Probeklausur, offene Fragen, Hinweise zur Klausur und zur Formelsammlung.
+- **Literatur:** Fricke, „Schaltungstechnik“ (S. 39–52); Gehrke/Winzker, „Halbleitertechnik“ (S. 295–322)
 - **Prüfungsbezug:** Pull-up-Dimensionierung als Rechenaufgabe; Busanschaltung als Begründungsaufgabe.
 
 ## Selbststudium (90 h)
 
 | Anteil | Umfang | Inhalt |
 |--------|-------:|--------|
-| Nachbereitung und Übungsblätter | 60 h | 1 h je Präsenz-UE, Verteilung siehe Tabelle [Einheiten und Zeitbudget](#einheiten-und-zeitbudget) |
-| Simulationsaufgaben | 10 h | 4-Bit-Addierer und Multiplexer (Einheiten 6–7), Zähler (Einheit 10), Automat (Einheit 12); im Rahmen des begleiteten Selbststudiums (laut Modulhandbuch bis 12 h) möglich |
-| Probeklausur und Klausurvorbereitung | 20 h | Bearbeitung der Probeklausur vor Einheit 15; Wiederholung der zentralen Aufgabentypen |
+| Nachbereitung und Übungsblätter | 60 h | 4 h je Termin: Nachbereitung mit der zentralen Literatur, Übungsblatt mit Musterlösung |
+| Simulationsaufgaben mit Digital | 10 h | 4-Bit-Addierer und Multiplexer (Termine 6–7), Zähler (Termin 10), Automat (Termin 12); im Rahmen des begleiteten Selbststudiums (laut Modulhandbuch bis 12 h) möglich |
+| Probeklausur, Quiz zu Termin 15 und Klausurvorbereitung | 20 h | Probeklausur vor Termin 15 bearbeiten, Wiederholung der zentralen Aufgabentypen, Vorbereitung der Formelsammlung |
 | **Summe** | **90 h** | |
 
 Die Aufteilung ist eine Planungsannahme und anhand tatsächlicher Bearbeitungszeiten zu kalibrieren.
 
 ## Prüfungsbezug
 
-Laut Modulhandbuch wird das Modul mit einer benoteten Klausur von 120 min geprüft; zugelassene Hilfsmittel und die Gewichtung der Themen sind nicht festgelegt. Unter der Annahme, dass offene Rechen-, Entwurfs- und Analyseaufgaben überwiegen (die Gliederung nennt Zweierkomplement, KV-Diagramm und FSM-Entwurf als typische Klausuraufgaben), bereiten die Übungen auf folgende Aufgabentypen vor:
+Laut Modulhandbuch wird das Modul mit einer benoteten Klausur von 120 min geprüft. Zugelassen ist eine zweiseitige Formelsammlung, kein Taschenrechner. Die Gewichtung der Themen in der Klausur ist nicht festgelegt. Unter der Annahme, dass offene Rechen-, Entwurfs- und Analyseaufgaben überwiegen (die Gliederung nennt Zweierkomplement, KV-Diagramm und FSM-Entwurf als typische Klausuraufgaben), bereiten die Übungen auf folgende Aufgabentypen vor:
 
-| Lernziel (README) | Einheiten | Aufgabentyp |
-|-------------------|-----------|-------------|
+| Lernziel (README) | Termine | Aufgabentyp |
+|-------------------|---------|-------------|
 | 1 Zahlendarstellung und Zweierkomplement | 1, 2 | Rechnen mit fester Bitbreite, Übertrag/Überlauf beurteilen |
 | 2 Codes und Fehlererkennung | 2, 3 | Hamming-Distanz bestimmen, Paritäts- bzw. Hamming-Code anwenden |
 | 3 Schaltfunktionen entwerfen und minimieren | 3–5 | Text → Wahrheitstabelle → KV-Diagramm → Schaltung |
@@ -347,21 +432,20 @@ Laut Modulhandbuch wird das Modul mit einer benoteten Klausur von 120 min geprü
 | 5 Speicherelemente und Zeitverhalten | 8, 9 | Zeitablaufdiagramm vervollständigen, Setup-/Hold-Verletzung erkennen |
 | 6 Zähler und Automaten entwerfen | 10–12 | Zustandsgraph, Zustandstabelle, Ansteuergleichungen, Schaltung |
 | 7 Programmierbare Logik | 13 | PLD-Matrix belegen, Struktur erklären |
-| 8 Reale Logikbausteine und Busse | 14, 15 | Störabstand, Verlustleistung, Pull-up-Widerstand berechnen; Busanschaltung begründen |
+| 8 Reale Logikbausteine und Busse | 14, 15 | Störabstand, Verlustleistung, Pull-up-Widerstand von Hand berechnen; Busanschaltung begründen |
 
-Zur Prüfungsvorbereitung nehmen die Hilfen innerhalb jeder Übungsfolge ab; Multiple-Choice-Fragen dienen nur der Begriffssicherung und ergänzen die offenen Aufgaben. Eine Probeklausur ist vorgesehen (Besprechung in Einheit 15).
+Die Übungen in Präsenz und auf den Übungsblättern verlangen dieselben offenen Lösungswege wie die Klausur; innerhalb jeder Übungsfolge nehmen die Hilfen ab. Die Quizfragen dienen der Wiederholung und Begriffssicherung und ersetzen diese Aufgaben nicht. Das Simulationswerkzeug steht in der Klausur nicht zur Verfügung; Simulationsübungen ergänzen deshalb die Lösung von Hand, ersetzen sie aber nicht. Eine Probeklausur ist vorgesehen (Besprechung in Termin 15).
 
 ## Begriffe
 
-Die im Kurs bevorzugten Bezeichnungen und ihre Synonyme stehen im [Kursglossar](GLOSSAR.md). Die Gliederung und das Modulhandbuch verwenden teilweise unterschiedliche Bezeichnungen für dasselbe Konzept, etwa „Zeitablaufdiagramm“, „Impulsdiagramm“ und „Timing-Diagramm“ (Termine 8 und 9 bzw. Anpassungshinweise der Gliederung) oder „Störabstand“ (Gliederung) und „Störspannungsabstand“ (Modulhandbuch). Das Glossar ordnet diese Bezeichnungen einander zu.
+Die im Kurs bevorzugten Bezeichnungen und ihre Synonyme stehen im [Kursglossar](GLOSSAR.md). Gliederung, Modulhandbuch und zentrale Literatur verwenden teilweise unterschiedliche Bezeichnungen für dasselbe Konzept, etwa „Zeitablaufdiagramm“, „Impulsdiagramm“ und „Timing-Diagramm“ (Termine 8 und 9 bzw. Anpassungshinweise der Gliederung), „Störabstand“ (Gliederung) und „Störspannungsabstand“ (Modulhandbuch) oder „Schaltnetz“ (Fricke) und „kombinatorische Schaltung“ (Gehrke/Winzker). Das Glossar ordnet diese Bezeichnungen einander zu.
 
 ## Offene Punkte und nötige Entscheidungen
 
 1. Fassung bzw. Stand des Modulhandbuchs ergänzen.
-2. Stundenplan: Anzahl und Länge der Termine; danach Zuordnung der Einheiten zu Terminen.
-3. Zugelassene Hilfsmittel in der Klausur.
-4. Simulationswerkzeug festlegen (Vorschläge der Gliederung: Logisim Evolution oder Digital) und entscheiden, ob begleitetes Selbststudium bzw. die Lehrform „Labor“ damit umgesetzt wird.
-5. Zentrale Literaturreferenz und Ausgaben der Literatur aus dem Modulhandbuch festlegen; Fundstellen bei der Ausarbeitung der Einheiten ergänzen.
-6. Logikbaustein und Datenblatt (Hersteller, Dokumentversion) für die Einheiten 14 und 15 festlegen.
-7. Vorkenntnisse aus Grundlagen der Elektrotechnik für die Einheiten 14 und 15 mit dem parallel laufenden Modul abstimmen. Durch die Verlagerung ins 1. Semester liegen diese Einheiten früher als bisher; der CMOS-Inverter wird deshalb im Schaltermodell ohne Transistorkennlinien behandelt.
-8. Gewichtung von Kapitel 3 (11 UE) bestätigen oder zulasten von Kapitel 1 erhöhen.
+2. Termindaten und Pausenregelung; die Planung geht von 180 min reiner Lehrzeit je Termin aus.
+3. Formelsammlung: selbst erstellt oder vorgegeben? Bei selbst erstellter Formelsammlung im Abschluss jedes Termins auf geeignete Inhalte hinweisen.
+4. Digital in Präsenz (Termine 6, 10, 12, 13): Arbeiten die Studierenden an eigenen Laptops, oder wird vorgeführt? Entscheidung, ob begleitetes Selbststudium bzw. die Lehrform „Labor“ mit Digital umgesetzt wird.
+5. Logikbaustein und Datenblatt (Hersteller, Dokumentversion) für die Termine 14 und 15 festlegen.
+6. Vorkenntnisse aus Grundlagen der Elektrotechnik für die Termine 14 und 15 mit dem parallel laufenden Modul abstimmen. Durch die Verlagerung ins 1. Semester liegen diese Termine früher als bisher; der CMOS-Inverter wird deshalb im Schaltermodell ohne Transistorkennlinien behandelt.
+7. Schreibweise „Flip-Flop“ (Gliederung) bzw. „Flipflop“ mit der zentralen Literatur abgleichen; die Inhaltsverzeichnisse enthalten den Begriff nicht.

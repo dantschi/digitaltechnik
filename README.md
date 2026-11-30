@@ -111,11 +111,12 @@ Die Vorlesung führt von der Darstellung von Information durch Zahlen und Codes 
 |--------|---------------------------|
 | Studiengang und Studienrichtung | Elektrotechnik und Informationstechnik, Studienrichtung Elektronik |
 | Semester | 1. Semester. Abweichend vom Modulhandbuch (1. Studienjahr, Moduldauer 2 Semester) finden alle Präsenzstunden im 1. Semester statt. |
-| Vorausgesetzte Kenntnisse | Laut Modulhandbuch keine. Annahme: Schulmathematik; für die Einheiten 14 und 15 Grundlagen der Elektrotechnik (ohmsches Gesetz, Kondensator, elektrische Leistung) aus dem parallel laufenden Grundlagenmodul. |
-| Präsenz- und Selbstlernzeit | Workload 150 h (5 ECTS-Leistungspunkte). Präsenz: 60 Unterrichtseinheiten (UE) à 45 min mit Vorlesung und Übung; Selbststudium: 90 h, davon laut Modulhandbuch bis zu 12 h begleitetes Selbststudium möglich. |
-| Prüfungsform und Hilfsmittel | Klausur, 120 min, benotet. Zugelassene Hilfsmittel: noch festzulegen. |
-| Technische Voraussetzungen | Simulationswerkzeug für Logikschaltungen ab Einheit 6 (noch festzulegen); Datenblatt eines Logikbausteins der 74HC-Familie in Einheit 14. Unterrichtssprache Deutsch, englische Fachbegriffe werden zugeordnet (Modulhandbuch: Deutsch/Englisch). |
-| Modulvorgaben | Modulhandbuch T4EIT1010 Digitaltechnik, Studienbereich Technik, DHBW Stuttgart: formale Angaben, Prüfungsform, Workload, Qualifikationsziele, Lerneinheiten und Inhalte, Literatur. Fassung bzw. Stand noch zu ergänzen. Struktur und Inhalte folgen der Gliederung des Vorjahres. |
+| Vorausgesetzte Kenntnisse | Laut Modulhandbuch keine. Annahme: Schulmathematik; für die Termine 14 und 15 Grundlagen der Elektrotechnik (ohmsches Gesetz, Kondensator, elektrische Leistung) aus dem parallel laufenden Grundlagenmodul. |
+| Präsenz- und Selbstlernzeit | Workload 150 h (5 ECTS-Leistungspunkte). Präsenz: 15 Termine à 4 Unterrichtseinheiten (UE) à 45 min. Selbststudium: 90 h, davon laut Modulhandbuch bis zu 12 h begleitetes Selbststudium möglich. |
+| Ablauf eines Termins | Wiederholungsquiz zum vorherigen Termin (QuizAcademy), aktivierende Einstiegsfrage, Theorie mit eingestreuten Übungsaufgaben, Abschluss mit Zusammenfassung |
+| Prüfungsform und Hilfsmittel | Klausur, 120 min, benotet. Hilfsmittel: eine zweiseitige Formelsammlung; kein Taschenrechner. |
+| Technische Voraussetzungen | Simulationswerkzeug Digital ab Termin 6 (Version v0.31, Java ab Version 8); Datenblatt eines Logikbausteins der 74HC-Familie in Termin 14. Unterrichtssprache Deutsch, englische Fachbegriffe werden zugeordnet (Modulhandbuch: Deutsch/Englisch). |
+| Modulvorgaben | Modulhandbuch T4EIT1010 Digitaltechnik, Studienbereich Technik, DHBW Stuttgart: formale Angaben, Prüfungsform, Workload, Qualifikationsziele, Lerneinheiten und Inhalte, Literatur. Fassung bzw. Stand noch zu ergänzen. Struktur und Inhalte folgen der Gliederung des Vorjahres; Abweichungen von Inhalten und Gewichtung des Modulhandbuchs sind zulässig. |
 
 Die folgenden Lernziele konkretisieren die Qualifikationsziele des Modulhandbuchs zur Fach- und Methodenkompetenz. Nach Abschluss der Veranstaltung können Sie:
 
@@ -128,7 +129,7 @@ Die folgenden Lernziele konkretisieren die Qualifikationsziele des Modulhandbuch
 7. den Aufbau programmierbarer Logikbausteine von PAL/GAL bis FPGA erklären und eine Schaltfunktion in eine PLD-Matrix abbilden.
 8. Kenngrößen realer CMOS-Logikbausteine aus Datenblättern entnehmen, Störspannungsabstände und Verlustleistung berechnen sowie Busanschaltungen mit Open-Drain- und Tri-State-Ausgängen und Leitungsabschluss beurteilen.
 
-Die Einheitenplanung mit Zeitbudget, Lernzielen je Einheit, Übungs- und Prüfungsbezug steht im [Kursplan](KURSPLAN.md).
+Die Planung der Termine mit Ablauf, Quizthemen, Übungen, Literaturkapiteln und Prüfungsbezug steht im [Kursplan](KURSPLAN.md).
 
 ## Kursübersicht
 
@@ -136,37 +137,37 @@ Der rote Faden der Veranstaltung:
 
 **Grundlagen und kombinatorische Logik → Sequenzielle Logik (Schaltwerke) → Hardware, PLD und Systemaspekte**
 
-Pro Einheit: Folien (Reveal.js) und Handout-PDF in der Spalte „Vorlesung“, Übungsblatt und Musterlösung in der Spalte „Übung“. Links verweisen auf die Kurswebsite (relativ, funktioniert lokal und auf Pages). „—“ bedeutet: Material ist geplant und wird ergänzt, sobald es erstellt und geprüft ist. Umfang in Unterrichtseinheiten (UE) à 45 min.
+Jeder Termin umfasst 4 UE. Pro Termin: Folien (Reveal.js) und Handout-PDF in der Spalte „Vorlesung“, Übungsblatt und Musterlösung in der Spalte „Übung“. Links verweisen auf die Kurswebsite (relativ, funktioniert lokal und auf Pages). „—“ bedeutet: Material ist geplant und wird ergänzt, sobald es erstellt und geprüft ist.
 
-### Kapitel 1: Grundlagen und kombinatorische Logik (28 UE)
+### Kapitel 1: Grundlagen und kombinatorische Logik (Termine 1–7)
 
-| Einheit | Thema | Schwerpunkte | UE | Vorlesung | Übung |
-|--------:|-------|--------------|---:|:---------:|:-----:|
-| 1 | Einführung & Zahlensysteme | Analog/digital, Quantisierung, Abtastung, Dual-, Oktal-, Hexadezimalsystem | 3 | — | — |
-| 2 | Binäre Arithmetik & Codes | Zweierkomplement, Addition und Subtraktion, BCD, ASCII | 5 | — | — |
-| 3 | Fehlererkennung & Boolesche Algebra | Gray-Code, Parität, Hamming-Distanz, CRC, Axiome, De Morgan | 4 | — | — |
-| 4 | Logische Funktionen & Normalformen | Wahrheitstabelle, DNF, KNF, Gatter, NAND/NOR-Universalität | 4 | — | — |
-| 5 | Systematische Vereinfachung | KV-Diagramm, Don't-Care, Bündelminimierung | 5 | — | — |
-| 6 | Kombinatorische Schaltungskomponenten I | Halb- und Volladdierer, Ripple-Carry-Addierer, Komparator | 3 | — | — |
-| 7 | Kombinatorische Schaltungskomponenten II | Multiplexer, Demultiplexer, Decoder/Encoder, 7-Segment-Ansteuerung | 4 | — | — |
+| Termin | Thema | Schwerpunkte | Vorlesung | Übung |
+|-------:|-------|--------------|:---------:|:-----:|
+| 1 | Einführung & Zahlensysteme | Analog/digital, Quantisierung, Abtastung, Dual-, Oktal-, Hexadezimalsystem | — | — |
+| 2 | Binäre Arithmetik & Codes | Zweierkomplement, Addition und Subtraktion, BCD, ASCII | — | — |
+| 3 | Fehlererkennung & Boolesche Algebra | Gray-Code, Parität, Hamming-Distanz, CRC, Axiome, De Morgan | — | — |
+| 4 | Logische Funktionen & Normalformen | Wahrheitstabelle, DNF, KNF, Gatter, NAND/NOR-Universalität | — | — |
+| 5 | Systematische Vereinfachung | KV-Diagramm, Don't-Care, Bündelminimierung | — | — |
+| 6 | Kombinatorische Schaltungskomponenten I | Halb- und Volladdierer, Ripple-Carry-Addierer, Komparator | — | — |
+| 7 | Kombinatorische Schaltungskomponenten II | Multiplexer, Demultiplexer, Decoder/Encoder, 7-Segment-Ansteuerung | — | — |
 
-### Kapitel 2: Sequenzielle Logik (Schaltwerke) (21 UE)
+### Kapitel 2: Sequenzielle Logik (Schaltwerke) (Termine 8–12)
 
-| Einheit | Thema | Schwerpunkte | UE | Vorlesung | Übung |
-|--------:|-------|--------------|---:|:---------:|:-----:|
-| 8 | Speicherelemente (Flip-Flops I) | Rückkopplung, RS-Latch, zustands- vs. flankengesteuert | 4 | — | — |
-| 9 | Flip-Flops II & Zeitverhalten | D-, JK-, T-Flip-Flop, Master-Slave, Setup- und Hold-Zeit | 4 | — | — |
-| 10 | Register & Zähler | Schieberegister, Asynchron- und Synchronzähler | 5 | — | — |
-| 11 | Zustandsautomaten (FSM) I | Moore- und Mealy-Automat, Zustandsdiagramm | 3 | — | — |
-| 12 | Zustandsautomaten (FSM) II | Systematischer Automatenentwurf | 5 | — | — |
+| Termin | Thema | Schwerpunkte | Vorlesung | Übung |
+|-------:|-------|--------------|:---------:|:-----:|
+| 8 | Speicherelemente (Flip-Flops I) | Rückkopplung, RS-Latch, zustands- vs. flankengesteuert | — | — |
+| 9 | Flip-Flops II & Zeitverhalten | D-, JK-, T-Flip-Flop, Master-Slave, Setup- und Hold-Zeit | — | — |
+| 10 | Register & Zähler | Schieberegister, Asynchron- und Synchronzähler | — | — |
+| 11 | Zustandsautomaten (FSM) I | Moore- und Mealy-Automat, Zustandsdiagramm | — | — |
+| 12 | Zustandsautomaten (FSM) II | Systematischer Automatenentwurf | — | — |
 
-### Kapitel 3: Hardware, PLD und Systemaspekte (11 UE)
+### Kapitel 3: Hardware, PLD und Systemaspekte (Termine 13–15)
 
-| Einheit | Thema | Schwerpunkte | UE | Vorlesung | Übung |
-|--------:|-------|--------------|---:|:---------:|:-----:|
-| 13 | Programmierbare Logik | ROM/PROM, PAL/GAL, CPLD, FPGA, rechnergestützter Entwurf | 3 | — | — |
-| 14 | Schaltkreisfamilien & Pegel | CMOS-Inverter, Pegel, Störspannungsabstand, Verlustleistung | 4 | — | — |
-| 15 | Bussysteme & Abschluss | Open Collector/Open Drain, Tri-State, Bustreiber, Reflexionen, Abschluss; Prüfungsvorbereitung | 4 | — | — |
+| Termin | Thema | Schwerpunkte | Vorlesung | Übung |
+|-------:|-------|--------------|:---------:|:-----:|
+| 13 | Programmierbare Logik | ROM/PROM, PAL/GAL, CPLD, FPGA, rechnergestützter Entwurf | — | — |
+| 14 | Schaltkreisfamilien & Pegel | CMOS-Inverter, Pegel, Störspannungsabstand, Verlustleistung | — | — |
+| 15 | Bussysteme & Abschluss | Open Collector/Open Drain, Tri-State, Bustreiber, Reflexionen, Abschluss; Prüfungsvorbereitung | — | — |
 
 **Hinweise:** Folien im Browser öffnen (Speaker View: Taste **S**). Handout-PDF = Folieninhalt mit Skriptnotizen. Quelltexte unter [`vorlesungen/`](vorlesungen/) und [`labs/`](labs/).
 
@@ -174,34 +175,36 @@ Pro Einheit: Folien (Reveal.js) und Handout-PDF in der Spalte „Vorlesung“, �
 
 | Dokument | Studierende | Musterlösung |
 |----------|:-----------:|:------------:|
-| Probeklausur (Besprechung in Einheit 15) | — | — |
+| Probeklausur (Besprechung in Termin 15) | — | — |
 
 ## Literatur
 
-Literatur laut Modulhandbuch; die zugrunde gelegten Ausgaben und die zentrale Referenz für Definitionen und Terminologie werden noch festgelegt:
+Zentrale Referenzen dieses Moduls:
 
-> **Beuth, K.**  
-> *Elektronik 4: Digitaltechnik*  
-> Vogel Verlag
+> **Fricke, Klaus**  
+> *Digitaltechnik. Lehr- und Übungsbuch für Elektrotechniker und Informatiker*  
+> 11. Auflage, Springer Vieweg, Wiesbaden 2026. ISBN 978-3-658-52607-8, [DOI 10.1007/978-3-658-52608-5](https://doi.org/10.1007/978-3-658-52608-5)
 
-> **Borgmeyer, J.**  
-> *Grundlagen der Digitaltechnik*  
-> Fachbuchverlag Leipzig
+> **Gehrke, Winfried; Winzker, Marco**  
+> *Digitaltechnik. Grundlagen, VHDL, FPGAs, Mikrocontroller*  
+> 8. Auflage, Springer Vieweg, Berlin, Heidelberg 2022. ISBN 978-3-662-63953-5, [DOI 10.1007/978-3-662-63954-2](https://doi.org/10.1007/978-3-662-63954-2)
 
-> **Lipp, H. M.; Becker, J.**  
-> *Grundlagen der Digitaltechnik*  
-> Oldenbourg Verlag
+Definitionen, Terminologie und didaktischer Aufbau orientieren sich an diesen beiden Lehrbüchern. Die passenden Kapitel je Termin stehen im [Kursplan](KURSPLAN.md).
 
-> **Siemers, C.; Sikora, A.**  
-> *Taschenbuch Digitaltechnik*  
-> Hanser Verlag
+Weitere Literatur laut Modulhandbuch:
+
+- Beuth, K.: *Elektronik 4: Digitaltechnik.* Vogel Verlag.
+- Borgmeyer, J.: *Grundlagen der Digitaltechnik.* Fachbuchverlag Leipzig.
+- Lipp, H. M.; Becker, J.: *Grundlagen der Digitaltechnik.* Oldenbourg Verlag.
+- Siemers, C.; Sikora, A.: *Taschenbuch Digitaltechnik.* Hanser Verlag.
 
 ## Tools und Ressourcen
 
 | Tool | Einsatz | Link |
 |------|---------|------|
-| **Simulationswerkzeug** (noch festzulegen, z. B. Logisim Evolution oder Digital) | Schaltnetze und Schaltwerke simulieren, ab Einheit 6 | — |
-| **Datenblatt eines 74HC-Logikbausteins** (Hersteller und Version noch festzulegen) | Pegel, Störspannungsabstand und Zeitverhalten in Einheit 14 | — |
+| **Digital** (v0.31, Java ab Version 8) | Schaltnetze und Schaltwerke simulieren und mit Testfällen prüfen, Automaten entwerfen, ab Termin 6 | [github.com/hneemann/Digital](https://github.com/hneemann/Digital) |
+| **QuizAcademy** | Wiederholungsquiz zu Beginn jedes Termins | Zugang über die Lehrveranstaltung |
+| **Datenblatt eines 74HC-Logikbausteins** (Hersteller und Version noch festzulegen) | Pegel, Störspannungsabstand und Zeitverhalten in Termin 14 | — |
 
 ### Kursglossar
 
