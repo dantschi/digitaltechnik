@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img">
+<title>Zeitleiste der Rechentechnik</title>
+<desc>Sechs gleich breite, nicht maßstäbliche Stufen entlang eines Zeitpfeils: Mechanik ab 1623, Relais ab 1941, Elektronenröhre ab 1942, Transistor ab 1947, integrierte Schaltung ab 1958 und Mikroprozessor ab 1971. Darüber stehen die Ideen 1703 Leibniz: Dualsystem und 1854 Boole: Algebra der Logik über der Mechanik, 1938 Shannon: Schaltalgebra über den Relais und 1965 Moore: Verdopplungsregel über der integrierten Schaltung.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .axis { stroke: #656D76; stroke-width: 2; fill: none; }
+  .grid { stroke: #656D76; stroke-width: 1.5; stroke-dasharray: 1 6; stroke-linecap: round; fill: none; }
+  .curve { stroke: #1D1D1F; stroke-width: 2.5; fill: none; }
+  .curve2 { stroke: #656D76; stroke-width: 2.5; fill: none; stroke-dasharray: 10 6; }
+  .stem { stroke: #E2001A; stroke-width: 2; }
+  .dot { fill: #E2001A; stroke: #E2001A; }
+  .step { stroke: #E2001A; stroke-width: 2.5; fill: none; }
+  .panel { fill: #FFFFFF; stroke: #656D76; stroke-width: 1.5; }
+</style>
+<rect x="0" y="0" width="960" height="480" fill="#FFFFFF"/>
+<text x="10.0" y="26.0" font-size="22" text-anchor="start" font-weight="600" >Ideen</text>
+<text x="10.0" y="234.0" font-size="22" text-anchor="start" font-weight="600" >Schalttechnik (nicht maßstäblich)</text>
+<line x1="10" y1="434" x2="930" y2="434" stroke="#656D76" stroke-width="3"/>
+<polygon points="948,434 928,424 928,444" fill="#656D76"/>
+<text x="926.0" y="468.0" font-size="22" text-anchor="end" font-weight="normal" >Zeit</text>
+<rect x="10" y="248" width="148" height="150" rx="14" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="84.0" y="308.0" font-size="23" text-anchor="middle" font-weight="600" >Mechanik</text>
+<text x="84.0" y="376.0" font-size="23" text-anchor="middle" font-weight="normal" >ab 1623</text>
+<line x1="84.0" y1="398" x2="84.0" y2="434" stroke="#656D76" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle cx="84.0" cy="434" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<rect x="168" y="248" width="148" height="150" rx="14" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="242.0" y="308.0" font-size="23" text-anchor="middle" font-weight="600" >Relais</text>
+<text x="242.0" y="376.0" font-size="23" text-anchor="middle" font-weight="normal" >ab 1941</text>
+<line x1="242.0" y1="398" x2="242.0" y2="434" stroke="#656D76" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle cx="242.0" cy="434" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<rect x="326" y="248" width="148" height="150" rx="14" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="400.0" y="292.0" font-size="23" text-anchor="middle" font-weight="600" >Elektronen-</text>
+<text x="400.0" y="322.0" font-size="23" text-anchor="middle" font-weight="600" >röhre</text>
+<text x="400.0" y="376.0" font-size="23" text-anchor="middle" font-weight="normal" >ab 1942</text>
+<line x1="400.0" y1="398" x2="400.0" y2="434" stroke="#656D76" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle cx="400.0" cy="434" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<rect x="484" y="248" width="148" height="150" rx="14" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="558.0" y="308.0" font-size="23" text-anchor="middle" font-weight="600" >Transistor</text>
+<text x="558.0" y="376.0" font-size="23" text-anchor="middle" font-weight="normal" >ab 1947</text>
+<line x1="558.0" y1="398" x2="558.0" y2="434" stroke="#656D76" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle cx="558.0" cy="434" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<rect x="642" y="248" width="148" height="150" rx="14" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="716.0" y="292.0" font-size="23" text-anchor="middle" font-weight="600" >Integrierte</text>
+<text x="716.0" y="322.0" font-size="23" text-anchor="middle" font-weight="600" >Schaltung</text>
+<text x="716.0" y="376.0" font-size="23" text-anchor="middle" font-weight="normal" >ab 1958</text>
+<line x1="716.0" y1="398" x2="716.0" y2="434" stroke="#656D76" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle cx="716.0" cy="434" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<rect x="800" y="248" width="148" height="150" rx="14" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="874.0" y="292.0" font-size="23" text-anchor="middle" font-weight="600" >Mikro-</text>
+<text x="874.0" y="322.0" font-size="23" text-anchor="middle" font-weight="600" >prozessor</text>
+<text x="874.0" y="376.0" font-size="23" text-anchor="middle" font-weight="normal" >ab 1971</text>
+<line x1="874.0" y1="398" x2="874.0" y2="434" stroke="#656D76" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<circle cx="874.0" cy="434" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<rect x="10" y="40" width="204" height="60" rx="10" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="22.0" y="65.0" font-size="20" text-anchor="start" font-weight="600" >1703 Leibniz:</text>
+<text x="22.0" y="90.0" font-size="20" text-anchor="start" font-weight="normal" >Dualsystem</text>
+<rect x="10" y="112" width="204" height="60" rx="10" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="22.0" y="137.0" font-size="20" text-anchor="start" font-weight="600" >1854 Boole:</text>
+<text x="22.0" y="162.0" font-size="20" text-anchor="start" font-weight="normal" >Algebra der Logik</text>
+<line x1="84.0" y1="172" x2="84.0" y2="210" stroke="#656D76" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<rect x="224" y="112" width="204" height="60" rx="10" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="236.0" y="137.0" font-size="20" text-anchor="start" font-weight="600" >1938 Shannon:</text>
+<text x="236.0" y="162.0" font-size="20" text-anchor="start" font-weight="normal" >Schaltalgebra</text>
+<line x1="242.0" y1="172" x2="242.0" y2="210" stroke="#656D76" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<rect x="618" y="40" width="204" height="60" rx="10" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="630.0" y="65.0" font-size="20" text-anchor="start" font-weight="600" >1965 Moore:</text>
+<text x="630.0" y="90.0" font-size="20" text-anchor="start" font-weight="normal" >Verdopplungsregel</text>
+<line x1="716.0" y1="100" x2="716.0" y2="210" stroke="#656D76" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+</svg>

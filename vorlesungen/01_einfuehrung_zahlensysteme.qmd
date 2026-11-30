@@ -1,11 +1,12 @@
 ---
 title: "Termin 1 · Einführung & Zahlensysteme"
-subtitle: "Digitaltechnik (T4EIT1010) · DHBW Stuttgart"
+subtitle: "Digitaltechnik · DHBW Stuttgart"
 author: "Prof. Dr.-Ing. Daniel Klünder"
 # Vortrag:  quarto preview vorlesungen/01_einfuehrung_zahlensysteme.qmd
 #           (Notizen nur mit Taste S)
 # Handout:  quarto render vorlesungen/01_einfuehrung_zahlensysteme.qmd --profile handout --to pdf
 # Abbildungen: python3 code/abbildungen/termin01_signale.py
+#              python3 code/abbildungen/termin01_zeitleiste.py
 format: revealjs
 ---
 
@@ -37,13 +38,163 @@ Zur fachlichen Auflösung werden wir zeigen, dass $n$ Ja/Nein-Stellen genau $2^n
 - Sie ist die Grundlage für Mikrocomputertechnik, Informatik und Echtzeitsysteme in Ihrem Studium.
 
 ::: notes
-Nach der Denkphase zur Einstiegsfrage folgt ein kurzer organisatorischer Block, bevor wir die Frage im Abschnitt Quantisierung fachlich auflösen. Zuerst geht es darum, womit sich das Fach überhaupt beschäftigt.
+Nach der Denkphase zur Einstiegsfrage folgen ein kurzer Blick in die Geschichte der Rechentechnik und ein organisatorischer Block, bevor wir die Frage im Abschnitt Quantisierung fachlich auflösen. Zuerst geht es darum, womit sich das Fach überhaupt beschäftigt.
 
 Digitaltechnik ist die Lehre von Schaltungen, die mit endlich vielen, klar unterscheidbaren Zuständen arbeiten. In fast allen technischen Systemen sind es genau zwei Zustände, die wir mit 0 und 1 bezeichnen. Warum gerade zwei, werden wir heute begründen: Zwei Zustände lassen sich elektrisch besonders robust voneinander unterscheiden.
 
 Der Reiz des Fachs liegt darin, dass aus sehr wenigen Grundbausteinen sehr komplexe Systeme entstehen. Aus einfachen logischen Verknüpfungen werden Addierer und Vergleicher, aus Speicherelementen werden Register und Zähler, aus Zustandsautomaten werden Steuerungen, und alles zusammen bildet schließlich einen Prozessor. Diese Vorlesung geht diesen Weg von unten nach oben, bis zu programmierbarer Logik und den elektrischen Eigenschaften realer Bausteine.
 
 Für Ihr weiteres Studium ist Digitaltechnik ein Fundament. In der Mikrocomputertechnik lesen Sie Registerinhalte in hexadezimaler Schreibweise und setzen einzelne Bits, in der Informatik rechnen Sie mit begrenzter Wortbreite, und in Echtzeitsystemen spielt das zeitliche Verhalten digitaler Schaltungen eine Rolle. Begriffe wie Bit, Byte, Wortbreite oder Abtastfrequenz, die wir heute einführen, werden Ihnen deshalb in vielen Modulen wieder begegnen. Auch in der Praxisphase begegnet Ihnen das Fach ständig, etwa wenn Sie ein Datenblatt lesen, einen Registerinhalt in hexadezimaler Schreibweise interpretieren oder die Auflösung eines Sensors beurteilen. Bringen Sie Fragen aus Ihrem Ausbildungsbetrieb gern in die Vorlesung mit; konkrete Beispiele machen die abstrakten Konzepte oft greifbarer.
+:::
+
+## Ein Blick zurück: Wie Rechnen digital wurde
+
+Bisher: Was Digitaltechnik ist und wofür Sie sie brauchen.
+
+Frage dieses Teils: Wie hat sich die Technik entwickelt, mit der Maschinen rechnen – und was ist dabei gleich geblieben?
+
+::: notes
+Bevor wir in die Organisation und die Inhalte des Kurses einsteigen, werfen wir einen kurzen Blick zurück. Die Geschichte der Rechentechnik ist kein Prüfungsstoff in dem Sinne, dass Sie Jahreszahlen auswendig lernen müssten. Sie lohnt sich aber, weil sie zeigt, dass die Ideen, mit denen wir in diesem Kurs arbeiten, älter und beständiger sind als jede einzelne Technik. Zahnräder, Relais, Elektronenröhren und Transistoren haben einander abgelöst; das Dualsystem, die Logik mit zwei Werten und der Übertrag beim Addieren sind geblieben.
+
+Wir gehen den Weg in sechs Stufen: von mechanischen Rechenmaschinen über Relais und Elektronenröhren bis zu Transistoren, integrierten Schaltungen und dem Mikroprozessor. Parallel dazu verfolgen wir einige Ideen, ohne die es die heutige Digitaltechnik nicht gäbe: das Dualsystem, die Algebra der Logik und ihre Anwendung auf Schaltungen. Achten Sie beim Zuhören darauf, an welchen Stellen Ihnen Begriffe begegnen, die in diesem Kurs wieder auftauchen werden.
+
+*Moderation (ca. 10 min für den gesamten Rückblick):* Erzählend vortragen; die Jahreszahlen dienen der Orientierung und werden nicht abgefragt.
+:::
+
+## Vom Zahnrad zum Mikroprozessor
+
+![Sechs Stufen der Rechentechnik und vier prägende Ideen (schematisch, nicht maßstäblich).](../assets/images/t01_zeitleiste.svg){.fig-tall fig-alt="Zeitleiste mit sechs gleich breiten Stufen: Mechanik ab 1623, Relais ab 1941, Elektronenröhre ab 1942, Transistor ab 1947, integrierte Schaltung ab 1958, Mikroprozessor ab 1971. Darüber die Ideen 1703 Leibniz: Dualsystem, 1854 Boole: Algebra der Logik, 1938 Shannon: Schaltalgebra und 1965 Moore: Verdopplungsregel."}
+
+::: notes
+Die Abbildung fasst den Rückblick auf einer Zeitleiste zusammen. Die untere Reihe zeigt sechs Stufen der Schalttechnik, mit der Rechenmaschinen gebaut wurden, jeweils mit dem Jahr eines frühen Beispiels. Die Stufen sind gleich breit gezeichnet, obwohl sie sehr unterschiedlich lange dauerten: Die mechanische Stufe umfasst mehr als dreihundert Jahre, die übrigen fünf zusammen nur etwa drei Jahrzehnte. Die Zeitleiste ist deshalb schematisch und nicht maßstäblich. Die Stufen lösen einander auch nicht scharf ab; über längere Zeit existierten mehrere Techniken nebeneinander.
+
+Die obere Reihe zeigt vier Ideen, die unabhängig von der jeweiligen Technik wirken. Leibniz beschrieb das Dualsystem, Boole eine Algebra für logische Aussagen, Shannon wendete diese Algebra auf Schaltungen aus Relais an, und Moore formulierte eine Faustregel für das Wachstum integrierter Schaltungen. Die folgenden Folien gehen die Stufen der Reihe nach durch. Beachten Sie dabei, dass sich mit jeder Stufe vor allem Geschwindigkeit, Größe, Zuverlässigkeit und Energiebedarf ändern, während die logischen Grundideen gleich bleiben.
+
+Die Zeitleiste ist eine eigene Darstellung für diesen Kurs; die Jahreszahlen und Beispiele sind in den Notizen der folgenden Folien mit Quellen belegt.
+:::
+
+## Mechanische Rechenmaschinen
+
+- 1623 Schickard: Rechenuhr, Addition und Subtraktion mit Zahnrädern
+- 1642 Pascal: Rechenmaschine mit automatischem Zehnerübertrag
+- 1670er Leibniz: Staffelwalze für alle vier Grundrechenarten
+- ab 1834 Babbage: Analytical Engine, programmierbar über Lochkarten, nie fertiggestellt
+
+Alle rechnen dezimal: ein Zahnrad mit zehn Stellungen je Ziffer.
+
+::: notes
+Die ersten Rechenmaschinen waren rein mechanisch. Wilhelm Schickard, Professor in Tübingen, beschrieb 1623 in Briefen an Johannes Kepler eine „Rechenuhr“, die mit Zahnrädern addieren und subtrahieren konnte und für Multiplikationen Rechenstäbchen nutzte. Blaise Pascal baute ab 1642 eine Maschine für Addition und Subtraktion, die er für die Steuerberechnungen seines Vaters entwickelte. Gottfried Wilhelm Leibniz konstruierte in den 1670er Jahren eine Maschine mit Staffelwalze, die alle vier Grundrechenarten beherrschen sollte; das Prinzip der Staffelwalze wurde in mechanischen Rechenmaschinen noch lange weiterverwendet.
+
+Alle diese Maschinen rechneten dezimal: Jede Ziffer wurde durch ein Zahnrad mit zehn Stellungen dargestellt. Die schwierigste Aufgabe war der Zehnerübertrag. Wenn ein Rad von 9 auf 0 springt, muss das nächste Rad um eine Stelle weitergedreht werden, und bei 999 + 1 muss dieser Übertrag durch alle Stellen laufen. Dasselbe Problem begegnet Ihnen in Termin 2 bei der binären Addition und in Termin 6 beim Addierwerk wieder, dort als Übertragskette.
+
+Einen großen gedanklichen Schritt ging Charles Babbage. Seine ab den 1830er Jahren entworfene Analytical Engine sollte über Lochkarten programmierbar sein und hatte bereits ein Rechenwerk und einen Speicher. Ada Lovelace beschrieb 1843 ein Programm für diese Maschine. Gebaut wurde sie nie vollständig; die Mechanik der damaligen Zeit war für diese Aufgabe zu ungenau und zu teuer.
+
+Quellen: Universität Tübingen, Fachbereich Informatik, zu Wilhelm Schickard; Computer History Museum, „Calculators“ in der Ausstellung *Revolution*; Computer History Museum, „The Babbage Engine: A Brief History“.
+:::
+
+## Zwei Zustände: Dualsystem, Logik, Schaltalgebra
+
+- 1703 Leibniz veröffentlicht das Rechnen mit 0 und 1 (Dualsystem).
+- 1854 Boole beschreibt logisches Schließen als Algebra mit zwei Werten.
+- 1937/38 Shannon zeigt: Relaisschaltungen lassen sich mit dieser Algebra beschreiben und entwerfen.
+
+Diese drei Ideen tragen die Digitaltechnik bis heute.
+
+::: notes
+Parallel zur Technik entwickelten sich die Ideen, die den Übergang von dezimalen Zahnrädern zu zweiwertigen Schaltungen möglich machten. Gottfried Wilhelm Leibniz veröffentlichte 1703 in den Abhandlungen der Pariser Akademie der Wissenschaften eine Darstellung des Rechnens mit den Ziffern 0 und 1. Er hatte sich schon Jahrzehnte zuvor mit dem Dualsystem beschäftigt und sogar über eine binär rechnende Maschine nachgedacht. Das Dualsystem lernen Sie heute im vierten Abschnitt kennen.
+
+George Boole veröffentlichte 1854 sein Buch *An Investigation of the Laws of Thought*. Darin behandelt er logisches Schließen wie eine Rechnung, bei der Aussagen nur die Werte wahr oder falsch annehmen. Die nach ihm benannte Boolesche Algebra ist der Kern der Schaltalgebra, die wir ab Termin 3 verwenden.
+
+Die Verbindung zur Technik stellte Claude Shannon her. In seiner Masterarbeit von 1937, veröffentlicht 1938 in den *Transactions of the American Institute of Electrical Engineers*, zeigte er, dass sich Schaltungen aus Relais mit der Booleschen Algebra beschreiben, vereinfachen und entwerfen lassen. Ein geschlossener Kontakt entspricht dem einen Wert, ein offener dem anderen; Reihen- und Parallelschaltung entsprechen den logischen Verknüpfungen UND und ODER. Damit war die Grundlage gelegt, logische Funktionen systematisch in Schaltungen umzusetzen – genau das ist der Inhalt des ersten Kapitels dieses Kurses.
+
+Quellen: G. W. Leibniz, „Explication de l'arithmétique binaire“, Histoire de l'Académie royale des sciences, Année 1703, Mémoires, S. 85–89 (gedruckt 1705); G. Boole, *An Investigation of the Laws of Thought*, London 1854; C. E. Shannon, „A Symbolic Analysis of Relay and Switching Circuits“, Transactions of the AIEE 57 (1938), Nr. 12, S. 713–723.
+:::
+
+## Relais: Rechnen mit Schaltern
+
+- Relais: elektrisch betätigter Schalter mit zwei Zuständen
+- 1938 Zuse Z1: binär, aber noch mechanisch
+- 1941 Zuse Z3: programmgesteuert, binär, mit Relais
+- 1944 Harvard Mark I: elektromechanisch, dezimal
+
+Robust und zweiwertig, aber langsam und mit mechanischem Verschleiß
+
+::: notes
+Ein Relais ist ein Schalter, der von einem Elektromagneten betätigt wird. Fließt Strom durch die Spule, zieht der Magnet einen Anker an und schließt oder öffnet einen Kontakt. Ein Relais hat damit genau zwei Zustände und eignet sich ideal für zweiwertige Logik; zugleich kann der Ausgang eines Relais die Spule weiterer Relais ansteuern, sodass sich Schaltungen beliebig verketten lassen.
+
+Konrad Zuse baute in Berlin zunächst die Z1, die 1938 fertig wurde. Sie rechnete bereits binär und mit Gleitkommazahlen, war aber rein mechanisch aufgebaut und arbeitete unzuverlässig. Für die Z3 verwendete Zuse Relais. Sie wurde am 12. Mai 1941 in Berlin vorgeführt und gilt als erster funktionsfähiger, programmgesteuerter, binär arbeitender Rechner. Das Original wurde im Zweiten Weltkrieg zerstört; ein Nachbau steht im Deutschen Museum in München. In den USA entstand mit dem Harvard Mark I, der 1944 in Betrieb ging, ein großer elektromechanischer Rechner, der allerdings dezimal rechnete.
+
+Relais haben zwei Nachteile, die den nächsten Technikschritt erzwangen. Ihre Kontakte bewegen sich mechanisch, sodass ein Schaltvorgang Millisekunden dauert; ein Relaisrechner führte deshalb nur wenige Rechenschritte pro Sekunde aus. Außerdem verschleißen die Kontakte. Gesucht war ein Schalter ohne bewegte Teile.
+
+Quellen: Deutsches Patent- und Markenamt, „Meilensteine: Computerpioniere – Konrad Zuse“; Konrad-Adenauer-Stiftung, „12. Mai 1941: Konrad Zuse stellt den ersten Computer vor“.
+:::
+
+## Elektronenröhren: schnell, aber anfällig
+
+- 1942 Atanasoff-Berry-Computer: lineare Gleichungssysteme, nicht frei programmierbar
+- 1944 Colossus: Entschlüsselung des Lorenz-Fernschreibcodes
+- 1946 ENIAC: rund 17 500 Röhren, dezimal, ballistische Tabellen
+
+Ohne bewegte Teile, aber groß, heiß und störanfällig
+
+::: notes
+Die Elektronenröhre kann wie ein Schalter wirken, ohne dass sich etwas mechanisch bewegt: Eine Steuerspannung entscheidet, ob ein Strom durch die Röhre fließt. Röhrenschaltungen schalten deshalb um Größenordnungen schneller als Relais.
+
+John Atanasoff und Clifford Berry bauten bis 1942 in Iowa einen Röhrenrechner, der lineare Gleichungssysteme lösen sollte; er rechnete binär, war aber nicht frei programmierbar. In Großbritannien entstand ab 1943 in Bletchley Park der Colossus, der Anfang 1944 in Betrieb ging. Er diente dazu, den Fernschreibverkehr der deutschen Führung zu entschlüsseln, der mit der Lorenz-Schlüsselmaschine verschlüsselt war. Mit der bekannteren Enigma hatte der Colossus nichts zu tun; deren Schlüssel wurden mit elektromechanischen Maschinen, den sogenannten Bomben, gesucht. In den USA wurde im Februar 1946 der ENIAC vorgestellt. Er wurde für die Berechnung ballistischer Tabellen für die US-Armee gebaut, enthielt rund 17 500 Röhren, rechnete dezimal und benötigte eine Leistung in der Größenordnung von $150\,\mathrm{kW}$.
+
+Die Röhrentechnik hatte gravierende Nachteile: Röhren sind groß, erzeugen viel Wärme, benötigen viel Energie und fallen häufig aus. Bei Tausenden von Röhren war ständig eine davon defekt. Dass gerade das Ausfallrisiko die Rechnerentwicklung bremste, erklärt, warum der Transistor so schnell übernommen wurde.
+
+Quellen: Encyclopaedia Britannica, „Colossus computer“; Computer History Museum, „ENIAC“ in der Ausstellung *Revolution*; Heinz Nixdorf MuseumsForum, „ENIAC“ (Röhrenzahl und Leistungsangaben werden in den Quellen leicht unterschiedlich angegeben).
+:::
+
+## Transistor und integrierte Schaltung
+
+- 1947 Bell Labs: erster Transistor (Bardeen, Brattain; 1948 Shockley)
+- ab 1955 erste Transistorrechner, etwa TX-0 am MIT
+- 1958 Kilby: erste integrierte Schaltung; 1959 Noyce: planare, monolithische Bauweise
+- 1960er Apollo-Bordrechner: aus Tausenden gleicher Chips mit je zwei NOR-Gattern
+
+::: notes
+Der Transistor ist ein Halbleiterbauelement, das wie die Röhre als elektronischer Schalter arbeitet, aber klein ist, wenig Energie benötigt und sehr lange hält. Im Dezember 1947 führten John Bardeen und Walter Brattain bei den Bell Laboratories den ersten Transistor vor; William Shockley entwickelte kurz darauf den Flächentransistor, der sich besser fertigen ließ. Die drei erhielten 1956 den Nobelpreis für Physik. Ab Mitte der 1950er Jahre entstanden die ersten Rechner aus Transistoren, etwa der TX-0 am Lincoln Laboratory des MIT.
+
+Der nächste Schritt war, mehrere Transistoren und die übrigen Bauelemente auf einem einzigen Stück Halbleiter unterzubringen. Jack Kilby führte 1958 bei Texas Instruments die erste integrierte Schaltung vor. Robert Noyce ließ sich 1959 bei Fairchild eine Bauweise patentieren, bei der die Verbindungen als Metallschicht auf dem Chip liegen; dieses planare, monolithische Verfahren ist bis heute die Grundlage der Chipfertigung.
+
+Ein Beispiel verbindet diese Entwicklung direkt mit unserem Kurs. Der Bordrechner der Apollo-Mondmissionen wurde in seiner zweiten Ausführung aus Tausenden gleicher integrierter Schaltungen aufgebaut, von denen jede nur zwei NOR-Gatter mit je drei Eingängen enthielt. Dass sich aus einem einzigen Gattertyp ein vollständiger Rechner bauen lässt, ist kein Zufall: In Termin 4 sehen Sie, dass sich jede logische Funktion allein mit NOR-Gattern realisieren lässt.
+
+Quellen: Computer History Museum, *The Silicon Engine*: „1947: Invention of the Point-Contact Transistor“, „1958: All Semiconductor ‚Solid Circuit‘ is Demonstrated“, „1959: Practical Monolithic Integrated Circuit Concept Patented“; Computer History Museum, Sammlungsobjekt „TX-0“; K. Shirriff, „A computer built from NOR gates: inside the Apollo Guidance Computer“, righto.com, 2019; Smithsonian National Air and Space Museum, Objekt „Integrated Circuit, Dual 3 Input, Apollo Guidance Computer“.
+:::
+
+## Mikroprozessor und Mooresches Gesetz
+
+- 1971 Intel 4004: ganzer Prozessor auf einem Chip, 4 Bit, rund 2300 Transistoren
+- Danach 8-Bit-Prozessoren, heute Mikrocontroller in fast jedem Gerät
+- 1965 Moore: Bauelemente pro Chip verdoppeln sich jährlich; 1975 korrigiert auf alle zwei Jahre
+- Eine Faustregel aus Beobachtungen, kein Naturgesetz
+
+::: notes
+1971 brachte Intel mit dem 4004 den ersten kommerziellen Mikroprozessor auf den Markt: Ein vollständiges Rechenwerk mit Steuerung passte auf einen einzigen Chip mit rund 2300 Transistoren. Der 4004 verarbeitete Daten mit einer Wortbreite von 4 Bit; diesen Begriff führen wir heute noch ein. Ihm folgten bald 8-Bit-Prozessoren, und aus ihnen entwickelten sich die Mikrocontroller, die heute in nahezu jedem elektrischen Gerät stecken, vom Rauchmelder bis zum Fahrzeugsteuergerät. Mit ihnen arbeiten Sie in der Mikrocomputertechnik.
+
+Die Geschwindigkeit dieser Entwicklung hatte Gordon Moore schon 1965 beschrieben. Er beobachtete, dass sich die Zahl der Bauelemente auf einem Chip etwa jährlich verdoppelte, und sagte voraus, dass dieser Trend noch ein Jahrzehnt anhalten würde. 1975 korrigierte er die Rate auf eine Verdopplung etwa alle zwei Jahre. Die oft zitierten 18 Monate gehen nicht auf Moore selbst zurück, sondern auf eine Abschätzung zur Leistungssteigerung aus seinem Umfeld. Das „Mooresche Gesetz“ ist kein Naturgesetz, sondern eine empirische Faustregel, die über Jahrzehnte auch als Planungsziel der Halbleiterindustrie diente.
+
+Für diesen Kurs ist eine Folgerung wichtig: Weil Transistoren so klein und billig geworden sind, lassen sich komplexe digitale Systeme aus sehr einfachen Bausteinen zusammensetzen. Genau diesen Weg von einfachen Gattern zu komplexen Schaltungen gehen wir in den kommenden Terminen.
+
+Quellen: Computer History Museum, *The Silicon Engine*: „1971: Microprocessor Integrates CPU Function onto a Single Chip“ und „1965: ‚Moore's Law‘ Predicts the Future of Integrated Circuits“; G. E. Moore, „Cramming more components onto integrated circuits“, Electronics 38 (1965), Nr. 8, S. 114–117; G. E. Moore, „Progress in Digital Integrated Electronics“, IEEE International Electron Devices Meeting, 1975.
+:::
+
+## Was bleibt: gleiche Ideen, neue Technik
+
+- Zahnrad, Relais, Röhre, Transistor: Die Technik der Schalter hat sich geändert.
+- Geblieben sind zwei Zustände, die Algebra der Logik, Übertrag, Speicher und Takt.
+- Diese Grundideen sind der Stoff dieses Kurses.
+
+Frage zum Mitnehmen: Warum rechnen heutige Rechner binär, obwohl ENIAC und Mark I dezimal rechneten?
+
+::: notes
+Fassen wir den Rückblick zusammen. Die Technik, mit der Maschinen rechnen, hat sich in wenigen Jahrzehnten mehrfach grundlegend geändert, und jeder Schritt brachte höhere Geschwindigkeit, geringere Größe und geringeren Energiebedarf. Die logischen Grundideen sind dagegen erstaunlich stabil geblieben. Zwei Zustände, die Boolesche Algebra, der Übertrag beim Addieren, Speicher für Zwischenergebnisse und ein Takt, der die Abläufe ordnet, finden sich in jedem heutigen Prozessor wieder. Diese Grundideen lernen Sie in diesem Kurs kennen, und zwar so, dass sie unabhängig von einer bestimmten Technik gelten.
+
+Die Frage auf der Folie können Sie zunächst mit Ihrem Wissen aus der Geschichte vorläufig beantworten: Zweiwertige Bauelemente wie Relais und Transistoren lassen sich besonders einfach und robust bauen, und für zwei Werte gibt es mit der Booleschen Algebra eine fertige Theorie für den Entwurf. Die technische Begründung, warum zwei klar getrennte Zustände unempfindlich gegen Störungen sind, folgt im ersten Abschnitt auf der Folie „Warum dann digital?“ und in Termin 14 bei den Logikpegeln.
+
+Damit verlassen wir die Geschichte und kommen zur Organisation des Kurses.
 :::
 
 ## Der rote Faden: drei Kapitel in 15 Terminen
@@ -60,6 +211,8 @@ Die Vorlesung besteht aus 15 Terminen zu je vier Unterrichtseinheiten von 45 Min
 Das zweite Kapitel ergänzt das Gedächtnis: Mit Flip-Flops lassen sich Zustände speichern. Daraus entstehen Register, Zähler und Zustandsautomaten, also Schaltwerke, deren Verhalten auch von der Vorgeschichte abhängt. Das dritte Kapitel verlässt die ideale Welt der Nullen und Einsen und fragt, wie programmierbare Logikbausteine aufgebaut sind und welche elektrischen Eigenschaften reale Logikbausteine haben, etwa Spannungspegel, Verlustleistung und Verhalten auf Busleitungen.
 
 Jeder Termin baut auf den vorherigen auf. Deshalb lohnt es sich, Lücken früh zu schließen: Wer die Zahlendarstellung aus den ersten beiden Terminen sicher beherrscht, hat es bei Addierern, Zählern und Automaten deutlich leichter. Die Begriffe Schaltnetz und Schaltwerk werden in den jeweiligen Terminen genau eingeführt; heute genügt die grobe Vorstellung.
+
+*Moderation:* Für den Organisationsblock von dieser Folie bis „Literatur und Werkzeuge“ stehen etwa 10 Minuten zur Verfügung; Einzelheiten zu Arbeitsaufwand und Literatur können die Studierenden im Handout nachlesen.
 :::
 
 ## So läuft ein Termin ab
@@ -71,14 +224,14 @@ Jeder Termin baut auf den vorherigen auf. Deshalb lohnt es sich, Lücken früh z
 | Theorie und Übungen | 140 min | Theorieblöcke, jeweils gefolgt von einer Übung |
 | Abschluss | 15 min | Auflösung, Zusammenfassung, Selbststudium |
 
-Heute: Einstiegsfrage und Kursorganisation statt Quiz.
+Heute: Rückblick und Kursorganisation statt Quiz.
 
 ::: notes
 Alle Termine folgen demselben Ablauf, damit Sie sich auf die Inhalte statt auf die Organisation konzentrieren können. Zu Beginn steht ein kurzes Quiz in QuizAcademy, das die Inhalte des vorherigen Termins wiederholt. Das Quiz dient der Wiederholung; es zeigt Ihnen und mir, was sitzt und was noch einmal erklärt werden sollte. Häufige Fehler besprechen wir direkt im Anschluss.
 
 Danach folgt eine Einstiegsfrage zum neuen Thema, so wie heute die Frage zum Thermometer. Sie sollen dabei eine begründete Vermutung entwickeln, bevor die Theorie kommt; das macht sichtbar, welche Vorstellungen Sie bereits mitbringen, und schafft einen Anknüpfungspunkt für das Neue. Im Hauptteil wechseln sich Theorie und Übungen ab. Nach jedem Theorieblock bearbeiten Sie eine Aufgabe des aktuellen Übungsblatts; die Folien zeigen jeweils, welche Aufgabe gerade dran ist. Am Ende beantworten wir die Einstiegsfrage, fassen zusammen und klären, was Sie bis zum nächsten Termin im Selbststudium bearbeiten.
 
-Im ersten Termin gibt es noch nichts zu wiederholen. Die ersten 15 Minuten nutzen wir deshalb für Organisatorisches.
+Im ersten Termin gibt es noch nichts zu wiederholen. Die Zeit des Quiz nutzen wir deshalb für den Rückblick auf die Geschichte und für Organisatorisches.
 :::
 
 ## Prüfung und Hilfsmittel
@@ -127,33 +280,32 @@ Folien, Handouts, Übungsblätter und Musterlösungen finden Sie auf der Kursweb
 Ab Termin 6 arbeiten wir mit Digital, einem freien Simulationsprogramm für digitale Schaltungen. Es benötigt eine Java-Laufzeitumgebung ab Version 8 und läuft unter Windows, macOS und Linux. Installieren Sie es bitte rechtzeitig auf Ihrem Laptop. Das Wiederholungsquiz zu Beginn der Termine findet in QuizAcademy statt; den Zugang erhalten Sie über die Lehrveranstaltung.
 :::
 
-## Termin 1: Lernweg und Lernziele
+## Termin 1: Lernweg
 
-:::: {.columns .align-top}
-::: {.column width="55%"}
 1. Analog und digital
 2. Abtastung
 3. Quantisierung → Übung A
 4. Stellenwertsysteme → Übung B
 5. Oktal und hexadezimal → Übung C
 6. Abschluss und Selbststudium
+
+::: notes
+Nach dem Rückblick und der Organisation beginnt der fachliche Teil. Der heutige Termin hat zwei Teile, die eng zusammenhängen. Im ersten Teil klären wir, was ein digitales Signal überhaupt ist und wie aus einer analogen Messgröße eine Folge von Zahlen wird. Dazu betrachten wir die beiden Schritte Abtastung und Quantisierung. Im zweiten Teil geht es darum, wie diese Zahlen mit nur zwei Zuständen dargestellt werden: im Dualsystem und in den kompakteren Schreibweisen oktal und hexadezimal.
+
+Die Pfeile in der Gliederung zeigen, wann Sie selbst rechnen: Nach dem Abschnitt Quantisierung bearbeiten Sie Übung A, das ist Aufgabe 1 des Übungsblatts 1. Nach den Stellenwertsystemen folgt Übung B mit Aufgabe 2, nach dem Abschnitt zur oktalen und hexadezimalen Darstellung Übung C mit Aufgabe 3. Die Aufgaben 4 bis 9 sind für das Selbststudium gedacht.
 :::
-::: {.column width="45%"}
-Am Ende können Sie
+
+## Termin 1: Lernziele
+
+Am Ende dieses Termins können Sie
 
 - analoge und digitale Signale unterscheiden,
 - das Abtasttheorem anwenden,
 - Bitanzahl und Quantisierungsfehler berechnen,
 - Zahlen zwischen den vier Zahlensystemen umrechnen.
-:::
-::::
 
 ::: notes
-Der heutige Termin hat zwei Teile, die eng zusammenhängen. Im ersten Teil klären wir, was ein digitales Signal überhaupt ist und wie aus einer analogen Messgröße eine Folge von Zahlen wird. Dazu betrachten wir die beiden Schritte Abtastung und Quantisierung. Im zweiten Teil geht es darum, wie diese Zahlen mit nur zwei Zuständen dargestellt werden: im Dualsystem und in den kompakteren Schreibweisen oktal und hexadezimal.
-
-Die Pfeile in der Gliederung zeigen, wann Sie selbst rechnen: Nach dem Abschnitt Quantisierung bearbeiten Sie Übung A, das ist Aufgabe 1 des Übungsblatts 1. Nach den Stellenwertsystemen folgt Übung B mit Aufgabe 2, nach dem Abschnitt zur oktalen und hexadezimalen Darstellung Übung C mit Aufgabe 3. Die Aufgaben 4 bis 9 sind für das Selbststudium gedacht.
-
-Die vier Lernziele rechts sind bewusst als Tätigkeiten formuliert. Am Ende des Termins sollen Sie nicht nur wissen, was Quantisierung bedeutet, sondern für einen gegebenen Sensor die nötige Bitanzahl und den maximalen Quantisierungsfehler ausrechnen können. Ebenso sollen Sie Zahlen sicher und ohne Taschenrechner zwischen den vier Zahlensystemen umrechnen können. Prüfen Sie am Ende des Termins selbst, ob Ihnen das gelingt.
+Die vier Lernziele sind bewusst als Tätigkeiten formuliert. Am Ende des Termins sollen Sie nicht nur wissen, was Quantisierung bedeutet, sondern für einen gegebenen Sensor die nötige Bitanzahl und den maximalen Quantisierungsfehler ausrechnen können. Ebenso sollen Sie Zahlen sicher und ohne Taschenrechner zwischen den vier Zahlensystemen umrechnen können. Prüfen Sie am Ende des Termins selbst, ob Ihnen das gelingt.
 :::
 
 ## Abschnitt 1: Analog und digital
@@ -186,21 +338,9 @@ Diese Vorstellung ist ein Modell. Auf atomarer Ebene ist auch Ladung gequantelt,
 
 ## Warum dann digital?
 
-:::: {.columns .align-top}
-::: {.column width="50%"}
-Analoge Übertragung und Kopie
-
-- Jede Störung wird Teil des Signals.
-- Störungen summieren sich bei jeder Kopie.
-:::
-::: {.column width="50%"}
-Digitale Übertragung und Kopie
-
-- Kleine Störungen ändern die Zahl nicht.
-- Das Signal lässt sich fehlerfrei regenerieren.
-- Zahlen lassen sich speichern, rechnen, prüfen.
-:::
-::::
+- Analoge Kopie: Jede Störung wird Teil des Signals und summiert sich von Kopie zu Kopie.
+- Digitale Kopie: Kleine Störungen ändern die Zahl nicht; das Signal lässt sich fehlerfrei regenerieren.
+- Zahlen lassen sich speichern, verarbeiten und auf Fehler prüfen.
 
 Der Preis: Abtastung und Quantisierung begrenzen die Genauigkeit.
 
@@ -262,11 +402,9 @@ Beispiel 4 ist am interessantesten. Der Schalter kennt nur zwei Werte, das Signa
 
 ## Vom Sensor zur Zahl
 
-:::: {.columns}
-::: {.column width="40%"}
 ```{mermaid}
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
-graph TD
+graph LR
   S[Sensor] --> A[Abtasten]
   A --> Q[Quantisieren]
   Q --> C[Codieren]
@@ -274,21 +412,17 @@ graph TD
   style A fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
   style Q fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
 ```
-:::
-::: {.column width="60%"}
-- Sensor: physikalische Größe → Spannung (analog)
+
 - Abtasten, Quantisieren und Codieren übernimmt ein Analog-Digital-Umsetzer (A/D-Umsetzer).
-- Rot: Hier kann Information verloren gehen.
+- Rot umrandet: Hier kann Information verloren gehen.
 - Ergebnis: eine Zahlenfolge für Prozessor, Speicher oder Übertragung
-:::
-::::
 
 ::: notes
-Das Diagramm zeigt von oben nach unten den Weg einer Messgröße in ein digitales System. Am Anfang steht der Sensor: Er wandelt die physikalische Größe, die erfasst werden soll, etwa eine Temperatur, in eine elektrische Größe, meist eine Spannung, die noch analog ist. Anschließend wird diese Spannung in festen Zeitabständen abgetastet, jeder Abtastwert wird auf eine der erlaubten Stufen quantisiert, und die Nummer der Stufe wird als Zahl codiert. Am Ende steht eine Zahlenfolge, die ein Prozessor speichern, verarbeiten und übertragen kann; das ist der unterste Kasten im Diagramm.
+Das Diagramm zeigt von links nach rechts den Weg einer Messgröße in ein digitales System. Am Anfang steht der Sensor: Er wandelt die physikalische Größe, die erfasst werden soll, etwa eine Temperatur, in eine elektrische Größe, meist eine Spannung, die noch analog ist. Anschließend wird diese Spannung in festen Zeitabständen abgetastet, jeder Abtastwert wird auf eine der erlaubten Stufen quantisiert, und die Nummer der Stufe wird als Zahl codiert. Am Ende steht eine Zahlenfolge, die ein Prozessor speichern, verarbeiten und übertragen kann; das ist der Kasten ganz rechts im Diagramm.
 
 Die drei mittleren Schritte erledigt in der Praxis ein einziger Baustein, der Analog-Digital-Umsetzer, abgekürzt A/D-Umsetzer oder ADC für englisch analog-to-digital converter. Er ist heute oft schon in einen Mikrocontroller integriert. Für die Gegenrichtung gibt es den Digital-Analog-Umsetzer, der aus Zahlen wieder eine Spannung macht, etwa für einen Lautsprecher. Den inneren Aufbau solcher Umsetzer behandeln wir in dieser Vorlesung nicht; Gehrke/Winzker widmen ihnen ein eigenes Kapitel.
 
-Rot hervorgehoben sind die beiden Schritte, in denen Information verloren gehen kann. Beim Abtasten gehen die Werte zwischen den Abtastzeitpunkten verloren, beim Quantisieren die genaue Lage eines Werts innerhalb einer Stufe. Bevor wir diese beiden Schritte genauer betrachten, klären wir, wie die Zahlen am Ende elektrisch dargestellt werden.
+Rot umrandet sind die beiden Schritte, in denen Information verloren gehen kann. Beim Abtasten gehen die Werte zwischen den Abtastzeitpunkten verloren, beim Quantisieren die genaue Lage eines Werts innerhalb einer Stufe. Bevor wir diese beiden Schritte genauer betrachten, klären wir, wie die Zahlen am Ende elektrisch dargestellt werden.
 :::
 
 ## Vom Pegel zum Bit
@@ -612,8 +746,20 @@ Warum funktioniert das? Jedes Verdoppeln schiebt alle bisherigen Ziffern um eine
 
 ## Dezimal nach dual: Divisionsrestverfahren
 
-:::: {.columns}
-::: {.column width="45%"}
+1. Ganzzahlig durch 2 teilen, Rest notieren
+2. Mit dem Quotienten wiederholen, bis er 0 ist
+3. Reste von unten nach oben lesen: Der erste Rest ist das LSB.
+
+Gilt für jede Basis $B$: durch $B$ statt durch 2 teilen
+
+::: notes
+Für die Gegenrichtung, vom Dezimal- ins Dualsystem, ist das Divisionsrestverfahren das Standardverfahren. Man teilt die Zahl ganzzahlig durch 2 und notiert den Rest, der nur 0 oder 1 sein kann. Dann teilt man den Quotienten erneut durch 2, und so weiter, bis der Quotient 0 ist. Die Reste ergeben die Dualzahl, wobei der zuerst berechnete Rest die Stelle ganz rechts ist.
+
+Warum stimmt die Leserichtung? Der erste Rest gibt an, ob die Zahl gerade oder ungerade ist, und das entscheidet genau die Stelle mit dem Gewicht 1, also das LSB. Die Division durch 2 schiebt gedanklich alle übrigen Stellen um eine Position nach rechts, sodass der nächste Rest die Stelle mit dem Gewicht 2 liefert, und so weiter. Der letzte Rest gehört deshalb zum MSB. Das Verfahren funktioniert für jede Basis $B$, wenn man durch $B$ statt durch 2 teilt. Die nächste Folie zeigt es an einem Beispiel.
+:::
+
+## Divisionsrestverfahren: Beispiel 89
+
 | Division | Quotient | Rest |
 |---|--:|:-:|
 | $89 : 2$ | 44 | 1 |
@@ -623,24 +769,13 @@ Warum funktioniert das? Jedes Verdoppeln schiebt alle bisherigen Ziffern um eine
 | $5 : 2$ | 2 | 1 |
 | $2 : 2$ | 1 | 0 |
 | $1 : 2$ | 0 | 1 |
-:::
-::: {.column width="55%"}
-1. Ganzzahlig durch 2 teilen, Rest notieren
-2. Mit dem Quotienten wiederholen, bis er 0 ist
-3. Reste von unten nach oben lesen
 
-$89 = 1011001_2$
-
-Probe: $64 + 16 + 8 + 1 = 89$
-:::
-::::
+Reste von unten nach oben: $89 = 1011001_2$; Probe: $64 + 16 + 8 + 1 = 89$
 
 ::: notes
-Für die Gegenrichtung, vom Dezimal- ins Dualsystem, ist das Divisionsrestverfahren das Standardverfahren. Man teilt die Zahl ganzzahlig durch 2 und notiert den Rest, der nur 0 oder 1 sein kann. Dann teilt man den Quotienten erneut durch 2, und so weiter, bis der Quotient 0 ist. Die Reste ergeben die Dualzahl, wobei der zuerst berechnete Rest die Stelle ganz rechts ist.
-
 Am Beispiel 89: $89 : 2 = 44$ Rest 1; $44 : 2 = 22$ Rest 0; $22 : 2 = 11$ Rest 0; $11 : 2 = 5$ Rest 1; $5 : 2 = 2$ Rest 1; $2 : 2 = 1$ Rest 0; $1 : 2 = 0$ Rest 1. Von unten nach oben gelesen ergibt sich $1011001_2$. Die Probe mit den Gewichten bestätigt das Ergebnis: $64 + 16 + 8 + 1 = 89$.
 
-Warum stimmt die Leserichtung? Der erste Rest gibt an, ob die Zahl gerade oder ungerade ist, und das entscheidet genau die Stelle mit dem Gewicht 1, also das LSB. Die Division durch 2 schiebt gedanklich alle übrigen Stellen um eine Position nach rechts, sodass der nächste Rest die Stelle mit dem Gewicht 2 liefert, und so weiter. Der letzte Rest gehört deshalb zum MSB. Der häufigste Fehler ist, die Reste von oben nach unten zu lesen; bei 89 erhielte man $1001101_2 = 77$. Eine kurze Probe deckt diesen Fehler sofort auf. Das Verfahren funktioniert für jede Basis $B$, wenn man durch $B$ statt durch 2 teilt.
+Der häufigste Fehler ist, die Reste von oben nach unten zu lesen; bei 89 erhielte man $1001101_2 = 77$. Eine kurze Probe deckt diesen Fehler sofort auf. Gewöhnen Sie sich deshalb an, jede Umrechnung mit dem Verfahren der Gegenrichtung zu prüfen; in der Klausur ohne Taschenrechner ist das die zuverlässigste Kontrolle.
 :::
 
 ## Alternative: Zweierpotenzen abziehen

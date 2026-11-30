@@ -252,13 +252,9 @@ Reihenfolge bei Overflow (Titel + Bullets + Diagramm/Code):
 
 1. Inhalt sinnvoll auf mehrere Folien aufteilen, kürzen oder Diagramm vereinfachen
 2. Ausrichtung dem Inhalt anpassen; bei breiten Ketten etwa `graph TD` statt `graph LR` prüfen
-3. Gezielt Zweispaltigkeit (`:::: {.columns}`) nutzen, wenn alle Elemente lesbar bleiben
 
-Zweispaltigkeit ist die **Ausnahme**, nicht der Standard:
+Folien sind in diesem Kurs **einspaltig**. Zweispaltige Layouts (`:::: {.columns}`) werden nicht verwendet, weil schmale Spalten auf dem Beamer schlecht lesbar sind. Was nicht gemeinsam lesbar auf eine Folie passt, wird auf aufeinanderfolgende Folien verteilt; Diagramme und Tabellen nutzen die volle Breite.
 
-- Links: max. 3–5 kurze Bullets
-- Rechts: kurzer **Code**, kompakte **Tabelle** oder ausreichend großes **Diagramm**
-- Mermaid ist auch in Spalten zulässig; prüfe die korrekte Fence-/Div-Verschachtelung und das gerenderte Ergebnis. Nutze bei Platzmangel die volle Breite oder eine eigene Folie.
 - Schrift nur leicht kleiner, wenn nötig — Hörsaal-Lesbarkeit beachten
 
 `{.scrollable}` ist eine optionale Hilfe für bewusst interaktive HTML-Folien. Behebe Überladung bevorzugt durch Aufteilen; Scrollen ersetzt keine vollständige, lesbare Darstellung im Vortrag und PDF-Handout.
