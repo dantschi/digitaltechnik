@@ -67,7 +67,7 @@
 <polygon points="600.1,302.1 588.2,295.9 597.9,288.9" fill="#656D76"/>
 <text x="500.0" y="350.0" font-size="18" text-anchor="middle" font-weight="normal" >+1: ein Schritt</text>
 <text x="500.0" y="376.0" font-size="18" text-anchor="middle" font-weight="normal" >im Uhrzeigersinn</text>
-<text x="500.0" y="420.0" font-size="16" text-anchor="middle" font-weight="normal" >grau hinterlegt: MSB = 1, negativ</text>
+<text x="500.0" y="420.0" font-size="16" text-anchor="middle" font-weight="normal" >linke Hälfte: MSB = 1, negativ</text>
 <line x1="462.5" y1="171.7" x2="451.6" y2="116.8" stroke="#656D76" stroke-width="3" stroke-dasharray="6 4"/>
 <line x1="451.6" y1="116.8" x2="322.0" y2="34.0" stroke="#656D76" stroke-width="1.5"/>
 <text x="318.0" y="40.0" font-size="18" text-anchor="end" font-weight="normal" >Übertrag (Carry)</text>
