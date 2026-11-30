@@ -230,6 +230,6 @@ Der Build-Job prüft die Build-Skripte, richtet die gemeinsame Toolchain ein und
 
 Ein eigener Deploy-Job veröffentlicht nur auf `main` und nur nach erfolgreichem Build die bereits geprüften Dateien auf **`gh-pages`**. Er rendert nicht erneut und installiert über `scripts/setup.sh --quarto-only` nur das dafür benötigte Quarto. Nur dieser Job erhält Schreibrechte auf Repository-Inhalte.
 
-**Einmalig:** Branch `gh-pages` anlegen und unter *Settings → Pages* als Veröffentlichungsquelle auswählen (*Deploy from a branch*). Die Repository-Richtlinien müssen dem Deploy-Job die angeforderten Schreibrechte erlauben. Für öffentliche Kursseiten das Repository **public** stellen.
+**Einmalig:** Fehlt der Branch `gh-pages`, legt ihn der Deploy-Job beim ersten Lauf auf `main` als leeren, von `main` unabhängigen Branch an und veröffentlicht anschließend die Website darauf. Danach unter *Settings → Pages* die Quelle *Deploy from a branch* mit Branch `gh-pages` und Ordner `/ (root)` auswählen. Die Repository-Richtlinien müssen dem Deploy-Job die angeforderten Schreibrechte erlauben (*Settings → Actions → General → Workflow permissions*). Für öffentliche Kursseiten das Repository **public** stellen.
 
 **Hinweis:** Hochschullogos und Marken sind nicht Teil der CC-BY-Lizenz — siehe [`LICENSE`](LICENSE) und den Abschnitt *OER und Lizenz* in der `README.md`.
