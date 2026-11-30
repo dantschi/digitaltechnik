@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Digitaltechnik – Termin 1 · Einführung &amp; Zahlensysteme</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-c86a4cd0f501a261512ae9996b45a22f.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 1 · Einführung &amp; Zahlensysteme</h1>
+  <p class="subtitle">Digitaltechnik (T4EIT1010) · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="wie-viele-janein-stellen-braucht-ein-thermometer" class="slide level2">
+<h2>Wie viele Ja/Nein-Stellen braucht ein Thermometer?</h2>
+<p>Ein digitales Thermometer zeigt Temperaturen von <span class="math inline">\(-20\,^\circ\mathrm{C}\)</span> bis <span class="math inline">\(+50\,^\circ\mathrm{C}\)</span> in Schritten von <span class="math inline">\(0{,}5\,\mathrm{K}\)</span> (also <span class="math inline">\(0{,}5\,^\circ\mathrm{C}\)</span>) an.</p>
+<ul>
+<li>Wie viele verschiedene Anzeigewerte gibt es?</li>
+<li>Wie viele Speicherstellen, die jeweils nur „ja“ oder „nein“ speichern können, braucht das Gerät mindestens?</li>
+</ul>
+<p>Notieren Sie Ihre Schätzung und eine kurze Begründung.</p>
+<aside class="notes">
+<p>Die Einstiegsfrage knüpft an zwei Dinge an, die Sie aus Schule und Alltag kennen: an Messgeräte mit einer Digitalanzeige und an das Abzählen von Möglichkeiten. Fachbegriffe wie Bit, Quantisierung oder Dualsystem werden dafür noch nicht benötigt. Gerade deshalb eignet sich die Frage als Ausgangspunkt: Sie lässt sich mit gesundem Menschenverstand bearbeiten und führt doch direkt in die beiden Kernfragen dieses Termins, nämlich wie aus einer kontinuierlichen physikalischen Größe endlich viele Werte werden und wie man diese Werte mit zwei Zuständen darstellt.</p>
+<p><em>Moderation (ca. 10 min):</em> Zwei Minuten Einzelarbeit, dann kurzer Austausch mit der Nachbarin oder dem Nachbarn. Sammeln Sie anschließend einige Zahlen mit Begründung an der Tafel, ohne sie zu bewerten. Die Auflösung folgt im Abschnitt „Quantisierung“ und am Ende des Termins.</p>
+<p>Erwartbar sind Antworten wie „140 Werte“, „141 Werte“, „7 Stellen“, „8 Stellen“ oder „70 Stellen“. Zwei typische Denkfehler lohnt es sich festzuhalten. Erstens werden oft die Intervalle statt der Werte gezählt: Zwischen <span class="math inline">\(-20\,^\circ\mathrm{C}\)</span> und <span class="math inline">\(+50\,^\circ\mathrm{C}\)</span> liegen 140 Schritte von <span class="math inline">\(0{,}5\,\mathrm{K}\)</span>, angezeigt werden können aber 141 Werte, weil beide Endpunkte dazugehören – der klassische Zaunpfahlfehler. Zweitens wird die Zahl der Ja/Nein-Stellen häufig linear statt exponentiell geschätzt: Jede zusätzliche Stelle verdoppelt die Zahl der unterscheidbaren Kombinationen, sodass schon wenige Stellen für viele Werte genügen.</p>
+<p>Manche denken an die einzelnen Ziffern der Anzeige und codieren jede Ziffer für sich. Das ist eine gültige, aber nicht minimale Lösung; auf Codes für Dezimalziffern kommen wir in Termin 2 zurück.</p>
+<p>Zur fachlichen Auflösung werden wir zeigen, dass <span class="math inline">\(n\)</span> Ja/Nein-Stellen genau <span class="math inline">\(2^n\)</span> Kombinationen bilden. Mit <span class="math inline">\(2^7 = 128\)</span> Kombinationen lassen sich 141 Werte nicht unterscheiden, mit <span class="math inline">\(2^8 = 256\)</span> dagegen schon; es sind also mindestens 8 Stellen nötig. Außerdem klären wir, welcher Fehler durch die <span class="math inline">\(0{,}5\text{-K}\)</span>-Schritte entsteht. Halten Sie Ihre Schätzung fest – wir vergleichen sie später.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="was-ist-digitaltechnik" class="slide level2">
+<h2>Was ist Digitaltechnik?</h2>
+<ul>
+<li>Digitaltechnik beschreibt Information mit endlich vielen Zuständen – meist mit genau zwei.</li>
+<li>Aus wenigen Grundschaltungen entstehen Rechenwerke, Speicher, Steuerungen und Prozessoren.</li>
+<li>Sie ist die Grundlage für Mikrocomputertechnik, Informatik und Echtzeitsysteme in Ihrem Studium.</li>
+</ul>
+<aside class="notes">
+<p>Nach der Denkphase zur Einstiegsfrage folgt ein kurzer organisatorischer Block, bevor wir die Frage im Abschnitt Quantisierung fachlich auflösen. Zuerst geht es darum, womit sich das Fach überhaupt beschäftigt.</p>
+<p>Digitaltechnik ist die Lehre von Schaltungen, die mit endlich vielen, klar unterscheidbaren Zuständen arbeiten. In fast allen technischen Systemen sind es genau zwei Zustände, die wir mit 0 und 1 bezeichnen. Warum gerade zwei, werden wir heute begründen: Zwei Zustände lassen sich elektrisch besonders robust voneinander unterscheiden.</p>
+<p>Der Reiz des Fachs liegt darin, dass aus sehr wenigen Grundbausteinen sehr komplexe Systeme entstehen. Aus einfachen logischen Verknüpfungen werden Addierer und Vergleicher, aus Speicherelementen werden Register und Zähler, aus Zustandsautomaten werden Steuerungen, und alles zusammen bildet schließlich einen Prozessor. Diese Vorlesung geht diesen Weg von unten nach oben, bis zu programmierbarer Logik und den elektrischen Eigenschaften realer Bausteine.</p>
+<p>Für Ihr weiteres Studium ist Digitaltechnik ein Fundament. In der Mikrocomputertechnik lesen Sie Registerinhalte in hexadezimaler Schreibweise und setzen einzelne Bits, in der Informatik rechnen Sie mit begrenzter Wortbreite, und in Echtzeitsystemen spielt das zeitliche Verhalten digitaler Schaltungen eine Rolle. Begriffe wie Bit, Byte, Wortbreite oder Abtastfrequenz, die wir heute einführen, werden Ihnen deshalb in vielen Modulen wieder begegnen. Auch in der Praxisphase begegnet Ihnen das Fach ständig, etwa wenn Sie ein Datenblatt lesen, einen Registerinhalt in hexadezimaler Schreibweise interpretieren oder die Auflösung eines Sensors beurteilen. Bringen Sie Fragen aus Ihrem Ausbildungsbetrieb gern in die Vorlesung mit; konkrete Beispiele machen die abstrakten Konzepte oft greifbarer.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-rote-faden-drei-kapitel-in-15-terminen" class="slide level2">
+<h2>Der rote Faden: drei Kapitel in 15 Terminen</h2>
+<ul>
+<li>Kapitel 1 (Termine 1–7): Zahlen und Codes, Schaltalgebra, Minimierung, Addierer, Multiplexer</li>
+<li>Kapitel 2 (Termine 8–12): Flip-Flops, Zeitverhalten, Register, Zähler, Zustandsautomaten</li>
+<li>Kapitel 3 (Termine 13–15): programmierbare Logik, Pegel und Logikfamilien, Bussysteme</li>
+</ul>
+<p>Heute: Termin 1, Einführung &amp; Zahlensysteme</p>
+<aside class="notes">
+<p>Die Vorlesung besteht aus 15 Terminen zu je vier Unterrichtseinheiten von 45 Minuten und ist in drei Kapitel gegliedert. Das erste Kapitel legt die Grundlagen: Wie stellt man Zahlen und Zeichen mit Bits dar, wie rechnet man damit, und wie beschreibt und vereinfacht man logische Funktionen? Daraus entstehen kombinatorische Schaltungen, auch Schaltnetze genannt, deren Ausgänge nur von den aktuellen Eingängen abhängen – etwa Addierer oder Multiplexer.</p>
+<p>Das zweite Kapitel ergänzt das Gedächtnis: Mit Flip-Flops lassen sich Zustände speichern. Daraus entstehen Register, Zähler und Zustandsautomaten, also Schaltwerke, deren Verhalten auch von der Vorgeschichte abhängt. Das dritte Kapitel verlässt die ideale Welt der Nullen und Einsen und fragt, wie programmierbare Logikbausteine aufgebaut sind und welche elektrischen Eigenschaften reale Logikbausteine haben, etwa Spannungspegel, Verlustleistung und Verhalten auf Busleitungen.</p>
+<p>Jeder Termin baut auf den vorherigen auf. Deshalb lohnt es sich, Lücken früh zu schließen: Wer die Zahlendarstellung aus den ersten beiden Terminen sicher beherrscht, hat es bei Addierern, Zählern und Automaten deutlich leichter. Die Begriffe Schaltnetz und Schaltwerk werden in den jeweiligen Terminen genau eingeführt; heute genügt die grobe Vorstellung.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="so-läuft-ein-termin-ab" class="slide level2">
+<h2>So läuft ein Termin ab</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 31%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th style="text-align: right;">Dauer</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wiederholungsquiz</td>
+<td style="text-align: right;">15 min</td>
+<td>Fragen zum vorherigen Termin in QuizAcademy</td>
+</tr>
+<tr class="even">
+<td>Einstiegsfrage</td>
+<td style="text-align: right;">10 min</td>
+<td>Vermutung zum neuen Thema</td>
+</tr>
+<tr class="odd">
+<td>Theorie und Übungen</td>
+<td style="text-align: right;">140 min</td>
+<td>Theorieblöcke, jeweils gefolgt von einer Übung</td>
+</tr>
+<tr class="even">
+<td>Abschluss</td>
+<td style="text-align: right;">15 min</td>
+<td>Auflösung, Zusammenfassung, Selbststudium</td>
+</tr>
+</tbody>
+</table>
+<p>Heute: Einstiegsfrage und Kursorganisation statt Quiz.</p>
+<aside class="notes">
+<p>Alle Termine folgen demselben Ablauf, damit Sie sich auf die Inhalte statt auf die Organisation konzentrieren können. Zu Beginn steht ein kurzes Quiz in QuizAcademy, das die Inhalte des vorherigen Termins wiederholt. Das Quiz dient der Wiederholung; es zeigt Ihnen und mir, was sitzt und was noch einmal erklärt werden sollte. Häufige Fehler besprechen wir direkt im Anschluss.</p>
+<p>Danach folgt eine Einstiegsfrage zum neuen Thema, so wie heute die Frage zum Thermometer. Sie sollen dabei eine begründete Vermutung entwickeln, bevor die Theorie kommt; das macht sichtbar, welche Vorstellungen Sie bereits mitbringen, und schafft einen Anknüpfungspunkt für das Neue. Im Hauptteil wechseln sich Theorie und Übungen ab. Nach jedem Theorieblock bearbeiten Sie eine Aufgabe des aktuellen Übungsblatts; die Folien zeigen jeweils, welche Aufgabe gerade dran ist. Am Ende beantworten wir die Einstiegsfrage, fassen zusammen und klären, was Sie bis zum nächsten Termin im Selbststudium bearbeiten.</p>
+<p>Im ersten Termin gibt es noch nichts zu wiederholen. Die ersten 15 Minuten nutzen wir deshalb für Organisatorisches.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="prüfung-und-hilfsmittel" class="slide level2">
+<h2>Prüfung und Hilfsmittel</h2>
+<ul>
+<li>Klausur, 120 Minuten, benotet</li>
+<li>Erlaubt: eine zweiseitige Formelsammlung</li>
+<li>Nicht erlaubt: Taschenrechner und weitere Unterlagen</li>
+<li>Aufgabentypen: rechnen, entwerfen, analysieren und begründen – wie in den Übungen</li>
+</ul>
+<aside class="notes">
+<p>Das Modul wird mit einer Klausur von 120 Minuten abgeschlossen. Als Hilfsmittel ist eine zweiseitige Formelsammlung erlaubt, ein Taschenrechner dagegen nicht. Das hat Folgen für die Art, wie wir üben: Alle Rechnungen in dieser Vorlesung sind so angelegt, dass sie von Hand lösbar sind. Sie sollten deshalb früh ein sicheres Gefühl für Zweierpotenzen und für Umrechnungen zwischen Zahlensystemen entwickeln; heute legen wir dafür die Grundlage.</p>
+<p>Die Übungen sind darauf ausgerichtet, dass Sie Verfahren selbstständig anwenden können: Zahlen umrechnen und mit begrenzter Wortbreite rechnen, logische Funktionen aufstellen und minimieren, Zeitablaufdiagramme vervollständigen, Zähler und Automaten entwerfen sowie Eigenschaften realer Bausteine berechnen und begründen. Entsprechende Aufgabentypen sind auch für die Klausur vorgesehen. Das Quiz ergänzt diese Aufgaben, ersetzt sie aber nicht, denn in der Klausur müssen Sie Lösungswege selbst aufschreiben.</p>
+<p>Ein Tipp zur Formelsammlung: Legen Sie sie nicht erst kurz vor der Klausur an, sondern ergänzen Sie sie nach jedem Termin um das, was Sie nachschlagen möchten. Am Ende jedes Termins weise ich auf geeignete Inhalte hin.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="arbeitsaufwand-und-selbststudium" class="slide level2">
+<h2>Arbeitsaufwand und Selbststudium</h2>
+<ul>
+<li>Workload 150 h (5 ECTS-Leistungspunkte)</li>
+<li>Präsenz: 15 Termine × 4 Unterrichtseinheiten (UE) à 45 min, im Modulhandbuch als 60 h gezählt</li>
+<li>Selbststudium: 90 h – Nachbereitung, Übungsblätter, Simulation, Klausurvorbereitung</li>
+<li>Faustregel: etwa 4 h je Termin, dazu rund 30 h für Simulation und Klausurvorbereitung</li>
+</ul>
+<aside class="notes">
+<p>Das Modul umfasst laut Modulhandbuch einen Arbeitsaufwand von 150 Stunden, was 5 ECTS-Leistungspunkten entspricht. Davon weist das Modulhandbuch 60 Stunden als Präsenz aus; das sind die 60 Unterrichtseinheiten dieser Vorlesung, die dort jeweils als eine Stunde gezählt werden. Die übrigen 90 Stunden sind Selbststudium. Eine Unterrichtseinheit, abgekürzt UE, dauert 45 Minuten; ein Termin mit vier UE dauert also drei Stunden reine Lehrzeit.</p>
+<p>Das Selbststudium ist kein optionaler Zusatz, sondern ein fester Teil des Lernwegs. Als Faustregel sollten Sie nach jedem Termin etwa vier Stunden einplanen: für das Nacharbeiten der Folien und des Handouts, für die zusätzlichen Aufgaben auf dem Übungsblatt und für das Nachlesen in der Literatur. Ab Termin 6 kommen Simulationsaufgaben mit dem Werkzeug Digital hinzu, und vor der Klausur bearbeiten Sie eine Probeklausur. Über 15 Termine ergeben die vier Stunden je Termin 60 Stunden; die übrigen rund 30 Stunden sind für diese Simulationsaufgaben und die Klausurvorbereitung vorgesehen.</p>
+<p>Die Handouts enthalten neben den Folien ausführliche Lernnotizen. Sie sind so geschrieben, dass Sie den Stoff auch ohne die mündliche Erklärung nacharbeiten können, etwa wenn Sie einen Termin verpasst haben. Die Musterlösungen zu den Übungsblättern stehen auf der Kurswebsite; versuchen Sie die Aufgaben aber zuerst selbst, denn nur dann merken Sie, wo Ihre Schwierigkeiten liegen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="literatur-und-werkzeuge" class="slide level2">
+<h2>Literatur und Werkzeuge</h2>
+<ul>
+<li>Fricke: <em>Digitaltechnik</em>, 11. Auflage, Springer Vieweg 2026</li>
+<li>Gehrke, Winzker: <em>Digitaltechnik</em>, 8. Auflage, Springer Vieweg 2022</li>
+<li>Kurswebsite mit Folien, Handouts und Übungsblättern</li>
+<li>Simulationswerkzeug Digital (ab Termin 6, Java ab Version 8)</li>
+<li>QuizAcademy für das Wiederholungsquiz</li>
+</ul>
+<aside class="notes">
+<p>Die Vorlesung orientiert sich an zwei Lehrbüchern. Das Buch von Fricke ist ein Lehr- und Übungsbuch mit vielen Aufgaben und Lösungen und eignet sich besonders zum Üben. Das Buch von Gehrke und Winzker geht in einigen Bereichen weiter, etwa bei programmierbarer Logik und Halbleitertechnik. Für den heutigen Termin passen bei Fricke das Kapitel „Codierung und Zahlensysteme“ und bei Gehrke/Winzker die Kapitel „Einführung“ und „Digitale Codierung von Informationen“; die Zuordnung aller Termine steht im Kursplan. Beide Bücher sind über die Hochschulbibliothek erhältlich; prüfen Sie dort auch, ob ein elektronischer Zugang besteht.</p>
+<p>Folien, Handouts, Übungsblätter und Musterlösungen finden Sie auf der Kurswebsite. Die Materialien sind als Open Educational Resource unter der Lizenz CC BY 4.0 veröffentlicht; Sie dürfen sie also weitergeben und bearbeiten, solange Sie die Urheberschaft nennen.</p>
+<p>Ab Termin 6 arbeiten wir mit Digital, einem freien Simulationsprogramm für digitale Schaltungen. Es benötigt eine Java-Laufzeitumgebung ab Version 8 und läuft unter Windows, macOS und Linux. Installieren Sie es bitte rechtzeitig auf Ihrem Laptop. Das Wiederholungsquiz zu Beginn der Termine findet in QuizAcademy statt; den Zugang erhalten Sie über die Lehrveranstaltung.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-1-lernweg-und-lernziele" class="slide level2">
+<h2>Termin 1: Lernweg und Lernziele</h2>
+<div class="columns align-top">
+<div class="column" style="width:55%;">
+<ol type="1">
+<li>Analog und digital</li>
+<li>Abtastung</li>
+<li>Quantisierung → Übung A</li>
+<li>Stellenwertsysteme → Übung B</li>
+<li>Oktal und hexadezimal → Übung C</li>
+<li>Abschluss und Selbststudium</li>
+</ol>
+</div><div class="column" style="width:45%;">
+<p>Am Ende können Sie</p>
+<ul>
+<li>analoge und digitale Signale unterscheiden,</li>
+<li>das Abtasttheorem anwenden,</li>
+<li>Bitanzahl und Quantisierungsfehler berechnen,</li>
+<li>Zahlen zwischen den vier Zahlensystemen umrechnen.</li>
+</ul>
+</div></div>
+<aside class="notes">
+<p>Der heutige Termin hat zwei Teile, die eng zusammenhängen. Im ersten Teil klären wir, was ein digitales Signal überhaupt ist und wie aus einer analogen Messgröße eine Folge von Zahlen wird. Dazu betrachten wir die beiden Schritte Abtastung und Quantisierung. Im zweiten Teil geht es darum, wie diese Zahlen mit nur zwei Zuständen dargestellt werden: im Dualsystem und in den kompakteren Schreibweisen oktal und hexadezimal.</p>
+<p>Die Pfeile in der Gliederung zeigen, wann Sie selbst rechnen: Nach dem Abschnitt Quantisierung bearbeiten Sie Übung A, das ist Aufgabe 1 des Übungsblatts 1. Nach den Stellenwertsystemen folgt Übung B mit Aufgabe 2, nach dem Abschnitt zur oktalen und hexadezimalen Darstellung Übung C mit Aufgabe 3. Die Aufgaben 4 bis 9 sind für das Selbststudium gedacht.</p>
+<p>Die vier Lernziele rechts sind bewusst als Tätigkeiten formuliert. Am Ende des Termins sollen Sie nicht nur wissen, was Quantisierung bedeutet, sondern für einen gegebenen Sensor die nötige Bitanzahl und den maximalen Quantisierungsfehler ausrechnen können. Ebenso sollen Sie Zahlen sicher und ohne Taschenrechner zwischen den vier Zahlensystemen umrechnen können. Prüfen Sie am Ende des Termins selbst, ob Ihnen das gelingt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-1-analog-und-digital" class="slide level2">
+<h2>Abschnitt 1: Analog und digital</h2>
+<p>Ausgangspunkt: Physikalische Größen ändern sich kontinuierlich.</p>
+<p>Frage dieses Abschnitts: Was genau macht ein Signal „digital“ – und warum lohnt sich der Aufwand?</p>
+<aside class="notes">
+<p>Wir beginnen mit der Grundfrage des Fachs. Im Alltag werden „analog“ und „digital“ oft unscharf verwendet: Eine Uhr mit Zeigern gilt als analog, eine mit Ziffernanzeige als digital. Für die Technik brauchen wir eine präzisere Unterscheidung. Wir werden sehen, dass sie sich an zwei Eigenschaften eines Signals festmachen lässt, nämlich an seiner Zeitachse und an seiner Wertachse.</p>
+<p>Danach beantworten wir die Frage, warum man den Aufwand der Digitalisierung überhaupt betreibt. Denn jede Umwandlung einer analogen Größe in Zahlen kostet Bauteile, Energie und Genauigkeit. Der Gewinn liegt in der Robustheit gegenüber Störungen und in der Möglichkeit, Information verlustfrei zu kopieren, zu speichern und mit Logik zu verarbeiten.</p>
+<p>Am Ende dieses Abschnitts steht der Übergang von der physikalischen Spannung zum logischen Zustand 0 oder 1 und damit zum Bit. Darauf bauen die folgenden Abschnitte auf: Wir wissen dann, was dargestellt werden soll, und klären anschließend, wie eine kontinuierliche Messgröße in endlich viele Werte überführt wird.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-welt-ist-analog" class="slide level2">
+<h2>Die Welt ist analog</h2>
+<ul>
+<li>Temperatur, Druck, Schall, Licht und Spannung ändern sich stetig.</li>
+<li>Zu jedem Zeitpunkt existiert ein Wert, und zwischen zwei Werten liegen beliebig viele weitere.</li>
+<li>Ein analoges Signal bildet eine solche Größe direkt nach, etwa als Spannungsverlauf eines Mikrofons.</li>
+</ul>
+<aside class="notes">
+<p>Die meisten physikalischen Größen, mit denen Sie in der Elektrotechnik zu tun haben, ändern sich stetig. Die Temperatur in einem Raum springt nicht von 20 auf 21 Grad, sondern durchläuft alle Zwischenwerte. Ein Mikrofon setzt Schalldruckschwankungen in eine Spannung um, die ebenfalls kontinuierlich verläuft. Man spricht von einem analogen Signal, weil die elektrische Größe der physikalischen Größe analog, also entsprechend, folgt.</p>
+<p>Zwei Eigenschaften kennzeichnen ein solches Signal. Erstens ist es zeitkontinuierlich: Zu jedem beliebigen Zeitpunkt, nicht nur zu ausgewählten, existiert ein Signalwert. Zweitens ist es wertkontinuierlich: Der Signalwert kann jeden Wert innerhalb eines Bereichs annehmen, auch <span class="math inline">\(1{,}2345\ldots\,\mathrm{V}\)</span> mit beliebig vielen Nachkommastellen.</p>
+<p>Diese Vorstellung ist ein Modell. Auf atomarer Ebene ist auch Ladung gequantelt, und jede Messung ist durch Rauschen begrenzt. Für die Größen der Elektrotechnik ist das kontinuierliche Modell aber sehr gut geeignet. Die Frage ist nun, wie ein Rechner, der nur mit endlich vielen Zuständen arbeitet, mit solchen Größen umgehen kann – und warum man das überhaupt will.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="warum-dann-digital" class="slide level2">
+<h2>Warum dann digital?</h2>
+<div class="columns align-top">
+<div class="column" style="width:50%;">
+<p>Analoge Übertragung und Kopie</p>
+<ul>
+<li>Jede Störung wird Teil des Signals.</li>
+<li>Störungen summieren sich bei jeder Kopie.</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<p>Digitale Übertragung und Kopie</p>
+<ul>
+<li>Kleine Störungen ändern die Zahl nicht.</li>
+<li>Das Signal lässt sich fehlerfrei regenerieren.</li>
+<li>Zahlen lassen sich speichern, rechnen, prüfen.</li>
+</ul>
+</div></div>
+<p>Der Preis: Abtastung und Quantisierung begrenzen die Genauigkeit.</p>
+<aside class="notes">
+<p>Ein Gedankenexperiment macht den Unterschied deutlich. Kopiert man eine Musikaufnahme analog, etwa von einer Kassette auf die nächste, wird bei jeder Kopie das Rauschen des Bandes und der Verstärker hinzugefügt. Nach zehn Generationen ist das Rauschen deutlich hörbar, denn eine analoge Kopie kann nicht unterscheiden, was Nutzsignal und was Störung ist: Beides ist einfach Teil der Spannung.</p>
+<p>Bei einer digitalen Kopie wird dagegen nicht die Spannung selbst übertragen, sondern eine Folge von Zahlen, die mit zwei klar getrennten Zuständen dargestellt ist. Solange eine Störung so klein bleibt, dass der Empfänger eine 0 noch sicher von einer 1 unterscheiden kann, kommt exakt dieselbe Zahlenfolge an. Der Empfänger kann das Signal deshalb fehlerfrei regenerieren, und auch die millionste Kopie ist bitgenau identisch mit dem Original. Hinzu kommt, dass Zahlen gespeichert, mit Logik verarbeitet und mit Prüfverfahren auf Fehler kontrolliert werden können; Letzteres behandeln wir in Termin 3.</p>
+<p>Der Gewinn hat einen Preis. Beim Übergang in die digitale Welt werden aus unendlich vielen Zeitpunkten endlich viele und aus unendlich vielen Werten endlich viele. Dabei geht Information verloren, und es entstehen Fehler, die man begrenzen, aber nicht vermeiden kann. Genau diese beiden Schritte, Abtastung und Quantisierung, schauen wir uns in diesem Termin an.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vier-signalarten" class="slide level2">
+<h2>Vier Signalarten</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t01_signalarten.svg" class="fig-tall" alt="Vier Diagramme desselben Signals: oben links ein glatter analoger Verlauf; oben rechts nur einzelne Abtastwerte als rote Linien mit Punkten; unten links ein stufenförmiger, quantisierter Verlauf; unten rechts quantisierte Abtastwerte, die auf festen Stufen liegen."></p>
+<figcaption>Ein Signal in vier Varianten (schematisch, normierte Achsen).</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Die Abbildung zeigt dasselbe Signal in vier Varianten. Die waagerechte Achse ist jeweils die Zeit <span class="math inline">\(t\)</span>, die senkrechte der Signalwert <span class="math inline">\(x\)</span>; beide Achsen sind normiert, es kommt hier nur auf die Form an. Gestrichelt ist in den Feldern 2 bis 4 zum Vergleich das ursprüngliche analoge Signal eingezeichnet.</p>
+<p>Feld 1 zeigt das analoge Signal: zu jedem Zeitpunkt ein Wert, und jeder Wert ist möglich. In Feld 2 wurde das Signal abgetastet. Es liegen nur noch Werte zu festen Zeitpunkten vor, dargestellt als rote Linien mit Punkt; die Werte selbst sind aber noch beliebig genau. Ein solches Signal heißt zeitdiskret und wertkontinuierlich. Feld 3 zeigt den umgekehrten Fall: Das Signal ist zu jedem Zeitpunkt definiert, kann aber nur noch die durch die gestrichelten Linien markierten Stufen annehmen. Es ist zeitkontinuierlich und wertdiskret, man spricht von einem quantisierten Signal.</p>
+<p>Feld 4 kombiniert beide Schritte: Werte nur zu festen Zeitpunkten, und jeder Wert liegt auf einer der Stufen. Ein solches zeit- und wertdiskretes Signal lässt sich vollständig durch eine endliche Folge ganzer Zahlen beschreiben, nämlich durch die Nummern der Stufen. Genau das meinen wir in der Digitaltechnik mit einem digitalen Signal. Vergleichen Sie Feld 4 mit Feld 1: Die Punkte folgen dem Original gut, liegen aber nicht exakt darauf. Die Abweichung ist der Quantisierungsfehler, den wir im Abschnitt Quantisierung genauer untersuchen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zeit-und-wert-zwei-unabhängige-schritte" class="slide level2">
+<h2>Zeit und Wert: zwei unabhängige Schritte</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>wertkontinuierlich</th>
+<th>wertdiskret</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>zeitkontinuierlich</td>
+<td>analog</td>
+<td>quantisiert</td>
+</tr>
+<tr class="even">
+<td>zeitdiskret</td>
+<td>abgetastet</td>
+<td>digital</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Abtastung macht ein Signal zeitdiskret.</li>
+<li>Quantisierung macht ein Signal wertdiskret.</li>
+<li>Digital = zeit- und wertdiskret, die Stufen werden als Zahlen codiert.</li>
+</ul>
+<aside class="notes">
+<p>Die Tabelle ordnet die vier Felder der vorherigen Abbildung systematisch an. Entscheidend ist die Einsicht, dass Zeit und Wert zwei voneinander unabhängige Eigenschaften sind. Ein Signal kann in der Zeit diskret und im Wert kontinuierlich sein und umgekehrt.</p>
+<p>Für die beiden Schritte gibt es feste Begriffe. Die Abtastung, englisch sampling, macht ein Signal zeitdiskret: Man misst den Signalwert nur zu bestimmten Zeitpunkten, meist in gleichen Abständen. Die Quantisierung, englisch quantization, macht ein Signal wertdiskret: Man ersetzt jeden Wert durch den nächstgelegenen Wert aus einer endlichen Menge erlaubter Stufen. Erst wenn beide Schritte erfolgt sind, liegt ein digitales Signal vor. Seine Stufen werden schließlich als Zahlen codiert, zum Beispiel als Dualzahlen; dieser dritte Schritt heißt Codierung.</p>
+<p>Diese Begriffe gehören zum festen Wortschatz dieses Kurses; das Kursglossar führt sie mit ihren Synonymen. Achten Sie darauf, sie nicht zu vermischen. „Digital“ bedeutet nicht einfach „mit Zahlen“, sondern zeit- und wertdiskret. Ein Signal, das nur zu bestimmten Zeitpunkten gemessen, aber mit beliebiger Genauigkeit notiert wird, ist zwar abgetastet, aber noch nicht digital. Die Definition „zeit- und wertdiskret“ beschreibt die Zahlenfolge, die ein A/D-Umsetzer liefert. Für zweiwertige Signale in Logikschaltungen gibt es dabei eine Besonderheit, die der folgende Kurzcheck aufgreift.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-analog-oder-digital" class="slide level2">
+<h2>Kurzcheck: analog oder digital?</h2>
+<p>Ordnen Sie jedes Signal einem Feld der Tabelle zu:</p>
+<ol type="1">
+<li>Ein Datenlogger erfasst jede Minute die Raumtemperatur und notiert den Wert ungerundet.</li>
+<li>Die Spannung eines Mikrofons am Eingang eines Verstärkers.</li>
+<li>Ein A/D-Umsetzer liefert alle <span class="math inline">\(0{,}1\,\mathrm{ms}\)</span> einen 12-Bit-Code.</li>
+<li>Ein Füllstandsschalter meldet „voll“ oder „nicht voll“, sobald sich der Zustand ändert.</li>
+</ol>
+<aside class="notes">
+<p>Der Kurzcheck dauert etwa drei Minuten und prüft, ob die beiden Eigenschaften Zeit und Wert sicher getrennt werden. Entscheiden Sie für jedes Signal zuerst, ob es nur zu festen Zeitpunkten oder jederzeit einen Wert hat, und dann, ob der Wert beliebig fein oder nur aus endlich vielen Werten gewählt ist.</p>
+<p>Der Datenlogger in Beispiel 1 erfasst die Temperatur nur einmal pro Minute; das Signal ist also zeitdiskret. Unter der Annahme, dass die Werte ungerundet notiert werden, ist es wertkontinuierlich, also abgetastet. In der Praxis speichert jedes Gerät nur endlich viele Stellen und quantisiert damit doch; die Annahme dient hier nur der Unterscheidung. Die Mikrofonspannung in Beispiel 2 ist zu jedem Zeitpunkt definiert und kann jeden Wert im Aussteuerbereich annehmen; sie ist analog. Der A/D-Umsetzer in Beispiel 3 liefert Werte nur alle <span class="math inline">\(0{,}1\,\mathrm{ms}\)</span> und nur <span class="math inline">\(2^{12} = 4096\)</span> verschiedene Codes; das Signal ist zeit- und wertdiskret, also digital.</p>
+<p>Beispiel 4 ist am interessantesten. Der Schalter kennt nur zwei Werte, das Signal ist also wertdiskret. Es kann sich aber zu jedem beliebigen Zeitpunkt ändern und ist damit zeitkontinuierlich, nach der Tabelle also quantisiert. Genau solche zweiwertigen, jederzeit veränderlichen Signale verarbeiten Logikschaltungen. Man nennt sie dort üblicherweise ebenfalls digitale Signale; zeitdiskret werden sie erst, wenn ein Takt festlegt, wann sie ausgewertet werden. Ein häufiger Fehler ist, Beispiel 1 schon als digital einzuordnen, weil „gemessen“ nach Computer klingt: Entscheidend ist aber, ob auch die Werte auf endlich viele Stufen beschränkt sind.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vom-sensor-zur-zahl" class="slide level2">
+<h2>Vom Sensor zur Zahl</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<div class="cell" data-reveal="true" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">%%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
+graph TD
+  S[Sensor] --&gt; A[Abtasten]
+  A --&gt; Q[Quantisieren]
+  Q --&gt; C[Codieren]
+  C --&gt; D[Verarbeitung]
+  style A fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+  style Q fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:60%;">
+<ul>
+<li>Sensor: physikalische Größe → Spannung (analog)</li>
+<li>Abtasten, Quantisieren und Codieren übernimmt ein Analog-Digital-Umsetzer (A/D-Umsetzer).</li>
+<li>Rot: Hier kann Information verloren gehen.</li>
+<li>Ergebnis: eine Zahlenfolge für Prozessor, Speicher oder Übertragung</li>
+</ul>
+</div></div>
+<aside class="notes">
+<p>Das Diagramm zeigt von oben nach unten den Weg einer Messgröße in ein digitales System. Am Anfang steht der Sensor: Er wandelt die physikalische Größe, die erfasst werden soll, etwa eine Temperatur, in eine elektrische Größe, meist eine Spannung, die noch analog ist. Anschließend wird diese Spannung in festen Zeitabständen abgetastet, jeder Abtastwert wird auf eine der erlaubten Stufen quantisiert, und die Nummer der Stufe wird als Zahl codiert. Am Ende steht eine Zahlenfolge, die ein Prozessor speichern, verarbeiten und übertragen kann; das ist der unterste Kasten im Diagramm.</p>
+<p>Die drei mittleren Schritte erledigt in der Praxis ein einziger Baustein, der Analog-Digital-Umsetzer, abgekürzt A/D-Umsetzer oder ADC für englisch analog-to-digital converter. Er ist heute oft schon in einen Mikrocontroller integriert. Für die Gegenrichtung gibt es den Digital-Analog-Umsetzer, der aus Zahlen wieder eine Spannung macht, etwa für einen Lautsprecher. Den inneren Aufbau solcher Umsetzer behandeln wir in dieser Vorlesung nicht; Gehrke/Winzker widmen ihnen ein eigenes Kapitel.</p>
+<p>Rot hervorgehoben sind die beiden Schritte, in denen Information verloren gehen kann. Beim Abtasten gehen die Werte zwischen den Abtastzeitpunkten verloren, beim Quantisieren die genaue Lage eines Werts innerhalb einer Stufe. Bevor wir diese beiden Schritte genauer betrachten, klären wir, wie die Zahlen am Ende elektrisch dargestellt werden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vom-pegel-zum-bit" class="slide level2">
+<h2>Vom Pegel zum Bit</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t01_pegel.svg" class="fig-tall" alt="Spannungsachse von 0 Volt bis zur Versorgungsspannung mit einem unteren L-Bereich für Zustand 0, einem undefinierten Bereich in der Mitte und einem oberen H-Bereich für Zustand 1. Ein verrauschtes rotes Signal bleibt jeweils in einem der Bereiche und wird als 0 1 1 0 1 gelesen."></p>
+<figcaption>Logikpegel als Spannungsbereiche: Ein gestörtes Signal wird trotzdem eindeutig als 0 1 1 0 1 erkannt (schematisch).</figcaption>
+</figure>
+</div>
+<p>Positive Logik: L-Pegel <span class="math inline">\(\mapsto\)</span> 0, H-Pegel <span class="math inline">\(\mapsto\)</span> 1</p>
+<aside class="notes">
+<p>Auch in einer digitalen Schaltung sind die Signale physikalisch Spannungen, und diese schwanken durch Rauschen und Störungen. Der Trick der Digitaltechnik besteht darin, nicht einzelne Spannungswerte, sondern Spannungsbereiche zu verwenden. Die Abbildung zeigt auf der senkrechten Achse die Spannung zwischen <span class="math inline">\(0\,\mathrm{V}\)</span> und der Versorgungsspannung <span class="math inline">\(U_\mathrm{B}\)</span>. Ein unterer Bereich heißt L-Bereich (für low), ein oberer H-Bereich (für high). Dazwischen liegt ein Bereich, in dem die Zuordnung nicht festgelegt ist.</p>
+<p>Das rote Signal ist verrauscht, liegt aber außerhalb der Wechsel stets in einem der beiden äußeren Bereiche. Ein Empfänger erkennt es deshalb eindeutig als Folge 0 1 1 0 1. Das ist der Grund für die Robustheit, von der auf der Folie „Warum dann digital?“ die Rede war: Kleine Störungen verschieben die Spannung, ändern aber den erkannten Zustand nicht. Die senkrechten Flanken der Abbildung sind idealisiert: Ein reales Signal braucht für jeden Wechsel eine kurze Zeit und durchläuft dabei den undefinierten Bereich; ausgewertet wird es deshalb erst, wenn es wieder in einem der äußeren Bereiche liegt. Dieses Zeitverhalten betrachten wir in den Terminen 9 und 14. Die Abbildung zeigt außerdem, warum die Digitaltechnik fast immer mit genau zwei Zuständen arbeitet: Teilt man denselben Spannungsbereich in mehr Stufen, werden die Bereiche schmaler, und schon kleinere Störungen könnten einen Wert in den Nachbarbereich verschieben.</p>
+<p>Man unterscheidet dabei den Pegel, also den Spannungsbereich L oder H, vom logischen Zustand 0 oder 1. Die übliche Zuordnung L zu 0 und H zu 1 heißt positive Logik; sie wird in diesem Kurs verwendet, sofern nichts anderes angegeben ist. Die Grenzen der Bereiche hängen von der Logikfamilie und der Versorgungsspannung ab und stehen im Datenblatt des jeweiligen Bausteins. Mit konkreten Werten, Störspannungsabständen und Übergangskennlinien beschäftigen wir uns in Termin 14. Ein solcher zweiwertiger logischer Zustand ist genau die Information, die wir als Bit bezeichnen; die nächste Folie führt diesen Begriff ein.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bit-byte-und-wort" class="slide level2">
+<h2>Bit, Byte und Wort</h2>
+<ul>
+<li>Bit: kleinste Informationseinheit mit zwei Zuständen 0 und 1</li>
+<li><span class="math inline">\(n\)</span> Bit unterscheiden <span class="math inline">\(2^n\)</span> Kombinationen</li>
+<li>Nibble = 4 Bit, Byte = 8 Bit</li>
+<li>Wortbreite: Anzahl der Bits, die ein System gemeinsam verarbeitet (z. B. 8, 16, 32, 64 Bit)</li>
+<li>Höchstwertiges Bit (MSB) links, niederwertigstes Bit (LSB) rechts</li>
+</ul>
+<aside class="notes">
+<p>Ein Bit ist die kleinste Informationseinheit. Der Name ist ein Kunstwort aus dem Englischen <em>binary digit</em>, also Binärziffer, und ein Bit kann genau zwei Zustände annehmen, die wir 0 und 1 schreiben. Mit einem Bit lassen sich zwei Möglichkeiten unterscheiden, mit zwei Bit vier (00, 01, 10, 11), mit drei Bit acht. Jedes weitere Bit verdoppelt die Anzahl, weil sich jede bisherige Kombination einmal mit angehängter 0 und einmal mit angehängter 1 fortsetzen lässt. Allgemein unterscheiden <span class="math inline">\(n\)</span> Bit also <span class="math inline">\(2^n\)</span> Kombinationen. Diese Formel ist der Schlüssel zur Einstiegsfrage.</p>
+<p>Für Gruppen von Bits gibt es feste Namen. Vier Bit heißen Nibble, acht Bit ein Byte. Die Wortbreite eines Systems ist die Zahl der Bits, die es gemeinsam verarbeitet, etwa in einem Register oder auf einem Datenbus; ein 32-Bit-Prozessor verarbeitet Wörter mit 32 Bit. Die Wortbreite wird uns ab Termin 2 ständig begleiten, denn sie begrenzt, welche Zahlen ein System darstellen kann.</p>
+<p>Schließlich brauchen wir eine Konvention für die Reihenfolge. Wie bei Dezimalzahlen schreiben wir die Stelle mit dem größten Gewicht links. Dieses Bit heißt höchstwertiges Bit oder MSB (englisch most significant bit), das Bit ganz rechts niederwertigstes Bit oder LSB (least significant bit). Die Bits einer Zahl mit <span class="math inline">\(n\)</span> Stellen werden von rechts mit 0 beginnend nummeriert, von Bit 0 (LSB) bis Bit <span class="math inline">\(n-1\)</span> (MSB). Ein Bit mit dem Wert 1 heißt gesetzt, ein Bit mit dem Wert 0 gelöscht. Diese Nummerierung verwenden auch Datenblätter von Mikrocontrollern, wenn sie Registerinhalte beschreiben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-2-abtastung" class="slide level2">
+<h2>Abschnitt 2: Abtastung</h2>
+<p>Bisher: Ein digitales Signal ist zeit- und wertdiskret.</p>
+<p>Frage dieses Abschnitts: Wie oft muss man messen, damit vom Signal nichts Wesentliches verloren geht?</p>
+<aside class="notes">
+<p>Im ersten Abschnitt haben wir gesehen, dass ein digitales Signal aus zwei Schritten hervorgeht. Der erste Schritt ist die Abtastung, die das Signal in der Zeit diskretisiert. Dabei stellt sich sofort eine praktische Frage: Wie dicht müssen die Abtastzeitpunkte liegen? Misst man zu selten, verpasst man schnelle Änderungen. Misst man unnötig oft, entstehen große Datenmengen, die übertragen, gespeichert und verarbeitet werden müssen.</p>
+<p>Die Antwort auf diese Frage gibt das Abtasttheorem, das wir in diesem Termin nur in seiner Grundaussage behandeln. Seine mathematische Begründung gehört in die Signal- und Systemtheorie. Für die Digitaltechnik genügt es, die Bedingung zu kennen, ihre Folgen an einem Beispiel zu verstehen und sie in einfachen Fällen anwenden zu können. Ein überraschender Effekt wird dabei eine wichtige Rolle spielen: Zu seltenes Abtasten führt nicht einfach zu fehlenden Details, sondern kann ein völlig falsches Signal vortäuschen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abtasten-werte-zu-festen-zeitpunkten" class="slide level2">
+<h2>Abtasten: Werte zu festen Zeitpunkten</h2>
+<ul>
+<li>Abtastperiode <span class="math inline">\(T_\mathrm{s}\)</span>: Abstand zwischen zwei Abtastzeitpunkten</li>
+<li>Abtastfrequenz <span class="math inline">\(f_\mathrm{s} = \dfrac{1}{T_\mathrm{s}}\)</span>, z. B. <span class="math inline">\(T_\mathrm{s} = 0{,}1\,\mathrm{ms} \;\Rightarrow\; f_\mathrm{s} = 10\,\mathrm{kHz}\)</span></li>
+<li>Abtastwerte <span class="math inline">\(x[m] = x(m \cdot T_\mathrm{s})\)</span> mit <span class="math inline">\(m = 0, 1, 2, \ldots\)</span></li>
+<li>Zwischen den Abtastzeitpunkten ist das Signal unbekannt.</li>
+</ul>
+<aside class="notes">
+<p>Beim Abtasten wird der Wert eines Signals <span class="math inline">\(x(t)\)</span> in gleichen zeitlichen Abständen erfasst. Der Abstand heißt Abtastperiode <span class="math inline">\(T_\mathrm{s}\)</span>; der Index s steht für englisch <em>sampling</em>. Ihr Kehrwert ist die Abtastfrequenz <span class="math inline">\(f_\mathrm{s} = 1/T_\mathrm{s}\)</span>, die angibt, wie viele Abtastwerte pro Sekunde entstehen; synonym spricht man auch von Abtastrate. Beträgt die Abtastperiode beispielsweise <span class="math inline">\(0{,}1\,\mathrm{ms}\)</span>, entstehen pro Sekunde <span class="math inline">\(10\,000\)</span> Abtastwerte, die Abtastfrequenz ist also <span class="math inline">\(10\,\mathrm{kHz}\)</span>. Die Einheit ergibt sich direkt: <span class="math inline">\(1/(0{,}1 \cdot 10^{-3}\,\mathrm{s}) = 10^4\,\mathrm{s}^{-1} = 10\,\mathrm{kHz}\)</span>.</p>
+<p>Das Ergebnis der Abtastung ist eine Folge von Zahlen. Wir schreiben sie als <span class="math inline">\(x[m]\)</span> mit eckigen Klammern, um sie vom zeitkontinuierlichen Signal <span class="math inline">\(x(t)\)</span> mit runden Klammern zu unterscheiden. Der Abtastwert mit der Nummer <span class="math inline">\(m\)</span> ist der Signalwert zum Zeitpunkt <span class="math inline">\(m \cdot T_\mathrm{s}\)</span>. Den Buchstaben <span class="math inline">\(k\)</span> verwenden wir später für die Nummer einer Quantisierungsstufe. In der Praxis hält eine Abtast-Halte-Schaltung den Wert während der Umsetzung kurz fest; dieses Detail ist für unsere Überlegungen nicht wichtig.</p>
+<p>Wichtig ist die letzte Zeile der Folie: Über das Signal zwischen den Abtastzeitpunkten weiß das digitale System nichts. Ob man aus den Abtastwerten das ursprüngliche Signal trotzdem eindeutig rekonstruieren kann, hängt davon ab, wie schnell sich das Signal im Verhältnis zur Abtastfrequenz ändert. Die nächste Folie zeigt, was passiert, wenn es sich zu schnell ändert.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wie-oft-muss-man-abtasten" class="slide level2">
+<h2>Wie oft muss man abtasten?</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t01_aliasing.svg" class="fig-tall" alt="Zeitverlauf über 2 Millisekunden: eine schnelle schwarze Kosinusschwingung mit 9 Kilohertz und eine langsame gestrichelte Kosinusschwingung mit 1 Kilohertz. Die roten Abtastpunkte im Abstand von 0,1 Millisekunden liegen auf beiden Kurven zugleich."></p>
+<figcaption>9 kHz und 1 kHz: gleiche Abtastwerte bei <span class="math inline">\(f_\mathrm{s} = 10\,\mathrm{kHz}\)</span>.</figcaption>
+</figure>
+</div>
+<p>Aliasing: Ein Anteil mit <span class="math inline">\(f_\mathrm{s}/2 &lt; f &lt; f_\mathrm{s}\)</span> erscheint als <span class="math inline">\(f_\mathrm{s} - f\)</span>.</p>
+<aside class="notes">
+<p>Die Abbildung zeigt ein Gedankenexperiment, das die Grenzen der Abtastung sichtbar macht. Auf der waagerechten Achse ist die Zeit in Millisekunden aufgetragen, auf der senkrechten der normierte Signalwert. Die schwarze, schnell schwingende Kurve ist ein Kosinus mit <span class="math inline">\(9\,\mathrm{kHz}\)</span>. Er wird mit <span class="math inline">\(f_\mathrm{s} = 10\,\mathrm{kHz}\)</span> abgetastet, also alle <span class="math inline">\(0{,}1\,\mathrm{ms}\)</span>; die roten Punkte sind die Abtastwerte.</p>
+<p>Betrachtet man nur die roten Punkte, so liegen sie exakt auf der gestrichelten Kurve, einem Kosinus mit nur <span class="math inline">\(1\,\mathrm{kHz}\)</span>. Das ist kein Zufall der Zeichnung, sondern lässt sich nachrechnen: Zum Zeitpunkt <span class="math inline">\(t_m = m \cdot 0{,}1\,\mathrm{ms}\)</span> gilt <span class="math inline">\(\cos(2\pi \cdot 9\,\mathrm{kHz} \cdot t_m) = \cos(2\pi \cdot 0{,}9\,m) = \cos(2\pi m - 2\pi \cdot 0{,}1\,m) = \cos(2\pi \cdot 0{,}1\,m)\)</span>, und das ist genau der Abtastwert des 1-kHz-Kosinus. Aus den Abtastwerten allein kann also niemand entscheiden, welches der beiden Signale vorlag. Ein System, das die Abtastwerte weiterverarbeitet oder wiedergibt, wird das langsamere Signal annehmen.</p>
+<p>Dieser Effekt heißt Aliasing, nach dem englischen Wort <em>alias</em> für Deckname: Das schnelle Signal tritt nach der Abtastung unter falschem Namen, nämlich als langsames Signal auf. Die Regel unter der Abbildung fasst das für den hier relevanten Bereich zusammen: Ein Signalanteil mit einer Frequenz <span class="math inline">\(f\)</span> zwischen <span class="math inline">\(f_\mathrm{s}/2\)</span> und <span class="math inline">\(f_\mathrm{s}\)</span> erscheint nach der Abtastung wie ein Anteil mit <span class="math inline">\(f_\mathrm{s} - f\)</span>. Für Frequenzen oberhalb von <span class="math inline">\(f_\mathrm{s}\)</span> gibt es entsprechende Regeln, die wir hier nicht benötigen. Im Beispiel ist das <span class="math inline">\(10\,\mathrm{kHz} - 9\,\mathrm{kHz} = 1\,\mathrm{kHz}\)</span>. Vielleicht kennen Sie den Effekt aus Filmen, in denen sich Speichenräder scheinbar langsam oder rückwärts drehen: Die Bildfrequenz der Kamera tastet die Drehung zu selten ab.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="das-abtasttheorem-grundaussage" class="slide level2">
+<h2>Das Abtasttheorem (Grundaussage)</h2>
+<p>Ein Signal, dessen Frequenzanteile höchstens <span class="math inline">\(f_\mathrm{max}\)</span> betragen, lässt sich aus seinen Abtastwerten eindeutig rekonstruieren, wenn gilt:</p>
+<p><span class="math display">\[f_\mathrm{s} &gt; 2 \cdot f_\mathrm{max}\]</span></p>
+<ul>
+<li>Vor dem A/D-Umsetzer begrenzt ein Tiefpass (Anti-Aliasing-Filter) <span class="math inline">\(f_\mathrm{max}\)</span>.</li>
+<li>Beispiel Audio-CD: Hörbereich bis etwa <span class="math inline">\(20\,\mathrm{kHz}\)</span>, Abtastfrequenz <span class="math inline">\(44{,}1\,\mathrm{kHz}\)</span>.</li>
+</ul>
+<aside class="notes">
+<p>Das Abtasttheorem, nach Nyquist und Shannon benannt, gibt die Bedingung an, unter der kein Aliasing auftritt. Enthält ein Signal nur Frequenzanteile bis zu einer höchsten Frequenz <span class="math inline">\(f_\mathrm{max}\)</span>, dann genügen die Abtastwerte, um das Signal eindeutig zu rekonstruieren, sofern die Abtastfrequenz mehr als doppelt so groß ist wie <span class="math inline">\(f_\mathrm{max}\)</span>. Die halbe Abtastfrequenz <span class="math inline">\(f_\mathrm{s}/2\)</span> wird deshalb auch Nyquist-Frequenz genannt: Sie ist die Grenze, ab der (einschließlich) Frequenzanteile nicht mehr eindeutig erfasst werden. Im Beispiel der vorherigen Folie lag die Nyquist-Frequenz bei <span class="math inline">\(5\,\mathrm{kHz}\)</span>, das 9-kHz-Signal also deutlich darüber.</p>
+<p>Wir verwenden das Theorem hier in seiner Grundaussage. Was „Frequenzanteile“ eines beliebigen Signals genau sind und warum die Rekonstruktion funktioniert, ist Gegenstand der Signal- und Systemtheorie. Für die Praxis sind zwei Folgerungen wichtig. Erstens muss die Bedingung mit echtem Größer-Zeichen erfüllt sein, und man hält in der Regel einen deutlichen Abstand, auch weil die eindeutige Rekonstruktion ideale Bedingungen voraussetzt, etwa ein ideales Rekonstruktionsfilter. Zweitens muss sichergestellt sein, dass das Signal wirklich keine Anteile oberhalb von <span class="math inline">\(f_\mathrm{max}\)</span> enthält, denn auch Störungen und Rauschen werden sonst in den Nutzbereich gespiegelt. Deshalb sitzt vor einem A/D-Umsetzer in der Regel ein Tiefpassfilter, das hohe Frequenzen dämpft, sobald das Eingangssignal Anteile ab <span class="math inline">\(f_\mathrm{s}/2\)</span> enthalten kann; es heißt Anti-Aliasing-Filter.</p>
+<p>Ein bekanntes Beispiel ist die Audio-CD. Das menschliche Gehör nimmt Töne bis etwa <span class="math inline">\(20\,\mathrm{kHz}\)</span> wahr, mit dem Alter meist deutlich weniger. Die CD tastet mit <span class="math inline">\(44{,}1\,\mathrm{kHz}\)</span> ab (festgelegt in der Norm IEC 60908:1999) und erfüllt damit die Bedingung <span class="math inline">\(44{,}1\,\mathrm{kHz} &gt; 2 \cdot 20\,\mathrm{kHz}\)</span> mit etwas Abstand, der für den Übergangsbereich des Filters benötigt wird.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-abtastung" class="slide level2">
+<h2>Kurzcheck: Abtastung</h2>
+<p>Ein Sensorsignal enthält Frequenzanteile bis <span class="math inline">\(150\,\mathrm{Hz}\)</span>.</p>
+<p>Welche Abtastfrequenzen erfüllen das Abtasttheorem?</p>
+<p><span class="math inline">\(\quad 200\,\mathrm{Hz} \qquad 300\,\mathrm{Hz} \qquad 500\,\mathrm{Hz}\)</span></p>
+<p>Ein Störanteil mit <span class="math inline">\(180\,\mathrm{Hz}\)</span> gelangt trotzdem in das Signal und wird mit <span class="math inline">\(f_\mathrm{s} = 200\,\mathrm{Hz}\)</span> abgetastet. Als welche Frequenz erscheint er?</p>
+<aside class="notes">
+<p>Dieser Kurzcheck dauert etwa drei Minuten: Überlegen Sie kurz allein und vergleichen Sie dann mit Ihrem Nachbarn. Die Werte sind didaktisch gewählt; es geht um die Anwendung der Bedingung, nicht um einen bestimmten Sensor.</p>
+<p>Zur ersten Frage: Die Bedingung lautet <span class="math inline">\(f_\mathrm{s} &gt; 2 \cdot 150\,\mathrm{Hz} = 300\,\mathrm{Hz}\)</span>. Mit <span class="math inline">\(200\,\mathrm{Hz}\)</span> ist sie klar verletzt. Mit genau <span class="math inline">\(300\,\mathrm{Hz}\)</span> ist sie ebenfalls nicht erfüllt, weil das Theorem ein echtes Größer verlangt; ein Signal genau bei der halben Abtastfrequenz kann je nach Phasenlage sogar vollständig verschwinden, wenn alle Abtastwerte auf den Nulldurchgängen liegen. Nur <span class="math inline">\(500\,\mathrm{Hz}\)</span> erfüllt die Bedingung, und zwar mit ausreichendem Abstand für ein reales Filter. Ein häufiger Fehler ist die Annahme, es genüge, schneller als <span class="math inline">\(f_\mathrm{max}\)</span> abzutasten; <span class="math inline">\(200\,\mathrm{Hz}\)</span> wäre dann ausreichend, ist es aber nicht.</p>
+<p>Zur zweiten Frage: <span class="math inline">\(180\,\mathrm{Hz}\)</span> liegt zwischen <span class="math inline">\(f_\mathrm{s}/2 = 100\,\mathrm{Hz}\)</span> und <span class="math inline">\(f_\mathrm{s} = 200\,\mathrm{Hz}\)</span>. Nach der Regel von der vorherigen Folie erscheint der Anteil als <span class="math inline">\(200\,\mathrm{Hz} - 180\,\mathrm{Hz} = 20\,\mathrm{Hz}\)</span>. Ein schneller Vorgang würde also als langsame Schwankung missverstanden. Genau solche Fehlinterpretationen verhindert die richtige Wahl der Abtastfrequenz zusammen mit dem Anti-Aliasing-Filter.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-3-quantisierung" class="slide level2">
+<h2>Abschnitt 3: Quantisierung</h2>
+<p>Bisher: Abtastung macht ein Signal zeitdiskret.</p>
+<p>Frage dieses Abschnitts: Wie viele Stufen braucht man, wie viele Bit sind das – und wie groß wird der Fehler?</p>
+<aside class="notes">
+<p>Nach der Abtastung liegt eine Folge von Werten vor, die aber noch beliebig genau sein können. Ein digitales System kann jedoch nur endlich viele verschiedene Werte speichern. Der zweite Schritt, die Quantisierung, ordnet deshalb jedem Abtastwert einen von endlich vielen erlaubten Werten zu.</p>
+<p>In diesem Abschnitt klären wir drei Fragen, die bei jedem Sensor und jedem A/D-Umsetzer gestellt werden. Wie viele Stufen werden für einen geforderten Messbereich und eine geforderte Auflösung benötigt? Wie viele Bit braucht man, um diese Stufen zu unterscheiden? Und wie groß kann der Fehler werden, der durch das Runden auf die Stufen entsteht? Mit den Antworten können wir die Einstiegsfrage zum Thermometer vollständig beantworten. Anschließend wenden Sie dasselbe Vorgehen in Übung A auf einen anderen Sensor an.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="quantisieren-endlich-viele-werte" class="slide level2">
+<h2>Quantisieren: endlich viele Werte</h2>
+<ul>
+<li>Erlaubte Werte <span class="math inline">\(x_k = x_\mathrm{min} + k \cdot \Delta\)</span> mit <span class="math inline">\(k = 0, 1, \ldots, N-1\)</span></li>
+<li><span class="math inline">\(\Delta\)</span>: Stufenbreite (Auflösung), <span class="math inline">\(N\)</span>: Anzahl der Stufen</li>
+<li>Beide Bereichsgrenzen darstellbar: <span class="math inline">\(N = \dfrac{x_\mathrm{max} - x_\mathrm{min}}{\Delta} + 1\)</span></li>
+<li>Gespeichert wird nur die Stufennummer <span class="math inline">\(k\)</span>.</li>
+</ul>
+<aside class="notes">
+<p>Wir beschreiben die Quantisierung mit einem einfachen Modell, das für dieses Modul durchgehend gilt. Die erlaubten Werte liegen in gleichen Abständen. Der kleinste erlaubte Wert ist <span class="math inline">\(x_\mathrm{min}\)</span>, jeder weitere ist um die Stufenbreite <span class="math inline">\(\Delta\)</span> größer. Die Stufenbreite heißt auch Auflösung: Sie ist der kleinste Unterschied, den das System noch darstellen kann. Die Stufen werden mit <span class="math inline">\(k = 0, 1, \ldots, N-1\)</span> nummeriert, sodass es insgesamt <span class="math inline">\(N\)</span> Stufen gibt und der größte erlaubte Wert <span class="math inline">\(x_\mathrm{min} + (N-1) \cdot \Delta\)</span> ist.</p>
+<p>Soll der größte Wert genau <span class="math inline">\(x_\mathrm{max}\)</span> sein, muss der Bereich <span class="math inline">\(x_\mathrm{max} - x_\mathrm{min}\)</span> in <span class="math inline">\(N - 1\)</span> Schritte der Breite <span class="math inline">\(\Delta\)</span> zerfallen; das setzt voraus, dass der Bereich ein ganzzahliges Vielfaches der Stufenbreite ist. Daraus folgt die dritte Zeile: <span class="math inline">\(N = (x_\mathrm{max} - x_\mathrm{min})/\Delta + 1\)</span>. Das „<span class="math inline">\(+1\)</span>“ ist der Zaunpfahl aus der Einstiegsfrage: Ein Zaun mit 140 Feldern hat 141 Pfähle. Prüfen Sie die Einheiten: Bereich und Stufenbreite haben dieselbe Einheit, <span class="math inline">\(N\)</span> ist also eine reine Anzahl.</p>
+<p>Der entscheidende Punkt für die Digitaltechnik steht in der letzten Zeile: Das System speichert nicht den physikalischen Wert, sondern nur die Nummer <span class="math inline">\(k\)</span> der Stufe. Den Wert erhält man jederzeit zurück, wenn <span class="math inline">\(x_\mathrm{min}\)</span> und <span class="math inline">\(\Delta\)</span> bekannt sind. Achtung: In Datenblättern von A/D-Umsetzern heißt die Stufenbreite oft LSB und wird anders definiert, etwa als Referenzspannung geteilt durch <span class="math inline">\(2^n\)</span>; außerdem bezeichnet „Auflösung“ dort meist die Bitzahl, etwa „12 Bit Auflösung“. Prüfen Sie deshalb immer, welche Konvention eine Quelle verwendet.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-quantisierungskennlinie" class="slide level2">
+<h2>Die Quantisierungskennlinie</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t01_quantisierung.svg" class="fig-tall" alt="Oben eine rote Treppenkurve, die eine gestrichelte Diagonale umgibt; die acht Stufen von 0 bis 1,75 Volt sind rechts mit den Codes 000 bis 111 beschriftet. Unten ein Sägezahnverlauf des Quantisierungsfehlers zwischen minus 125 und plus 125 Millivolt."></p>
+<figcaption>3-Bit-Quantisierer mit <span class="math inline">\(\Delta = 0{,}25\,\mathrm{V}\)</span>: Kennlinie und Fehler (didaktisches Beispiel).</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Die Abbildung zeigt ein didaktisches Beispiel: einen Quantisierer mit acht Stufen, also drei Bit, und einer Stufenbreite von <span class="math inline">\(\Delta = 0{,}25\,\mathrm{V}\)</span>. Der kleinste Wert ist <span class="math inline">\(0\,\mathrm{V}\)</span>, der größte <span class="math inline">\(7 \cdot 0{,}25\,\mathrm{V} = 1{,}75\,\mathrm{V}\)</span>. Im oberen Diagramm ist waagerecht die Eingangsspannung <span class="math inline">\(u\)</span> aufgetragen, senkrecht der quantisierte Wert <span class="math inline">\(u_\mathrm{q}\)</span>. Die gestrichelte Gerade <span class="math inline">\(u_\mathrm{q} = u\)</span> ist die ideale Kennlinie ohne Quantisierung. Die rote Treppe ist die tatsächliche Kennlinie: Jede Eingangsspannung wird auf die nächstgelegene Stufe gerundet. Rechts steht der 3-Bit-Code, der für jede Stufe gespeichert wird.</p>
+<p>Die Sprünge der Treppe liegen jeweils genau in der Mitte zwischen zwei Stufen, also bei <span class="math inline">\(0{,}125\,\mathrm{V}\)</span>, <span class="math inline">\(0{,}375\,\mathrm{V}\)</span> und so weiter. Eine Eingangsspannung von <span class="math inline">\(0{,}9\,\mathrm{V}\)</span> liegt zwischen den Stufen <span class="math inline">\(0{,}75\,\mathrm{V}\)</span> und <span class="math inline">\(1{,}00\,\mathrm{V}\)</span>, aber näher an <span class="math inline">\(1{,}00\,\mathrm{V}\)</span>; sie wird deshalb als <span class="math inline">\(1{,}00\,\mathrm{V}\)</span> mit dem Code 100 gespeichert.</p>
+<p>Das untere Diagramm zeigt die Differenz zwischen quantisiertem und tatsächlichem Wert, den Quantisierungsfehler <span class="math inline">\(e = u_\mathrm{q} - u\)</span>, in Millivolt. Er verläuft sägezahnförmig: Er beginnt bei einer Stufe mit null, wird kleiner, je weiter die Eingangsspannung über die Stufe steigt, und springt in der Mitte zwischen zwei Stufen von <span class="math inline">\(-125\,\mathrm{mV}\)</span> auf <span class="math inline">\(+125\,\mathrm{mV}\)</span>. Sein Betrag überschreitet nie die halbe Stufenbreite. Das gilt allerdings nur innerhalb des Messbereichs: Liegt die Eingangsspannung mehr als eine halbe Stufe oberhalb von <span class="math inline">\(1{,}75\,\mathrm{V}\)</span>, bleibt der Code bei 111 stehen, und der Fehler wächst unbegrenzt. Man spricht dann von Übersteuerung.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-quantisierungsfehler" class="slide level2">
+<h2>Der Quantisierungsfehler</h2>
+<p>Quantisierungsfehler: <span class="math inline">\(e = x_\mathrm{q} - x\)</span></p>
+<ul>
+<li>Runden auf die nächste Stufe: <span class="math inline">\(|e| \le \dfrac{\Delta}{2}\)</span></li>
+<li>Abschneiden auf die darunterliegende Stufe: <span class="math inline">\(-\Delta &lt; e \le 0\)</span></li>
+<li>Der Fehler ist durch <span class="math inline">\(\Delta\)</span> begrenzt, lässt sich aber nicht vermeiden.</li>
+<li>Kleinere Stufenbreite <span class="math inline">\(\Rightarrow\)</span> kleinerer Fehler, aber mehr Stufen</li>
+</ul>
+<aside class="notes">
+<p>Der Quantisierungsfehler ist die Abweichung zwischen dem gespeicherten Wert <span class="math inline">\(x_\mathrm{q}\)</span> und dem tatsächlichen Wert <span class="math inline">\(x\)</span>. Seine Größe hängt davon ab, wie ein Wert einer Stufe zugeordnet wird. Wird auf die nächstgelegene Stufe gerundet, wie in der Kennlinie der vorherigen Folie, liegt jeder Wert höchstens eine halbe Stufenbreite von seiner Stufe entfernt; der Betrag des Fehlers ist also höchstens <span class="math inline">\(\Delta/2\)</span>. Bei <span class="math inline">\(\Delta = 0{,}25\,\mathrm{V}\)</span> sind das <span class="math inline">\(125\,\mathrm{mV}\)</span>.</p>
+<p>Manche Umsetzer runden nicht, sondern schneiden ab: Sie wählen immer die nächstniedrigere Stufe. Dann ist der gespeicherte Wert nie größer als der tatsächliche, der Fehler liegt zwischen knapp <span class="math inline">\(-\Delta\)</span> und <span class="math inline">\(0\)</span>, und sein Betrag kann fast doppelt so groß werden wie beim Runden. Zudem ist der Fehler dann systematisch, er hat im Mittel einen Versatz. Wenn eine Aufgabe nichts anderes sagt, gehen wir in diesem Kurs vom Runden aus; liegt ein Wert genau in der Mitte zwischen zwei Stufen, wird aufgerundet.</p>
+<p>Die letzten beiden Zeilen ziehen die praktische Konsequenz. Der Quantisierungsfehler ist eine prinzipielle Eigenschaft jeder Digitalisierung und kann nicht beseitigt, sondern nur durch eine kleinere Stufenbreite verkleinert werden. Halbiert man <span class="math inline">\(\Delta\)</span>, verdoppelt sich ungefähr die Zahl der Stufen, und man braucht ein Bit mehr. Die Frage „Wie genau muss es sein?“ ist deshalb immer auch die Frage „Wie viele Bit wollen wir dafür ausgeben?“. Die nächste Folie beantwortet die zweite Frage.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wie-viele-bit-braucht-man" class="slide level2">
+<h2>Wie viele Bit braucht man?</h2>
+<p>Mit <span class="math inline">\(n\)</span> Bit lassen sich <span class="math inline">\(2^n\)</span> Stufen unterscheiden. Gesucht ist das kleinste <span class="math inline">\(n\)</span> mit</p>
+<p><span class="math display">\[2^n \ge N \quad\Leftrightarrow\quad n \ge \log_2 N, \qquad\text{also}\quad n_\mathrm{min} = \lceil \log_2 N \rceil\]</span></p>
+<p>Beispiel: <span class="math inline">\(N = 1000\)</span> Stufen: <span class="math inline">\(2^9 = 512 &lt; 1000 \le 1024 = 2^{10}\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(n = 10\)</span> Bit</p>
+<aside class="notes">
+<p>Wir verbinden jetzt die Quantisierung mit dem Bit. Jede Stufe erhält als Code eine eigene Kombination von Bits. Da <span class="math inline">\(n\)</span> Bit genau <span class="math inline">\(2^n\)</span> verschiedene Kombinationen bilden, müssen wir <span class="math inline">\(n\)</span> so groß wählen, dass <span class="math inline">\(2^n\)</span> mindestens so groß ist wie die Zahl <span class="math inline">\(N\)</span> der Stufen. Gesucht ist das kleinste solche <span class="math inline">\(n\)</span>, mathematisch der aufgerundete Zweierlogarithmus von <span class="math inline">\(N\)</span>; die eckigen Halbklammern <span class="math inline">\(\lceil\cdot\rceil\)</span> bedeuten Aufrunden auf die nächste ganze Zahl.</p>
+<p>Ohne Taschenrechner bestimmen Sie <span class="math inline">\(n\)</span> am einfachsten, indem Sie die Zweierpotenzen durchgehen, bis die erste mindestens so groß ist wie <span class="math inline">\(N\)</span>. Im Beispiel auf der Folie sollen 1000 Stufen unterschieden werden. <span class="math inline">\(2^9 = 512\)</span> reicht nicht, <span class="math inline">\(2^{10} = 1024\)</span> reicht; also sind 10 Bit nötig. Von den 1024 möglichen Codes bleiben 24 ungenutzt. Das ist normal: Ungenutzte Codes entstehen immer dann, wenn <span class="math inline">\(N\)</span> keine Zweierpotenz ist.</p>
+<p>Ein typischer Fehler besteht darin, den Logarithmus abzurunden, etwa weil <span class="math inline">\(\log_2 1000 \approx 9{,}97\)</span> „ungefähr 10“ ist, oder bei <span class="math inline">\(N = 141\)</span> aus <span class="math inline">\(\log_2 141 \approx 7{,}14\)</span> auf 7 Bit zu schließen. Mit 7 Bit gibt es aber nur 128 Codes, für 13 der 141 Stufen bliebe dann kein Code übrig. Die Bedingung <span class="math inline">\(2^n \ge N\)</span> lässt sich in solchen Fällen leicht direkt prüfen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zweierpotenzen-ohne-taschenrechner" class="slide level2">
+<h2>Zweierpotenzen ohne Taschenrechner</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(n\)</span></th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">9</th>
+<th style="text-align: right;">10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(2^n\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">1024</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="math inline">\(2^{16} = 65\,536\)</span>, <span class="math inline">\(\quad 2^{20} = 1\,048\,576\)</span>, <span class="math inline">\(\quad 2^{30} = 1\,073\,741\,824\)</span></li>
+<li>Faustregel: <span class="math inline">\(2^{10} = 1024 \approx 10^3\)</span>, also <span class="math inline">\(2^{20} \approx 10^6\)</span>, <span class="math inline">\(2^{30} \approx 10^9\)</span></li>
+<li>Rechenregel: <span class="math inline">\(2^{a+b} = 2^a \cdot 2^b\)</span>, z. B. <span class="math inline">\(2^{13} = 2^{10} \cdot 2^3 = 8192\)</span></li>
+</ul>
+<aside class="notes">
+<p>Weil in der Klausur kein Taschenrechner erlaubt ist, sollten Sie die Zweierpotenzen bis <span class="math inline">\(2^{10}\)</span> sicher kennen. Sie tauchen in der Digitaltechnik überall auf: als Zahl der Kombinationen, als Stellenwerte im Dualsystem und als Größen von Speichern. Die Tabelle gehört deshalb auch auf Ihre Formelsammlung, wenn Sie sie nicht auswendig wissen.</p>
+<p>Für größere Exponenten helfen zwei Werkzeuge. Erstens die Rechenregel <span class="math inline">\(2^{a+b} = 2^a \cdot 2^b\)</span>: Man zerlegt den Exponenten in bekannte Teile, etwa <span class="math inline">\(2^{13} = 2^{10} \cdot 2^3 = 1024 \cdot 8 = 8192\)</span>. Zweitens die Faustregel <span class="math inline">\(2^{10} \approx 10^3\)</span>, die auf etwa zweieinhalb Prozent genau ist. Mit ihr schätzt man schnell ab, dass <span class="math inline">\(2^{20}\)</span> etwa eine Million und <span class="math inline">\(2^{30}\)</span> etwa eine Milliarde sind. Für eine Million Stufen braucht man also etwa 20 Bit; die genaue Prüfung <span class="math inline">\(2^{20} = 1\,048\,576 \ge 10^6\)</span> bestätigt das.</p>
+<p>Die Werte <span class="math inline">\(2^{16}\)</span>, <span class="math inline">\(2^{20}\)</span> und <span class="math inline">\(2^{30}\)</span> in der zweiten Zeile kommen in der Praxis häufig vor, etwa als Zahl der Werte eines 16-Bit-Registers oder als Größe von Speichern. Auf die Frage, warum Speichergrößen oft in Zweierpotenzen angegeben werden und welche Vorsätze dafür korrekt sind, kommen wir im Abschnitt zur hexadezimalen Darstellung zurück.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zurück-zur-einstiegsfrage-12" class="slide level2">
+<h2>Zurück zur Einstiegsfrage (1/2)</h2>
+<p>Thermometer: <span class="math inline">\(-20\,^\circ\mathrm{C}\)</span> … <span class="math inline">\(+50\,^\circ\mathrm{C}\)</span>, <span class="math inline">\(\Delta = 0{,}5\,\mathrm{K}\)</span></p>
+<ul>
+<li>Stufen: <span class="math inline">\(N = \dfrac{70\,\mathrm{K}}{0{,}5\,\mathrm{K}} + 1 = 141\)</span></li>
+<li>Bits: <span class="math inline">\(2^7 = 128 &lt; 141 \le 256 = 2^8\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(n = 8\)</span> Bit; 115 Codes bleiben ungenutzt</li>
+<li>Maximaler Quantisierungsfehler bei Rundung: <span class="math inline">\(\dfrac{\Delta}{2} = 0{,}25\,\mathrm{K}\)</span></li>
+</ul>
+<aside class="notes">
+<p>Jetzt können wir die Einstiegsfrage beantworten. Der Messbereich reicht von <span class="math inline">\(-20\,^\circ\mathrm{C}\)</span> bis <span class="math inline">\(+50\,^\circ\mathrm{C}\)</span>, umfasst also <span class="math inline">\(70\,\mathrm{K}\)</span>. Temperaturdifferenzen geben wir in Kelvin an; eine Differenz von <span class="math inline">\(1\,\mathrm{K}\)</span> entspricht einer Differenz von <span class="math inline">\(1\,^\circ\mathrm{C}\)</span>. Mit der Stufenbreite <span class="math inline">\(0{,}5\,\mathrm{K}\)</span> ergeben sich 140 Schritte und damit <span class="math inline">\(N = 141\)</span> Stufen, weil beide Bereichsgrenzen angezeigt werden. Wer 140 geschätzt hat, hat die Schritte statt der Werte gezählt.</p>
+<p>Für die Zahl der Ja/Nein-Stellen, also der Bits, gilt die Bedingung <span class="math inline">\(2^n \ge 141\)</span>. Sieben Bit liefern nur 128 Codes, acht Bit dagegen 256. Das Thermometer braucht also mindestens 8 Bit, und <span class="math inline">\(256 - 141 = 115\)</span> Codes werden nie verwendet. Wer 70 Stellen oder eine ähnlich große Zahl geschätzt hat, hat übersehen, dass jedes zusätzliche Bit die Zahl der Möglichkeiten verdoppelt.</p>
+<p>Die Frage hatte noch eine versteckte dritte Antwort: Das Thermometer zeigt die Temperatur nicht exakt an. Unter der Annahme, dass auf die nächste Stufe gerundet wird, weicht die Anzeige höchstens um <span class="math inline">\(0{,}25\,\mathrm{K}\)</span> von dem Wert ab, den der Sensor liefert. Der Sensor selbst hat weitere Messabweichungen, die hier nicht betrachtet werden. Der zweite Teil der Auflösung folgt am Ende des Termins: Dann klären wir, welche Bitmuster das Thermometer konkret speichert.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-füllstandssensor" class="slide level2">
+<h2>Übung A: Füllstandssensor</h2>
+<p><strong>Übungsblatt 1, Aufgabe 1</strong> · Bearbeitung 15 min · Besprechung 5 min</p>
+<p>Füllstand <span class="math inline">\(0\)</span> bis <span class="math inline">\(2{,}00\,\mathrm{m}\)</span>, Schritte von <span class="math inline">\(1\,\mathrm{cm}\)</span>, Rundung.</p>
+<ol type="a">
+<li>Wie viele Stufen und wie viele Bit?</li>
+<li>Maximaler Quantisierungsfehler?</li>
+<li>Wie viele Bit bei Schritten von <span class="math inline">\(1\,\mathrm{mm}\)</span>?</li>
+<li>Abschneiden statt Runden: Welches <span class="math inline">\(\Delta\)</span> hält den Fehlerbetrag wie in b)? Wie viele Bit?</li>
+<li>Größter Messbereich ab <span class="math inline">\(0\,\mathrm{m}\)</span> mit 8 Bit und <span class="math inline">\(1\,\mathrm{cm}\)</span>?</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe einzeln oder zu zweit. Die Teilaufgaben a) bis c) wenden direkt an, was wir gerade erarbeitet haben; d) und e) verlangen, das Gelernte auf eine geänderte Fragestellung zu übertragen. Wer früh fertig ist, beginnt mit Aufgabe 4 des Übungsblatts.</p>
+<p><em>Musterlösung:</em> a) Der Messbereich beträgt <span class="math inline">\(200\,\mathrm{cm}\)</span>, die Stufenbreite <span class="math inline">\(\Delta = 1\,\mathrm{cm}\)</span>. Damit ist <span class="math inline">\(N = 200\,\mathrm{cm} / 1\,\mathrm{cm} + 1 = 201\)</span>. Wegen <span class="math inline">\(2^7 = 128 &lt; 201 \le 256 = 2^8\)</span> sind 8 Bit nötig. b) Bei Rundung beträgt der maximale Quantisierungsfehler <span class="math inline">\(\Delta/2 = 0{,}5\,\mathrm{cm}\)</span>. c) Mit <span class="math inline">\(\Delta = 1\,\mathrm{mm}\)</span> wird <span class="math inline">\(N = 2000\,\mathrm{mm}/1\,\mathrm{mm} + 1 = 2001\)</span>. Wegen <span class="math inline">\(2^{10} = 1024 &lt; 2001 \le 2048 = 2^{11}\)</span> sind 11 Bit nötig. Eine zehnfach feinere Auflösung erfordert also drei zusätzliche Bit. Allgemein liegt der Mehrbedarf für den Faktor 10 zwischen drei und vier Bit, weil <span class="math inline">\(2^3 = 8 &lt; 10 &lt; 16 = 2^4\)</span> gilt; hier genügen drei, weil 2001 noch unter <span class="math inline">\(2^{11} = 2048\)</span> liegt.</p>
+<ol start="4" type="a">
+<li>Beim Abschneiden liegt der Fehler im Bereich <span class="math inline">\(-\Delta &lt; e \le 0\)</span>, sein Betrag ist also kleiner als <span class="math inline">\(\Delta\)</span>. Damit er wie beim Runden mit <span class="math inline">\(1\,\mathrm{cm}\)</span> höchstens <span class="math inline">\(0{,}5\,\mathrm{cm}\)</span> beträgt, genügt <span class="math inline">\(\Delta = 0{,}5\,\mathrm{cm}\)</span>. Dann ist <span class="math inline">\(N = 200\,\mathrm{cm}/0{,}5\,\mathrm{cm} + 1 = 401\)</span>, und wegen <span class="math inline">\(2^8 = 256 &lt; 401 \le 512 = 2^9\)</span> sind 9 Bit nötig. Abschneiden kostet hier also ein Bit mehr als Runden; außerdem ist der angezeigte Füllstand systematisch eher zu niedrig. e) Mit 8 Bit gibt es 256 Codes, also die Stufen <span class="math inline">\(k = 0\)</span> bis <span class="math inline">\(255\)</span>. Mit <span class="math inline">\(\Delta = 1\,\mathrm{cm}\)</span> reicht der Bereich von <span class="math inline">\(0\)</span> bis <span class="math inline">\(255\,\mathrm{cm} = 2{,}55\,\mathrm{m}\)</span>.</li>
+</ol>
+<p><em>Typische Fehler:</em> Vergessen des „<span class="math inline">\(+1\)</span>“ in a) und c), Abrunden des Logarithmus, und in e) die Antwort <span class="math inline">\(2{,}56\,\mathrm{m}\)</span>, die übersieht, dass die Nummerierung bei 0 beginnt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-4-stellenwertsysteme" class="slide level2">
+<h2>Abschnitt 4: Stellenwertsysteme</h2>
+<p>Bisher: Jede Stufe erhält eine Nummer <span class="math inline">\(k\)</span>, die mit <span class="math inline">\(n\)</span> Bit gespeichert wird.</p>
+<p>Frage dieses Abschnitts: Wie schreibt man eine Zahl mit den Ziffern 0 und 1 – und wie rechnet man zwischen Dezimal- und Dualsystem um?</p>
+<aside class="notes">
+<p>Am Ende des Abschnitts Quantisierung steht für jeden Messwert eine ganze Zahl, die Stufennummer <span class="math inline">\(k\)</span>. Wir haben gesagt, dass diese Zahl mit <span class="math inline">\(n\)</span> Bit gespeichert wird, aber noch nicht, wie genau eine Zahl auf die Bits verteilt wird. Dafür gibt es viele Möglichkeiten, die man Codes nennt. Die wichtigste und natürlichste ist das Dualsystem, das nach demselben Prinzip funktioniert wie unser vertrautes Dezimalsystem.</p>
+<p>In diesem Abschnitt machen wir dieses Prinzip, das Stellenwertsystem, explizit. Daraus folgen direkt zwei Umrechnungsverfahren, eines in jede Richtung. Beide sind Werkzeuge, die Sie in diesem Modul und in der Mikrocomputertechnik ständig brauchen; in Übung B üben Sie sie ein. Andere Codes, etwa für Dezimalziffern oder Buchstaben, folgen in Termin 2.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ein-stellenwertsystem-ziffern-und-gewichte" class="slide level2">
+<h2>Ein Stellenwertsystem: Ziffern und Gewichte</h2>
+<p><span class="math display">\[Z = \sum_{i=0}^{n-1} z_i \cdot B^i \qquad z_i \in \{0, 1, \ldots, B-1\}\]</span></p>
+<p>Dezimal (<span class="math inline">\(B = 10\)</span>): <span class="math inline">\(\quad 4071_{10} = 4 \cdot 10^3 + 0 \cdot 10^2 + 7 \cdot 10^1 + 1 \cdot 10^0\)</span></p>
+<ul>
+<li>Basis <span class="math inline">\(B\)</span> bestimmt Ziffernvorrat und Stellenwerte <span class="math inline">\(B^i\)</span>.</li>
+<li>Stelle <span class="math inline">\(i = 0\)</span> ganz rechts, Gewichte wachsen nach links.</li>
+</ul>
+<aside class="notes">
+<p>Im Dezimalsystem hängt der Wert einer Ziffer von ihrer Position ab. In der Zahl 4071 steht die 4 für viertausend, weil sie an der Tausenderstelle steht, die 7 dagegen für siebzig. Jede Stelle hat ein Gewicht, das eine Potenz der Basis 10 ist, und der Wert der Zahl ist die Summe aus Ziffer mal Gewicht über alle Stellen. Die Null an der Hunderterstelle ist dabei wichtig: Sie trägt keinen Wert bei, hält aber die Position frei. Ein solches Zahlensystem heißt Stellenwertsystem.</p>
+<p>Die Formel verallgemeinert dieses Prinzip auf eine beliebige ganzzahlige Basis <span class="math inline">\(B \ge 2\)</span>. Eine Zahl mit <span class="math inline">\(n\)</span> Stellen besteht aus den Ziffern <span class="math inline">\(z_{n-1} \ldots z_1 z_0\)</span>, die von rechts mit 0 beginnend nummeriert werden. Die Ziffer an der Stelle <span class="math inline">\(i\)</span> hat das Gewicht <span class="math inline">\(B^i\)</span>, und jede Ziffer muss kleiner als die Basis sein. Im Dezimalsystem gibt es deshalb die zehn Ziffern 0 bis 9, in einem System zur Basis 8 nur die Ziffern 0 bis 7.</p>
+<p>Damit klar ist, in welchem System eine Ziffernfolge gemeint ist, schreiben wir die Basis als tiefgestellten Index, also <span class="math inline">\(4071_{10}\)</span>. Der Vorteil eines Stellenwertsystems gegenüber etwa römischen Zahlen ist, dass sich Rechenverfahren wie die schriftliche Addition für alle Stellen gleich anwenden lassen. Genau diese Gleichförmigkeit nutzt eine digitale Schaltung, wenn sie Zahlen Stelle für Stelle addiert.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="das-dualsystem" class="slide level2">
+<h2>Das Dualsystem</h2>
+<p>Basis <span class="math inline">\(B = 2\)</span>, Ziffern 0 und 1, Stellenwerte <span class="math inline">\(2^i\)</span></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Stellenwert</th>
+<th style="text-align: center;"><span class="math inline">\(2^5\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2^4\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2^3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2^2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2^1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(2^0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gewicht</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td>Ziffer</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(101101_2 = 32 + 8 + 4 + 1 = 45_{10}\)</span></p>
+<aside class="notes">
+<p>Das Dualsystem ist das Stellenwertsystem zur Basis 2. Es kommt mit den beiden Ziffern 0 und 1 aus und passt deshalb genau zu den zwei Zuständen eines Bits: Jede Stelle einer Dualzahl wird durch ein Bit dargestellt. Synonym spricht man auch vom Binärsystem und von Binärzahlen; im Kurs verwenden wir „Dualsystem“ und „Dualzahl“, wenn die Zahlendarstellung gemeint ist, und „binär“ allgemein für zweiwertige Größen.</p>
+<p>Die Stellenwerte sind die Zweierpotenzen: Von rechts nach links haben die Stellen die Gewichte 1, 2, 4, 8, 16, 32 und so weiter. Den Wert einer Dualzahl erhält man wie im Dezimalsystem als Summe aus Ziffer mal Gewicht. Da die Ziffern nur 0 oder 1 sind, vereinfacht sich das: Man addiert einfach die Gewichte aller Stellen, an denen eine 1 steht. Für <span class="math inline">\(101101_2\)</span> sind das die Stellen mit den Gewichten 32, 8, 4 und 1, zusammen 45.</p>
+<p>Ein praktischer Hinweis: Lange Dualzahlen sind schwer zu lesen. Man gliedert sie deshalb von rechts in Vierergruppen, etwa <span class="math inline">\(1011\,0101_2\)</span>. Diese Gruppierung bereitet bereits die hexadezimale Schreibweise vor, die jede Vierergruppe durch ein einziges Zeichen ersetzt. Bevor wir dahin kommen, brauchen wir sichere Verfahren für die Umrechnung zwischen Dezimal- und Dualsystem.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="schreibweisen-für-die-basis" class="slide level2">
+<h2>Schreibweisen für die Basis</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Schreibweise</th>
+<th>Bedeutung</th>
+<th>Beispiel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Index</td>
+<td>Basis tiefgestellt</td>
+<td><span class="math inline">\(101101_2\)</span>, <span class="math inline">\(45_{10}\)</span>, <span class="math inline">\(2\mathrm{D}_{16}\)</span></td>
+</tr>
+<tr class="even">
+<td>Präfix 0b</td>
+<td>dual (z. B. Python, viele C-Compiler)</td>
+<td>0b101101</td>
+</tr>
+<tr class="odd">
+<td>Präfix 0x</td>
+<td>hexadezimal (C, Python, Datenblätter)</td>
+<td>0x2D</td>
+</tr>
+<tr class="even">
+<td>Suffix</td>
+<td>in manchen Datenblättern</td>
+<td>2Dh, 101101b</td>
+</tr>
+</tbody>
+</table>
+<p>Ohne Kennzeichnung ist eine Zahl dezimal gemeint: <span class="math inline">\(10 \ne 10_2\)</span>.</p>
+<aside class="notes">
+<p>Weil dieselbe Ziffernfolge in verschiedenen Systemen verschiedene Werte hat, muss die Basis immer erkennbar sein. Die Ziffernfolge 10 bedeutet dezimal zehn, dual dagegen zwei. In Rechnungen und auf Papier verwenden wir die Basis als tiefgestellten Index. In Programmiersprachen und Datenblättern haben sich Präfixe durchgesetzt: <code>0x</code> kennzeichnet eine hexadezimale Zahl, und zwar in C ebenso wie in Python und in den meisten Datenblättern von Mikrocontrollern. Das Präfix <code>0b</code> für Dualzahlen ist in Python Teil der Sprache, in C wurde es erst mit dem Standard C23 aufgenommen und war vorher nur als Erweiterung vieler Compiler verfügbar. Manche Datenblätter verwenden stattdessen nachgestellte Buchstaben wie <code>h</code> für hexadezimal.</p>
+<p>Die hexadezimale Ziffer D in der Tabelle steht für den Wert 13; die genaue Bedeutung der Buchstaben klären wir im nächsten Abschnitt. Hier geht es nur um das Prinzip der Kennzeichnung.</p>
+<p>In diesem Kurs gilt: Eine Zahl ohne Kennzeichnung ist dezimal. Dualzahlen und hexadezimale Zahlen werden immer gekennzeichnet, entweder mit Index oder mit Präfix. Gewöhnen Sie sich diese Disziplin von Anfang an an, auch in eigenen Notizen und in der Klausur. Viele Fehler beim Umrechnen entstehen nicht im Verfahren, sondern dadurch, dass irgendwann unklar ist, in welchem System eine Zwischenzahl notiert war.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dual-nach-dezimal" class="slide level2">
+<h2>Dual nach dezimal</h2>
+<p>Summe der Gewichte aller Einsen:</p>
+<p><span class="math display">\[1100\,1011_2 = 128 + 64 + 8 + 2 + 1 = 203\]</span></p>
+<p>Horner-Schema (von links nach rechts: verdoppeln, Ziffer addieren):</p>
+<p><span class="math display">\[101101_2: \quad 1 \to 2 \to 5 \to 11 \to 22 \to 45\]</span></p>
+<aside class="notes">
+<p>Für die Umrechnung vom Dual- ins Dezimalsystem gibt es zwei gleichwertige Verfahren. Das erste haben Sie schon kennengelernt: Man schreibt die Gewichte über die Stellen und addiert die Gewichte aller Einsen. Für <span class="math inline">\(1100\,1011_2\)</span> sind das von links die Gewichte 128 und 64, dann 8, 2 und 1, zusammen 203. Dieses Verfahren ist anschaulich und für Zahlen bis 8 oder 10 Bit gut von Hand durchführbar, wenn man die Zweierpotenzen kennt.</p>
+<p>Das zweite Verfahren heißt Horner-Schema und kommt ohne die Tabelle der Gewichte aus. Man liest die Dualzahl von links nach rechts. Man beginnt mit der ersten Ziffer, und für jede weitere Ziffer verdoppelt man das bisherige Ergebnis und addiert die neue Ziffer. Für <span class="math inline">\(101101_2\)</span>: Start mit 1; dann <span class="math inline">\(2 \cdot 1 + 0 = 2\)</span>; dann <span class="math inline">\(2 \cdot 2 + 1 = 5\)</span>; dann <span class="math inline">\(2 \cdot 5 + 1 = 11\)</span>; dann <span class="math inline">\(2 \cdot 11 + 0 = 22\)</span>; schließlich <span class="math inline">\(2 \cdot 22 + 1 = 45\)</span>. Das stimmt mit dem Ergebnis der Folie „Das Dualsystem“ überein.</p>
+<p>Warum funktioniert das? Jedes Verdoppeln schiebt alle bisherigen Ziffern um eine Stelle nach links und verdoppelt damit ihr Gewicht. Die erste Ziffer wird insgesamt fünfmal verdoppelt und erhält so das Gewicht <span class="math inline">\(2^5 = 32\)</span>, die letzte gar nicht. Das Verfahren funktioniert für jede Basis, wenn man statt mit 2 mit der jeweiligen Basis multipliziert. Es ist auch die Grundlage dafür, wie ein Programm eine Ziffernfolge Zeichen für Zeichen in eine Zahl umwandelt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dezimal-nach-dual-divisionsrestverfahren" class="slide level2">
+<h2>Dezimal nach dual: Divisionsrestverfahren</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Division</th>
+<th style="text-align: right;">Quotient</th>
+<th style="text-align: center;">Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(89 : 2\)</span></td>
+<td style="text-align: right;">44</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(44 : 2\)</span></td>
+<td style="text-align: right;">22</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(22 : 2\)</span></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(11 : 2\)</span></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(5 : 2\)</span></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2 : 2\)</span></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(1 : 2\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:55%;">
+<ol type="1">
+<li>Ganzzahlig durch 2 teilen, Rest notieren</li>
+<li>Mit dem Quotienten wiederholen, bis er 0 ist</li>
+<li>Reste von unten nach oben lesen</li>
+</ol>
+<p><span class="math inline">\(89 = 1011001_2\)</span></p>
+<p>Probe: <span class="math inline">\(64 + 16 + 8 + 1 = 89\)</span></p>
+</div></div>
+<aside class="notes">
+<p>Für die Gegenrichtung, vom Dezimal- ins Dualsystem, ist das Divisionsrestverfahren das Standardverfahren. Man teilt die Zahl ganzzahlig durch 2 und notiert den Rest, der nur 0 oder 1 sein kann. Dann teilt man den Quotienten erneut durch 2, und so weiter, bis der Quotient 0 ist. Die Reste ergeben die Dualzahl, wobei der zuerst berechnete Rest die Stelle ganz rechts ist.</p>
+<p>Am Beispiel 89: <span class="math inline">\(89 : 2 = 44\)</span> Rest 1; <span class="math inline">\(44 : 2 = 22\)</span> Rest 0; <span class="math inline">\(22 : 2 = 11\)</span> Rest 0; <span class="math inline">\(11 : 2 = 5\)</span> Rest 1; <span class="math inline">\(5 : 2 = 2\)</span> Rest 1; <span class="math inline">\(2 : 2 = 1\)</span> Rest 0; <span class="math inline">\(1 : 2 = 0\)</span> Rest 1. Von unten nach oben gelesen ergibt sich <span class="math inline">\(1011001_2\)</span>. Die Probe mit den Gewichten bestätigt das Ergebnis: <span class="math inline">\(64 + 16 + 8 + 1 = 89\)</span>.</p>
+<p>Warum stimmt die Leserichtung? Der erste Rest gibt an, ob die Zahl gerade oder ungerade ist, und das entscheidet genau die Stelle mit dem Gewicht 1, also das LSB. Die Division durch 2 schiebt gedanklich alle übrigen Stellen um eine Position nach rechts, sodass der nächste Rest die Stelle mit dem Gewicht 2 liefert, und so weiter. Der letzte Rest gehört deshalb zum MSB. Der häufigste Fehler ist, die Reste von oben nach unten zu lesen; bei 89 erhielte man <span class="math inline">\(1001101_2 = 77\)</span>. Eine kurze Probe deckt diesen Fehler sofort auf. Das Verfahren funktioniert für jede Basis <span class="math inline">\(B\)</span>, wenn man durch <span class="math inline">\(B\)</span> statt durch 2 teilt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="alternative-zweierpotenzen-abziehen" class="slide level2">
+<h2>Alternative: Zweierpotenzen abziehen</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Gewicht</th>
+<th style="text-align: center;">64</th>
+<th style="text-align: center;">32</th>
+<th style="text-align: center;">16</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rest vorher</td>
+<td style="text-align: center;">89</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td>passt?</td>
+<td style="text-align: center;">ja</td>
+<td style="text-align: center;">nein</td>
+<td style="text-align: center;">ja</td>
+<td style="text-align: center;">ja</td>
+<td style="text-align: center;">nein</td>
+<td style="text-align: center;">nein</td>
+<td style="text-align: center;">ja</td>
+</tr>
+<tr class="odd">
+<td>Ziffer</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Größte passende Zweierpotenz abziehen, mit dem Rest weitermachen.</p>
+<aside class="notes">
+<p>Ein zweites Verfahren arbeitet von der höchsten Stelle her und ist besonders bei kleineren Zahlen schnell, wenn man die Zweierpotenzen kennt. Man sucht die größte Zweierpotenz, die nicht größer als die Zahl ist; für 89 ist das 64, also hat die Dualzahl sieben Stellen und beginnt mit einer 1. Diese Zweierpotenz zieht man ab und erhält den Rest 25. Dann prüft man der Reihe nach die nächstkleineren Potenzen: 32 passt nicht in 25, also steht dort eine 0; 16 passt, Rest 9, also eine 1; 8 passt, Rest 1, also eine 1; 4 und 2 passen nicht, also zwei Nullen; 1 passt, Rest 0, also eine 1. Es ergibt sich wieder <span class="math inline">\(1011001_2\)</span>.</p>
+<p>Beide Verfahren liefern natürlich dasselbe Ergebnis. Das Divisionsrestverfahren ist mechanischer und eignet sich gut für große Zahlen und für andere Basen. Das Abziehen von Zweierpotenzen ist anschaulicher und zeigt sofort, wie viele Stellen die Dualzahl hat; außerdem lässt es sich gut im Kopf durchführen. In der Praxis lohnt es sich, beide zu beherrschen und eines davon zur Probe zu verwenden.</p>
+<p>Eine nützliche Folgerung: Die Zahl der Dualstellen einer positiven ganzen Zahl <span class="math inline">\(Z\)</span> ist die kleinste Zahl <span class="math inline">\(n\)</span> mit <span class="math inline">\(2^n &gt; Z\)</span>. Für 89 ist das <span class="math inline">\(n = 7\)</span>, denn <span class="math inline">\(2^6 = 64 \le 89 &lt; 128 = 2^7\)</span>. Beachten Sie den Unterschied zur Bitanzahl für <span class="math inline">\(N\)</span> Stufen: Dort sind die Werte <span class="math inline">\(0\)</span> bis <span class="math inline">\(N-1\)</span> darzustellen, und die Bedingung lautet <span class="math inline">\(2^n \ge N\)</span>. Beide Bedingungen sind gleichwertig, wenn man <span class="math inline">\(Z = N - 1\)</span> setzt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-dezimal-und-dual" class="slide level2">
+<h2>Übung B: Dezimal und dual</h2>
+<p><strong>Übungsblatt 1, Aufgabe 2</strong> · Bearbeitung 10 min · Besprechung 5 min</p>
+<ol type="a">
+<li>Wandeln Sie <span class="math inline">\(181\)</span> mit dem Divisionsrestverfahren in eine Dualzahl um.</li>
+<li>Welchen Dezimalwert hat <span class="math inline">\(1010\,0111_2\)</span>? Prüfen Sie mit dem Horner-Schema.</li>
+<li>Wie viele Dualstellen hat die Zahl <span class="math inline">\(256\)</span>, und wie viele Bit braucht man, um <span class="math inline">\(256\)</span> Stufen zu codieren? Begründen Sie den Unterschied.</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Arbeiten Sie einzeln; vergleichen Sie danach mit Ihrem Nachbarn. Rechnen Sie bei a) und b) jeweils eine Probe mit dem anderen Verfahren. Wer früh fertig ist, beginnt mit Aufgabe 5 des Übungsblatts.</p>
+<p><em>Musterlösung:</em> a) <span class="math inline">\(181 : 2 = 90\)</span> Rest 1; <span class="math inline">\(90 : 2 = 45\)</span> Rest 0; <span class="math inline">\(45 : 2 = 22\)</span> Rest 1; <span class="math inline">\(22 : 2 = 11\)</span> Rest 0; <span class="math inline">\(11 : 2 = 5\)</span> Rest 1; <span class="math inline">\(5 : 2 = 2\)</span> Rest 1; <span class="math inline">\(2 : 2 = 1\)</span> Rest 0; <span class="math inline">\(1 : 2 = 0\)</span> Rest 1. Von unten gelesen: <span class="math inline">\(181 = 1011\,0101_2\)</span>. Probe: <span class="math inline">\(128 + 32 + 16 + 4 + 1 = 181\)</span>.</p>
+<ol start="2" type="a">
+<li><p>Mit den Gewichten: <span class="math inline">\(1010\,0111_2 = 128 + 32 + 4 + 2 + 1 = 167\)</span>. Horner-Schema von links: <span class="math inline">\(1 \to 2 \to 5 \to 10 \to 20 \to 41 \to 83 \to 167\)</span>. Beide Verfahren liefern 167. Weil das LSB 1 ist, muss das Ergebnis ungerade sein – eine schnelle Plausibilitätsprüfung, die auch in der Klausur hilft.</p></li>
+<li><p>Die Zahl 256 ist <span class="math inline">\(2^8 = 1\,0000\,0000_2\)</span> und hat 9 Stellen; für die Stellenzahl gilt <span class="math inline">\(2^n &gt; 256\)</span>, das kleinste solche <span class="math inline">\(n\)</span> ist 9. Für 256 Stufen sind dagegen nur die Stufennummern <span class="math inline">\(0\)</span> bis <span class="math inline">\(255\)</span> zu codieren; dafür genügt <span class="math inline">\(2^n \ge 256\)</span>, also 8 Bit. Der Unterschied entsteht, weil die Nummerierung bei 0 beginnt: Die größte Stufennummer ist <span class="math inline">\(N - 1 = 255 = 1111\,1111_2\)</span>.</p></li>
+</ol>
+<p><em>Typische Fehler:</em> Reste in falscher Reihenfolge gelesen (bei a) ergibt sich dann <span class="math inline">\(1010\,1101_2 = 173\)</span>), eine Stelle im Horner-Schema vergessen, oder in c) für beide Fragen dieselbe Bedingung verwendet.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-5-oktal-und-hexadezimal" class="slide level2">
+<h2>Abschnitt 5: Oktal und hexadezimal</h2>
+<p>Bisher: Zahlen lassen sich im Dualsystem darstellen und umrechnen.</p>
+<p>Frage dieses Abschnitts: Wie schreibt man lange Bitfolgen kompakt und fehlerarm?</p>
+<aside class="notes">
+<p>Das Dualsystem passt perfekt zur Hardware, ist für Menschen aber unhandlich. Schon ein 16-Bit-Wert ist eine Folge von sechzehn Nullen und Einsen, in der man sich leicht verzählt. Die Umrechnung ins Dezimalsystem hilft nur bedingt: Sie ist aufwendig, und aus der Dezimalzahl lässt sich nicht direkt ablesen, welches einzelne Bit gesetzt ist. Genau das ist aber oft die entscheidende Information, etwa bei einem Statusregister, in dem jedes Bit eine eigene Bedeutung hat.</p>
+<p>In diesem Abschnitt lernen Sie zwei Schreibweisen kennen, die beide Probleme lösen: das Oktal- und vor allem das Hexadezimalsystem. Ihr Vorteil beruht darauf, dass ihre Basen selbst Zweierpotenzen sind. Dadurch wird die Umrechnung von und ins Dualsystem zu einem einfachen Gruppieren von Bits, ganz ohne Rechnen. Zum Abschluss des Abschnitts klären wir außerdem, wie man Speichergrößen in Zweierpotenzen korrekt angibt, werfen einen kurzen Blick auf Nachkommastellen und bearbeiten Übung C.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="warum-oktal-und-hexadezimal" class="slide level2">
+<h2>Warum oktal und hexadezimal?</h2>
+<ul>
+<li>Oktal: Basis <span class="math inline">\(8 = 2^3\)</span>, Ziffern 0 … 7, eine Ziffer = 3 Bit</li>
+<li>Hexadezimal: Basis <span class="math inline">\(16 = 2^4\)</span>, Ziffern 0 … 9, A … F, eine Ziffer = 4 Bit</li>
+<li>Ein Byte = zwei Hexadezimalziffern, z. B. <span class="math inline">\(1011\,0101_2 = \mathrm{B5}_{16}\)</span> = 0xB5</li>
+<li>Heute vorherrschend: hexadezimal (Register, Speicheradressen, Farbwerte)</li>
+</ul>
+<aside class="notes">
+<p>Beide Systeme sind Stellenwertsysteme wie das Dezimalsystem, nur mit anderer Basis. Das Oktalsystem hat die Basis 8 und die Ziffern 0 bis 7. Das Hexadezimalsystem, auch Sedezimalsystem genannt, hat die Basis 16 und braucht deshalb sechzehn Ziffern. Für die Werte zehn bis fünfzehn verwendet man die Buchstaben A bis F, sodass zum Beispiel <span class="math inline">\(\mathrm{F}_{16} = 15\)</span> ist. Groß- und Kleinschreibung der Buchstaben ist gleichwertig.</p>
+<p>Der entscheidende Vorteil: Weil <span class="math inline">\(8 = 2^3\)</span> und <span class="math inline">\(16 = 2^4\)</span> gilt, entspricht jede Oktalziffer genau drei Bit und jede Hexadezimalziffer genau vier Bit. Ein Byte lässt sich deshalb immer mit genau zwei Hexadezimalziffern schreiben, ein 32-Bit-Wort mit acht. Diese feste Zuordnung macht die hexadezimale Schreibweise so beliebt: Sie ist viermal kürzer als die Dualzahl, und trotzdem lässt sich jedes einzelne Bit ohne Rechnung ablesen.</p>
+<p>Die oktale Schreibweise war bei älteren Rechnern verbreitet, deren Wortbreiten Vielfache von drei waren. Heute begegnet sie Ihnen vor allem noch bei Dateirechten in Unix-Systemen. Hexadezimal ist dagegen allgegenwärtig: Registerinhalte in Datenblättern, Speicheradressen in Debuggern und Farbwerte in Webseiten wie <code>#E2001A</code> für das DHBW-Rot werden hexadezimal angegeben. Diese Farbangabe besteht aus drei Bytes für Rot, Grün und Blau.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-ersten-16-zahlen-in-vier-systemen" class="slide level2">
+<h2>Die ersten 16 Zahlen in vier Systemen</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">dezimal</th>
+<th style="text-align: center;">dual</th>
+<th style="text-align: right;">oktal</th>
+<th style="text-align: center;">hex</th>
+<th></th>
+<th style="text-align: right;">dezimal</th>
+<th style="text-align: center;">dual</th>
+<th style="text-align: right;">oktal</th>
+<th style="text-align: center;">hex</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">0000</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">0</td>
+<td></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: center;">1000</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: center;">8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">0001</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">1</td>
+<td></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: center;">1001</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: center;">0010</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: center;">2</td>
+<td></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: center;">1010</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: center;">A</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">0011</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">3</td>
+<td></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: center;">1011</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: center;">B</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">0100</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">4</td>
+<td></td>
+<td style="text-align: right;">12</td>
+<td style="text-align: center;">1100</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: center;">0101</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: center;">5</td>
+<td></td>
+<td style="text-align: right;">13</td>
+<td style="text-align: center;">1101</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: center;">D</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">6</td>
+<td style="text-align: center;">0110</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: center;">6</td>
+<td></td>
+<td style="text-align: right;">14</td>
+<td style="text-align: center;">1110</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: center;">E</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: center;">0111</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: center;">7</td>
+<td></td>
+<td style="text-align: right;">15</td>
+<td style="text-align: center;">1111</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: center;">F</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Die Tabelle enthält die Grundlage für alle Umrechnungen zwischen dual, oktal und hexadezimal: die Werte 0 bis 15 in allen vier Systemen. Die Dualzahlen sind auf vier Stellen mit führenden Nullen aufgefüllt, weil jede Hexadezimalziffer genau vier Bit entspricht. Führende Nullen ändern den Wert nicht, machen aber die Zuordnung zu den Bitpositionen eindeutig.</p>
+<p>Schauen Sie sich einige Regelmäßigkeiten an, die beim Merken helfen. Die Spalte des niederwertigsten Bits wechselt in jeder Zeile zwischen 0 und 1, die nächste Spalte alle zwei Zeilen, die dritte alle vier und die vierte alle acht. Die Oktaldarstellung der Werte 8 bis 15 beginnt jeweils mit 1, weil diese Werte eine Achtergruppe plus Rest sind: <span class="math inline">\(15 = 1 \cdot 8 + 7 = 17_8\)</span>. Und die Hexadezimalziffern A bis F sind einfach die Werte 10 bis 15.</p>
+<p>Für die Klausur ist es hilfreich, die Zuordnung zwischen den vier Bit und den Hexadezimalziffern sicher zu beherrschen, besonders für A bis F. Wenn Sie unsicher sind, können Sie jede Zeile mit den Gewichten 8, 4, 2, 1 schnell nachrechnen: <span class="math inline">\(1101_2 = 8 + 4 + 1 = 13 = \mathrm{D}_{16}\)</span>. Die Tabelle ist außerdem ein guter Kandidat für Ihre Formelsammlung.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="umrechnen-durch-gruppieren" class="slide level2">
+<h2>Umrechnen durch Gruppieren</h2>
+<p>Dual → hexadezimal: von rechts in Vierergruppen teilen</p>
+<p><span class="math display">\[\underbrace{1011}_{\mathrm{B}}\;\underbrace{0101}_{5}\;\underbrace{1110}_{\mathrm{E}}{}_2 = \mathrm{B5E}_{16}\]</span></p>
+<p>Dual → oktal: von rechts in Dreiergruppen teilen</p>
+<p><span class="math display">\[\underbrace{101}_{5}\;\underbrace{101}_{5}\;\underbrace{011}_{3}\;\underbrace{110}_{6}{}_2 = 5536_8\]</span></p>
+<p>Fehlende Stellen links mit Nullen auffüllen; umgekehrt jede Ziffer in 4 bzw. 3 Bit zerlegen.</p>
+<aside class="notes">
+<p>Die Umrechnung zwischen Dual- und Hexadezimalsystem ist reines Gruppieren. Man teilt die Dualzahl von rechts beginnend in Gruppen zu vier Bit und ersetzt jede Gruppe durch die passende Hexadezimalziffer aus der Tabelle. Für <span class="math inline">\(1011\,0101\,1110_2\)</span> ergeben sich die Gruppen 1011, 0101 und 1110, also die Ziffern B, 5 und E. Die Richtung „von rechts“ ist wichtig: Die Gruppen müssen an der Einerstelle ausgerichtet sein, sonst verschieben sich alle Gewichte. Ist die linke Gruppe unvollständig, füllt man sie mit führenden Nullen auf.</p>
+<p>Für das Oktalsystem gilt dasselbe mit Dreiergruppen. Dieselbe Bitfolge zerfällt in 101, 101, 011 und 110, also in die Ziffern 5, 5, 3 und 6. Die Umkehrung ist ebenso einfach: Jede Hexadezimalziffer wird durch genau vier Bit ersetzt, jede Oktalziffer durch genau drei. Zwischen oktal und hexadezimal rechnet man am einfachsten über das Dualsystem um.</p>
+<p>Warum funktioniert das? Eine Gruppe von vier Bit an den Stellen <span class="math inline">\(4j\)</span> bis <span class="math inline">\(4j+3\)</span> hat die Gewichte <span class="math inline">\(2^{4j} \cdot (1, 2, 4, 8)\)</span>; der Faktor <span class="math inline">\(2^{4j} = 16^j\)</span> ist genau das Gewicht der Hexadezimalstelle <span class="math inline">\(j\)</span>. Zur Probe können Sie beide Ergebnisse ins Dezimalsystem umrechnen: <span class="math inline">\(\mathrm{B5E}_{16} = 11 \cdot 256 + 5 \cdot 16 + 14 = 2910\)</span> und <span class="math inline">\(5536_8 = 5 \cdot 512 + 5 \cdot 64 + 3 \cdot 8 + 6 = 2910\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="hexadezimal-und-dezimal" class="slide level2">
+<h2>Hexadezimal und dezimal</h2>
+<p>Hexadezimal → dezimal mit Stellenwerten <span class="math inline">\(16^i\)</span>:</p>
+<p><span class="math display">\[\mathrm{2D}_{16} = 2 \cdot 16 + 13 = 45 \quad\; \mathrm{1F4}_{16} = 1 \cdot 256 + 15 \cdot 16 + 4 = 500\]</span></p>
+<p>Dezimal → hexadezimal mit Divisionsrestverfahren:</p>
+<p><span class="math display">\[200 : 16 = 12 \;\text{Rest}\; 8 \quad\; 12 : 16 = 0 \;\text{Rest}\; 12 \;\Rightarrow\; 200 = \mathrm{C8}_{16}\]</span></p>
+<p>Alternative: über das Dualsystem, <span class="math inline">\(200 = 1100\,1000_2 = \mathrm{C8}_{16}\)</span></p>
+<aside class="notes">
+<p>Zwischen Hexadezimal- und Dezimalsystem rechnet man mit denselben Verfahren wie zwischen Dual- und Dezimalsystem, nur mit der Basis 16. Für die Richtung hexadezimal nach dezimal multipliziert man jede Ziffer mit ihrem Stellenwert <span class="math inline">\(16^i\)</span> und addiert. Die Stellenwerte sind 1, 16, 256, 4096; mehr als drei oder vier Stellen werden Sie von Hand selten umrechnen. Für <span class="math inline">\(\mathrm{2D}_{16}\)</span> ergibt sich <span class="math inline">\(2 \cdot 16 + 13 = 45\)</span>, das ist dieselbe Zahl wie <span class="math inline">\(101101_2\)</span> aus dem Abschnitt Stellenwertsysteme. Für <span class="math inline">\(\mathrm{1F4}_{16}\)</span> erhält man <span class="math inline">\(256 + 240 + 4 = 500\)</span>.</p>
+<p>Für die Gegenrichtung teilt man wiederholt durch 16 und liest die Reste von unten nach oben; Reste von 10 bis 15 werden als A bis F geschrieben. Für 200 ergibt sich der Rest 8, dann der Rest 12, also <span class="math inline">\(\mathrm{C8}_{16}\)</span>. Alternativ rechnet man zuerst ins Dualsystem um und gruppiert dann; welcher Weg schneller ist, hängt von der Zahl und von Ihren Vorlieben ab. Ohne Taschenrechner ist die Division durch 16 oft mühsamer als der Weg über die Zweierpotenzen.</p>
+<p>Ein typischer Fehler entsteht, wenn man die Stellenwerte des Dezimalsystems verwendet, also <span class="math inline">\(\mathrm{1F4}_{16}\)</span> als <span class="math inline">\(1 \cdot 100 + 15 \cdot 10 + 4 = 254\)</span> berechnet. Ein anderer ist, Buchstabenziffern falsch zuzuordnen, etwa D als 14 statt 13. Prüfen Sie im Zweifel mit der Tabelle und mit einer Rückrechnung.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="binäre-vorsätze-kibi-statt-kilo" class="slide level2">
+<h2>Binäre Vorsätze: Kibi statt Kilo</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Vorsatz</th>
+<th>Wert</th>
+<th></th>
+<th>Binärvorsatz (IEC 80000-13)</th>
+<th>Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>k (Kilo)</td>
+<td><span class="math inline">\(10^3 = 1000\)</span></td>
+<td></td>
+<td>Ki (Kibi)</td>
+<td><span class="math inline">\(2^{10} = 1024\)</span></td>
+</tr>
+<tr class="even">
+<td>M (Mega)</td>
+<td><span class="math inline">\(10^6\)</span></td>
+<td></td>
+<td>Mi (Mebi)</td>
+<td><span class="math inline">\(2^{20} = 1\,048\,576\)</span></td>
+</tr>
+<tr class="odd">
+<td>G (Giga)</td>
+<td><span class="math inline">\(10^9\)</span></td>
+<td></td>
+<td>Gi (Gibi)</td>
+<td><span class="math inline">\(2^{30} = 1\,073\,741\,824\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(1\,\mathrm{KiB} = 1024\,\mathrm{Byte}\)</span>, aber <span class="math inline">\(1\,\mathrm{kB} = 1000\,\mathrm{Byte}\)</span>; bei Giga beträgt der Unterschied etwa <span class="math inline">\(7\,\%\)</span>.</p>
+<aside class="notes">
+<p>Die Größen von Halbleiterspeichern und Adressräumen sind wegen der Adressierung mit Bits fast immer Zweierpotenzen. Ein Speicher, dessen Zellen mit 10 Adressbits angesprochen werden, hat <span class="math inline">\(2^{10} = 1024\)</span> Zellen. Lange Zeit hat man für solche Größen die SI-Vorsätze Kilo, Mega und Giga verwendet, obwohl diese eigentlich für Zehnerpotenzen stehen. Weil <span class="math inline">\(2^{10}\)</span> und <span class="math inline">\(10^3\)</span> nahe beieinander liegen, schien das unproblematisch.</p>
+<p>Bei größeren Werten wächst der Unterschied jedoch. <span class="math inline">\(2^{30}\)</span> ist um etwa 7,4 Prozent größer als <span class="math inline">\(10^9\)</span>. Deshalb wurden eigene binäre Vorsätze eingeführt, die heute in der Norm IEC 80000-13:2025 festgelegt sind: Kibi (Ki) für <span class="math inline">\(2^{10}\)</span>, Mebi (Mi) für <span class="math inline">\(2^{20}\)</span> und Gibi (Gi) für <span class="math inline">\(2^{30}\)</span>. Die Namen sind aus den SI-Vorsätzen und „binär“ zusammengesetzt. Korrekt ist also: <span class="math inline">\(1\,\mathrm{KiB} = 1024\,\mathrm{Byte}\)</span>, <span class="math inline">\(1\,\mathrm{kB} = 1000\,\mathrm{Byte}\)</span>. Beachten Sie auch, dass das Kilo ein kleines k hat, das Kibi ein großes K.</p>
+<p>In der Praxis werden die Vorsätze leider nicht einheitlich verwendet. Hersteller von Speichermedien geben Kapazitäten meist dezimal an, manche Software zeigt binär gerechnete Werte, aber mit den Symbolen KB, MB oder GB an. Deshalb wirkt ein Speichermedium im Rechner oft kleiner als auf der Verpackung. Wenn es auf den genauen Wert ankommt, etwa bei der Größe eines Adressraums, verwenden Sie in diesem Kurs die binären Vorsätze. Die Größenabschätzung <span class="math inline">\(2^{10} \approx 10^3\)</span> von der Folie zu den Zweierpotenzen bleibt für Überschlagsrechnungen trotzdem nützlich. Bevor Sie in Übung C selbst umrechnen, werfen wir noch einen kurzen Blick auf Zahlen mit Nachkommastellen.</p>
+<p><em>Moderation:</em> Bei Zeitmangel genügt zu dieser Folie ein kurzer Hinweis; Aufgabe 4 des Übungsblatts vertieft das Thema im Selbststudium.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick-nachkommastellen" class="slide level2">
+<h2>Ausblick: Nachkommastellen</h2>
+<p>Stellen rechts vom Komma haben die Gewichte <span class="math inline">\(2^{-1} = 0{,}5\)</span>, <span class="math inline">\(\;2^{-2} = 0{,}25\)</span>, <span class="math inline">\(\;2^{-3} = 0{,}125\)</span>, …</p>
+<p>Multiplikationsverfahren: Nachkommateil wiederholt mit 2 multiplizieren, Vorkommastelle notieren</p>
+<p><span class="math display">\[0{,}625 \cdot 2 = 1{,}25 \to 1 \quad\; 0{,}25 \cdot 2 = 0{,}5 \to 0 \quad\; 0{,}5 \cdot 2 = 1{,}0 \to 1\]</span></p>
+<p><span class="math inline">\(2{,}625 = 10{,}101_2 \qquad 0{,}1 = 0{,}0\overline{0011}_2\)</span> (periodisch, also nicht exakt darstellbar)</p>
+<aside class="notes">
+<p>Das Prinzip des Stellenwertsystems gilt auch rechts vom Komma: Die Stellen haben dort die Gewichte <span class="math inline">\(2^{-1} = 0{,}5\)</span>, <span class="math inline">\(2^{-2} = 0{,}25\)</span>, <span class="math inline">\(2^{-3} = 0{,}125\)</span> und so weiter. Die Dualzahl <span class="math inline">\(10{,}101_2\)</span> hat also den Wert <span class="math inline">\(2 + 0{,}5 + 0{,}125 = 2{,}625\)</span>.</p>
+<p>Für die Umrechnung eines dezimalen Nachkommateils ins Dualsystem gibt es das Multiplikationsverfahren, das Gegenstück zum Divisionsrestverfahren. Man multipliziert den Nachkommateil mit 2; die Vorkommastelle des Ergebnisses, 0 oder 1, ist die nächste Dualstelle nach dem Komma. Mit dem verbleibenden Nachkommateil wiederholt man das, bis er 0 ist. Hier werden die Ziffern in der Reihenfolge ihrer Entstehung von links nach rechts notiert. Für 0,625 entstehen die Ziffern 1, 0, 1, also <span class="math inline">\(0{,}101_2\)</span>. Ganzzahl- und Nachkommateil werden getrennt umgerechnet: <span class="math inline">\(2 = 10_2\)</span>, zusammen <span class="math inline">\(2{,}625 = 10{,}101_2\)</span>.</p>
+<p>Bemerkenswert ist das zweite Beispiel. Für 0,1 entstehen die Ziffern 0, 0, 0, 1, 1, 0, 0, 1, 1, … und das Verfahren endet nie: <span class="math inline">\(0{,}1\)</span> ist im Dualsystem ein periodischer Bruch, so wie <span class="math inline">\(1/3 = 0{,}333\ldots\)</span> im Dezimalsystem. Mit endlich vielen Bits lässt sich 0,1 deshalb nicht exakt darstellen, es entsteht wieder ein Quantisierungsfehler. Das erklärt, warum Programme beim Rechnen mit Kommazahlen manchmal überraschende Ergebnisse liefern. Wir vertiefen die Darstellung von Kommazahlen in dieser Vorlesung nicht weiter; Aufgabe 6 des Übungsblatts übt das Verfahren als Vertiefung im Selbststudium. Damit ist der Theorieteil des Termins abgeschlossen, und Sie wenden in Übung C die oktale und hexadezimale Darstellung selbst an.</p>
+<p><em>Moderation:</em> Bei Zeitmangel kann diese Folie kurz gefasst werden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-c-oktal-und-hexadezimal" class="slide level2">
+<h2>Übung C: Oktal und hexadezimal</h2>
+<p><strong>Übungsblatt 1, Aufgabe 3</strong> · Bearbeitung 15 min · Besprechung 5 min</p>
+<ol type="a">
+<li>Wandeln Sie 0x3A7 in eine Dualzahl und in eine Oktalzahl um.</li>
+<li>Wandeln Sie <span class="math inline">\(10\,1101\,1101_2\)</span> in eine Hexadezimal- und eine Oktalzahl um.</li>
+<li>Ein 8-Bit-Statusregister (Bit 7 … Bit 0) enthält 0xC4. Welche Bits sind gesetzt?</li>
+<li>Wandeln Sie 0xB7 in eine Dezimalzahl und <span class="math inline">\(250\)</span> in eine Hexadezimalzahl um.</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe einzeln; wer früh fertig ist, beginnt mit Aufgabe 8 des Übungsblatts. a) und b) üben das Gruppieren in beide Richtungen; c) überträgt das auf eine typische Situation aus der Mikrocomputertechnik; d) verbindet die hexadezimale Darstellung mit dem Dezimalsystem.</p>
+<p><em>Musterlösung:</em> a) Jede Hexadezimalziffer wird durch vier Bit ersetzt: <span class="math inline">\(3 = 0011\)</span>, <span class="math inline">\(\mathrm{A} = 1010\)</span>, <span class="math inline">\(7 = 0111\)</span>, also <code>0x3A7</code> <span class="math inline">\(= 0011\,1010\,0111_2 = 11\,1010\,0111_2\)</span>. Für die Oktalzahl gruppiert man dieselbe Bitfolge von rechts in Dreiergruppen: <span class="math inline">\(001\;110\;100\;111\)</span>, also <span class="math inline">\(1647_8\)</span>. Probe: <span class="math inline">\(3 \cdot 256 + 10 \cdot 16 + 7 = 935\)</span> und <span class="math inline">\(1 \cdot 512 + 6 \cdot 64 + 4 \cdot 8 + 7 = 935\)</span>.</p>
+<ol start="2" type="a">
+<li><p>Vierergruppen von rechts: <span class="math inline">\(0010\;1101\;1101\)</span>, also <span class="math inline">\(\mathrm{2DD}_{16}\)</span>; Dreiergruppen von rechts: <span class="math inline">\(001\;011\;011\;101\)</span>, also <span class="math inline">\(1335_8\)</span>. Probe: <span class="math inline">\(2 \cdot 256 + 13 \cdot 16 + 13 = 733\)</span> und <span class="math inline">\(512 + 3 \cdot 64 + 3 \cdot 8 + 5 = 733\)</span>.</p></li>
+<li><p><span class="math inline">\(\mathrm{C4}_{16} = 1100\,0100_2\)</span>. Mit der Nummerierung von rechts beginnend bei Bit 0 sind die Bits 7, 6 und 2 gesetzt, alle anderen sind 0. Die Aufgabe zeigt den Nutzen der hexadezimalen Schreibweise: Man liest die Bits direkt aus den beiden Ziffern ab, ohne den Dezimalwert 196 zu kennen.</p></li>
+<li><p><span class="math inline">\(\mathrm{B7}_{16} = 11 \cdot 16 + 7 = 183\)</span>. Für 250: <span class="math inline">\(250 : 16 = 15\)</span> Rest 10, <span class="math inline">\(15 : 16 = 0\)</span> Rest 15, also <span class="math inline">\(\mathrm{FA}_{16}\)</span>. Probe: <span class="math inline">\(15 \cdot 16 + 10 = 250\)</span>.</p></li>
+</ol>
+<p><em>Typische Fehler:</em> In a) und b) wird von links statt von rechts gruppiert (bei b) erhielte man mit rechts aufgefüllter letzter Gruppe fälschlich <span class="math inline">\(\mathrm{B74}_{16}\)</span>), in c) wird die Bitnummerierung von links begonnen, und in d) werden die Reste in falscher Reihenfolge gelesen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zurück-zur-einstiegsfrage-22" class="slide level2">
+<h2>Zurück zur Einstiegsfrage (2/2)</h2>
+<p>Für die angezeigte Temperatur <span class="math inline">\(T\)</span> speichert das Thermometer die Stufennummer <span class="math inline">\(k = \dfrac{T - (-20\,^\circ\mathrm{C})}{0{,}5\,\mathrm{K}}\)</span> als 8-Bit-Dualzahl.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Temperatur</th>
+<th style="text-align: right;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: center;">dual</th>
+<th style="text-align: center;">hex</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(-20{,}0\,^\circ\mathrm{C}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;"><span class="math inline">\(0000\,0000_2\)</span></td>
+<td style="text-align: center;">0x00</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(+21{,}0\,^\circ\mathrm{C}\)</span></td>
+<td style="text-align: right;">82</td>
+<td style="text-align: center;"><span class="math inline">\(0101\,0010_2\)</span></td>
+<td style="text-align: center;">0x52</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(+50{,}0\,^\circ\mathrm{C}\)</span></td>
+<td style="text-align: right;">140</td>
+<td style="text-align: center;"><span class="math inline">\(1000\,1100_2\)</span></td>
+<td style="text-align: center;">0x8C</td>
+</tr>
+</tbody>
+</table>
+<p>Codes 0x8D bis 0xFF werden nie verwendet.</p>
+<aside class="notes">
+<p>Mit den Stellenwertsystemen können wir die Einstiegsfrage jetzt vollständig beantworten. Das Thermometer misst nicht „die Temperatur“, sondern speichert die Nummer der Stufe, auf die die gemessene Temperatur gerundet wurde. Die Stufennummer ergibt sich aus der Temperaturdifferenz zum unteren Bereichsende geteilt durch die Stufenbreite. Für <span class="math inline">\(-20\,^\circ\mathrm{C}\)</span> ist <span class="math inline">\(k = 0\)</span>, für <span class="math inline">\(+50\,^\circ\mathrm{C}\)</span> ist <span class="math inline">\(k = 70\,\mathrm{K}/0{,}5\,\mathrm{K} = 140\)</span>.</p>
+<p>Diese Zahl wird als Dualzahl mit 8 Bit gespeichert. Für <span class="math inline">\(21{,}0\,^\circ\mathrm{C}\)</span> ist die Differenz <span class="math inline">\(41\,\mathrm{K}\)</span>, also <span class="math inline">\(k = 82\)</span>. Mit den Gewichten erhält man <span class="math inline">\(82 = 64 + 16 + 2 = 0101\,0010_2\)</span>, hexadezimal <code>0x52</code>. Für <span class="math inline">\(k = 140 = 128 + 8 + 4\)</span> ergibt sich <span class="math inline">\(1000\,1100_2\)</span> = <code>0x8C</code>. Wer die Werte aus einem Speicherauszug des Thermometers abliest, sieht nur diese Hexadezimalzahlen und muss die Umrechnung rückwärts durchführen: <span class="math inline">\(T = -20\,^\circ\mathrm{C} + k \cdot 0{,}5\,\mathrm{K}\)</span>.</p>
+<p>Damit beantworten sich auch die übrigen Teile der Einstiegsfrage: 141 Werte, 8 Bit, Quantisierungsfehler höchstens <span class="math inline">\(0{,}25\,\mathrm{K}\)</span> bei Rundung. Die Codes von <code>0x8D</code> bis <code>0xFF</code> kommen im Normalbetrieb nicht vor. Ein sorgfältig geschriebenes Programm kann solche Codes deshalb als Fehler erkennen, etwa wenn ein Datenwert bei der Übertragung verfälscht wurde. Vergleichen Sie zum Schluss mit Ihrer Schätzung vom Beginn: Haben Sie Werte oder Schritte gezählt, und wie stark haben Sie die Zahl der Bits über- oder unterschätzt?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<ul>
+<li>Digital = zeitdiskret (Abtastung) und wertdiskret (Quantisierung)</li>
+<li>Abtasttheorem: <span class="math inline">\(f_\mathrm{s} &gt; 2\,f_\mathrm{max}\)</span>, sonst Aliasing</li>
+<li><span class="math inline">\(N\)</span> Stufen benötigen <span class="math inline">\(n\)</span> Bit mit <span class="math inline">\(2^n \ge N\)</span>; Quantisierungsfehler bei Rundung <span class="math inline">\(|e| \le \Delta/2\)</span></li>
+<li>Stellenwertsystem: <span class="math inline">\(Z = \sum z_i \cdot B^i\)</span>; Umrechnung mit Gewichten oder Horner-Schema bzw. mit Divisionsrestverfahren oder Abziehen von Zweierpotenzen</li>
+<li>Hexadezimal = 4 Bit pro Ziffer, oktal = 3 Bit pro Ziffer: Umrechnung durch Gruppieren</li>
+</ul>
+<aside class="notes">
+<p>Fassen wir zusammen. Ein digitales Signal entsteht aus einem analogen durch zwei Schritte: Die Abtastung macht es zeitdiskret, die Quantisierung wertdiskret. Beide Schritte kosten Information. Bei der Abtastung bleibt das Signal nur dann eindeutig rekonstruierbar, wenn die Abtastfrequenz mehr als doppelt so groß ist wie die höchste Frequenz im Signal; andernfalls täuscht Aliasing ein falsches, langsameres Signal vor. Bei der Quantisierung entsteht ein Fehler, der bei Rundung höchstens eine halbe Stufenbreite beträgt und sich nur durch mehr Stufen, also mehr Bits, verkleinern lässt.</p>
+<p>Die Zahl der Bits ergibt sich aus der Bedingung <span class="math inline">\(2^n \ge N\)</span>, die Sie ohne Taschenrechner mit der Tabelle der Zweierpotenzen prüfen. Gespeichert werden die Stufennummern als Dualzahlen, also in einem Stellenwertsystem zur Basis 2. Für die Umrechnung zwischen Dual- und Dezimalsystem kennen Sie jetzt vier Verfahren, je zwei pro Richtung: die Summe der Gewichte und das Horner-Schema für die eine Richtung, das Divisionsrestverfahren und das Abziehen von Zweierpotenzen für die andere. Die oktale und vor allem die hexadezimale Schreibweise kürzen lange Bitfolgen ab, ohne dass die einzelnen Bits verloren gehen.</p>
+<p>Prüfen Sie sich anhand der Lernziele vom Beginn: Können Sie analoge und digitale Signale unterscheiden, das Abtasttheorem anwenden, für einen Sensor Bitanzahl und Quantisierungsfehler berechnen und Zahlen sicher zwischen den vier Systemen umrechnen? Wenn ja, sind Sie gut auf Termin 2 vorbereitet. Wenn nicht, helfen die Aufgaben des Übungsblatts gezielt weiter.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-termin-2" class="slide level2">
+<h2>Selbststudium bis Termin 2</h2>
+<p>Übungsblatt 1, Aufgaben 4–9 (ca. 2,5 h, dazu ca. 1 h Nacharbeit):</p>
+<ul>
+<li>4 Zweierpotenzen, Bitanzahl und Speichergrößen</li>
+<li>5 Stellenwertsysteme mit anderen Basen</li>
+<li>6 Vertiefung: Nachkommastellen im Dualsystem</li>
+<li>7 Abtastung und Aliasing</li>
+<li>8 Fehlersuche in Umrechnungen</li>
+<li>9 Vertiefung: Thermometercodes und Messbereich</li>
+</ul>
+<p>Formelsammlung: Zweierpotenzen, Tabelle 0–15, Abtasttheorem, <span class="math inline">\(2^n \ge N\)</span>, <span class="math inline">\(|e| \le \Delta/2\)</span></p>
+<aside class="notes">
+<p>Für das Selbststudium bis zum nächsten Termin sind die Aufgaben 4 bis 9 des Übungsblatts 1 vorgesehen; planen Sie dafür etwa zweieinhalb Stunden ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Die Aufgaben sind so angelegt, dass sie über die Übungen im Termin hinausgehen. Aufgabe 4 festigt den Umgang mit Zweierpotenzen und binären Vorsätzen. Aufgabe 5 überträgt das Prinzip des Stellenwertsystems auf andere Basen, was zeigt, ob Sie das Prinzip verstanden haben und nicht nur die Verfahren für die Basis 2 anwenden. Aufgabe 6 vertieft das Multiplikationsverfahren, Aufgabe 7 die Anwendung des Abtasttheorems. In Aufgabe 8 sollen Sie Fehler in vorgegebenen Lösungen finden und erklären; das schult den Blick für typische Fehler, die Ihnen selbst unterlaufen können. Aufgabe 9 ist eine Vertiefung, die die Einstiegsfrage weiterführt.</p>
+<p>Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie und ohne Taschenrechner, so wie in der Klausur, und vergleichen Sie erst danach.</p>
+<p>Zu Beginn von Termin 2 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Beginnen Sie außerdem mit Ihrer Formelsammlung: Die Inhalte in der letzten Zeile der Folie sind gute Kandidaten. Zum Nachlesen eignen sich bei Fricke das Kapitel „Codierung und Zahlensysteme“ und bei Gehrke/Winzker das Kapitel „Digitale Codierung von Informationen“.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick-auf-termin-2" class="slide level2">
+<h2>Ausblick auf Termin 2</h2>
+<ul>
+<li>Bisher: nur natürliche Zahlen <span class="math inline">\(0, 1, 2, \ldots\)</span></li>
+<li>Wie stellt man negative Zahlen mit Bits dar?</li>
+<li>Was passiert, wenn ein Ergebnis nicht mehr in die Wortbreite passt?</li>
+<li>Wie codiert man Dezimalziffern und Buchstaben?</li>
+</ul>
+<aside class="notes">
+<p>Heute haben wir nur natürliche Zahlen betrachtet, also ganze Zahlen ab null. Viele Messgrößen und Rechenergebnisse sind aber negativ, etwa Temperaturen unter null oder die Differenz zweier Werte. Im Thermometer-Beispiel haben wir das Problem umgangen, indem wir statt der Temperatur die Stufennummer gespeichert haben. Ein Prozessor, der mit Differenzen rechnet, braucht dagegen eine Darstellung für negative Zahlen.</p>
+<p>Termin 2 beantwortet deshalb drei Fragen. Wie stellt man negative Zahlen so dar, dass ein Rechenwerk mit ihnen genauso einfach rechnen kann wie mit positiven? Was passiert, wenn das Ergebnis einer Rechnung nicht mehr in die feste Wortbreite passt, und wie erkennt man das? Und wie codiert man Dezimalziffern und Buchstaben, die keine Zahlen im mathematischen Sinn sind?</p>
+<p>Die Grundlagen von heute sind dafür unverzichtbar: Ohne sicheres Umrechnen ins Dualsystem und ohne das Rechnen mit Zweierpotenzen wird die Arithmetik mit fester Wortbreite schwierig. Nutzen Sie deshalb die Aufgaben des Selbststudiums, um die Verfahren bis Termin 2 zu festigen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/digitaltechnik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
