@@ -14,15 +14,14 @@ format: revealjs
 
 Ein Drehgeber meldet seine Winkelposition 0 bis 7 über drei Schleifkontakte als 3-Bit-Dualzahl.
 
-- Die Welle dreht von Position 3 (011) nach Position 4 (100).
-- Die drei Kontakte schalten nicht exakt gleichzeitig um.
+Die Welle dreht langsam von Position 3 (011) nach Position 4 (100).
 
-Welche Werte kann die Auswertung für einen kurzen Moment lesen? Notieren Sie Ihre Vermutung mit Begründung.
+Welche Werte kann die Auswertung während dieses Übergangs lesen? Notieren Sie Ihre Vermutung mit Begründung.
 
 ::: notes
 Zu Beginn des Termins haben Sie im Wiederholungsquiz die Inhalte von Termin 2 aufgefrischt. Die Einstiegsfrage führt in ein neues Thema: Was passiert, wenn Bits nicht so ankommen, wie sie gemeint sind? Ein Drehgeber, auch Winkelgeber oder Encoder genannt, erfasst die Stellung einer Welle, etwa an einem Motor, einem Bedienknopf oder einer Werkzeugmaschine. Im einfachsten Fall trägt die Welle eine Scheibe mit leitenden und nichtleitenden Feldern, über die Schleifkontakte gleiten. Jeder Kontakt liefert ein Bit.
 
-*Moderation (ca. 10 min):* Zwei Minuten allein überlegen, dann mit der Nachbarin oder dem Nachbarn vergleichen. Sammeln Sie Antworten mit Begründung, ohne sie zu bewerten. Die Auflösung folgt im ersten Abschnitt; am Ende des Termins greifen wir die Frage noch einmal auf.
+*Moderation (ca. 8 min, danach 2 min für Rückblick und Lernweg):* Zwei Minuten allein überlegen, dann mit der Nachbarin oder dem Nachbarn vergleichen. Sammeln Sie Antworten mit Begründung, ohne sie zu bewerten. Kommt der entscheidende Einwand nicht von selbst, fragen Sie nach: Schalten die drei Kontakte wirklich im selben Augenblick? Die Auflösung folgt im ersten Abschnitt; am Ende des Termins greifen wir die Frage noch einmal auf.
 
 Erwartbar sind Antworten wie „3 oder 4, sonst nichts“, „vielleicht 7“ oder „irgendetwas“. Die typische Fehlvorstellung ist, mechanische Kontakte schalteten gleichzeitig. Tatsächlich unterscheiden sich Kontakte immer etwas in Lage und Federweg. Beim Übergang von 011 auf 100 ändern sich alle drei Bits. Je nachdem, welcher Kontakt zuerst umschaltet, entstehen kurzzeitig Zwischenwerte, und zwar je nach Reihenfolge jeder der sechs übrigen Werte 0, 1, 2, 5, 6 oder 7. Die Auswertung meldet also für einen Moment eine Position, an der die Welle nie war.
 
@@ -66,13 +65,13 @@ Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übu
 Am Ende dieses Termins können Sie
 
 - einen Gray-Code bilden und seinen Einsatz bei Positionsgebern begründen,
-- Paritätsbits berechnen und aus der minimalen Hamming-Distanz ableiten, wie viele Bitfehler ein Code erkennt bzw. korrigiert,
+- Paritätsbits berechnen, mit dem Hamming-Code (7,4) codieren und Einzelfehler korrigieren sowie aus der minimalen Hamming-Distanz ableiten, wie viele Bitfehler ein Code erkennt bzw. korrigiert,
 - Ausdrücke mit den Axiomen der Schaltalgebra und den De-Morgan-Regeln umformen.
 
 ::: notes
 Die drei Lernziele beschreiben, was Sie am Ende tun können sollen. Beim ersten geht es nicht nur darum, einen Gray-Code aufzuschreiben, sondern auch zu begründen, warum er bei Positionsgebern Fehlmessungen vermeidet. Beim zweiten Lernziel steht eine allgemeine Regel im Mittelpunkt: Aus einer einzigen Kennzahl eines Codes, der minimalen Hamming-Distanz, lässt sich ablesen, wie viele Bitfehler er sicher erkennt und wie viele er korrigieren kann. Beim dritten Lernziel geht es um das Umformen von Ausdrücken, wie Sie es aus der Schulalgebra kennen, nur mit eigenen Regeln.
 
-Zeitlich hat der zweite Abschnitt den größten Anteil, weil der Hamming-Code mehrere Schritte umfasst und in Übung B ausführlich geübt wird. Hamming-Distanz und Parität sind typische Kurzaufgaben in der Klausur; die Regeln der Schaltalgebra brauchen Sie ab Termin 4 bei jeder Entwurfsaufgabe.
+Zeitlich hat der zweite Abschnitt den größten Anteil, weil der Hamming-Code mehrere Schritte umfasst und in Übung B ausführlich geübt wird. Hamming-Distanz, Parität und der Hamming-Code sind als Kurzaufgaben in der Klausur vorgesehen; die Regeln der Schaltalgebra brauchen Sie ab Termin 4 bei jeder Entwurfsaufgabe.
 :::
 
 ## Abschnitt 1: Gray-Code
@@ -94,7 +93,7 @@ Am Ende des Abschnitts bearbeiten Sie Übung A: einen Gray-Code mit vier Bit auf
 ![Codescheibe im Dualcode (dunkel = 1, hell = 0); Kreise: Schleifkontakte.](../assets/images/t03_codescheibe_dual.svg){.fig-tall fig-alt="Kreisscheibe mit drei Spuren und acht Positionen 0 bis 7 im Uhrzeigersinn. Dunkle Felder bedeuten 1, innen das MSB, außen das LSB. Die Codewörter sind 000 bis 111. Drei Schleifkontakte liegen auf der Grenze zwischen Position 3 (011) und 4 (100); dort wechseln alle drei Spuren."}
 
 ::: notes
-Die Abbildung zeigt eine Codescheibe, wie sie in einfachen absoluten Drehgebern verwendet wird. Die Scheibe ist in acht Positionen geteilt und trägt drei konzentrische Spuren. Jede Spur liefert ein Bit: dunkle Felder bedeuten 1, etwa weil dort ein Kontakt leitet oder Licht durchtritt, helle Felder bedeuten 0. Die innerste Spur ist das MSB, die äußerste das LSB. Liest man die drei Spuren an einer Position von innen nach außen, erhält man das Codewort, hier die Dualzahl der Position.
+Die Abbildung zeigt eine Codescheibe, wie sie in einfachen absoluten Drehgebern verwendet wird. Die Scheibe ist in acht Positionen geteilt und trägt drei konzentrische Spuren. Jede Spur liefert ein Bit: dunkle Felder bedeuten 1, helle Felder 0. Das ist eine Festlegung für diese Abbildung; man kann sich vorstellen, dass ein dunkles Feld leitet und den Schleifkontakt verbindet. Die innerste Spur ist das MSB, die äußerste das LSB. Liest man die drei Spuren an einer Position von innen nach außen, erhält man das Codewort, hier die Dualzahl der Position.
 
 Die drei Kreise markieren die Schleifkontakte. Sie stehen genau auf der Grenze zwischen Position 3 mit dem Codewort 011 und Position 4 mit dem Codewort 100. An dieser Grenze wechseln alle drei Spuren zugleich: In der innersten Spur endet ein helles Feld und beginnt ein dunkles, in den beiden äußeren ist es umgekehrt.
 
@@ -105,18 +104,18 @@ Wenn die drei Kontakte nicht exakt auf einer Linie liegen oder die Felder nicht 
 
 Übergang 011 → 100: Alle drei Bits wechseln.
 
-| zuerst schaltet … | Zwischenwert |
+| zuerst schaltet … | Zwischenwert(e) |
 |---|:-:|
 | Bit 0 | 010 (2) |
 | Bit 1 | 001 (1) |
 | Bit 2 | 111 (7) |
-| Bit 0, dann Bit 1 | 000 (0) |
-| Bit 2, dann Bit 0 | 110 (6) |
+| Bit 0, dann Bit 1 | 010, dann 000 (0) |
+| Bit 2, dann Bit 0 | 111, dann 110 (6) |
 
 Je nach Reihenfolge ist jeder der sechs übrigen Werte möglich, auch 5 (101).
 
 ::: notes
-Damit lässt sich die Einstiegsfrage beantworten. Beim Übergang von 011 nach 100 müssen alle drei Bits wechseln. Schaltet zuerst Bit 0, das LSB, liest die Auswertung kurzzeitig 010, also Position 2. Schaltet zuerst Bit 2, das MSB, liest sie 111, also Position 7, die auf der anderen Seite der Scheibe liegt. Schalten zwei Bits vor dem dritten, entstehen weitere Zwischenwerte, etwa 000 oder 110. Die Tabelle zeigt einige Fälle; insgesamt kann jeder Wert auftreten, der sich durch Umschalten einer echten Teilmenge der drei Bits ergibt, also jeder der sechs übrigen Werte 0, 1, 2, 5, 6 und 7.
+Damit lässt sich die Einstiegsfrage beantworten. Beim Übergang von 011 nach 100 müssen alle drei Bits wechseln. Schaltet zuerst Bit 0, das LSB, liest die Auswertung kurzzeitig 010, also Position 2. Schaltet zuerst Bit 2, das MSB, liest sie 111, also Position 7, die auf der anderen Seite der Scheibe liegt. Schalten zwei Bits vor dem dritten, entstehen weitere Zwischenwerte, etwa 000 oder 110. Die Tabelle zeigt einige Fälle; insgesamt kann jeder Wert auftreten, der sich durch Umschalten einer nichtleeren echten Teilmenge der drei Bits ergibt, also jeder der sechs übrigen Werte 0, 1, 2, 5, 6 und 7.
 
 Für ein System, das die Position auswertet, ist das gefährlich. Eine Motorsteuerung, die für einen Augenblick Position 7 statt 3 meldet, könnte eine falsche Bewegung auslösen. Man kann versuchen, das Problem mit Software zu umgehen, etwa indem man erst nach einer Wartezeit liest oder mehrfach liest und vergleicht. Das kostet Zeit und ist nie ganz sicher.
 
@@ -135,9 +134,9 @@ Benachbarte Codewörter unterscheiden sich in genau einem Bit.
 Auch von 7 zurück nach 0 ändert sich nur ein Bit: Der Code ist zyklisch.
 
 ::: notes
-Der Gray-Code ist nach dem Ingenieur Frank Gray benannt, der ihn in den 1940er Jahren für die Pulscodemodulation verwendete und 1953 patentieren ließ. Seine definierende Eigenschaft: Zwei benachbarte Codewörter unterscheiden sich in genau einem Bit. Codes mit dieser Eigenschaft heißen einschrittig.
+Der Gray-Code ist nach dem Ingenieur Frank Gray benannt, der ihn in den 1940er Jahren für die Pulscodemodulation verwendete; das Patent wurde 1947 angemeldet und 1953 erteilt. Seine definierende Eigenschaft: Zwei benachbarte Codewörter unterscheiden sich in genau einem Bit. Codes mit dieser Eigenschaft heißen einschrittig.
 
-Die Tabelle stellt den 3-Bit-Gray-Code dem Dualcode gegenüber. Prüfen Sie die Eigenschaft an einigen Stellen: Von Position 3 (010) zu Position 4 (110) ändert sich nur das MSB; im Dualcode änderten sich hier alle drei Bits. Von Position 1 (001) zu Position 2 (011) ändert sich nur das mittlere Bit. Auch der Übergang vom letzten Codewort 100 zurück zum ersten 000 betrifft nur ein Bit. Diese Eigenschaft heißt zyklisch und ist für Drehgeber wichtig, weil sich die Welle über Position 7 hinaus zu Position 0 weiterdreht.
+Die Tabelle stellt den 3-Bit-Gray-Code dem Dualcode gegenüber. Prüfen Sie die Eigenschaft an einigen Stellen: Von Position 3 (010) zu Position 4 (110) ändert sich nur das MSB; im Dualcode änderten sich hier alle drei Bits. Von Position 1 (001) zu Position 2 (011) ändert sich nur das mittlere Bit. Auch der Übergang vom letzten Codewort 100 zurück zum ersten 000 betrifft nur ein Bit. Diese Eigenschaft heißt zyklisch oder geschlossen und ist für Drehgeber wichtig, weil sich die Welle über Position 7 hinaus zu Position 0 weiterdreht. Bei der zyklischen Redundanzprüfung am Ende des zweiten Abschnitts bedeutet „zyklisch“ etwas anderes.
 
 Der Preis: Im Gray-Code haben die Stellen keine festen Gewichte mehr. Man kann mit Gray-Codewörtern deshalb nicht direkt rechnen; zur Weiterverarbeitung rechnet man sie in Dualzahlen um. Es gibt viele einschrittige Codes. Der hier gezeigte ist der reflektierte Gray-Code, der sich durch ein einfaches Spiegelverfahren bilden lässt und meist gemeint ist, wenn man vom Gray-Code spricht.
 
@@ -181,7 +180,7 @@ Beispiel: $6 = 0110_2$
 | Gray-Code | 0 | 1 | 0 | 1 |
 
 ::: notes
-Will man die Position einer Dualzahl im Gray-Code ausgeben, braucht man nicht die ganze Liste zu bilden. Es gibt eine einfache Regel: Das höchstwertige Gray-Bit ist gleich dem höchstwertigen Dualbit. Jedes weitere Gray-Bit ist 1, wenn sich das zugehörige Dualbit von seinem linken Nachbarn unterscheidet, sonst 0. Mit dem Exklusiv-Oder geschrieben: $g_i = b_i \oplus b_{i+1}$.
+Will man die Position einer Dualzahl im Gray-Code ausgeben, braucht man nicht die ganze Liste zu bilden. Wir bezeichnen die Bits der Dualzahl mit $b_{n-1} \ldots b_0$ und die Bits des Gray-Codes mit $g_{n-1} \ldots g_0$, jeweils von rechts ab 0 nummeriert wie in Termin 1; $n$ ist die Wortbreite. Es gibt eine einfache Regel: Das höchstwertige Gray-Bit ist gleich dem höchstwertigen Dualbit. Jedes weitere Gray-Bit ist 1, wenn sich das zugehörige Dualbit von seinem linken Nachbarn unterscheidet, sonst 0. Mit dem Exklusiv-Oder geschrieben: $g_i = b_i \oplus b_{i+1}$. Warum ist das Ergebnis einschrittig? Zählt man um 1 weiter, kippen in der Dualzahl die Bits 0 bis $k$ für ein bestimmtes $k$, alle darüber bleiben gleich. Für $i < k$ kippen dann $b_i$ und $b_{i+1}$ gemeinsam, ihr Exklusiv-Oder bleibt gleich; nur $g_k$ ändert sich, weil $b_k$ kippt, $b_{k+1}$ aber nicht.
 
 Im Beispiel ist $6 = 0110_2$. Das MSB 0 wird übernommen. Bit 2 ist 1, sein linker Nachbar 0, beide verschieden, also $g_2 = 1$. Bit 1 ist 1, sein Nachbar ebenfalls 1, also $g_1 = 0$. Bit 0 ist 0, sein Nachbar 1, also $g_0 = 1$. Der Gray-Code für 6 ist 0101. Ein Blick in die 4-Bit-Liste aus Übung A wird das bestätigen: Das siebte Codewort, also Position 6, ist 0101.
 
@@ -218,7 +217,7 @@ Die Abbildung zeigt dieselbe Scheibe mit dem Gray-Code. Die Schleifkontakte steh
 
 Verfolgen Sie die Spuren einmal ringsum: An jeder der acht Grenzen wechselt genau eine Spur zwischen hell und dunkel, auch zwischen Position 7 und Position 0. Gleichzeitig fällt auf, dass die Felder im Gray-Code breiter sind als im Dualcode. Die äußerste Spur wechselt nur noch an jeder zweiten Grenze statt an jeder. Das erleichtert die Fertigung.
 
-Ganz verschwunden ist die Unsicherheit damit nicht: Steht die Welle genau auf einer Grenze, kann der Wert zwischen den beiden Nachbarpositionen hin und her springen. Diese Unsicherheit beträgt aber höchstens eine Position und ist bei einer Positionsmessung unvermeidlich. Ein grober Fehler wie Position 7 statt 3 ist ausgeschlossen. Deshalb verwenden absolute Drehgeber und Linearmaßstäbe einschrittige Codes, meist den Gray-Code oder Varianten davon.
+Ganz verschwunden ist die Unsicherheit damit nicht: Steht die Welle genau auf einer Grenze, kann der Wert zwischen den beiden Nachbarpositionen hin und her springen. Diese Unsicherheit beträgt aber höchstens eine Position und ist bei einer Positionsmessung unvermeidlich. Ein grober Fehler wie Position 7 statt 3 ist ausgeschlossen. Deshalb verwenden absolute Drehgeber und Linearmaßstäbe häufig einschrittige Codes wie den Gray-Code; welcher Code im Einzelfall verwendet wird, steht im Datenblatt des Gebers.
 :::
 
 ## Wo der Gray-Code noch vorkommt
@@ -231,7 +230,7 @@ Ganz verschwunden ist die Unsicherheit damit nicht: Steht die Welle genau auf ei
 ::: notes
 Der Gray-Code begegnet Ihnen noch in anderen Zusammenhängen. Am wichtigsten für diesen Kurs: In Termin 5 lernen Sie das KV-Diagramm kennen, ein Verfahren zur Vereinfachung logischer Funktionen. Dort werden die Zeilen und Spalten so beschriftet, dass sich benachbarte Felder in genau einer Variablen unterscheiden. Diese Beschriftung folgt dem Gray-Code, und genau darauf beruht das ganze Verfahren. Wer heute den 2-Bit-Gray-Code 00, 01, 11, 10 verinnerlicht, hat es in Termin 5 leichter.
 
-Ein weiteres Anwendungsfeld sind digitale Schaltungen mit mehreren Takten. Wird der Stand eines Zählers von einem Schaltungsteil gelesen, der mit einem anderen Takt arbeitet, kann der Lesezeitpunkt mitten in einen Zählschritt fallen. Ändert sich bei jedem Schritt nur ein Bit, liest man höchstens den alten oder den neuen Stand. Die Einzelheiten gehören zu fortgeschrittenen Entwurfsthemen; das Prinzip ist dasselbe wie beim Drehgeber.
+Ein weiteres Anwendungsfeld sind digitale Schaltungen mit mehreren Takten. Wird der Stand eines Zählers von einem Schaltungsteil gelesen, der mit einem anderen Takt arbeitet, kann der Lesezeitpunkt mitten in einen Zählschritt fallen. Ändert sich bei jedem Schritt nur ein Bit und zwischen zwei Lesungen höchstens um einen Schritt, liest man höchstens den alten oder den neuen Stand. Zusätzlich braucht man Synchronisierstufen, weil ein Flip-Flop, das genau während eines Wechsels übernimmt, kurzzeitig einen unbestimmten Zustand annehmen kann; das Zeitverhalten von Flip-Flops behandeln wir in Termin 9. Das Prinzip ist dasselbe wie beim Drehgeber.
 
 Für Rechnungen ist der Gray-Code dagegen ungeeignet, weil seine Stellen keine festen Gewichte haben. Ein Addierwerk für Gray-Codes wäre viel aufwendiger als eines für Dualzahlen. Deshalb rechnet man Gray-Werte nach dem Einlesen in Dualzahlen um.
 
@@ -256,14 +255,14 @@ Wer hier unsicher war, prüfe das Ergebnis mit der definierenden Eigenschaft: 01
 **Übungsblatt 3, Aufgabe 1** · Bearbeitung 8 min · Besprechung 2 min
 
 a) Bilden Sie den 4-Bit-Gray-Code durch Spiegeln (Positionen 0 bis 15).
-b) Tragen Sie ihn in die Codescheibe auf dem Übungsblatt ein.
+b) Tragen Sie ihn in die Codescheibe ein (Kreuz für 1 genügt). Warum liest man an der Grenze 7/8 keinen fremden Wert?
 c) Wandeln Sie die Dualzahl 1011 in den Gray-Code um.
 d) Welche Dualzahl gehört zum Gray-Code 1101?
 
 ::: notes
 *Ablauf:* Einzeln bearbeiten; die leere Codescheibe steht auf dem Übungsblatt. Wer früh fertig ist, beginnt mit Aufgabe 4. Teil a) überträgt das Spiegelverfahren von drei auf vier Bit; b) macht die einschrittige Eigenschaft an der Scheibe sichtbar; c) und d) üben die Umrechnung in beide Richtungen.
 
-*Musterlösung:* a) Die 3-Bit-Liste mit vorangestellter 0: 0000, 0001, 0011, 0010, 0110, 0111, 0101, 0100. Darunter gespiegelt mit vorangestellter 1: 1100, 1101, 1111, 1110, 1010, 1011, 1001, 1000. b) Innerste Spur (MSB) dunkel bei den Positionen 8 bis 15; zweite Spur dunkel bei 4 bis 11; dritte Spur dunkel bei 2 bis 5 und 10 bis 13; äußerste Spur dunkel bei 1, 2, 5, 6, 9, 10, 13 und 14. An jeder Grenze wechselt genau eine Spur. c) $1011_2$: MSB 1 übernehmen, dann Nachbarn vergleichen: 1/0 verschieden → 1, 0/1 verschieden → 1, 1/1 gleich → 0. Gray-Code 1110. d) Gray 1101: $b_3 = 1$, $b_2 = 1 \oplus 1 = 0$, $b_1 = 0 \oplus 0 = 0$, $b_0 = 0 \oplus 1 = 1$, also $1001_2 = 9$. Probe: Hinrichtung von 1001 ergibt 1101.
+*Musterlösung:* a) Die 3-Bit-Liste mit vorangestellter 0: 0000, 0001, 0011, 0010, 0110, 0111, 0101, 0100. Darunter gespiegelt mit vorangestellter 1: 1100, 1101, 1111, 1110, 1010, 1011, 1001, 1000. b) Innerste Spur (MSB) dunkel bei den Positionen 8 bis 15; zweite Spur dunkel bei 4 bis 11; dritte Spur dunkel bei 2 bis 5 und 10 bis 13; äußerste Spur dunkel bei 1, 2, 5, 6, 9, 10, 13 und 14. An jeder Grenze wechselt genau eine Spur; an der Grenze 7/8 (0100 → 1100) nur die innerste, sodass nur 7 oder 8 gelesen werden kann. c) $1011_2$: MSB 1 übernehmen, dann Nachbarn vergleichen: 1/0 verschieden → 1, 0/1 verschieden → 1, 1/1 gleich → 0. Gray-Code 1110. d) Gray 1101: $b_3 = 1$, $b_2 = 1 \oplus 1 = 0$, $b_1 = 0 \oplus 0 = 0$, $b_0 = 0 \oplus 1 = 1$, also $1001_2 = 9$. Probe: Hinrichtung von 1001 ergibt 1101.
 
 *Typische Fehler:* in a) beim Spiegeln die Reihenfolge nicht umkehren, in b) innere und äußere Spur vertauschen, in d) die Gray-Bits untereinander statt mit dem berechneten Dualbit verknüpfen.
 :::
@@ -306,14 +305,14 @@ Ein zusätzliches Bit $p$ ergänzt die Anzahl der Einsen auf eine gerade Zahl (g
 | „A“ | 100 0001 | 2 | 0 | 0100 0001 |
 | „C“ | 100 0011 | 3 | 1 | 1100 0011 |
 
-$p = d_6 \oplus d_5 \oplus \ldots \oplus d_0$: 1 bei ungerader Anzahl Einsen
+Gerade Parität: $p = x_6 \oplus x_5 \oplus \ldots \oplus x_0$; ungerade Parität: $p = \overline{x_6 \oplus \ldots \oplus x_0}$
 
 ::: notes
 Das einfachste Verfahren zur Fehlererkennung ist das Paritätsbit. Man ergänzt die Daten um ein Bit, das so gewählt wird, dass die Gesamtzahl der Einsen gerade ist. Diese Vereinbarung heißt gerade Parität. Bei ungerader Parität wählt man das Bit so, dass die Gesamtzahl ungerade ist. Welche Vereinbarung gilt, müssen Sender und Empfänger vorher festlegen; im Kurs geben wir sie in jeder Aufgabe an.
 
 Ein klassisches Beispiel ist die Übertragung von 7-Bit-ASCII-Zeichen in einem 8-Bit-Rahmen. Das Zeichen „A“ hat den Code 100 0001 mit zwei Einsen. Die Anzahl ist schon gerade, also ist das Paritätsbit 0. Das Zeichen „C“ hat mit 100 0011 drei Einsen; das Paritätsbit wird 1, damit insgesamt vier Einsen übertragen werden. In der Tabelle steht das Paritätsbit vorn, also als MSB des Bytes.
 
-Berechnen lässt sich das Paritätsbit für gerade Parität mit dem Exklusiv-Oder aller Datenbits. Die Verkettung $d_6 \oplus d_5 \oplus \ldots \oplus d_0$ ergibt 1 genau dann, wenn die Anzahl der Einsen ungerade ist. Man nennt diese Funktion Paritätsfunktion. Verwechseln Sie sie nicht mit der Funktion „genau eine Eins“: Bei drei Einsen liefert die Paritätsfunktion 1, die Genau-eins-Funktion dagegen 0. Bei nur zwei Bits stimmen beide überein; deshalb ist hier Vorsicht geboten, sobald mehr als zwei Bits beteiligt sind.
+Berechnen lässt sich das Paritätsbit mit dem Exklusiv-Oder aller Datenbits, die wir hier $x_6$ bis $x_0$ nennen (von rechts ab 0 nummeriert). Die Verkettung $x_6 \oplus x_5 \oplus \ldots \oplus x_0$ arbeitet man von links nach rechts ab: Das Zwischenergebnis wechselt bei jeder 1 seinen Wert und bleibt bei jeder 0 gleich. Am Ende ist es 1 genau dann, wenn die Anzahl der Einsen ungerade ist. Man nennt diese Funktion (ungerade) Paritätsfunktion. Für gerade Parität ist das Paritätsbit gleich diesem Ergebnis, denn eine ungerade Anzahl muss durch $p = 1$ ergänzt werden; für ungerade Parität ist es die Negation. Verwechseln Sie sie nicht mit der Funktion „genau eine Eins“: Bei drei Einsen liefert die Paritätsfunktion 1, die Genau-eins-Funktion dagegen 0. Bei nur zwei Bits stimmen beide überein; deshalb ist hier Vorsicht geboten, sobald mehr als zwei Bits beteiligt sind.
 :::
 
 ## Was das Paritätsbit leistet
@@ -341,7 +340,7 @@ $$d(1011,\ 1110) = 2, \qquad 1011 \oplus 1110 = 0101 \text{ (zwei Einsen)}$$
 - $d = 1$: benachbart wie im Gray-Code
 
 ::: notes
-Die Hamming-Distanz ist nach Richard Hamming benannt, der in den 1940er Jahren an den Bell Laboratories arbeitete und 1950 die nach ihm benannten fehlerkorrigierenden Codes veröffentlichte. Die Hamming-Distanz zweier gleich langer Codewörter ist die Anzahl der Stellen, an denen sie sich unterscheiden. Für 1011 und 1110 unterscheiden sich die Stellen 2 und 0, die Distanz ist also 2.
+Die Hamming-Distanz ist nach Richard Hamming benannt, der in den 1940er Jahren an den Bell Laboratories arbeitete und 1950 die nach ihm benannten fehlerkorrigierenden Codes veröffentlichte. Die Hamming-Distanz zweier gleich langer Codewörter ist die Anzahl der Stellen, an denen sie sich unterscheiden. Für 1011 und 1110 unterscheiden sich die Stellen 2 und 0 (von rechts ab 0 gezählt), die Distanz ist also 2.
 
 Am schnellsten bestimmt man sie, indem man beide Wörter bitweise mit Exklusiv-Oder verknüpft. An jeder Stelle, an der sich die Wörter unterscheiden, entsteht eine 1. Die Anzahl der Einsen im Ergebnis ist die Hamming-Distanz. Im Beispiel ergibt $1011 \oplus 1110 = 0101$, also zwei Einsen.
 
@@ -428,11 +427,11 @@ Quelle: R. W. Hamming, Bell System Technical Journal 29 (1950), S. 147–160; zu
 ![Prüfgruppen des Hamming-(7,4)-Codes.](../assets/images/t03_hamming_venn.svg){.fig-tall fig-alt="Drei sich überlappende Kreise für die Prüfgruppen von p1, p2 und p4. Position 3 (d1) liegt in den Gruppen von p1 und p2, Position 5 (d2) in p1 und p4, Position 6 (d3) in p2 und p4, Position 7 (d4) in allen drei. Die Prüfbits liegen jeweils nur in ihrer eigenen Gruppe."}
 
 ::: notes
-Das Mengendiagramm zeigt dieselbe Zuordnung als Bild. Jeder Kreis ist eine Prüfgruppe. Die Prüfbits $p_1$, $p_2$ und $p_4$ liegen jeweils nur in ihrem eigenen Kreis. Die Datenbits liegen in den Überschneidungen: $d_1$ an Position 3 gehört zu den Gruppen von $p_1$ und $p_2$, $d_2$ an Position 5 zu $p_1$ und $p_4$, $d_3$ an Position 6 zu $p_2$ und $p_4$, und $d_4$ an Position 7 liegt in der Mitte und gehört zu allen drei Gruppen.
+Das Mengendiagramm zeigt dieselbe Zuordnung als Bild; anders als auf der Paritätsfolie werden die Positionen beim Hamming-Code von links ab 1 gezählt. Jeder Kreis ist eine Prüfgruppe. Die Prüfbits $p_1$, $p_2$ und $p_4$ liegen jeweils nur in ihrem eigenen Kreis. Die Datenbits liegen in den Überschneidungen: $d_1$ an Position 3 gehört zu den Gruppen von $p_1$ und $p_2$, $d_2$ an Position 5 zu $p_1$ und $p_4$, $d_3$ an Position 6 zu $p_2$ und $p_4$, und $d_4$ an Position 7 liegt in der Mitte und gehört zu allen drei Gruppen.
 
 An diesem Bild sieht man, warum jeder Einzelfehler eindeutig lokalisiert werden kann. Jede der sieben Regionen liegt in einer anderen Kombination von Kreisen. Kippt ein Bit, stimmt die Parität genau in den Kreisen nicht mehr, die diese Region enthalten. Stimmt etwa die Parität in den Kreisen von $p_2$ und $p_4$ nicht, wohl aber in dem von $p_1$, kann nur das Bit an Position 6 gekippt sein. Stimmt nur ein einziger Kreis nicht, war es das Prüfbit dieses Kreises.
 
-Die Zahl der Prüfbits ist dabei so gewählt, dass die Kombinationen genau ausreichen: Drei Prüfgruppen ergeben $2^3 = 8$ Kombinationen, eine für „kein Fehler“ und sieben für die sieben Positionen. Mit vier Prüfbits kommt man auf 15 Positionen, also elf Datenbits; das ist der Hamming-Code (15,11).
+Daraus folgt auch die minimale Distanz: Ein Einzelfehler und ebenso jeder Doppelfehler ergibt ein Syndrom ungleich 0, denn zwei verschiedene Positionen liegen in verschiedenen Kreiskombinationen. Kein Codewort lässt sich also durch ein oder zwei Bitfehler in ein anderes verwandeln, und $d_{\min} \ge 3$. Dass genau 3 gilt, zeigt das Codewort 1110000 für die Daten 1000; es unterscheidet sich vom Codewort 0000000 in drei Stellen. Die Zahl der Prüfbits ist dabei so gewählt, dass die Kombinationen genau ausreichen: Drei Prüfgruppen ergeben $2^3 = 8$ Kombinationen, eine für „kein Fehler“ und sieben für die sieben Positionen. Mit vier Prüfbits kommt man auf 15 Positionen, also elf Datenbits; das ist der Hamming-Code (15,11).
 :::
 
 ## Codieren: ein Beispiel
@@ -457,7 +456,7 @@ Das vollständige Codewort lautet 0110011. Prüfen Sie zur Kontrolle jede Gruppe
 
 ## Fehler korrigieren: das Syndrom
 
-Empfangen: 0110**0**01 (Codewort 0110011, Position 6 gekippt)
+Empfangen: 01100**0**1 (Codewort 0110011, Position 6 gekippt)
 
 | Prüfgruppe | Positionen | Bits | Parität |
 |---|---|---|:-:|
@@ -489,7 +488,7 @@ Der Hamming-Code (7,4) hat die minimale Distanz 3. Nach der Regel kann er einen 
 
 Der Empfänger geht davon aus, dass ein einzelner Fehler an Position 3 vorliegt, und kehrt dieses Bit um. Damit macht er alles schlimmer: Jetzt sind drei Bits falsch, und das Ergebnis 1000011 ist ein gültiges Codewort mit den Daten 0011. Der Fehler wird nicht bemerkt, sondern verschleiert.
 
-Wenn Doppelfehler nicht ausgeschlossen werden können, ergänzt man ein achtes Bit, das die Parität des gesamten Codeworts sichert. Dieser erweiterte Hamming-Code (8,4) hat $d_{\min} = 4$ und kann Einzelfehler korrigieren und Doppelfehler erkennen. Solche Codes werden etwa in Arbeitsspeichern mit Fehlerkorrektur eingesetzt. Die Vertiefungsaufgabe des Übungsblatts geht einen anderen Weg und behandelt das Prinzip der zyklischen Redundanzprüfung.
+Wenn Doppelfehler nicht ausgeschlossen werden können, ergänzt man ein achtes Bit, das die Parität des gesamten Codeworts sichert. Dieser erweiterte Hamming-Code (8,4) hat $d_{\min} = 4$ und kann Einzelfehler korrigieren und Doppelfehler erkennen. Codes nach diesem Prinzip, Einzelfehler korrigieren und Doppelfehler erkennen, werden etwa in Arbeitsspeichern mit Fehlerkorrektur eingesetzt, dort mit deutlich längeren Datenwörtern. Die zyklische Redundanzprüfung, die als Nächstes folgt, verfolgt ein anderes Ziel: Sie verzichtet auf Korrektur und erkennt dafür auch Bündelfehler in langen Datenblöcken.
 :::
 
 ## Zyklische Redundanzprüfung (CRC): das Prinzip
@@ -497,14 +496,14 @@ Wenn Doppelfehler nicht ausgeschlossen werden können, ergänzt man ein achtes B
 - Datenbits als Polynom auffassen und durch ein festes Generatorpolynom teilen, Rechnung modulo 2: Subtraktion = XOR
 - Der Divisionsrest wird als Prüfwert angehängt.
 - Empfänger teilt erneut: Rest $\ne 0$ ⇒ Fehler
-- Stark bei Bündelfehlern; eingesetzt z. B. bei Ethernet (32-Bit-CRC) und CAN-Bus (15-Bit-CRC)
+- Stark bei Bündelfehlern; eingesetzt z. B. bei Ethernet (32-Bit-CRC) und klassischem CAN-Bus (15-Bit-CRC)
 
 ::: notes
 Für längere Datenblöcke ist die zyklische Redundanzprüfung, englisch cyclic redundancy check, kurz CRC, das wichtigste Verfahren zur Fehlererkennung. Wir behandeln sie nur als Konzept. Die Idee ähnelt einer Prüfsumme: Der Sender berechnet aus dem Datenblock einen kurzen Prüfwert und hängt ihn an. Der Empfänger berechnet ihn erneut und vergleicht.
 
 Berechnet wird der Prüfwert durch eine Division. Man fasst die Bitfolge als Polynom auf, dessen Koeffizienten die Bits sind; die Bitfolge 1101 steht dann für $x^3 + x^2 + 1$. Diese wird durch ein vereinbartes Generatorpolynom geteilt, wobei modulo 2 gerechnet wird. Dabei gibt es keine Überträge, und Addition wie Subtraktion entsprechen dem Exklusiv-Oder. Der Rest der Division ist der Prüfwert. Der Sender wählt die angehängten Bits so, dass die gesamte Bitfolge ohne Rest durch das Generatorpolynom teilbar ist. Der Empfänger teilt die empfangene Folge erneut; bleibt ein Rest, ist ein Fehler aufgetreten.
 
-Der Vorteil der CRC liegt in ihren Eigenschaften bei Bündelfehlern: Ein CRC mit $r$ Prüfbits erkennt bei geeignetem Generatorpolynom jeden Bündelfehler, der höchstens $r$ aufeinanderfolgende Bits betrifft. Ethernet verwendet einen 32-Bit-CRC, der CAN-Bus in Fahrzeugen einen 15-Bit-CRC. Die CRC dient nur der Erkennung; korrigiert wird durch erneutes Senden.
+Der Vorteil der CRC liegt in ihren Eigenschaften bei Bündelfehlern: Ein CRC mit $r$ Prüfbits erkennt bei geeignetem Generatorpolynom jeden Bündelfehler, der höchstens $r$ aufeinanderfolgende Bits betrifft. Ethernet verwendet einen 32-Bit-CRC, der klassische CAN-Bus in Fahrzeugen einen 15-Bit-CRC; neuere CAN-Varianten verwenden längere Prüfwerte. Die CRC dient nur der Erkennung: Fehlerhafte Rahmen werden verworfen, und ob und wie erneut gesendet wird, regelt das jeweilige Protokoll. Reale Verfahren ergänzen die Division außerdem um festgelegte Start- und Endwerte, sodass der Empfänger auf einen festen Rest statt auf 0 prüft; das Prinzip bleibt dasselbe. Der Name „zyklisch“ bezieht sich auf eine Eigenschaft der zugrunde liegenden Codes: Verschiebt man ein Codewort zyklisch, entsteht wieder ein Codewort. Das ist eine andere Bedeutung als beim zyklischen Gray-Code.
 
 Quellen: IEEE 802.3 (Ethernet, Rahmenprüfsumme); ISO 11898-1 (CAN, CRC-Feld). Die Normtexte wurden für diesen Kurs nicht im Volltext eingesehen.
 :::
@@ -522,7 +521,7 @@ Gesendet: 1101 001, Rest beim Empfänger 000
 ::: notes
 Ein kleines Beispiel zeigt die Rechnung. Die Daten sind 1101, das Generatorpolynom ist $x^3 + x + 1$, als Bitfolge 1011. Weil der Generator den Grad 3 hat, werden drei Prüfbits benötigt. Man hängt deshalb drei Nullen an die Daten an und teilt 1101000 durch 1011.
 
-Die Division funktioniert wie die schriftliche Division, nur mit Exklusiv-Oder statt Subtraktion. Man sucht die am weitesten links stehende 1, schiebt den Generator so darunter, dass seine führende 1 unter ihr steht, und verknüpft stellenweise mit XOR. Auf der Folie ist der Generator dafür jeweils mit Nullen auf sieben Stellen aufgefüllt. Im ersten Schritt ergibt $1101000 \oplus 1011000 = 0110000$. Die führende 1 steht jetzt an der zweiten Stelle; der Generator wird um eine Stelle nach rechts geschoben, und so weiter. Nach vier Schritten sind die ersten vier Stellen null, und es bleibt der Rest in den letzten drei Stellen: 001. Das entspricht der schriftlichen Division, bei der man jeweils die nächste Stelle herunterholt.
+Die Division funktioniert wie die schriftliche Division, nur mit Exklusiv-Oder statt Subtraktion. Man sucht die am weitesten links stehende 1, schiebt den Generator so darunter, dass seine führende 1 unter ihr steht, und verknüpft stellenweise mit XOR. Auf der Folie ist der Generator dafür jeweils mit Nullen auf sieben Stellen aufgefüllt. Im ersten Schritt ergibt $1101000 \oplus 1011000 = 0110000$. Die führende 1 steht jetzt an der zweiten Stelle; der Generator wird um eine Stelle nach rechts geschoben, und so weiter. Man wiederholt das, bis alle Stellen der ursprünglichen Daten, hier die ersten vier, null sind; dann bleibt der Rest in den letzten drei Stellen: 001. Hier sind dafür vier Schritte nötig; stehen in den Daten Nullen, braucht man entsprechend weniger. Das entspricht der schriftlichen Division, bei der man jeweils die nächste Stelle herunterholt.
 
 Der Sender ersetzt die drei angehängten Nullen durch den Rest und sendet 1101001. Der Empfänger teilt diese Folge durch 1011 und erhält den Rest 000. Kippt unterwegs ein Bit, ergibt sich ein Rest ungleich null. Eine solche Rechnung von Hand ist in der Klausur nicht vorgesehen; die Vertiefungsaufgabe 10 des Übungsblatts vertieft das Verfahren für Interessierte.
 
@@ -571,7 +570,7 @@ Bisher: Bits als Zahlen und Codewörter, verknüpft mit dem Exklusiv-Oder.
 Frage dieses Abschnitts: Nach welchen Regeln rechnet man mit Variablen, die nur 0 oder 1 sein können?
 
 ::: notes
-Bisher haben wir Bits vor allem als Stellen von Zahlen und Codewörtern betrachtet. Im dritten Abschnitt wechseln wir die Perspektive: Ein Bit ist der Wert einer logischen Variablen, die wahr oder falsch, eingeschaltet oder ausgeschaltet, 1 oder 0 sein kann. Für solche Variablen gibt es eine eigene Algebra mit eigenen Rechenregeln, die Schaltalgebra. Sie geht auf die Boolesche Algebra zurück, die Sie im historischen Rückblick in Termin 1 kennengelernt haben, und wurde durch Shannon auf Schaltungen übertragen.
+Bisher haben wir Bits vor allem als Stellen von Zahlen und Codewörtern betrachtet. Im dritten Abschnitt wechseln wir die Perspektive: Ein Bit ist der Wert einer logischen Variablen, die wahr oder falsch, eingeschaltet oder ausgeschaltet, 1 oder 0 sein kann. Für solche Variablen gibt es eine eigene Algebra mit eigenen Rechenregeln, die Schaltalgebra. Sie ist die Boolesche Algebra, die Sie im historischen Rückblick in Termin 1 kennengelernt haben, angewandt auf die beiden Werte 0 und 1, wie Shannon sie auf Schaltungen übertragen hat. Daher stammt der Titel dieses Termins; im Kurs verwenden wir für das Rechnen mit Schaltvariablen den Begriff Schaltalgebra.
 
 Die Schaltalgebra ist das wichtigste Werkzeug des ersten Kapitels. Mit ihr beschreibt man, was eine Schaltung tun soll, formt diese Beschreibung um und vereinfacht sie, bevor man die Schaltung aufbaut. Jede eingesparte Verknüpfung spart Bauteile, Fläche, Energie und Laufzeit.
 
@@ -641,7 +640,7 @@ Die Ähnlichkeit zur gewöhnlichen Algebra ist bequem, aber auch eine Falle. Vie
 | Komplement | $a \cdot \overline{a} = 0$ | $a + \overline{a} = 1$ |
 
 ::: notes
-Eine Algebra wird durch wenige Grundregeln festgelegt, die Axiome. Aus ihnen lassen sich alle weiteren Regeln ableiten. Für die Schaltalgebra ist das Axiomensystem von Huntington aus dem Jahr 1904 gebräuchlich; es besteht aus vier Paaren von Gleichungen.
+Eine Algebra wird durch wenige Grundregeln festgelegt, die Axiome. Aus ihnen lassen sich alle weiteren Regeln ableiten. Für die Schaltalgebra ist das Axiomensystem von Huntington aus dem Jahr 1904 gebräuchlich; in der in Lehrbüchern üblichen Form besteht es aus vier Paaren von Gleichungen. Das Original enthält zusätzlich Existenzaussagen, etwa dass es die Elemente 0 und 1 und zu jedem Element ein Komplement gibt, die wir hier stillschweigend voraussetzen. Das Distributivgesetz unterscheiden wir im Kurs nach seiner äußeren Verknüpfung als UND-Form und ODER-Form.
 
 Das Kommutativgesetz besagt, dass die Reihenfolge der Operanden keine Rolle spielt. Das Distributivgesetz erlaubt das Ausmultiplizieren. In der UND-Form sieht es aus wie in der Schulalgebra. In der ODER-Form, $a + b c = (a + b)(a + c)$, gilt es nur in der Schaltalgebra; in der gewöhnlichen Algebra wäre es falsch. Diese zweite Form ist ungewohnt und gleichzeitig eine der nützlichsten Regeln beim Vereinfachen. Wir weisen sie gleich mit einer Wahrheitstabelle nach.
 
@@ -659,7 +658,7 @@ Aus jeder gültigen Gleichung entsteht wieder eine gültige Gleichung, wenn man
 - UND und ODER vertauscht und
 - 0 und 1 vertauscht.
 
-Beispiel: $a + a b = a$ ⇔ $a \cdot (a + b) = a$
+Beispiel: $a + a b = a$ ist dual zu $a \cdot (a + b) = a$
 
 Die Variablen und ihre Negationen bleiben unverändert.
 
@@ -707,9 +706,9 @@ Zu zeigen: $a + b c = (a + b)(a + c)$
 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
 
 ::: notes
-Weil jede Variable nur zwei Werte annehmen kann, gibt es für einen Ausdruck mit $n$ Variablen nur $2^n$ Belegungen. Man kann eine Gleichung deshalb nachweisen, indem man beide Seiten für alle Belegungen ausrechnet und vergleicht. Dieses Verfahren nennt man Beweis durch vollständige Fallunterscheidung; in Lehrbüchern der Digitaltechnik heißt es oft „perfekte Induktion“, was nicht mit der vollständigen Induktion der Mathematik verwechselt werden sollte.
+Weil jede Variable nur zwei Werte annehmen kann, gibt es für einen Ausdruck mit $n$ Variablen nur $2^n$ Belegungen. Man kann eine Gleichung deshalb nachweisen, indem man beide Seiten für alle Belegungen ausrechnet und vergleicht. Dieses Verfahren nennt man Beweis durch vollständige Fallunterscheidung; in Lehrbüchern der Digitaltechnik heißt es oft „perfekte Induktion“, was nicht mit der vollständigen Induktion der Mathematik verwechselt werden sollte. Genau genommen zeigt die Tabelle, dass die Gleichung im Modell mit den beiden Werten 0 und 1 gilt; das ist das Modell, mit dem wir in der Digitaltechnik arbeiten.
 
-Die Tabelle weist das zweite Distributivgesetz nach. Für drei Variablen gibt es acht Zeilen. Man berechnet Schritt für Schritt Hilfsspalten: zuerst $b c$, dann die linke Seite $a + b c$; dann $a + b$ und $a + c$ und daraus die rechte Seite. Vergleicht man die fünfte und die letzte Spalte, stimmen sie in allen acht Zeilen überein. Damit ist die Gleichung bewiesen.
+Die Tabelle weist das Distributivgesetz in der ODER-Form nach. Für drei Variablen gibt es acht Zeilen. Man berechnet Schritt für Schritt Hilfsspalten: zuerst $b c$, dann die linke Seite $a + b c$; dann $a + b$ und $a + c$ und daraus die rechte Seite. Vergleicht man die fünfte und die letzte Spalte, stimmen sie in allen acht Zeilen überein. Damit ist die Gleichung bewiesen.
 
 An der Tabelle sieht man auch, warum die Regel gilt. Ist $a = 1$, sind beide Seiten 1, wie die unteren vier Zeilen zeigen. Ist $a = 0$, reduziert sich die linke Seite auf $b c$ und die rechte auf $b \cdot c$; beide sind gleich.
 
@@ -725,7 +724,7 @@ Algebraisches Vereinfachen bedeutet, einen Ausdruck mit den Regeln Schritt für 
 
 Das erste Beispiel ist das wichtigste Vereinfachungsmuster der Digitaltechnik: $a b + a \overline{b} = a$. Zwei Terme, die sich nur in einer Variablen unterscheiden, die einmal negiert und einmal nicht negiert vorkommt, lassen sich zusammenfassen; diese Variable fällt heraus. Man klammert $a$ aus, $b + \overline{b}$ ist nach dem Komplementgesetz 1, und $a \cdot 1 = a$. Anschaulich: Ob $b$ den Wert 0 oder 1 hat, ist egal, solange $a = 1$ ist. Genau dieses Muster nutzt in Termin 5 das KV-Diagramm, in dem solche Terme als benachbarte Felder erscheinen.
 
-Das zweite Beispiel leitet die Absorption $a + a b = a$ her. Der Trick besteht darin, $a$ als $a \cdot 1$ zu schreiben, damit man $a$ ausklammern kann. Danach ist $1 + b = 1$ nach der Dominanz.
+Das zweite Beispiel leitet die Absorption $a + a b = a$ her. Der Trick besteht darin, $a$ als $a \cdot 1$ zu schreiben, damit man $a$ ausklammern kann. Danach ist $1 + b = 1$ nach der Dominanz. Das Kommutativgesetz verwenden wir dabei und in allen folgenden Umformungen stillschweigend, hier etwa für $1 + b = b + 1$.
 
 Beim Vereinfachen gibt es meist mehrere Wege, und nicht jeder führt direkt zum Ziel. Hilfreich ist die Frage, welche Regel einen Term verschwinden lässt: Komplement, Dominanz und Absorption sind die stärksten Werkzeuge.
 :::
@@ -786,7 +785,7 @@ Ein Beispiel aus der Praxis zeigt, wofür man die De-Morgan-Regeln braucht. Bei 
 
 Die Steuerung muss aber auch die Gegenbedingung kennen: Wann muss die Maschine anhalten? Formal ist das die Negation $\overline{y} = \overline{a \cdot b}$. Nach De Morgan ist das $\overline{a} + \overline{b}$, in Worten: sobald mindestens einer der Taster nicht mehr gedrückt ist. Eine typische falsche Formulierung lautet „wenn beide Taster losgelassen sind“, also $\overline{a} \cdot \overline{b}$. Mit dieser Bedingung würde die Maschine weiterlaufen, solange auch nur eine Hand auf einem Taster liegt, während die andere im Gefahrenbereich ist.
 
-Das Beispiel ist didaktisch vereinfacht. Reale Zweihandschaltungen müssen weitere Anforderungen erfüllen, etwa dass beide Taster innerhalb einer kurzen Zeit gemeinsam betätigt werden; geregelt ist das in der Sicherheitsnorm EN ISO 13851. Für die Logik genügt hier das UND mit seiner Negation. Halten Sie fest: Die Negation einer Bedingung sauber zu formulieren ist keine Formalität, sondern kann sicherheitsrelevant sein.
+Das Beispiel ist didaktisch vereinfacht. Reale Zweihandschaltungen müssen je nach Bauart weitere Anforderungen erfüllen, etwa dass beide Taster innerhalb einer kurzen Zeit gemeinsam betätigt werden; geregelt ist das in der Sicherheitsnorm EN ISO 13851 (Normtext für diesen Kurs nicht im Volltext eingesehen). Für die Logik genügt hier das UND mit seiner Negation. Halten Sie fest: Die Negation einer Bedingung sauber zu formulieren ist keine Formalität, sondern kann sicherheitsrelevant sein.
 :::
 
 ## Kurzcheck: De Morgan
@@ -815,9 +814,9 @@ d) Formen Sie mit De Morgan um, bis Negationen nur noch über einzelnen Variable
 ::: notes
 *Ablauf:* Einzeln bearbeiten, dann mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 8. Teil a) übt den Nachweis mit der Wahrheitstabelle; b) verlangt denselben Nachweis algebraisch und damit die Auswahl einer passenden Regel; c) überträgt das Vereinfachungsmuster der Folie über das Dualitätsprinzip; d) übt De Morgan an zusammengesetzten Ausdrücken.
 
-*Musterlösung:* a) Für $a = 0$ ist die linke Seite $0 + 1 \cdot b = b$, die rechte $0 + b = b$. Für $a = 1$ sind beide Seiten 1. Die vier Zeilen (00, 01, 10, 11) ergeben links 0, 1, 1, 1 und rechts 0, 1, 1, 1. b) Mit dem zweiten Distributivgesetz: $a + \overline{a} b = (a + \overline{a})(a + b) = 1 \cdot (a + b) = a + b$ (Komplement, neutrales Element). c) Dual zum Folienbeispiel oder mit dem zweiten Distributivgesetz rückwärts: $(a + b)(a + \overline{b}) = a + b \overline{b} = a + 0 = a$. d) $\overline{\overline{a} \cdot b} = \overline{\overline{a}} + \overline{b} = a + \overline{b}$. $\overline{(a + b) \cdot \overline{c}} = \overline{a + b} + \overline{\overline{c}} = \overline{a} \cdot \overline{b} + c$.
+*Musterlösung:* a) Für $a = 0$ ist die linke Seite $0 + 1 \cdot b = b$, die rechte $0 + b = b$. Für $a = 1$ sind beide Seiten 1. Die vier Zeilen (00, 01, 10, 11) ergeben links 0, 1, 1, 1 und rechts 0, 1, 1, 1. b) Mit dem Distributivgesetz in der ODER-Form: $a + \overline{a} b = (a + \overline{a})(a + b) = 1 \cdot (a + b) = a + b$ (Komplement, neutrales Element). c) Dual zum Folienbeispiel oder mit dem Distributivgesetz in der ODER-Form rückwärts: $(a + b)(a + \overline{b}) = a + b \overline{b} = a + 0 = a$. d) $\overline{\overline{a} \cdot b} = \overline{\overline{a}} + \overline{b} = a + \overline{b}$. $\overline{(a + b) \cdot \overline{c}} = \overline{a + b} + \overline{\overline{c}} = \overline{a} \cdot \overline{b} + c$.
 
-*Typische Fehler:* in b) mit dem ersten Distributivgesetz ansetzen und steckenbleiben; in c) ausmultiplizieren und $a \overline{b} + b a$ nicht weiter zusammenfassen; in d) die Strichteilung ohne Zeichentausch oder die doppelte Negation über $c$ vergessen.
+*Typische Fehler:* in b) mit dem Distributivgesetz in der UND-Form ansetzen und steckenbleiben; in c) ausmultiplizieren und $a + a \overline{b} + a b + b \overline{b}$ nicht weiter vereinfachen; in d) die Strichteilung ohne Zeichentausch oder die doppelte Negation über $c$ vergessen.
 :::
 
 ## Zurück zur Einstiegsfrage (2/2)
@@ -832,7 +831,7 @@ d) Formen Sie mit De Morgan um, bis Negationen nur noch über einzelnen Variable
 Gray-Code: Distanz 1 ist gewollt. Fehlererkennung: Distanz ≥ 2 ist gewollt.
 
 ::: notes
-Jetzt können wir die Einstiegsfrage vollständig beantworten und mit dem zweiten Abschnitt verbinden. Im Dualcode wechseln beim Übergang von Position 3 nach Position 4 alle drei Bits. Weil die Kontakte nicht exakt gleichzeitig umschalten, kann die Auswertung kurzzeitig jeden der sechs übrigen Werte lesen. Im Gray-Code wechselt an derselben Stelle nur ein Bit; die Auswertung liest entweder 3 oder 4, und ein grober Fehlwert ist ausgeschlossen.
+Nach der Schaltalgebra kehren wir zum Schluss zur Einstiegsfrage zurück. Jetzt können wir sie vollständig beantworten und mit dem zweiten Abschnitt verbinden. Im Dualcode wechseln beim Übergang von Position 3 nach Position 4 alle drei Bits. Weil die Kontakte nicht exakt gleichzeitig umschalten, kann die Auswertung kurzzeitig jeden der sechs übrigen Werte lesen. Im Gray-Code wechselt an derselben Stelle nur ein Bit; die Auswertung liest entweder 3 oder 4, und ein grober Fehlwert ist ausgeschlossen.
 
 Mit dem Begriff der Hamming-Distanz lässt sich das präzise ausdrücken. Im Dualcode haben benachbarte Positionen eine Hamming-Distanz zwischen 1 und 3, im Gray-Code immer genau 1. Für einen Positionscode ist die Distanz 1 zwischen Nachbarn gewollt, denn sie garantiert, dass ein nicht gleichzeitiges Umschalten nur die beiden beteiligten Positionen erzeugt.
 
@@ -850,7 +849,7 @@ Für die Fehlererkennung gilt das Gegenteil: Dort sollen sich Codewörter mögli
 ::: notes
 Fassen wir zusammen. Der Gray-Code ist ein einschrittiger Code: Benachbarte Codewörter unterscheiden sich in genau einem Bit. Deshalb erzeugt nicht gleichzeitiges Umschalten bei Positionsgebern keine fremden Werte. Man bildet ihn durch Spiegeln und rechnet mit dem Exklusiv-Oder zwischen Dualzahl und Gray-Code um.
 
-Zur Fehlererkennung fügt man Redundanz hinzu. Das Paritätsbit erkennt jeden Einzelfehler, aber keine Doppelfehler, und kann nicht korrigieren. Allgemein bestimmt die minimale Hamming-Distanz eines Codes seine Leistungsfähigkeit: Bis zu $d_{\min} - 1$ Fehler werden sicher erkannt, bis zu $\lfloor (d_{\min} - 1)/2 \rfloor$ korrigiert. Der Hamming-Code (7,4) hat $d_{\min} = 3$; aus den drei Prüfgruppen ergibt sich das Syndrom, das direkt die Fehlerposition angibt. Die CRC erkennt Fehler in längeren Datenblöcken, besonders Bündelfehler.
+Zur Fehlererkennung fügt man Redundanz hinzu. Das Paritätsbit erkennt jeden Einzelfehler, aber keine Doppelfehler, und kann nicht korrigieren. Allgemein bestimmt die minimale Hamming-Distanz eines Codes seine Leistungsfähigkeit: Bis zu $d_{\min} - 1$ Fehler werden sicher erkannt, bis zu $\lfloor (d_{\min} - 1)/2 \rfloor$ korrigiert; die Klammern $\lfloor \; \rfloor$ bedeuten Abrunden auf eine ganze Zahl. Der Hamming-Code (7,4) hat $d_{\min} = 3$; aus den drei Prüfgruppen ergibt sich das Syndrom, das direkt die Fehlerposition angibt. Die CRC erkennt Fehler in längeren Datenblöcken, besonders Bündelfehler.
 
 Die Schaltalgebra beschreibt das Rechnen mit Variablen, die nur 0 oder 1 sind. Aus vier Axiompaaren folgen alle Regeln, und jede Regel hat nach dem Dualitätsprinzip eine duale Form. Gleichungen weist man mit der Wahrheitstabelle oder algebraisch nach. Die De-Morgan-Regeln lösen Negationen über Ausdrücken auf: Strich teilen, Zeichen tauschen.
 
@@ -884,7 +883,7 @@ Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst 
 - Wie sehen die Gatter aus, die diese Funktionen realisieren?
 
 ::: notes
-Termin 4 baut direkt auf der Schaltalgebra auf. Die erste Frage wird die Einstiegsfrage sein: Eine Treppenhausleuchte, die sich an zwei Stellen schalten lässt, führt auf eine Funktion, die Sie heute schon kennengelernt haben. Überlegen Sie bis dahin, wie Sie das Verhalten vollständig beschreiben würden.
+Termin 4 baut direkt auf der Schaltalgebra auf. Die erste Frage wird die Einstiegsfrage sein: Eine Treppenhausleuchte, die sich an zwei Stellen schalten lässt. Überlegen Sie bis dahin, wie Sie das Verhalten vollständig beschreiben würden.
 
 Die zweite Frage führt zu den Normalformen. Jede logische Funktion lässt sich aus ihrer Wahrheitstabelle systematisch als Gleichung aufschreiben, als disjunktive oder als konjunktive Normalform. Diese Gleichungen sind oft noch nicht minimal; die Regeln von heute und das KV-Diagramm aus Termin 5 helfen beim Vereinfachen.
 

@@ -20,13 +20,11 @@
 <line x1="90" y1="140" x2="112" y2="140" class="w"/>
 <line x1="112" y1="140" x2="148" y2="122" class="w"/>
 <line x1="148" y1="140" x2="170" y2="140" class="w"/>
-<line x1="148" y1="132" x2="148" y2="140" class="w"/>
 <text x="130.0" y="110.0" font-size="22" text-anchor="middle" font-weight="600" >a</text>
 <line x1="170" y1="140" x2="190" y2="140" class="w"/>
 <line x1="190" y1="140" x2="212" y2="140" class="w"/>
 <line x1="212" y1="140" x2="248" y2="122" class="w"/>
 <line x1="248" y1="140" x2="270" y2="140" class="w"/>
-<line x1="248" y1="132" x2="248" y2="140" class="w"/>
 <text x="230.0" y="110.0" font-size="22" text-anchor="middle" font-weight="600" >b</text>
 <line x1="270" y1="140" x2="322" y2="140" class="w"/>
 <circle cx="340" cy="140" r="18" fill="#FFFFFF" class="w"/>
@@ -44,14 +42,12 @@
 <line x1="600" y1="120" x2="622" y2="120" class="w"/>
 <line x1="622" y1="120" x2="658" y2="102" class="w"/>
 <line x1="658" y1="120" x2="680" y2="120" class="w"/>
-<line x1="658" y1="112" x2="658" y2="120" class="w"/>
 <text x="640.0" y="90.0" font-size="22" text-anchor="middle" font-weight="600" >a</text>
 <line x1="680" y1="120" x2="700" y2="120" class="w"/>
 <line x1="580" y1="220" x2="600" y2="220" class="w"/>
 <line x1="600" y1="220" x2="622" y2="220" class="w"/>
 <line x1="622" y1="220" x2="658" y2="202" class="w"/>
 <line x1="658" y1="220" x2="680" y2="220" class="w"/>
-<line x1="658" y1="212" x2="658" y2="220" class="w"/>
 <text x="640.0" y="190.0" font-size="22" text-anchor="middle" font-weight="600" >b</text>
 <line x1="680" y1="220" x2="700" y2="220" class="w"/>
 <line x1="700" y1="120" x2="700" y2="220" class="w"/>

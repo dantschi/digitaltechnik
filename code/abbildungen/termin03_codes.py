@@ -21,7 +21,8 @@ Modelle und Festlegungen:
   Gray-Code: g = k XOR (k >> 1) (reflektierter Gray-Code).
 - Hamming-(7,4)-Code: Positionen 1 … 7, Prüfbits an den Positionen 1, 2 und 4, gerade Parität;
   das Prüfbit an Position 2^j überwacht alle Positionen, deren Nummer das Bit j enthält.
-- Schalter: Schließer nach IEC 60617 (in Ruhelage offen), Lampe als Kreis mit Kreuz.
+- Schalter: Schließer nach IEC 60617 (in Ruhelage offen, ohne Anschlagstrich), Lampe als Kreis mit Kreuz;
+  Normtext für diesen Kurs nicht im Volltext eingesehen.
 """
 
 from __future__ import annotations
@@ -112,14 +113,14 @@ def hamming_venn() -> str:
     # Positionen in den Regionen (Position = Summe der Gruppen, die sie enthalten)
     regions = {
         1: (215, 200, "p1"), 2: (545, 200, "p2"), 4: (380, 495, "p4"),
-        3: (380, 185, "d1"), 5: (300, 365, "d2"), 6: (460, 365, "d3"), 7: (380, 300, "d4"),
+        3: (380, 200, "d1"), 5: (280, 368, "d2"), 6: (480, 368, "d3"), 7: (380, 290, "d4"),
     }
     for pos, (x, y, name) in regions.items():
         is_p = name.startswith("p")
-        body.append(f'<rect x="{x - 52}" y="{y - 34}" width="104" height="64" rx="10" '
+        body.append(f'<rect x="{x - 40}" y="{y - 26}" width="80" height="52" rx="8" '
                     f'fill="{LIGHT if is_p else "#FFFFFF"}" stroke="{LINE}" stroke-width="1.5"/>')
-        body.append(text(x, y - 7, f"Pos. {pos}", 21, "middle"))
-        body.append(text(x, y + 21, name, 25, "middle", "600"))
+        body.append(text(x, y - 5, f"Pos. {pos}", 19, "middle"))
+        body.append(text(x, y + 19, name, 22, "middle", "600"))
     title = "Prüfgruppen des Hamming-(7,4)-Codes"
     desc = ("Drei sich überlappende Kreise für die Prüfgruppen von p1, p2 und p4. Position 3 (d1) liegt in den "
             "Gruppen von p1 und p2, Position 5 (d2) in p1 und p4, Position 6 (d3) in p2 und p4, Position 7 (d4) "
@@ -177,7 +178,6 @@ def schliesser(x, y, label) -> list[str]:
         f'<line x1="{x}" y1="{y}" x2="{x + 22}" y2="{y}" class="w"/>',
         f'<line x1="{x + 22}" y1="{y}" x2="{x + 58}" y2="{y - 18}" class="w"/>',
         f'<line x1="{x + 58}" y1="{y}" x2="{x + 80}" y2="{y}" class="w"/>',
-        f'<line x1="{x + 58}" y1="{y - 8}" x2="{x + 58}" y2="{y}" class="w"/>',
         text(x + 40, y - 30, label, 22, "middle", "600"),
     ]
 
