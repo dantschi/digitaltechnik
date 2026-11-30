@@ -30,24 +30,6 @@ Manche denken an die einzelnen Ziffern der Anzeige und codieren jede Ziffer für
 Zur fachlichen Auflösung werden wir zeigen, dass $n$ Ja/Nein-Stellen genau $2^n$ Kombinationen bilden. Mit $2^7 = 128$ Kombinationen lassen sich 141 Werte nicht unterscheiden, mit $2^8 = 256$ dagegen schon; es sind also mindestens 8 Stellen nötig. Außerdem klären wir, welcher Fehler durch die $0{,}5\text{-K}$-Schritte entsteht. Halten Sie Ihre Schätzung fest – wir vergleichen sie später.
 :::
 
-## Ihr Dozent
-
-Prof. Dr.-Ing. Daniel Klünder
-
-- Studium der Elektrotechnik und Promotion in Informatik an der RWTH Aachen (Entwurf eingebetteter Software)
-- 2008–2012 Daimler: Elektronikentwicklung Lkw, Funktions- und Vernetzungsarchitektur
-- 2012–2016 FEV: Projektleitung Entwicklung Motorsteuerung
-- 2016–2025 ETAS: Entwicklung eingebetteter Geräte, Systemarchitektur für Fahrerassistenzsysteme
-- seit 09/2025 Professor an der DHBW Stuttgart, Studiengang Elektrotechnik und Informationstechnik
-
-::: notes
-Nach der Denkphase zur Einstiegsfrage folgt ein kurzer organisatorischer Block, bevor wir die Frage fachlich auflösen. Die Stationen auf dieser Folie zeigen, wo Digitaltechnik im Berufsleben vorkommt: In Steuergeräten für Fahrzeuge, in der Vernetzung von Steuergeräten über Bussysteme und in eingebetteten Systemen für Fahrerassistenz werden ständig analoge Messgrößen erfasst, in Zahlen umgewandelt, verarbeitet und wieder in Aktionen übersetzt. Genau diese Kette betrachten wir heute im Kleinen.
-
-Für Sie als duale Studierende ist dieser Bezug wichtig: Viele Inhalte der Vorlesung begegnen Ihnen in der Praxisphase wieder, etwa wenn Sie ein Datenblatt lesen, einen Registerinhalt in hexadezimaler Schreibweise interpretieren oder die Auflösung eines Sensors beurteilen sollen. Nutzen Sie die Gelegenheit, Fragen aus Ihrem Ausbildungsbetrieb in die Vorlesung mitzubringen; konkrete Beispiele aus Ihren Unternehmen machen die abstrakten Konzepte oft greifbarer.
-
-*Moderation:* Kurze Vorstellungsrunde ist bei großen Gruppen nicht praktikabel; stattdessen kann eine Handabfrage helfen, z. B. „Wer arbeitet im Betrieb mit Mikrocontrollern, wer mit Messtechnik, wer mit Software?“. Die Antworten zeigen, an welche Erfahrungen Beispiele anknüpfen können.
-:::
-
 ## Was ist Digitaltechnik?
 
 - Digitaltechnik beschreibt Information mit endlich vielen Zuständen – meist mit genau zwei.
@@ -55,11 +37,13 @@ Für Sie als duale Studierende ist dieser Bezug wichtig: Viele Inhalte der Vorle
 - Sie ist die Grundlage für Mikrocomputertechnik, Informatik und Echtzeitsysteme in Ihrem Studium.
 
 ::: notes
+Nach der Denkphase zur Einstiegsfrage folgt ein kurzer organisatorischer Block, bevor wir die Frage im Abschnitt Quantisierung fachlich auflösen. Zuerst geht es darum, womit sich das Fach überhaupt beschäftigt.
+
 Digitaltechnik ist die Lehre von Schaltungen, die mit endlich vielen, klar unterscheidbaren Zuständen arbeiten. In fast allen technischen Systemen sind es genau zwei Zustände, die wir mit 0 und 1 bezeichnen. Warum gerade zwei, werden wir heute begründen: Zwei Zustände lassen sich elektrisch besonders robust voneinander unterscheiden.
 
 Der Reiz des Fachs liegt darin, dass aus sehr wenigen Grundbausteinen sehr komplexe Systeme entstehen. Aus einfachen logischen Verknüpfungen werden Addierer und Vergleicher, aus Speicherelementen werden Register und Zähler, aus Zustandsautomaten werden Steuerungen, und alles zusammen bildet schließlich einen Prozessor. Diese Vorlesung geht diesen Weg von unten nach oben, bis zu programmierbarer Logik und den elektrischen Eigenschaften realer Bausteine.
 
-Für Ihr weiteres Studium ist Digitaltechnik ein Fundament. In der Mikrocomputertechnik lesen Sie Registerinhalte in hexadezimaler Schreibweise und setzen einzelne Bits, in der Informatik rechnen Sie mit begrenzter Wortbreite, und in Echtzeitsystemen spielt das zeitliche Verhalten digitaler Schaltungen eine Rolle. Begriffe wie Bit, Byte, Wortbreite oder Abtastfrequenz, die wir heute einführen, werden Ihnen deshalb in vielen Modulen wieder begegnen.
+Für Ihr weiteres Studium ist Digitaltechnik ein Fundament. In der Mikrocomputertechnik lesen Sie Registerinhalte in hexadezimaler Schreibweise und setzen einzelne Bits, in der Informatik rechnen Sie mit begrenzter Wortbreite, und in Echtzeitsystemen spielt das zeitliche Verhalten digitaler Schaltungen eine Rolle. Begriffe wie Bit, Byte, Wortbreite oder Abtastfrequenz, die wir heute einführen, werden Ihnen deshalb in vielen Modulen wieder begegnen. Auch in der Praxisphase begegnet Ihnen das Fach ständig, etwa wenn Sie ein Datenblatt lesen, einen Registerinhalt in hexadezimaler Schreibweise interpretieren oder die Auflösung eines Sensors beurteilen. Bringen Sie Fragen aus Ihrem Ausbildungsbetrieb gern in die Vorlesung mit; konkrete Beispiele machen die abstrakten Konzepte oft greifbarer.
 :::
 
 ## Der rote Faden: drei Kapitel in 15 Terminen

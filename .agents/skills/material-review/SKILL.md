@@ -31,9 +31,8 @@ Das [Kursglossar](../../../GLOSSAR.md) als Grundlage des Terminologieabgleichs l
 Nutze bei größeren Einheiten, Abschlussreviews oder einem entsprechenden Auftrag
 die [Prüfpaket-Vorlage](references/pruefpaket-vorlage.md). Sie bündelt Auftrag,
 genauen Materialstand, Lernziele und Voraussetzungen, ausgewählte Materialien und
-Regeln sowie bekannte Nachweise und Prüfgrenzen. Das
-[Beispiel zum Blatt „Suchen und Zählen“](examples/pruefpaket-lab-02-suchen.md)
-zeigt einen konkreten Zuschnitt; kleine Korrekturen benötigen kein Pflichtpaket.
+Regeln sowie bekannte Nachweise und Prüfgrenzen. Kleine Korrekturen benötigen
+kein Pflichtpaket.
 
 Erstelle das Paket aus den verfügbaren Quellen; füge keinen bisherigen Chatverlauf,
 keine Autorenrechtfertigung und kein gewünschtes Prüfergebnis hinzu. Teile fachliche
