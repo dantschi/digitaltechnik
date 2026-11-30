@@ -128,6 +128,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 #### Termin 2 – Binäre Arithmetik & Codes
 
 - **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 65 · Übungen 75 · Abschluss 15 min
+- **Materialien:** [Folien](vorlesungen/02_arithmetik_codes.qmd), [Übungsblatt 2](labs/lab_02_arithmetik_codes.qmd), [Quiz zu Termin 2](quizacademy/termin_02.csv) (Einsatz zu Beginn von Termin 3)
 - **Voraussetzungen:** Termin 1
 - **Inhalte:** Vorzeichenbehaftete Zahlen (Zweierkomplement), Addition, Subtraktion; Codes: BCD, ASCII
 - **Lernziele:** Die Studierenden können
@@ -139,10 +140,11 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - Auflösung: Anzeige 9999, weil der Zähler modulo $10^4$ rechnet. Deutet man 9999 als $-1$, liefert die gewöhnliche Addition richtige Ergebnisse (Zehnerkomplement); im Dualsystem mit 4 Bit entspricht dem 1111 als $-1$ im Zweierkomplement.
   - Typische Fehlvorstellung: Ein Vorzeichenbit vor dem Betrag genüge. Diese Darstellung hat zwei Nullen und erlaubt keine direkte Addition mit demselben Addierwerk.
 - **Theorie mit eingestreuten Übungen:**
-  1. Vorzeichen-Betrag-Darstellung und Zweierkomplement, Wertebereich, Vorzeichenerweiterung (25 min) → Übung: Zahlen mit 4 und 8 Bit darstellen, Wertebereiche bestimmen (20 min)
-  2. Addition und Subtraktion, Übertrag und Überlauf (25 min) → Übung: Rechnen im Zweierkomplement mit Überlauferkennung (35 min)
-  3. BCD und ASCII (15 min) → Übung: BCD-Codierung, ASCII-Tabelle lesen (20 min)
-- **Fachliche Festlegungen:** Bitbreite und Interpretation (vorzeichenlos oder Zweierkomplement) in jeder Aufgabe angeben.
+  1. Feste Wortbreite und Zahlenkreis, Vorzeichen-Betrag-Darstellung, Zweierkomplement mit Wertebereich, Negieren und Vorzeichenerweiterung, Praxisbeispiel Sensorwert, Kurzcheck (25 min; Abkürzung beim Negieren und hexadezimale Lesart bei Zeitmangel kürzen) → Übung A, Übungsblatt 2 Aufgabe 1: Darstellen, Lesen, Wertebereiche, Erweitern, 12-Bit-Sensorwert (20 min)
+  2. Binäre Addition, Übertrag, Subtraktion als Addition, Überlauf und seine Erkennung, vier Fälle von $C$ und $V$, breiter rechnen, Kurzcheck (25 min; Begründung der Überlaufregel bei Zeitmangel ins Selbststudium) → Übung B, Aufgabe 2: Addieren und Subtrahieren mit Beurteilung von $C$ und $V$, Umkehraufgabe (35 min)
+  3. Code-Begriff, BCD und Pseudotetraden, ASCII mit Umrechnungen, Kurzcheck, Ausblick Unicode/UTF-8 (15 min; Ausblick bei Zeitmangel kürzen) → Übung C, Aufgabe 3: BCD codieren und prüfen, ASCII decodieren und umrechnen (20 min)
+- **Selbststudium:** Übungsblatt 2, Aufgaben 4–9, etwa 2,5 h (Wertebereiche und Wortbreiten, prüfungsnahes Rechnen mit wechselnden Wortbreiten, Vergleich mit der Vorzeichen-Betrag-Darstellung, Fehlersuche, Sensorwert im Zweierkomplement, Vertiefung BCD-Addition)
+- **Fachliche Festlegungen:** Wortbreite und Interpretation (vorzeichenlos oder Zweierkomplement) in jeder Aufgabe angeben. $C$ bezeichnet den Übertrag aus der höchsten Stelle, $V$ den Überlauf; Subtraktion als $a + \overline{b} + 1$, die prozessorabhängige Ablage als Borgebit wird nur erwähnt. ASCII nach ANSI X3.4-1986 bzw. ISO/IEC 646 (Referenzversion), UTF-8 nach RFC 3629 nur als Ausblick.
 - **Literatur:** Fricke, „Codierung und Zahlensysteme“ (S. 3–14), Rechenwerke in „Arithmetische Bausteine“ (S. 139–154); Gehrke/Winzker, „Digitale Codierung von Informationen“ (S. 17–50)
 - **Prüfungsbezug:** Zentraler Klausurinhalt laut Gliederung; im Selbststudium Aufgaben mit wechselnden Bitbreiten und ohne Zwischenschritte.
 
@@ -155,7 +157,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - einen Gray-Code bilden und seinen Einsatz bei Positionsgebern begründen;
   - Paritätsbits berechnen und aus der minimalen Hamming-Distanz eines Codes ableiten, wie viele Bitfehler erkannt bzw. korrigiert werden können;
   - Ausdrücke mit den Axiomen der Schaltalgebra und den De-Morgan-Regeln umformen.
-- **Wiederholungsquiz (Termin 2):** Wertebereich im Zweierkomplement, Überlauf oder Übertrag an einem Rechenbeispiel erkennen, gültige und ungültige BCD-Codewörter.
+- **Wiederholungsquiz (Termin 2):** sechs Fragen in `quizacademy/termin_02.csv`: Wertebereich im Zweierkomplement, Bitmuster im Zweierkomplement lesen, Übertrag und Überlauf an einem Rechenbeispiel beurteilen, Vorzeichenerweiterung, gültiges BCD-Codewort, ASCII-Code eines Kleinbuchstabens.
 - **Einstiegsfrage:** Ein Drehgeber meldet seine Winkelposition über drei Schleifkontakte als Dualzahl. Was kann die Auswertung beim Übergang von Position 3 (011) zu Position 4 (100) kurzzeitig lesen, wenn die Kontakte nicht exakt gleichzeitig umschalten?
   - Auflösung: Alle drei Bits wechseln; je nach Schaltreihenfolge sind kurzzeitig beliebige andere Codewörter lesbar, etwa 111 (Position 7) oder 000. Beim Gray-Code ändert sich zwischen benachbarten Positionen genau ein Bit, sodass keine fremde Position entstehen kann.
   - Typische Fehlvorstellung: Mechanische Kontakte schalten gleichzeitig.
