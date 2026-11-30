@@ -291,7 +291,7 @@ Rot hervorgehoben sind die beiden Schritte, in denen Information verloren gehen 
 
 ![Logikpegel als Spannungsbereiche: Ein gestörtes Signal wird trotzdem eindeutig als 0 1 1 0 1 erkannt (schematisch).](../assets/images/t01_pegel.svg){.fig-tall fig-alt="Spannungsachse von 0 Volt bis zur Versorgungsspannung mit einem unteren L-Bereich für Zustand 0, einem undefinierten Bereich in der Mitte und einem oberen H-Bereich für Zustand 1. Ein verrauschtes rotes Signal bleibt jeweils in einem der Bereiche und wird als 0 1 1 0 1 gelesen."}
 
-Positive Logik: L-Pegel ↦ 0, H-Pegel ↦ 1
+Positive Logik: L-Pegel $\mapsto$ 0, H-Pegel $\mapsto$ 1
 
 ::: notes
 Auch in einer digitalen Schaltung sind die Signale physikalisch Spannungen, und diese schwanken durch Rauschen und Störungen. Der Trick der Digitaltechnik besteht darin, nicht einzelne Spannungswerte, sondern Spannungsbereiche zu verwenden. Die Abbildung zeigt auf der senkrechten Achse die Spannung zwischen $0\,\mathrm{V}$ und der Versorgungsspannung $U_\mathrm{B}$. Ein unterer Bereich heißt L-Bereich (für low), ein oberer H-Bereich (für high). Dazwischen liegt ein Bereich, in dem die Zuordnung nicht festgelegt ist.
@@ -439,7 +439,7 @@ Quantisierungsfehler: $e = x_\mathrm{q} - x$
 - Runden auf die nächste Stufe: $|e| \le \dfrac{\Delta}{2}$
 - Abschneiden auf die darunterliegende Stufe: $-\Delta < e \le 0$
 - Der Fehler ist durch $\Delta$ begrenzt, lässt sich aber nicht vermeiden.
-- Kleinere Stufenbreite ⇒ kleinerer Fehler, aber mehr Stufen
+- Kleinere Stufenbreite $\Rightarrow$ kleinerer Fehler, aber mehr Stufen
 
 ::: notes
 Der Quantisierungsfehler ist die Abweichung zwischen dem gespeicherten Wert $x_\mathrm{q}$ und dem tatsächlichen Wert $x$. Seine Größe hängt davon ab, wie ein Wert einer Stufe zugeordnet wird. Wird auf die nächstgelegene Stufe gerundet, wie in der Kennlinie der vorherigen Folie, liegt jeder Wert höchstens eine halbe Stufenbreite von seiner Stufe entfernt; der Betrag des Fehlers ist also höchstens $\Delta/2$. Bei $\Delta = 0{,}25\,\mathrm{V}$ sind das $125\,\mathrm{mV}$.
@@ -455,7 +455,7 @@ Mit $n$ Bit lassen sich $2^n$ Stufen unterscheiden. Gesucht ist das kleinste $n$
 
 $$2^n \ge N \qquad\Leftrightarrow\qquad n = \lceil \log_2 N \rceil$$
 
-Beispiel: $N = 1000$ Stufen: $2^9 = 512 < 1000 \le 1024 = 2^{10}$ ⇒ $n = 10$ Bit
+Beispiel: $N = 1000$ Stufen: $2^9 = 512 < 1000 \le 1024 = 2^{10}$ $\Rightarrow$ $n = 10$ Bit
 
 ::: notes
 Wir verbinden jetzt die Quantisierung mit dem Bit. Jede Stufe erhält als Code eine eigene Kombination von Bits. Da $n$ Bit genau $2^n$ verschiedene Kombinationen bilden, müssen wir $n$ so groß wählen, dass $2^n$ mindestens so groß ist wie die Zahl $N$ der Stufen. Gesucht ist das kleinste solche $n$, mathematisch der aufgerundete Zweierlogarithmus von $N$; die eckigen Halbklammern $\lceil\cdot\rceil$ bedeuten Aufrunden auf die nächste ganze Zahl.
@@ -488,7 +488,7 @@ Die Werte $2^{16}$, $2^{20}$ und $2^{30}$ in der zweiten Zeile kommen in der Pra
 Thermometer: $-20\,^\circ\mathrm{C}$ … $+50\,^\circ\mathrm{C}$, $\Delta = 0{,}5\,\mathrm{K}$
 
 - Stufen: $N = \dfrac{70\,\mathrm{K}}{0{,}5\,\mathrm{K}} + 1 = 141$
-- Bits: $2^7 = 128 < 141 \le 256 = 2^8$ ⇒ $n = 8$ Bit; 115 Codes bleiben ungenutzt
+- Bits: $2^7 = 128 < 141 \le 256 = 2^8$ $\Rightarrow$ $n = 8$ Bit; 115 Codes bleiben ungenutzt
 - Maximaler Quantisierungsfehler bei Rundung: $\dfrac{\Delta}{2} = 0{,}25\,\mathrm{K}$
 
 ::: notes

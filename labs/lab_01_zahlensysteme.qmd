@@ -265,8 +265,8 @@ d) Bis $+80\,^\circ\mathrm{C}$: $N = \dfrac{100\,\mathrm{K}}{0{,}5\,\mathrm{K}} 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
 |---|---|---|---|
 | 1 | Bitanzahl und Quantisierungsfehler berechnen | a)–c) Anwendung der Folienformeln auf neuen Sensor; d) Folge geänderter Rundungsregel beurteilen; e) Umkehrung der Fragestellung | Einstieg bis Anwendung, 15 min + 5 min Besprechung |
-| 2 | Dual ↔ dezimal umrechnen | Verfahren ausführen und mit zweitem Verfahren prüfen; c) Stellenzahl ohne Umrechnung begründen | Routine mit Begründungsanteil, 10 min + 5 min |
-| 3 | Dual ↔ oktal/hexadezimal umrechnen | Gruppieren in beide Richtungen; c) Übertrag auf Registerinhalt | Anwendung, 15 min + 5 min |
+| 2 | Dual $\leftrightarrow$ dezimal umrechnen | Verfahren ausführen und mit zweitem Verfahren prüfen; c) Stellenzahl ohne Umrechnung begründen | Routine mit Begründungsanteil, 10 min + 5 min |
+| 3 | Dual $\leftrightarrow$ oktal/hexadezimal umrechnen | Gruppieren in beide Richtungen; c) Übertrag auf Registerinhalt | Anwendung, 15 min + 5 min |
 | 4 | Bitanzahl, Zweierpotenzen, binäre Vorsätze | Größenordnungen ohne Taschenrechner abschätzen, Adressraum bestimmen | Anwendung, ca. 30 min |
 | 5 | Stellenwertprinzip verstehen | Übertrag auf andere Basen, Umkehraufgabe c) | Transfer, ca. 25 min |
 | 6 | Umrechnung mit Nachkommastellen | Multiplikationsverfahren, Fehlerabschätzung beim Abschneiden | Anwendung mit Vertiefung, ca. 25 min |
