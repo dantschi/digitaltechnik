@@ -16,22 +16,22 @@ livefigures:
   kroki-url: https://kroki.io
 
 website:
-  title: "[Modulname]"
-  description: "Vorlesung [Modulname] ([Modulkürzel]) an der DHBW Stuttgart"
-  site-url: https://[GITHUB-USER].github.io/[REPO]/
+  title: "Digitaltechnik"
+  description: "Vorlesung Digitaltechnik (T4EIT1010) an der DHBW Stuttgart"
+  site-url: https://dantschi.github.io/digitaltechnik/
   favicon: assets/dhbw_logo.svg
   # Keine Sidebar: Startseite = README-ähnlich, Folien direkt verlinkt
   navbar:
     background: light
-    title: "[Modulkürzel]"
+    title: "T4EIT1010"
     left:
       - text: "Startseite"
         href: index.qmd
       - text: "Repository"
-        href: https://github.com/[GITHUB-USER]/[REPO]
+        href: https://github.com/dantschi/digitaltechnik
   page-navigation: false
   page-footer:
-    left: "[Modulkürzel] · DHBW Stuttgart"
+    left: "T4EIT1010 · DHBW Stuttgart"
     right: "CC BY 4.0"
 
 format:

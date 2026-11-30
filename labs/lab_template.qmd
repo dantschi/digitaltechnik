@@ -1,6 +1,6 @@
 ---
 title: "Übungsblatt 1: [Thema]"
-subtitle: "[Modulname] ([Modulkürzel])"
+subtitle: "Digitaltechnik (T4EIT1010)"
 ---
 
 ::: {.content-visible when-profile="solution"}

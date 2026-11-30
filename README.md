@@ -6,7 +6,7 @@ Ein Template zum Entwerfen, Prüfen und Veröffentlichen von Vorlesungsmaterial 
 
 Dies ist ein inoffizielles Dozenten-Template, keine offizielle DHBW-Software.
 
-> **TODO beim Anlegen einer echten Veranstaltung:** Ersetzen Sie die Platzhalter in der [Homepage-Vorlage weiter unten](#modulname-modulkürzel). Löschen Sie danach den gesamten oberen Template-Teil zwischen `TODO TEMPLATE-TEIL BEGINN` und `TODO TEMPLATE-TEIL ENDE`, einschließlich beider Kommentarzeilen. Der Veranstaltungsinhalt unterhalb der Endmarkierung bleibt erhalten.
+> **TODO beim Anlegen einer echten Veranstaltung:** Ersetzen Sie die Platzhalter in der [Homepage-Vorlage weiter unten](#digitaltechnik-t4eit1010). Löschen Sie danach den gesamten oberen Template-Teil zwischen `TODO TEMPLATE-TEIL BEGINN` und `TODO TEMPLATE-TEIL ENDE`, einschließlich beider Kommentarzeilen. Der Veranstaltungsinhalt unterhalb der Endmarkierung bleibt erhalten.
 
 ## Was das Template enthält
 
@@ -94,47 +94,79 @@ Die Skills berücksichtigen außerdem [Verständnis, Folienabstand und Prüfungs
 
 <!-- TODO VERANSTALTUNG: Platzhalter und Beispielzeilen durch reale Kursdaten und Materialien ersetzen; diesen Kommentar anschließend entfernen. -->
 
-# [Modulname] ([Modulkürzel])
+# Digitaltechnik (T4EIT1010)
 
-Herzlich willkommen zur Vorlesung **[Modulname] ([Modulkürzel])** an der Dualen Hochschule Baden-Württemberg Stuttgart[, Studiengang …].
+Herzlich willkommen zur Vorlesung **Digitaltechnik (T4EIT1010)** an der Dualen Hochschule Baden-Württemberg Stuttgart, Studiengang Elektrotechnik und Informationstechnik, Studienrichtung Elektronik.
 
 **Dozent:in:** [Dozent:in]\
-**Kurswebsite:** [[GITHUB-USER].github.io/[REPO]](https://[GITHUB-USER].github.io/[REPO]/)\
+**Kurswebsite:** [dantschi.github.io/digitaltechnik](https://dantschi.github.io/digitaltechnik/)\
 *Hinweis: Quellen im Repo unter [`vorlesungen/`](vorlesungen/) und [`labs/`](labs/).*\
-**Repository:** [github.com/[GITHUB-USER]/[REPO]](https://github.com/[GITHUB-USER]/[REPO])
+**Repository:** [github.com/dantschi/digitaltechnik](https://github.com/dantschi/digitaltechnik)
 
-[Beschreibung]
+Die Vorlesung führt von der Darstellung von Information durch Zahlen und Codes über den Entwurf von Schaltnetzen und Schaltwerken bis zu programmierbarer Logik und den elektrischen Eigenschaften realer Logikbausteine. Im Mittelpunkt stehen Verfahren, mit denen Sie digitale Schaltungen systematisch entwerfen, vereinfachen und überprüfen.
 
 ## Kursrahmen und Lernziele
 
 | Rahmen | Angaben zur Veranstaltung |
 |--------|---------------------------|
-| Studiengang und Studienrichtung | [Studiengang / Studienrichtung] |
-| Semester | [Semester] |
-| Vorausgesetzte Kenntnisse | [Vorkenntnisse] |
-| Präsenz- und Selbstlernzeit | [Umfang und Zeitbudget] |
-| Prüfungsform und Hilfsmittel | [Vorgesehene Prüfungsform und erlaubte Hilfsmittel] |
-| Technische Voraussetzungen | [Bei Bedarf: Sprache und Version, Zielplattform, Werkzeuge, Zeitmodell] |
-| Modulvorgaben | [Modulhandbuch mit Fassung und Fundstelle; offene Vorgaben kennzeichnen] |
+| Studiengang und Studienrichtung | Elektrotechnik und Informationstechnik, Studienrichtung Elektronik |
+| Semester | 1. Semester. Abweichend vom Modulhandbuch (1. Studienjahr, Moduldauer 2 Semester) finden alle Präsenzstunden im 1. Semester statt. |
+| Vorausgesetzte Kenntnisse | Laut Modulhandbuch keine. Annahme: Schulmathematik; für die Einheiten 14 und 15 Grundlagen der Elektrotechnik (ohmsches Gesetz, Kondensator, elektrische Leistung) aus dem parallel laufenden Grundlagenmodul. |
+| Präsenz- und Selbstlernzeit | Workload 150 h (5 ECTS-Leistungspunkte). Präsenz: 60 Unterrichtseinheiten (UE) à 45 min mit Vorlesung und Übung; Selbststudium: 90 h, davon laut Modulhandbuch bis zu 12 h begleitetes Selbststudium möglich. |
+| Prüfungsform und Hilfsmittel | Klausur, 120 min, benotet. Zugelassene Hilfsmittel: noch festzulegen. |
+| Technische Voraussetzungen | Simulationswerkzeug für Logikschaltungen ab Einheit 6 (noch festzulegen); Datenblatt eines Logikbausteins der 74HC-Familie in Einheit 14. Unterrichtssprache Deutsch, englische Fachbegriffe werden zugeordnet (Modulhandbuch: Deutsch/Englisch). |
+| Modulvorgaben | Modulhandbuch T4EIT1010 Digitaltechnik, Studienbereich Technik, DHBW Stuttgart: formale Angaben, Prüfungsform, Workload, Qualifikationsziele, Lerneinheiten und Inhalte, Literatur. Fassung bzw. Stand noch zu ergänzen. Struktur und Inhalte folgen der Gliederung des Vorjahres. |
 
-Nach Abschluss der Veranstaltung können Sie:
+Die folgenden Lernziele konkretisieren die Qualifikationsziele des Modulhandbuchs zur Fach- und Methodenkompetenz. Nach Abschluss der Veranstaltung können Sie:
 
-- [Beobachtbares Lernziel 1]
-- [Beobachtbares Lernziel 2]
-- [Beobachtbares Lernziel 3]
+1. Zahlen zwischen Stellenwertsystemen umrechnen, mit fester Bitbreite im Zweierkomplement rechnen und dabei Übertrag und Überlauf unterscheiden.
+2. Codes nach ihrem Zweck auswählen und ihre Fähigkeit zur Fehlererkennung und -korrektur anhand der Hamming-Distanz beurteilen.
+3. aus einer Textbeschreibung eine Schaltfunktion aufstellen, sie mit Schaltalgebra und KV-Diagramm minimieren und als Gatterschaltung realisieren.
+4. kombinatorische Standardkomponenten wie Addierer, Komparator, Multiplexer und Decoder analysieren und zur Lösung von Aufgaben einsetzen.
+5. das Verhalten von Latches und Flip-Flops in Zeitablaufdiagrammen bestimmen und Verletzungen von Setup- und Hold-Zeit erkennen.
+6. Register, Zähler und Zustandsautomaten (Moore, Mealy) systematisch von der Spezifikation bis zur Schaltung entwerfen und überprüfen.
+7. den Aufbau programmierbarer Logikbausteine von PAL/GAL bis FPGA erklären und eine Schaltfunktion in eine PLD-Matrix abbilden.
+8. Kenngrößen realer CMOS-Logikbausteine aus Datenblättern entnehmen, Störspannungsabstände und Verlustleistung berechnen sowie Busanschaltungen mit Open-Drain- und Tri-State-Ausgängen und Leitungsabschluss beurteilen.
+
+Die Einheitenplanung mit Zeitbudget, Lernzielen je Einheit, Übungs- und Prüfungsbezug steht im [Kursplan](KURSPLAN.md).
 
 ## Kursübersicht
 
 Der rote Faden der Veranstaltung:
 
-**[Ebene 1] → [Ebene 2] → [Ebene 3] → [Ebene 4]**
+**Grundlagen und kombinatorische Logik → Sequenzielle Logik (Schaltwerke) → Hardware, PLD und Systemaspekte**
 
-Pro Einheit: Folien (Reveal.js), Handout-PDF sowie Übungsblatt (Studierende / Musterlösung). Für Programmieraufgaben gibt es optional ein Startcode-ZIP. Links verweisen auf die Kurswebsite (relativ, funktioniert lokal und auf Pages).
+Pro Einheit: Folien (Reveal.js) und Handout-PDF in der Spalte „Vorlesung“, Übungsblatt und Musterlösung in der Spalte „Übung“. Links verweisen auf die Kurswebsite (relativ, funktioniert lokal und auf Pages). „—“ bedeutet: Material ist geplant und wird ergänzt, sobald es erstellt und geprüft ist. Umfang in Unterrichtseinheiten (UE) à 45 min.
 
-| Einheit | Thema | Schwerpunkt | Folien | Handout | Übungsblatt | Musterlösung | Startcode |
-|--------:|-------|-------------|:------:|:-------:|:-----------:|:------------:|:---------:|
-| 1 | [Thema Einheit 1] | [Schwerpunkt] | [HTML](vorlesungen/01_kickoff.html) | [PDF](vorlesungen/01_kickoff-handout.pdf) | [PDF](labs/lab_01_beispiel.pdf) | [PDF](labs/lab_01_beispiel-musterloesung.pdf) | — |
-| 2 | [Thema Einheit 2] | [Schwerpunkt] | [HTML](vorlesungen/02_….html) | [PDF](vorlesungen/02_…-handout.pdf) | [PDF](labs/lab_02_suchen.pdf) | [PDF](labs/lab_02_suchen-musterloesung.pdf) | [ZIP](labs/lab_02_suchen-startcode.zip) |
+### Kapitel 1: Grundlagen und kombinatorische Logik (28 UE)
+
+| Einheit | Thema | Schwerpunkte | UE | Vorlesung | Übung |
+|--------:|-------|--------------|---:|:---------:|:-----:|
+| 1 | Einführung & Zahlensysteme | Analog/digital, Quantisierung, Abtastung, Dual-, Oktal-, Hexadezimalsystem | 3 | — | — |
+| 2 | Binäre Arithmetik & Codes | Zweierkomplement, Addition und Subtraktion, BCD, ASCII | 5 | — | — |
+| 3 | Fehlererkennung & Boolesche Algebra | Gray-Code, Parität, Hamming-Distanz, CRC, Axiome, De Morgan | 4 | — | — |
+| 4 | Logische Funktionen & Normalformen | Wahrheitstabelle, DNF, KNF, Gatter, NAND/NOR-Universalität | 4 | — | — |
+| 5 | Systematische Vereinfachung | KV-Diagramm, Don't-Care, Bündelminimierung | 5 | — | — |
+| 6 | Kombinatorische Schaltungskomponenten I | Halb- und Volladdierer, Ripple-Carry-Addierer, Komparator | 3 | — | — |
+| 7 | Kombinatorische Schaltungskomponenten II | Multiplexer, Demultiplexer, Decoder/Encoder, 7-Segment-Ansteuerung | 4 | — | — |
+
+### Kapitel 2: Sequenzielle Logik (Schaltwerke) (21 UE)
+
+| Einheit | Thema | Schwerpunkte | UE | Vorlesung | Übung |
+|--------:|-------|--------------|---:|:---------:|:-----:|
+| 8 | Speicherelemente (Flip-Flops I) | Rückkopplung, RS-Latch, zustands- vs. flankengesteuert | 4 | — | — |
+| 9 | Flip-Flops II & Zeitverhalten | D-, JK-, T-Flip-Flop, Master-Slave, Setup- und Hold-Zeit | 4 | — | — |
+| 10 | Register & Zähler | Schieberegister, Asynchron- und Synchronzähler | 5 | — | — |
+| 11 | Zustandsautomaten (FSM) I | Moore- und Mealy-Automat, Zustandsdiagramm | 3 | — | — |
+| 12 | Zustandsautomaten (FSM) II | Systematischer Automatenentwurf | 5 | — | — |
+
+### Kapitel 3: Hardware, PLD und Systemaspekte (11 UE)
+
+| Einheit | Thema | Schwerpunkte | UE | Vorlesung | Übung |
+|--------:|-------|--------------|---:|:---------:|:-----:|
+| 13 | Programmierbare Logik | ROM/PROM, PAL/GAL, CPLD, FPGA, rechnergestützter Entwurf | 3 | — | — |
+| 14 | Schaltkreisfamilien & Pegel | CMOS-Inverter, Pegel, Störspannungsabstand, Verlustleistung | 4 | — | — |
+| 15 | Bussysteme & Abschluss | Open Collector/Open Drain, Tri-State, Bustreiber, Reflexionen, Abschluss; Prüfungsvorbereitung | 4 | — | — |
 
 **Hinweise:** Folien im Browser öffnen (Speaker View: Taste **S**). Handout-PDF = Folieninhalt mit Skriptnotizen. Quelltexte unter [`vorlesungen/`](vorlesungen/) und [`labs/`](labs/).
 
@@ -142,32 +174,34 @@ Pro Einheit: Folien (Reveal.js), Handout-PDF sowie Übungsblatt (Studierende / M
 
 | Dokument | Studierende | Musterlösung |
 |----------|:-----------:|:------------:|
-| Probeklausur | [PDF](labs/probeklausur.pdf) | [PDF](labs/probeklausur-musterloesung.pdf) |
-
-*(Zeile entfernen oder anpassen, wenn keine Probeklausur vorgesehen ist.)*
+| Probeklausur (Besprechung in Einheit 15) | — | — |
 
 ## Literatur
 
-Zentrale Referenz dieses Moduls:
+Literatur laut Modulhandbuch; die zugrunde gelegten Ausgaben und die zentrale Referenz für Definitionen und Terminologie werden noch festgelegt:
 
-> **[Autor:innen]**  
-> *[Werktitel]*  
-> [Verlag]
+> **Beuth, K.**  
+> *Elektronik 4: Digitaltechnik*  
+> Vogel Verlag
 
-Definitionen, Terminologie und didaktischer Aufbau orientieren sich an diesem Standardwerk.
+> **Borgmeyer, J.**  
+> *Grundlagen der Digitaltechnik*  
+> Fachbuchverlag Leipzig
 
-Zur Vertiefung empfohlen:
+> **Lipp, H. M.; Becker, J.**  
+> *Grundlagen der Digitaltechnik*  
+> Oldenbourg Verlag
 
-> **[Autor:innen Vertiefung]**  
-> *[Werktitel Vertiefung]*  
-> [Verlag]
+> **Siemers, C.; Sikora, A.**  
+> *Taschenbuch Digitaltechnik*  
+> Hanser Verlag
 
 ## Tools und Ressourcen
 
 | Tool | Einsatz | Link |
 |------|---------|------|
-| **[Tool 1]** | [Beschreibung/Tools] | [Link] |
-| **[Tool 2]** | [Beschreibung/Tools] | [Link] |
+| **Simulationswerkzeug** (noch festzulegen, z. B. Logisim Evolution oder Digital) | Schaltnetze und Schaltwerke simulieren, ab Einheit 6 | — |
+| **Datenblatt eines 74HC-Logikbausteins** (Hersteller und Version noch festzulegen) | Pegel, Störspannungsabstand und Zeitverhalten in Einheit 14 | — |
 
 ### Kursglossar
 
