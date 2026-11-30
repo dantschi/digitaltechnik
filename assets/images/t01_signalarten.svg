@@ -4,7 +4,7 @@
 <style>
   text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
   .axis { stroke: #656D76; stroke-width: 2; fill: none; }
-  .grid { stroke: #656D76; stroke-width: 1; stroke-dasharray: 3 5; fill: none; }
+  .grid { stroke: #656D76; stroke-width: 1.5; stroke-dasharray: 1 6; stroke-linecap: round; fill: none; }
   .curve { stroke: #1D1D1F; stroke-width: 2.5; fill: none; }
   .curve2 { stroke: #656D76; stroke-width: 2.5; fill: none; stroke-dasharray: 10 6; }
   .stem { stroke: #E2001A; stroke-width: 2; }
@@ -116,5 +116,5 @@
 <circle class="dot" cx="936.7" cy="427.5" r="5"/>
 <line class="stem" x1="970.0" y1="555" x2="970.0" y2="427.5"/>
 <circle class="dot" cx="970.0" cy="427.5" r="5"/>
-<text x="990.0" y="617.0" font-size="15" text-anchor="end" font-weight="normal" >Schematisch, normierte Achsen; gestrichelt: analoges Ausgangssignal</text>
+<text x="990.0" y="617.0" font-size="15" text-anchor="end" font-weight="normal" >Schematisch, normierte Achsen; gestrichelt: analoges Ausgangssignal; gepunktet: Quantisierungsstufen</text>
 </svg>

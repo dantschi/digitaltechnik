@@ -32,7 +32,7 @@ LIGHT = "#F5F5F7"    # Flächen
 STYLE = f"""<style>
   text {{ font-family: Inter, 'Segoe UI', sans-serif; fill: {TEXT}; }}
   .axis {{ stroke: {LINE}; stroke-width: 2; fill: none; }}
-  .grid {{ stroke: {LINE}; stroke-width: 1; stroke-dasharray: 3 5; fill: none; }}
+  .grid {{ stroke: {LINE}; stroke-width: 1.5; stroke-dasharray: 1 6; stroke-linecap: round; fill: none; }}
   .curve {{ stroke: {TEXT}; stroke-width: 2.5; fill: none; }}
   .curve2 {{ stroke: {LINE}; stroke-width: 2.5; fill: none; stroke-dasharray: 10 6; }}
   .stem {{ stroke: {ACCENT}; stroke-width: 2; }}
@@ -147,7 +147,7 @@ def signalarten() -> str:
                 q = quant(signal(t))
                 body.append(f'<line class="stem" x1="{X(t):.1f}" y1="{oy}" x2="{X(t):.1f}" y2="{Y(q):.1f}"/>')
                 body.append(f'<circle class="dot" cx="{X(t):.1f}" cy="{Y(q):.1f}" r="5"/>')
-    body.append(text(W - 10, H - 8, "Schematisch, normierte Achsen; gestrichelt: analoges Ausgangssignal", 15, "end"))
+    body.append(text(W - 10, H - 8, "Schematisch, normierte Achsen; gestrichelt: analoges Ausgangssignal; gepunktet: Quantisierungsstufen", 15, "end"))
     return svg(W, H, body, "Vier Signalarten",
                "Ein Signal als analoger Verlauf, als Folge von Abtastwerten, als stufenförmig quantisierter "
                "Verlauf und als Folge quantisierter Abtastwerte.")

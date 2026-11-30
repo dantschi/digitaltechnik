@@ -19,7 +19,7 @@ Jeder Termin umfasst 4 UE = 180 min reine Lehrzeit; Pausen sind nicht eingerechn
 
 | Phase | Dauer | Inhalt |
 |-------|------:|--------|
-| Wiederholungsquiz | 15 min | 4–5 Quizfragen in QuizAcademy zum vorherigen Termin, anschließend kurze Besprechung der häufigsten Fehler. In Termin 1 stattdessen Kursorganisation. |
+| Wiederholungsquiz | 15 min | 4–6 Quizfragen in QuizAcademy zum vorherigen Termin, anschließend kurze Besprechung der häufigsten Fehler. In Termin 1 stattdessen Kursorganisation. |
 | Einstiegsfrage | 10 min | Aktivierende Frage zum neuen Thema; Antworten mit Begründung sammeln, Auflösung im Verlauf oder im Abschluss |
 | Theorie mit eingestreuten Übungen | 140 min | Zwei bis drei Blöcke aus Theorie und unmittelbar folgender Übungsaufgabe mit Besprechung |
 | Abschluss | 15 min | Rückgriff auf die Einstiegsfrage, Zusammenfassung, Fragen, Hinweis auf Übungsblatt und Inhalte für die Formelsammlung |
@@ -111,16 +111,17 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 - **Inhalte:** Analog vs. Digital, Quantisierung, Abtastung (Nyquist grob), Dual-, Oktal-, Hexadezimalsystem, Umrechnungen
 - **Lernziele:** Die Studierenden können
   - analoge und digitale Signale unterscheiden und für eine geforderte Auflösung die benötigte Bitanzahl sowie den maximalen Quantisierungsfehler berechnen;
+  - das Abtasttheorem anwenden und die Frequenz bestimmen, als die ein zu hoher Signalanteil erscheint (Aliasing);
   - natürliche Zahlen zwischen Dual-, Oktal-, Dezimal- und Hexadezimalsystem umrechnen.
 - **Kursorganisation:** Termin- und Ablaufstruktur, Klausur (120 min, zweiseitige Formelsammlung, kein Taschenrechner), Quiz in QuizAcademy, Installation von Digital bis Termin 6.
 - **Einstiegsfrage:** Ein digitales Thermometer zeigt Temperaturen von $-20\,^\circ\mathrm{C}$ bis $+50\,^\circ\mathrm{C}$ in Schritten von $0{,}5\,\mathrm{K}$ an. Wie viele verschiedene Anzeigewerte gibt es, und wie viele Ja/Nein-Speicherstellen braucht es mindestens?
   - Auflösung: $\frac{70\,\mathrm{K}}{0{,}5\,\mathrm{K}} + 1 = 141$ Werte; wegen $2^7 = 128 < 141 \le 256 = 2^8$ sind 8 Bit nötig. Unter der Annahme, dass auf den nächsten Anzeigewert gerundet wird, beträgt der maximale Quantisierungsfehler $\pm 0{,}25\,\mathrm{K}$.
   - Typische Fehlvorstellungen: 140 statt 141 Werte (Intervalle statt Stützstellen gezählt); $\log_2 141 \approx 7{,}14$ auf 7 Bit abgerundet.
 - **Theorie mit eingestreuten Übungen:**
-  1. Analog und digital, Logikpegel und Bits, Abtastung mit Abtasttheorem, Quantisierung (50 min) → Übung A, Übungsblatt 1 Aufgabe 1: Stufen, Bitanzahl und Quantisierungsfehler eines Füllstandssensors (20 min)
+  1. Analog und digital mit Kurzcheck, Logikpegel und Bits, Abtastung mit Abtasttheorem und Kurzcheck, Quantisierung (50 min) → Übung A, Übungsblatt 1 Aufgabe 1: Stufen, Bitanzahl und Quantisierungsfehler eines Füllstandssensors (20 min)
   2. Stellenwertsysteme, Umrechnung dual ↔ dezimal (17 min) → Übung B, Aufgabe 2: Divisionsrestverfahren, Horner-Schema, Stellenzahl (15 min)
-  3. Oktal und hexadezimal, binäre Vorsätze, Ausblick Nachkommastellen (18 min) → Übung C, Aufgabe 3: Gruppieren, Statusregister, hexadezimal ↔ dezimal (20 min)
-- **Selbststudium:** Übungsblatt 1, Aufgaben 4–9 (Zweierpotenzen und Speichergrößen, andere Basen, Nachkommastellen, Abtastung und Aliasing, Fehlersuche, Vertiefung Thermometercodes)
+  3. Oktal und hexadezimal, binäre Vorsätze, Ausblick Nachkommastellen (18 min; Vorsätze und Ausblick bei Zeitmangel kürzen) → Übung C, Aufgabe 3: Gruppieren, Statusregister, hexadezimal ↔ dezimal (20 min)
+- **Selbststudium:** Übungsblatt 1, Aufgaben 4–9, etwa 2,5 h (Zweierpotenzen und Speichergrößen, andere Basen, Vertiefung Nachkommastellen, Abtastung und Aliasing, Fehlersuche, Vertiefung Thermometercodes und Messbereich)
 - **Literatur:** Fricke, „Einleitung“ und „Codierung und Zahlensysteme“ (S. 1–14); Gehrke/Winzker, „Einführung“ und „Digitale Codierung von Informationen“ (S. 1–50), zur Quantisierung „Analog-Digital- und Digital-Analog-Umsetzer“ (S. 363–407)
 - **Prüfungsbezug:** Umrechnungen und Quantisierung als kurze Rechenteilaufgaben.
 
@@ -133,7 +134,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - ganze Zahlen mit fester Bitbreite im Zweierkomplement darstellen, addieren und subtrahieren;
   - Übertrag und Überlauf unterscheiden und für vorzeichenlose bzw. vorzeichenbehaftete Interpretation beurteilen;
   - Dezimalziffern in BCD sowie Zeichen in ASCII codieren und decodieren.
-- **Wiederholungsquiz (Termin 1):** Bitanzahl für eine gegebene Zahl von Werten, Umrechnung Hexadezimal ↔ Dual, maximaler Quantisierungsfehler.
+- **Wiederholungsquiz (Termin 1):** sechs Fragen in `quizacademy/termin_01.csv`: Bitanzahl mit „+1“, Umrechnung Hexadezimal ↔ Dual, Einordnung einer Signalart, Aliasfrequenz, Leserichtung beim Divisionsrestverfahren, maximaler Quantisierungsfehler.
 - **Einstiegsfrage:** Ein vierstelliger mechanischer Kilometerzähler steht auf 0000. Das Fahrzeug fährt 1 km rückwärts. Was zeigt der Zähler an, und wie könnte man diese Anzeige als „minus 1“ deuten und damit weiterrechnen?
   - Auflösung: Anzeige 9999, weil der Zähler modulo $10^4$ rechnet. Deutet man 9999 als $-1$, liefert die gewöhnliche Addition richtige Ergebnisse (Zehnerkomplement); im Dualsystem mit 4 Bit entspricht dem 1111 als $-1$ im Zweierkomplement.
   - Typische Fehlvorstellung: Ein Vorzeichenbit vor dem Betrag genüge. Diese Darstellung hat zwei Nullen und erlaubt keine direkte Addition mit demselben Addierwerk.
