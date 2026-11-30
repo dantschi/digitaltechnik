@@ -138,7 +138,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Termin 2 · Binäre Arithmetik &amp; Codes</h1>
-  <p class="subtitle">Digitaltechnik (T4EIT1010) · DHBW Stuttgart</p>
+  <p class="subtitle">Digitaltechnik · DHBW Stuttgart</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -198,28 +198,39 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           display:block!important;
       }</style></aside>
 </section>
-<section id="termin-2-lernweg-und-lernziele" class="slide level2">
-<h2>Termin 2: Lernweg und Lernziele</h2>
-<div class="columns align-top">
-<div class="column" style="width:52%;">
+<section id="termin-2-lernweg" class="slide level2">
+<h2>Termin 2: Lernweg</h2>
 <ol type="1">
 <li>Negative Zahlen → Übung A</li>
 <li>Addieren und Subtrahieren → Übung B</li>
 <li>Codes für Ziffern und Zeichen → Übung C</li>
 <li>Abschluss</li>
 </ol>
-</div><div class="column" style="width:48%;">
-<p>Am Ende können Sie</p>
+<aside class="notes">
+<p>Der Termin hat drei Abschnitte. Im ersten entwickeln wir die Darstellung negativer Zahlen mit fester Wortbreite und landen beim Zweierkomplement. Im zweiten rechnen wir damit: Wir addieren und subtrahieren und klären, wie man erkennt, dass ein Ergebnis nicht mehr in die Wortbreite passt. Dabei unterscheiden wir sorgfältig zwei Begriffe, die oft verwechselt werden: den Übertrag (englisch carry) und den Überlauf (englisch overflow). Im dritten Abschnitt geht es um Codes, die keine Zahlen im mathematischen Sinn darstellen, sondern Dezimalziffern und Schriftzeichen.</p>
+<p>Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 2, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 10 sind für das Selbststudium vorgesehen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-2-lernziele" class="slide level2">
+<h2>Termin 2: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
 <ul>
 <li>ganze Zahlen im Zweierkomplement darstellen, addieren und subtrahieren,</li>
 <li>Übertrag und Überlauf erkennen und beurteilen,</li>
 <li>Ziffern in BCD und Zeichen in ASCII codieren und decodieren.</li>
 </ul>
-</div></div>
 <aside class="notes">
-<p>Der Termin hat drei Abschnitte. Im ersten entwickeln wir die Darstellung negativer Zahlen mit fester Wortbreite und landen beim Zweierkomplement. Im zweiten rechnen wir damit: Wir addieren und subtrahieren und klären, wie man erkennt, dass ein Ergebnis nicht mehr in die Wortbreite passt. Dabei unterscheiden wir sorgfältig zwei Begriffe, die oft verwechselt werden: den Übertrag (englisch carry) und den Überlauf (englisch overflow). Im dritten Abschnitt geht es um Codes, die keine Zahlen im mathematischen Sinn darstellen, sondern Dezimalziffern und Schriftzeichen.</p>
-<p>Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 2, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 10 sind für das Selbststudium vorgesehen.</p>
-<p>Die Lernziele rechts beschreiben, was Sie am Ende tun können sollen. Das Rechnen im Zweierkomplement mit Überlauferkennung gehört zu den typischen Klausuraufgaben; deshalb hat Übung B mit 35 Minuten den größten Zeitanteil dieses Termins. Wie in Termin 1 gilt: Alle Rechnungen sind ohne Taschenrechner lösbar, und Bitbreite sowie Interpretation werden in jeder Aufgabe ausdrücklich angegeben.</p>
+<p>Die Lernziele beschreiben, was Sie am Ende tun können sollen. Das Rechnen im Zweierkomplement mit Überlauferkennung gehört zu den typischen Klausuraufgaben; deshalb hat Übung B mit 35 Minuten den größten Zeitanteil dieses Termins. Wie in Termin 1 gilt: Alle Rechnungen sind ohne Taschenrechner lösbar, und Bitbreite sowie Interpretation werden in jeder Aufgabe ausdrücklich angegeben.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -844,46 +855,12 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="binäre-addition" class="slide level2">
 <h2>Binäre Addition</h2>
-<div class="columns align-top">
-<div class="column" style="width:34%;">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th></th>
-<th style="text-align: center;">Summe</th>
-<th style="text-align: center;">Übertrag</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><span class="math inline">\(0 + 0\)</span></td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(0 + 1\)</span></td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">\(1 + 1\)</span></td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">\(1 + 1 + 1\)</span></td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-</tr>
-</tbody>
-</table>
-</div><div class="column" style="width:66%;">
+<p><span class="math inline">\(0 + 0 = 0 \qquad 0 + 1 = 1 \qquad 1 + 1 = 10_2 \qquad 1 + 1 + 1 = 11_2\)</span></p>
 <p><span class="math display">\[\begin{array}{rrl} &amp; 0010\,1101 &amp; (45)\\ + &amp; 0001\,1100 &amp; (28)\\ \text{Überträge} &amp; 0111\,1000 &amp; \\ \hline &amp; 0100\,1001 &amp; (73) \end{array}\]</span></p>
-</div></div>
 <p>Wie im Dezimalsystem: stellenweise von rechts, Übertrag in die nächste Stelle</p>
 <aside class="notes">
-<p>Die Addition von Dualzahlen haben Sie in Abschnitt 1 schon mehrfach benutzt, etwa bei <span class="math inline">\(0011 + 1011\)</span> oder beim Addieren von 1 nach dem Invertieren. Jetzt sehen wir das Verfahren genauer an. Es funktioniert wie die schriftliche Addition im Dezimalsystem, nur mit zwei Ziffern statt zehn. Man addiert stellenweise von rechts nach links. Ist die Summe einer Stelle größer als 1, entsteht ein Übertrag in die nächsthöhere Stelle. Die Tabelle links fasst alle Fälle zusammen: <span class="math inline">\(1 + 1 = 10_2\)</span> liefert die Summe 0 und einen Übertrag 1. Kommt zu zwei Einsen noch ein Übertrag aus der vorherigen Stelle hinzu, ergibt sich <span class="math inline">\(1 + 1 + 1 = 11_2\)</span>, also Summe 1 und Übertrag 1. Mehr als drei Einsen können in einer Stelle nicht zusammenkommen.</p>
-<p>Im Beispiel rechts werden 45 und 28 mit 8 Bit addiert. In den beiden rechten Stellen entsteht kein Übertrag. In Stelle 2 ergibt <span class="math inline">\(1 + 1\)</span> die Summe 0 und einen Übertrag. Dieser wandert in Stelle 3 und erzeugt dort mit <span class="math inline">\(1 + 1 + 1\)</span> die Summe 1 und einen weiteren Übertrag. So läuft eine Kette von Überträgen bis Stelle 6. Die Zeile „Überträge“ zeigt für jede Stelle den Übertrag, der aus der rechten Nachbarstelle hereinkommt. Das Ergebnis ist <span class="math inline">\(0100\,1001_2 = 64 + 8 + 1 = 73\)</span>.</p>
+<p>Die Addition von Dualzahlen haben Sie in Abschnitt 1 schon mehrfach benutzt, etwa bei <span class="math inline">\(0011 + 1011\)</span> oder beim Addieren von 1 nach dem Invertieren. Jetzt sehen wir das Verfahren genauer an. Es funktioniert wie die schriftliche Addition im Dezimalsystem, nur mit zwei Ziffern statt zehn. Man addiert stellenweise von rechts nach links. Ist die Summe einer Stelle größer als 1, entsteht ein Übertrag in die nächsthöhere Stelle. Die erste Zeile der Folie fasst alle Fälle zusammen: <span class="math inline">\(0 + 0\)</span> und <span class="math inline">\(0 + 1\)</span> erzeugen keinen Übertrag; <span class="math inline">\(1 + 1 = 10_2\)</span> liefert die Summe 0 und einen Übertrag 1. Kommt zu zwei Einsen noch ein Übertrag aus der vorherigen Stelle hinzu, ergibt sich <span class="math inline">\(1 + 1 + 1 = 11_2\)</span>, also Summe 1 und Übertrag 1. Mehr als drei Einsen können in einer Stelle nicht zusammenkommen.</p>
+<p>Im Beispiel darunter werden 45 und 28 mit 8 Bit addiert. In den beiden rechten Stellen entsteht kein Übertrag. In Stelle 2 ergibt <span class="math inline">\(1 + 1\)</span> die Summe 0 und einen Übertrag. Dieser wandert in Stelle 3 und erzeugt dort mit <span class="math inline">\(1 + 1 + 1\)</span> die Summe 1 und einen weiteren Übertrag. So läuft eine Kette von Überträgen bis Stelle 6. Die Zeile „Überträge“ zeigt für jede Stelle den Übertrag, der aus der rechten Nachbarstelle hereinkommt. Das Ergebnis ist <span class="math inline">\(0100\,1001_2 = 64 + 8 + 1 = 73\)</span>.</p>
 <p>Schreiben Sie die Überträge bei eigenen Rechnungen immer mit; sie sind die häufigste Fehlerquelle und werden gleich für die Überlauferkennung gebraucht. In Termin 6 sehen Sie, wie ein Addierwerk genau dieses Verfahren mit Gattern umsetzt: Pro Stelle verarbeitet ein Volladdierer zwei Operandenbits und den hereinkommenden Übertrag.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -922,21 +899,14 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           display:block!important;
       }</style></aside>
 </section>
-<section id="dasselbe-addierwerk-im-zweierkomplement" class="slide level2">
-<h2>Dasselbe Addierwerk im Zweierkomplement</h2>
-<div class="columns align-top">
-<div class="column" style="width:50%;">
-<p><span class="math display">\[\begin{array}{rrl} &amp; 1111\,1010 &amp; (-6)\\ + &amp; 0000\,0101 &amp; (+5)\\ \hline &amp; 1111\,1111 &amp; (-1) \end{array}\]</span></p>
-<p>kein Übertrag, Ergebnis richtig</p>
-</div><div class="column" style="width:50%;">
-<p><span class="math display">\[\begin{array}{rrl} &amp; 1111\,1010 &amp; (-6)\\ + &amp; 0000\,1001 &amp; (+9)\\ \hline 1 &amp; 0000\,0011 &amp; (+3) \end{array}\]</span></p>
-<p><span class="math inline">\(C = 1\)</span>, Ergebnis trotzdem richtig</p>
-</div></div>
+<section id="addierwerk-im-zweierkomplement" class="slide level2">
+<h2>Addierwerk im Zweierkomplement</h2>
+<p><span class="math display">\[\begin{array}{rrl} &amp; 1111\,1010 &amp; (-6)\\ + &amp; 0000\,0101 &amp; (+5)\\ \hline &amp; 1111\,1111 &amp; (-1)\quad \text{kein Übertrag, richtig}\\[0.6em] &amp; 1111\,1010 &amp; (-6)\\ + &amp; 0000\,1001 &amp; (+9)\\ \hline 1 &amp; 0000\,0011 &amp; (+3)\quad C = 1\text{, trotzdem richtig} \end{array}\]</span></p>
 <p>Im Zweierkomplement sagt der Übertrag <span class="math inline">\(C\)</span> nichts über die Gültigkeit.</p>
 <aside class="notes">
 <p>Jetzt prüfen wir das Versprechen aus dem ersten Abschnitt. Wir addieren Zahlen im 8-Bit-Zweierkomplement mit genau demselben Verfahren wie bisher, ohne jede Fallunterscheidung.</p>
-<p>Links wird <span class="math inline">\(-6\)</span> zu <span class="math inline">\(+5\)</span> addiert. <span class="math inline">\(-6\)</span> ist <span class="math inline">\(1111\,1010\)</span>, <span class="math inline">\(+5\)</span> ist <span class="math inline">\(0000\,0101\)</span>. Die stellenweise Addition liefert <span class="math inline">\(1111\,1111\)</span>, also <span class="math inline">\(-1\)</span>. Das ist richtig, und es entsteht kein Übertrag. Rechts wird <span class="math inline">\(-6\)</span> zu <span class="math inline">\(+9\)</span> addiert. Die Addition erzeugt einen Übertrag aus der höchsten Stelle, der nicht ins Register passt. Die unteren acht Bit lauten <span class="math inline">\(0000\,0011\)</span>, also <span class="math inline">\(+3\)</span>, und das ist ebenfalls richtig. Auf dem Zahlenkreis hat das Ergebnis die Grenze zwischen 1111 und 0000 überschritten, also den Übergang von <span class="math inline">\(-1\)</span> zu 0, und dieser Übergang ist im Zweierkomplement unkritisch.</p>
-<p>Daraus folgt eine wichtige Unterscheidung: Im Zweierkomplement ist der Übertrag aus der höchsten Stelle kein Fehlerkennzeichen. Er entsteht bei vielen richtigen Rechnungen, etwa immer dann, wenn zu einer negativen Zahl eine positive Zahl mit mindestens gleichem Betrag addiert wird. Liest man dieselben Bitmuster vorzeichenlos, ergeben sich links <span class="math inline">\(250 + 5 = 255\)</span>, richtig, und rechts <span class="math inline">\(250 + 9 = 259\)</span>, gespeichert 3, falsch. Dasselbe Bitmuster, dieselbe Addition: Ob <span class="math inline">\(C = 1\)</span> einen Fehler anzeigt, hängt allein von der Interpretation ab.</p>
+<p>Im oberen Beispiel wird <span class="math inline">\(-6\)</span> zu <span class="math inline">\(+5\)</span> addiert. <span class="math inline">\(-6\)</span> ist <span class="math inline">\(1111\,1010\)</span>, <span class="math inline">\(+5\)</span> ist <span class="math inline">\(0000\,0101\)</span>. Die stellenweise Addition liefert <span class="math inline">\(1111\,1111\)</span>, also <span class="math inline">\(-1\)</span>. Das ist richtig, und es entsteht kein Übertrag. Im unteren Beispiel wird <span class="math inline">\(-6\)</span> zu <span class="math inline">\(+9\)</span> addiert. Die Addition erzeugt einen Übertrag aus der höchsten Stelle, der nicht ins Register passt. Die unteren acht Bit lauten <span class="math inline">\(0000\,0011\)</span>, also <span class="math inline">\(+3\)</span>, und das ist ebenfalls richtig. Auf dem Zahlenkreis hat das Ergebnis die Grenze zwischen 1111 und 0000 überschritten, also den Übergang von <span class="math inline">\(-1\)</span> zu 0, und dieser Übergang ist im Zweierkomplement unkritisch.</p>
+<p>Daraus folgt eine wichtige Unterscheidung: Im Zweierkomplement ist der Übertrag aus der höchsten Stelle kein Fehlerkennzeichen. Er entsteht bei vielen richtigen Rechnungen, etwa immer dann, wenn zu einer negativen Zahl eine positive Zahl mit mindestens gleichem Betrag addiert wird. Liest man dieselben Bitmuster vorzeichenlos, ergeben sich oben <span class="math inline">\(250 + 5 = 255\)</span>, richtig, und unten <span class="math inline">\(250 + 9 = 259\)</span>, gespeichert 3, falsch. Dasselbe Bitmuster, dieselbe Addition: Ob <span class="math inline">\(C = 1\)</span> einen Fehler anzeigt, hängt allein von der Interpretation ab.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
