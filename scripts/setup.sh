@@ -93,7 +93,7 @@ rsvg_dir="$toolchain_dir/rsvg-$RSVG_VERSION"
 if [[ ! -f "$rsvg_dir/.installed-sha256" ]] || [[ "$(cat "$rsvg_dir/.installed-sha256")" != "$RSVG_SHA256" ]]; then
   [[ ! -e "$rsvg_dir" ]] || { echo "Unrecognized installation: $rsvg_dir" >&2; exit 1; }
   archive="$toolchain_dir/downloads/librsvg2-bin-$RSVG_VERSION.deb"
-  download "https://deb.debian.org/debian/pool/main/libr/librsvg/librsvg2-bin_${RSVG_VERSION}_amd64.deb" "$archive" "$RSVG_SHA256"
+  download "https://snapshot.debian.org/archive/debian/$RSVG_SNAPSHOT/pool/main/libr/librsvg/librsvg2-bin_${RSVG_VERSION}_amd64.deb" "$archive" "$RSVG_SHA256"
   stage="$(mktemp -d "$toolchain_dir/.rsvg.XXXXXX")"
   dpkg-deb -x "$archive" "$stage"
   printf '%s\n' "$RSVG_SHA256" > "$stage/.installed-sha256"
