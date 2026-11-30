@@ -1,0 +1,278 @@
+---
+title: "Übungsblatt 1: Signale, Quantisierung und Zahlensysteme"
+subtitle: "Digitaltechnik (T4EIT1010)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 1 „Einführung & Zahlensysteme“. Sie üben, für eine Messaufgabe Stufenzahl, Bitanzahl und Quantisierungsfehler zu bestimmen, das Abtasttheorem anzuwenden und ganze Zahlen sicher zwischen Dual-, Oktal-, Dezimal- und Hexadezimalsystem umzurechnen.
+
+- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4–9** sind für das Selbststudium bis Termin 2 vorgesehen (zusammen etwa 2,5 bis 3 Stunden). Aufgabe 9 ist eine Vertiefung.
+
+Hilfsmittel wie in der Klausur: kein Taschenrechner. Alle Zahlenwerte sind von Hand lösbar. Wenn nichts anderes angegeben ist, wird auf die nächstgelegene Stufe gerundet, Zahlen ohne Kennzeichnung sind dezimal, und Bits werden von rechts mit Bit 0 (LSB) beginnend nummeriert.
+
+## Aufgabe 1: Füllstandssensor (Übung A)
+
+Ein Füllstandssensor misst den Füllstand eines Behälters von $0$ bis $2{,}00\,\mathrm{m}$ in Schritten von $1\,\mathrm{cm}$. Beide Bereichsgrenzen sollen darstellbar sein.
+
+a) Wie viele Stufen und wie viele Bit werden benötigt?
+b) Wie groß ist der maximale Quantisierungsfehler?
+c) Wie viele Bit sind nötig, wenn in Schritten von $1\,\mathrm{mm}$ gemessen werden soll?
+d) Wie ändert sich b), wenn der Umsetzer abschneidet statt zu runden?
+e) Welcher Messbereich ab $0\,\mathrm{m}$ wäre mit 8 Bit und $1\,\mathrm{cm}$ Schrittweite maximal möglich?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a) Mit $x_\mathrm{max} - x_\mathrm{min} = 200\,\mathrm{cm}$ und $\Delta = 1\,\mathrm{cm}$ ergibt sich
+$N = \dfrac{200\,\mathrm{cm}}{1\,\mathrm{cm}} + 1 = 201$ Stufen. Wegen $2^7 = 128 < 201 \le 256 = 2^8$ sind **8 Bit** nötig; 55 Codes bleiben ungenutzt.
+
+b) Bei Rundung gilt $|e| \le \Delta/2 = 0{,}5\,\mathrm{cm}$.
+
+c) Mit $\Delta = 1\,\mathrm{mm}$: $N = \dfrac{2000\,\mathrm{mm}}{1\,\mathrm{mm}} + 1 = 2001$. Wegen $2^{10} = 1024 < 2001 \le 2048 = 2^{11}$ sind **11 Bit** nötig. Die zehnfach feinere Auflösung kostet hier drei zusätzliche Bit; allgemein sind es für den Faktor 10 drei oder vier Bit, weil $2^3 < 10 < 2^4$.
+
+d) Beim Abschneiden wird die nächstniedrigere Stufe gewählt. Der Fehler liegt dann im Bereich $-1\,\mathrm{cm} < e \le 0$, sein Betrag kann also fast doppelt so groß werden wie beim Runden. Der angezeigte Füllstand ist systematisch eher zu niedrig.
+
+e) 8 Bit liefern 256 Codes, also $k = 0 \ldots 255$. Mit $\Delta = 1\,\mathrm{cm}$ reicht der Bereich von $0$ bis $255\,\mathrm{cm} = 2{,}55\,\mathrm{m}$.
+
+*Typische Fehler:* das „$+1$“ vergessen (200 bzw. 2000 Stufen), den Zweierlogarithmus abrunden, in e) $2{,}56\,\mathrm{m}$ angeben, obwohl die Nummerierung bei 0 beginnt.
+:::
+
+## Aufgabe 2: Dezimal und dual (Übung B)
+
+a) Wandeln Sie $181$ mit dem Divisionsrestverfahren in eine Dualzahl um.
+b) Welchen Dezimalwert hat $1010\,0111_2$? Prüfen Sie mit dem Horner-Schema.
+c) Wie viele Dualstellen hat die Zahl $1000$? Begründen Sie ohne vollständige Umrechnung.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a)
+
+| Division | Quotient | Rest |
+|---|--:|:-:|
+| $181 : 2$ | 90 | 1 |
+| $90 : 2$ | 45 | 0 |
+| $45 : 2$ | 22 | 1 |
+| $22 : 2$ | 11 | 0 |
+| $11 : 2$ | 5 | 1 |
+| $5 : 2$ | 2 | 1 |
+| $2 : 2$ | 1 | 0 |
+| $1 : 2$ | 0 | 1 |
+
+Reste von unten nach oben gelesen: $181 = 1011\,0101_2$. Probe: $128 + 32 + 16 + 4 + 1 = 181$.
+
+b) Gewichte der Einsen: $1010\,0111_2 = 128 + 32 + 4 + 2 + 1 = 167$. Horner-Schema (verdoppeln, Ziffer addieren): $1 \to 2 \to 5 \to 10 \to 20 \to 41 \to 83 \to 167$. Plausibilität: Das LSB ist 1, das Ergebnis muss ungerade sein.
+
+c) Gesucht ist die kleinste Stellenzahl $n$ mit $2^n > 1000$. Wegen $2^9 = 512 \le 1000 < 1024 = 2^{10}$ hat die Dualzahl **10 Stellen**; ihr MSB hat das Gewicht 512. Zur Kontrolle: $1000 = 11\,1110\,1000_2$.
+
+*Typische Fehler:* Reste von oben nach unten gelesen (bei a) ergibt sich dann $1010\,1101_2 = 173$), eine Ziffer im Horner-Schema ausgelassen.
+:::
+
+## Aufgabe 3: Oktal und hexadezimal (Übung C)
+
+a) Wandeln Sie `0x3A7` in eine Dualzahl und in eine Oktalzahl um.
+b) Wandeln Sie $10\,1101\,1101_2$ in eine Hexadezimal- und eine Oktalzahl um.
+c) Ein 8-Bit-Statusregister (Bit 7 … Bit 0) enthält `0xC4`. Welche Bits sind gesetzt?
+d) Wandeln Sie `0xC8` in eine Dezimalzahl und $250$ in eine Hexadezimalzahl um.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Jede Hexadezimalziffer wird durch 4 Bit ersetzt: $3 \to 0011$, $\mathrm{A} \to 1010$, $7 \to 0111$, also `0x3A7` $= 0011\,1010\,0111_2 = 11\,1010\,0111_2$. In Dreiergruppen von rechts: $001\;110\;100\;111 \to 1647_8$. Probe: $3 \cdot 256 + 10 \cdot 16 + 7 = 935$ und $512 + 6 \cdot 64 + 4 \cdot 8 + 7 = 935$.
+
+b) Vierergruppen von rechts: $0010\;1101\;1101 \to \mathrm{2DD}_{16}$. Dreiergruppen von rechts: $001\;011\;011\;101 \to 1335_8$. Probe: $2 \cdot 256 + 13 \cdot 16 + 13 = 733$ und $512 + 3 \cdot 64 + 3 \cdot 8 + 5 = 733$.
+
+c) `0xC4` $= 1100\,0100_2$: Gesetzt sind die Bits **7, 6 und 2**, alle anderen Bits sind 0.
+
+d) `0xC8` $= 12 \cdot 16 + 8 = 200$. Für 250: $250 : 16 = 15$ Rest $10$, $15 : 16 = 0$ Rest $15$, also $250 = \mathrm{FA}_{16}$. Probe: $15 \cdot 16 + 10 = 250$.
+
+*Typische Fehler:* von links statt von rechts gruppiert (bei b) ergäbe sich mit rechts aufgefüllter letzter Gruppe $\mathrm{B74}_{16}$), Bitnummerierung von links begonnen, Reste in falscher Reihenfolge gelesen.
+:::
+
+## Aufgabe 4: Zweierpotenzen, Bitanzahl und Speichergrößen
+
+a) Wie viele Bit braucht man mindestens, um (i) die 26 Großbuchstaben A bis Z, (ii) 1000 verschiedene Messwerte, (iii) eine Million verschiedene Werte eindeutig zu codieren?
+b) Ein A/D-Umsetzer hat eine Auflösung von 12 Bit. Wie viele Stufen kann er unterscheiden?
+c) Ein Speicher hat eine Größe von $64\,\mathrm{KiB}$ und wird byteweise adressiert. Wie viele Adressbits sind nötig? Geben Sie die kleinste und die größte Adresse hexadezimal an.
+d) Um wie viele Byte ist $1\,\mathrm{GiB}$ größer als $1\,\mathrm{GB}$? Wie viel Prozent sind das ungefähr? Verwenden Sie $2^{30} = 1\,073\,741\,824$.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Gesucht ist jeweils das kleinste $n$ mit $2^n \ge N$.
+(i) $2^4 = 16 < 26 \le 32 = 2^5$: 5 Bit.
+(ii) $2^9 = 512 < 1000 \le 1024 = 2^{10}$: 10 Bit.
+(iii) Mit $2^{10} \approx 10^3$ ist $2^{20} \approx 10^6$; genau: $2^{19} = 524\,288 < 10^6 \le 1\,048\,576 = 2^{20}$, also 20 Bit.
+
+b) $2^{12} = 2^{10} \cdot 2^2 = 1024 \cdot 4 = 4096$ Stufen.
+
+c) $64\,\mathrm{KiB} = 2^6 \cdot 2^{10}\,\mathrm{Byte} = 2^{16}\,\mathrm{Byte} = 65\,536\,\mathrm{Byte}$. Für $2^{16}$ Adressen sind 16 Adressbits nötig. Kleinste Adresse `0x0000`, größte Adresse `0xFFFF` ($= 2^{16} - 1$).
+
+d) $2^{30} - 10^9 = 1\,073\,741\,824 - 1\,000\,000\,000 = 73\,741\,824\,\mathrm{Byte}$. Bezogen auf $10^9\,\mathrm{Byte}$ sind das etwa $73{,}7 \cdot 10^6 / 10^9 \approx 7{,}4\,\%$.
+
+*Typische Fehler:* in a)(iii) 19 Bit wegen „ungefähr eine Million“; in c) 64 statt $64 \cdot 1024$ Adressen; die größte Adresse als `0x10000` angeben, obwohl die Zählung bei 0 beginnt.
+:::
+
+## Aufgabe 5: Stellenwertsysteme mit anderen Basen
+
+Die Verfahren aus dem Termin gelten für jede Basis $B \ge 2$.
+
+a) Welchen Dezimalwert hat $243_5$?
+b) Wandeln Sie $73$ in eine Zahl zur Basis 3 um und machen Sie die Probe.
+c) Für welche Basis $B$ gilt $13_B = 10$?
+d) Welche der Ziffernfolgen $1234_5$, $4021_5$, $3501_5$ ist keine gültige Zahl zur Basis 5? Begründen Sie.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) $243_5 = 2 \cdot 5^2 + 4 \cdot 5 + 3 = 50 + 20 + 3 = 73$.
+
+b) Divisionsrestverfahren mit $B = 3$: $73 : 3 = 24$ Rest 1; $24 : 3 = 8$ Rest 0; $8 : 3 = 2$ Rest 2; $2 : 3 = 0$ Rest 2. Von unten gelesen: $73 = 2201_3$. Probe: $2 \cdot 27 + 2 \cdot 9 + 0 \cdot 3 + 1 = 54 + 18 + 1 = 73$.
+
+c) $13_B = 1 \cdot B + 3 = 10$ ergibt $B = 7$. Die Ziffer 3 ist in der Basis 7 zulässig, die Lösung ist also gültig.
+
+d) $3501_5$ ist ungültig, weil die Ziffer 5 nicht kleiner als die Basis ist; zur Basis 5 sind nur die Ziffern 0 bis 4 erlaubt.
+
+*Hinweis zum Denkschritt:* Die Aufgabe prüft, ob das Prinzip $Z = \sum z_i B^i$ verstanden ist und nicht nur die Verfahren für die Basis 2. Wer das Divisionsrestverfahren auswendig für die Basis 2 gelernt hat, muss hier selbst erkennen, dass durch 3 zu teilen ist.
+:::
+
+## Aufgabe 6: Nachkommastellen im Dualsystem
+
+a) Wandeln Sie $5{,}375$ in eine Dualzahl um.
+b) Zeigen Sie mit dem Multiplikationsverfahren, dass $0{,}1$ im Dualsystem eine periodische Darstellung hat.
+c) Ein System speichert von $0{,}1$ nur die ersten 8 Nachkommastellen und schneidet den Rest ab. Welchen Wert hat die gespeicherte Zahl als Bruch? Schätzen Sie ab, wie groß der Fehler höchstens sein kann, und berechnen Sie ihn.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+a) Ganzzahliger Teil: $5 = 101_2$. Nachkommateil $0{,}375$: $0{,}375 \cdot 2 = 0{,}75 \to 0$; $0{,}75 \cdot 2 = 1{,}5 \to 1$; $0{,}5 \cdot 2 = 1{,}0 \to 1$. Also $5{,}375 = 101{,}011_2$. Probe: $4 + 1 + 0{,}25 + 0{,}125 = 5{,}375$.
+
+b) $0{,}1 \cdot 2 = 0{,}2 \to 0$; $0{,}2 \cdot 2 = 0{,}4 \to 0$; $0{,}4 \cdot 2 = 0{,}8 \to 0$; $0{,}8 \cdot 2 = 1{,}6 \to 1$; $0{,}6 \cdot 2 = 1{,}2 \to 1$; danach ist der Rest wieder $0{,}2$, und die Folge $0, 0, 1, 1$ wiederholt sich. Also $0{,}1 = 0{,}0\overline{0011}_2 = 0{,}000110011\ldots_2$; das Verfahren bricht nie ab.
+
+c) Die ersten 8 Nachkommastellen sind $0{,}0001\,1001_2$. Ihr Wert ist $2^{-4} + 2^{-5} + 2^{-8} = \dfrac{16 + 8 + 1}{256} = \dfrac{25}{256}$. Beim Abschneiden nach der 8. Stelle ist der Fehler kleiner als das Gewicht dieser Stelle, also kleiner als $2^{-8} = 1/256 \approx 0{,}0039$. Genau: $0{,}1 - \dfrac{25}{256} = \dfrac{25{,}6 - 25}{256} = \dfrac{0{,}6}{256} \approx 0{,}0023$.
+
+*Typische Fehler:* Nachkommaziffern in umgekehrter Reihenfolge notiert (beim Multiplikationsverfahren werden sie in der Reihenfolge ihrer Entstehung von links nach rechts geschrieben).
+:::
+
+## Aufgabe 7: Abtastung und Aliasing
+
+a) Ein Signal enthält Frequenzanteile bis $4\,\mathrm{kHz}$. Welche Bedingung muss die Abtastfrequenz erfüllen?
+b) Ein Ton mit $7\,\mathrm{kHz}$ wird mit $f_\mathrm{s} = 10\,\mathrm{kHz}$ abgetastet. Als welche Frequenz erscheint er in den Abtastwerten?
+c) Nennen Sie zwei Möglichkeiten, den Fehler aus b) zu vermeiden, und jeweils eine Folge.
+d) Ein Kollege sagt: „Ich taste mit $10\,\mathrm{kHz}$ ab und sehe in den Abtastwerten ein Signal mit $3\,\mathrm{kHz}$. Also lag am Eingang ein 3-kHz-Signal an.“ Beurteilen Sie diese Aussage.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 7**
+
+a) $f_\mathrm{s} > 2 \cdot 4\,\mathrm{kHz} = 8\,\mathrm{kHz}$, in der Praxis mit Abstand.
+
+b) $7\,\mathrm{kHz}$ liegt zwischen $f_\mathrm{s}/2 = 5\,\mathrm{kHz}$ und $f_\mathrm{s} = 10\,\mathrm{kHz}$. Der Ton erscheint als $f_\mathrm{s} - f = 3\,\mathrm{kHz}$ (Aliasing).
+
+c) Erstens: die Abtastfrequenz erhöhen, sodass $f_\mathrm{s} > 14\,\mathrm{kHz}$ gilt; Folge: mehr Abtastwerte pro Sekunde, also mehr Daten und Rechenaufwand. Zweitens: vor der Abtastung einen Tiefpass (Anti-Aliasing-Filter) einsetzen, der Anteile oberhalb von $5\,\mathrm{kHz}$ ausreichend dämpft; Folge: Der 7-kHz-Anteil geht verloren, wird aber auch nicht als falsches Signal sichtbar. Welche Lösung richtig ist, hängt davon ab, ob der 7-kHz-Anteil gebraucht wird.
+
+d) Die Aussage ist nicht sicher. Nach b) liefert ein 7-kHz-Signal bei $f_\mathrm{s} = 10\,\mathrm{kHz}$ dieselben Abtastwerte wie ein 3-kHz-Signal. Eindeutig ist der Schluss nur, wenn sichergestellt ist, dass das Eingangssignal keine Anteile oberhalb von $f_\mathrm{s}/2 = 5\,\mathrm{kHz}$ enthält, etwa durch ein Anti-Aliasing-Filter.
+:::
+
+## Aufgabe 8: Fehlersuche in Umrechnungen
+
+In den folgenden Lösungen steckt jeweils ein Fehler. Finden Sie ihn, erklären Sie seine Ursache und geben Sie das richtige Ergebnis an.
+
+a) Umrechnung von $200$: Die Reste der Divisionen durch 2 lauten der Reihe nach $0, 0, 0, 1, 0, 0, 1, 1$. Ergebnis: $0001\,0011_2$.
+b) $1101\,1010_2$ = `0xAD`
+c) `0x1F4` $= 1 \cdot 100 + 15 \cdot 10 + 4 = 254$
+d) „Ein Sensor liefert die Werte 0 bis 300. Weil $\log_2 300 \approx 8{,}2$ ist, genügen 8 Bit.“
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 8**
+
+a) Die Reste wurden von oben nach unten gelesen. Der erste Rest gehört zum LSB, also müssen die Reste von unten nach oben gelesen werden: $200 = 1100\,1000_2$. Probe: $128 + 64 + 8 = 200$; das falsche Ergebnis $0001\,0011_2$ wäre $19$.
+
+b) Die beiden Vierergruppen wurden vertauscht. $1101 = \mathrm{D}$ und $1010 = \mathrm{A}$, richtig ist also `0xDA` $= 218$; `0xAD` wäre $173$.
+
+c) Es wurden die Stellenwerte des Dezimalsystems verwendet. Richtig: $1 \cdot 256 + 15 \cdot 16 + 4 = 500$.
+
+d) Der Logarithmus wurde abgerundet, und es wurden 300 statt 301 Werte betrachtet. Für die Werte 0 bis 300 gilt $N = 301$, und wegen $2^8 = 256 < 301 \le 512 = 2^9$ sind 9 Bit nötig.
+
+*Hinweis zum Denkschritt:* Die Aufgabe verlangt nicht nur das richtige Ergebnis, sondern eine Diagnose. Das schult den Blick für die typischen Fehler, die beim Umrechnen ohne Taschenrechner auftreten.
+:::
+
+## Aufgabe 9 (Vertiefung): Thermometercodes
+
+Das Thermometer aus der Einstiegsfrage zeigt $-20\,^\circ\mathrm{C}$ bis $+50\,^\circ\mathrm{C}$ in Schritten von $0{,}5\,\mathrm{K}$ an und speichert die Stufennummer $k = \dfrac{T - (-20\,^\circ\mathrm{C})}{0{,}5\,\mathrm{K}}$ als 8-Bit-Dualzahl.
+
+a) Welcher Code (dual und hexadezimal) gehört zu $-7{,}5\,^\circ\mathrm{C}$?
+b) Welche Temperatur gehört zum Code `0x3C`?
+c) Ein Programm liest aus dem Speicher den Code `0x9A`. Was schließen Sie daraus?
+d) Der Hersteller möchte den Messbereich bei gleicher Stufenbreite bis $+80\,^\circ\mathrm{C}$ erweitern. Genügen 8 Bit noch? Wie ist es bei einer Erweiterung bis $+120\,^\circ\mathrm{C}$?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 9**
+
+a) $k = \dfrac{-7{,}5\,^\circ\mathrm{C} + 20\,^\circ\mathrm{C}}{0{,}5\,\mathrm{K}} = \dfrac{12{,}5\,\mathrm{K}}{0{,}5\,\mathrm{K}} = 25 = 16 + 8 + 1 = 0001\,1001_2$ = `0x19`.
+
+b) `0x3C` $= 3 \cdot 16 + 12 = 60$, also $T = -20\,^\circ\mathrm{C} + 60 \cdot 0{,}5\,\mathrm{K} = 10{,}0\,^\circ\mathrm{C}$.
+
+c) `0x9A` $= 9 \cdot 16 + 10 = 154$. Gültig sind nur die Codes $k = 0 \ldots 140$ (`0x00` bis `0x8C`). Der Code kann im Normalbetrieb nicht entstehen; das Programm sollte ihn als Fehler behandeln, etwa als Hinweis auf einen verfälschten Speicherinhalt oder eine fehlerhafte Übertragung.
+
+d) Bis $+80\,^\circ\mathrm{C}$: $N = \dfrac{100\,\mathrm{K}}{0{,}5\,\mathrm{K}} + 1 = 201 \le 256$; 8 Bit genügen. Bis $+120\,^\circ\mathrm{C}$: $N = \dfrac{140\,\mathrm{K}}{0{,}5\,\mathrm{K}} + 1 = 281 > 256$; es werden 9 Bit benötigt ($281 \le 512$).
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
+|---|---|---|---|
+| 1 | Bitanzahl und Quantisierungsfehler berechnen | a)–c) Anwendung der Folienformeln auf neuen Sensor; d) Folge geänderter Rundungsregel beurteilen; e) Umkehrung der Fragestellung | Einstieg bis Anwendung, 15 min + 5 min Besprechung |
+| 2 | Dual ↔ dezimal umrechnen | Verfahren ausführen und mit zweitem Verfahren prüfen; c) Stellenzahl ohne Umrechnung begründen | Routine mit Begründungsanteil, 10 min + 5 min |
+| 3 | Dual ↔ oktal/hexadezimal umrechnen | Gruppieren in beide Richtungen; c) Übertrag auf Registerinhalt | Anwendung, 15 min + 5 min |
+| 4 | Bitanzahl, Zweierpotenzen, binäre Vorsätze | Größenordnungen ohne Taschenrechner abschätzen, Adressraum bestimmen | Anwendung, ca. 30 min |
+| 5 | Stellenwertprinzip verstehen | Übertrag auf andere Basen, Umkehraufgabe c) | Transfer, ca. 25 min |
+| 6 | Umrechnung mit Nachkommastellen | Multiplikationsverfahren, Fehlerabschätzung beim Abschneiden | Anwendung mit Vertiefung, ca. 25 min |
+| 7 | Abtasttheorem anwenden | Aliasfrequenz bestimmen, Gegenmaßnahmen abwägen, Aussage beurteilen | Anwendung und Beurteilung, ca. 20 min |
+| 8 | Umrechnungen prüfen | Fehler diagnostizieren und Ursache benennen | Analyse, ca. 20 min |
+| 9 | Quantisierung und Hexadezimaldarstellung verbinden | Codes in beide Richtungen, Plausibilitätsprüfung, geänderte Randbedingung | Vertiefung, ca. 20 min |
+
+Der Aufgabensatz ist auf die Klausurbedingungen ohne Taschenrechner abgestimmt. Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
+:::

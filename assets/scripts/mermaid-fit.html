@@ -96,7 +96,14 @@
 
       var nat = naturalSize(svg);
       var above = contentBottomAbove(slide, wrap);
-      var availW = (slideRect.width * SIDE_PAD_RATIO) / rs;
+      // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+      // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+      // umgebenden Containers berücksichtigen.
+      var wrapTop = wrap.getBoundingClientRect().top;
+      if (wrapTop > above) above = wrapTop;
+      var container = wrap.parentElement;
+      var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+      var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
       var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
 
       var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);

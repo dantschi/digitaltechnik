@@ -105,7 +105,8 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 
 #### Termin 1 – Einführung & Zahlensysteme
 
-- **Ablauf:** Kursorganisation 15 · Einstiegsfrage 10 · Theorie 85 · Übungen 55 · Abschluss 15 min
+- **Ablauf:** Einstiegsfrage 10 · Kursorganisation 15 · Theorie 85 · Übungen 55 · Abschluss 15 min (Einstiegsfrage als erste Folie, danach Organisation)
+- **Materialien:** [Folien](vorlesungen/01_einfuehrung_zahlensysteme.qmd), [Übungsblatt 1](labs/lab_01_zahlensysteme.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
 - **Voraussetzungen:** Schulmathematik (Potenzen, Logarithmen)
 - **Inhalte:** Analog vs. Digital, Quantisierung, Abtastung (Nyquist grob), Dual-, Oktal-, Hexadezimalsystem, Umrechnungen
 - **Lernziele:** Die Studierenden können
@@ -116,8 +117,10 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - Auflösung: $\frac{70\,\mathrm{K}}{0{,}5\,\mathrm{K}} + 1 = 141$ Werte; wegen $2^7 = 128 < 141 \le 256 = 2^8$ sind 8 Bit nötig. Unter der Annahme, dass auf den nächsten Anzeigewert gerundet wird, beträgt der maximale Quantisierungsfehler $\pm 0{,}25\,\mathrm{K}$.
   - Typische Fehlvorstellungen: 140 statt 141 Werte (Intervalle statt Stützstellen gezählt); $\log_2 141 \approx 7{,}14$ auf 7 Bit abgerundet.
 - **Theorie mit eingestreuten Übungen:**
-  1. Analog und digital, Quantisierung, Abtastung qualitativ mit Nyquist-Bedingung (35 min) → Übung: Bitanzahl und Quantisierungsfehler für einen anderen Sensorbereich bestimmen (20 min)
-  2. Stellenwertsysteme Dual, Oktal, Hexadezimal und Umrechnungsverfahren (50 min) → Übung: Konvertierung zwischen den Systemen von Hand, auch Dual ↔ Hexadezimal über Vierergruppen (35 min)
+  1. Analog und digital, Logikpegel und Bits, Abtastung mit Abtasttheorem, Quantisierung (50 min) → Übung A, Übungsblatt 1 Aufgabe 1: Stufen, Bitanzahl und Quantisierungsfehler eines Füllstandssensors (20 min)
+  2. Stellenwertsysteme, Umrechnung dual ↔ dezimal (17 min) → Übung B, Aufgabe 2: Divisionsrestverfahren, Horner-Schema, Stellenzahl (15 min)
+  3. Oktal und hexadezimal, binäre Vorsätze, Ausblick Nachkommastellen (18 min) → Übung C, Aufgabe 3: Gruppieren, Statusregister, hexadezimal ↔ dezimal (20 min)
+- **Selbststudium:** Übungsblatt 1, Aufgaben 4–9 (Zweierpotenzen und Speichergrößen, andere Basen, Nachkommastellen, Abtastung und Aliasing, Fehlersuche, Vertiefung Thermometercodes)
 - **Literatur:** Fricke, „Einleitung“ und „Codierung und Zahlensysteme“ (S. 1–14); Gehrke/Winzker, „Einführung“ und „Digitale Codierung von Informationen“ (S. 1–50), zur Quantisierung „Analog-Digital- und Digital-Analog-Umsetzer“ (S. 363–407)
 - **Prüfungsbezug:** Umrechnungen und Quantisierung als kurze Rechenteilaufgaben.
 

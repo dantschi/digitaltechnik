@@ -1,0 +1,897 @@
+---
+title: "Termin 1 · Einführung & Zahlensysteme"
+subtitle: "Digitaltechnik (T4EIT1010) · DHBW Stuttgart"
+author: "Prof. Dr.-Ing. Daniel Klünder"
+# Vortrag:  quarto preview vorlesungen/01_einfuehrung_zahlensysteme.qmd
+#           (Notizen nur mit Taste S)
+# Handout:  quarto render vorlesungen/01_einfuehrung_zahlensysteme.qmd --profile handout --to pdf
+# Abbildungen: python3 code/abbildungen/termin01_signale.py
+format: revealjs
+---
+
+## Wie viele Ja/Nein-Stellen braucht ein Thermometer?
+
+Ein digitales Thermometer zeigt Temperaturen von $-20\,^\circ\mathrm{C}$ bis $+50\,^\circ\mathrm{C}$ in Schritten von $0{,}5\,\mathrm{K}$ an.
+
+- Wie viele verschiedene Anzeigewerte gibt es?
+- Wie viele Speicherstellen, die jeweils nur „ja“ oder „nein“ speichern können, braucht das Gerät mindestens?
+
+Notieren Sie Ihre Schätzung und eine kurze Begründung.
+
+::: notes
+Die Einstiegsfrage knüpft an zwei Dinge an, die Sie aus Schule und Alltag kennen: an Messgeräte mit einer Digitalanzeige und an das Abzählen von Möglichkeiten. Fachbegriffe wie Bit, Quantisierung oder Dualsystem werden dafür noch nicht benötigt. Gerade deshalb eignet sich die Frage als Ausgangspunkt: Sie lässt sich mit gesundem Menschenverstand bearbeiten und führt doch direkt in die beiden Kernfragen dieses Termins, nämlich wie aus einer kontinuierlichen physikalischen Größe endlich viele Werte werden und wie man diese Werte mit zwei Zuständen darstellt.
+
+*Moderation (ca. 10 min):* Zwei Minuten Einzelarbeit, dann kurzer Austausch mit der Nachbarin oder dem Nachbarn. Sammeln Sie anschließend einige Zahlen mit Begründung an der Tafel, ohne sie zu bewerten. Die Auflösung folgt im Abschnitt „Quantisierung“ und am Ende des Termins.
+
+Erwartbar sind Antworten wie „140 Werte“, „141 Werte“, „7 Stellen“, „8 Stellen“ oder „70 Stellen“. Zwei typische Denkfehler lohnt es sich festzuhalten. Erstens werden oft die Intervalle statt der Werte gezählt: Zwischen $-20\,^\circ\mathrm{C}$ und $+50\,^\circ\mathrm{C}$ liegen 140 Schritte von $0{,}5\,\mathrm{K}$, angezeigt werden können aber 141 Werte, weil beide Endpunkte dazugehören – der klassische Zaunpfahlfehler. Zweitens wird die Zahl der Ja/Nein-Stellen häufig linear statt exponentiell geschätzt: Jede zusätzliche Stelle verdoppelt die Zahl der unterscheidbaren Kombinationen, sodass schon wenige Stellen für viele Werte genügen.
+
+Zur fachlichen Auflösung werden wir zeigen, dass $n$ Ja/Nein-Stellen genau $2^n$ Kombinationen bilden. Mit $2^7 = 128$ Kombinationen lassen sich 141 Werte nicht unterscheiden, mit $2^8 = 256$ dagegen schon; es sind also mindestens 8 Stellen nötig. Außerdem klären wir, welcher Fehler durch die $0{,}5\text{-K}$-Schritte entsteht. Halten Sie Ihre Schätzung fest – wir vergleichen sie später.
+:::
+
+## Ihr Dozent
+
+Prof. Dr.-Ing. Daniel Klünder
+
+- Studium der Elektrotechnik und Promotion in Informatik an der RWTH Aachen (Entwurf eingebetteter Software)
+- 2008–2012 Daimler: Elektronikentwicklung Lkw, Funktions- und Vernetzungsarchitektur
+- 2012–2016 FEV: Projektleitung Entwicklung Motorsteuerung
+- 2016–2025 ETAS: Entwicklung eingebetteter Geräte, Systemarchitektur für Fahrerassistenzsysteme
+- seit 09/2025 Professor an der DHBW Stuttgart, Studiengang Elektrotechnik und Informationstechnik
+
+::: notes
+Nach der Denkphase zur Einstiegsfrage folgt ein kurzer organisatorischer Block, bevor wir die Frage fachlich auflösen. Die Stationen auf dieser Folie zeigen, wo Digitaltechnik im Berufsleben vorkommt: In Steuergeräten für Fahrzeuge, in der Vernetzung von Steuergeräten über Bussysteme und in eingebetteten Systemen für Fahrerassistenz werden ständig analoge Messgrößen erfasst, in Zahlen umgewandelt, verarbeitet und wieder in Aktionen übersetzt. Genau diese Kette betrachten wir heute im Kleinen.
+
+Für Sie als duale Studierende ist dieser Bezug wichtig: Viele Inhalte der Vorlesung begegnen Ihnen in der Praxisphase wieder, etwa wenn Sie ein Datenblatt lesen, einen Registerinhalt in hexadezimaler Schreibweise interpretieren oder die Auflösung eines Sensors beurteilen sollen. Nutzen Sie die Gelegenheit, Fragen aus Ihrem Ausbildungsbetrieb in die Vorlesung mitzubringen; konkrete Beispiele aus Ihren Unternehmen machen die abstrakten Konzepte oft greifbarer.
+
+*Moderation:* Kurze Vorstellungsrunde ist bei großen Gruppen nicht praktikabel; stattdessen kann eine Handabfrage helfen, z. B. „Wer arbeitet im Betrieb mit Mikrocontrollern, wer mit Messtechnik, wer mit Software?“. Die Antworten zeigen, an welche Erfahrungen Beispiele anknüpfen können.
+:::
+
+## Was ist Digitaltechnik?
+
+- Digitaltechnik beschreibt Information mit endlich vielen Zuständen – meist mit genau zwei.
+- Aus wenigen Grundschaltungen entstehen Rechenwerke, Speicher, Steuerungen und Prozessoren.
+- Sie ist die Grundlage für Mikrocomputertechnik, Informatik und Echtzeitsysteme in Ihrem Studium.
+
+::: notes
+Digitaltechnik ist die Lehre von Schaltungen, die mit endlich vielen, klar unterscheidbaren Zuständen arbeiten. In fast allen technischen Systemen sind es genau zwei Zustände, die wir mit 0 und 1 bezeichnen. Warum gerade zwei, werden wir heute begründen: Zwei Zustände lassen sich elektrisch besonders robust voneinander unterscheiden.
+
+Der Reiz des Fachs liegt darin, dass aus sehr wenigen Grundbausteinen sehr komplexe Systeme entstehen. Aus einfachen logischen Verknüpfungen werden Addierer und Vergleicher, aus Speicherelementen werden Register und Zähler, aus Zustandsautomaten werden Steuerungen, und alles zusammen bildet schließlich einen Prozessor. Diese Vorlesung geht diesen Weg von unten nach oben, bis zu programmierbarer Logik und den elektrischen Eigenschaften realer Bausteine.
+
+Für Ihr weiteres Studium ist Digitaltechnik ein Fundament. In der Mikrocomputertechnik lesen Sie Registerinhalte in hexadezimaler Schreibweise und setzen einzelne Bits, in der Informatik rechnen Sie mit begrenzter Wortbreite, und in Echtzeitsystemen spielt das zeitliche Verhalten digitaler Schaltungen eine Rolle. Begriffe wie Bit, Byte, Wortbreite oder Abtastfrequenz, die wir heute einführen, werden Ihnen deshalb in vielen Modulen wieder begegnen.
+:::
+
+## Der rote Faden: drei Kapitel in 15 Terminen
+
+- Kapitel 1 (Termine 1–7): Zahlen und Codes, Schaltalgebra, Minimierung, Addierer, Multiplexer
+- Kapitel 2 (Termine 8–12): Flip-Flops, Zeitverhalten, Register, Zähler, Zustandsautomaten
+- Kapitel 3 (Termine 13–15): programmierbare Logik, Pegel und Logikfamilien, Bussysteme
+
+Heute: Termin 1, Einführung & Zahlensysteme
+
+::: notes
+Die Vorlesung besteht aus 15 Terminen zu je vier Unterrichtseinheiten von 45 Minuten und ist in drei Kapitel gegliedert. Das erste Kapitel legt die Grundlagen: Wie stellt man Zahlen und Zeichen mit Bits dar, wie rechnet man damit, und wie beschreibt und vereinfacht man logische Funktionen? Daraus entstehen kombinatorische Schaltungen, auch Schaltnetze genannt, deren Ausgänge nur von den aktuellen Eingängen abhängen – etwa Addierer oder Multiplexer.
+
+Das zweite Kapitel ergänzt das Gedächtnis: Mit Flip-Flops lassen sich Zustände speichern. Daraus entstehen Register, Zähler und Zustandsautomaten, also Schaltwerke, deren Verhalten auch von der Vorgeschichte abhängt. Das dritte Kapitel verlässt die ideale Welt der Nullen und Einsen und fragt, wie programmierbare Logikbausteine aufgebaut sind und welche elektrischen Eigenschaften reale Logikbausteine haben, etwa Spannungspegel, Verlustleistung und Verhalten auf Busleitungen.
+
+Jeder Termin baut auf den vorherigen auf. Deshalb lohnt es sich, Lücken früh zu schließen: Wer die Zahlendarstellung aus den ersten beiden Terminen sicher beherrscht, hat es bei Addierern, Zählern und Automaten deutlich leichter. Die Begriffe Schaltnetz und Schaltwerk werden in den jeweiligen Terminen genau eingeführt; heute genügt die grobe Vorstellung.
+:::
+
+## So läuft ein Termin ab
+
+| Phase | Dauer | Inhalt |
+|-------|------:|--------|
+| Wiederholungsquiz | 15 min | Fragen zum vorherigen Termin in QuizAcademy |
+| Einstiegsfrage | 10 min | Vermutung zum neuen Thema |
+| Theorie und Übungen | 140 min | Theorieblöcke, jeweils gefolgt von einer Übung |
+| Abschluss | 15 min | Auflösung, Zusammenfassung, Selbststudium |
+
+Heute: Einstiegsfrage und Kursorganisation statt Quiz.
+
+::: notes
+Alle Termine folgen demselben Ablauf, damit Sie sich auf die Inhalte statt auf die Organisation konzentrieren können. Zu Beginn steht ein kurzes Quiz in QuizAcademy, das die Inhalte des vorherigen Termins wiederholt. Das Quiz wird nicht benotet; es zeigt Ihnen und mir, was sitzt und was noch einmal erklärt werden sollte. Häufige Fehler besprechen wir direkt im Anschluss.
+
+Danach folgt eine Einstiegsfrage zum neuen Thema, so wie heute die Frage zum Thermometer. Sie sollen dabei eine begründete Vermutung entwickeln, bevor die Theorie kommt; das macht sichtbar, welche Vorstellungen Sie bereits mitbringen, und schafft einen Anknüpfungspunkt für das Neue. Im Hauptteil wechseln sich Theorie und Übungen ab. Nach jedem Theorieblock bearbeiten Sie eine Aufgabe des aktuellen Übungsblatts; die Folien zeigen jeweils, welche Aufgabe gerade dran ist. Am Ende beantworten wir die Einstiegsfrage, fassen zusammen und klären, was Sie bis zum nächsten Termin im Selbststudium bearbeiten.
+
+Im ersten Termin gibt es noch nichts zu wiederholen. Die ersten 15 Minuten nutzen wir deshalb für Organisatorisches.
+:::
+
+## Prüfung und Hilfsmittel
+
+- Klausur, 120 Minuten, benotet
+- Erlaubt: eine zweiseitige Formelsammlung
+- Nicht erlaubt: Taschenrechner und weitere Unterlagen
+- Aufgabentypen: rechnen, entwerfen, analysieren und begründen – wie in den Übungen
+
+::: notes
+Das Modul wird mit einer Klausur von 120 Minuten abgeschlossen. Als Hilfsmittel ist eine zweiseitige Formelsammlung erlaubt, ein Taschenrechner dagegen nicht. Das hat Folgen für die Art, wie wir üben: Alle Rechnungen in dieser Vorlesung sind so angelegt, dass sie von Hand lösbar sind. Sie sollten deshalb früh ein sicheres Gefühl für Zweierpotenzen und für Umrechnungen zwischen Zahlensystemen entwickeln; heute legen wir dafür die Grundlage.
+
+Die Klausur prüft vor allem, ob Sie Verfahren selbstständig anwenden können: Zahlen umrechnen und mit begrenzter Wortbreite rechnen, logische Funktionen aufstellen und minimieren, Zeitablaufdiagramme vervollständigen, Zähler und Automaten entwerfen sowie Eigenschaften realer Bausteine berechnen und begründen. Die Übungsaufgaben in den Terminen und auf den Übungsblättern haben dieselbe Form. Das Quiz ergänzt diese Aufgaben, ersetzt sie aber nicht, denn in der Klausur müssen Sie Lösungswege selbst aufschreiben.
+
+Ein Tipp zur Formelsammlung: Legen Sie sie nicht erst kurz vor der Klausur an, sondern ergänzen Sie sie nach jedem Termin um das, was Sie nachschlagen möchten. Am Ende jedes Termins weise ich auf geeignete Inhalte hin.
+:::
+
+## Arbeitsaufwand und Selbststudium
+
+- Workload 150 h (5 ECTS-Leistungspunkte)
+- Präsenz: 15 Termine × 4 Unterrichtseinheiten (UE) à 45 min
+- Selbststudium: 90 h – Nachbereitung, Übungsblätter, Simulation, Klausurvorbereitung
+- Faustregel: etwa 4 h Selbststudium pro Termin
+
+::: notes
+Das Modul umfasst einen Arbeitsaufwand von 150 Stunden, was 5 ECTS-Leistungspunkten entspricht. Davon entfallen 60 Unterrichtseinheiten auf die Präsenz, die übrigen 90 Stunden auf das Selbststudium. Eine Unterrichtseinheit, abgekürzt UE, dauert 45 Minuten; ein Termin mit vier UE dauert also drei Stunden reine Lehrzeit.
+
+Das Selbststudium ist kein optionaler Zusatz, sondern ein fester Teil des Lernwegs. Als Faustregel sollten Sie nach jedem Termin etwa vier Stunden einplanen: für das Nacharbeiten der Folien und des Handouts, für die zusätzlichen Aufgaben auf dem Übungsblatt und für das Nachlesen in der Literatur. Ab Termin 6 kommen Simulationsaufgaben mit dem Werkzeug Digital hinzu, und vor der Klausur bearbeiten Sie eine Probeklausur.
+
+Die Handouts enthalten neben den Folien ausführliche Lernnotizen. Sie sind so geschrieben, dass Sie den Stoff auch ohne die mündliche Erklärung nacharbeiten können, etwa wenn Sie einen Termin verpasst haben. Die Musterlösungen zu den Übungsblättern stehen auf der Kurswebsite; versuchen Sie die Aufgaben aber zuerst selbst, denn nur dann merken Sie, wo Ihre Schwierigkeiten liegen.
+:::
+
+## Literatur und Werkzeuge
+
+- Fricke: *Digitaltechnik*, 11. Auflage, Springer Vieweg 2026
+- Gehrke, Winzker: *Digitaltechnik*, 8. Auflage, Springer Vieweg 2022
+- Kurswebsite mit Folien, Handouts und Übungsblättern
+- Simulationswerkzeug Digital (ab Termin 6, Java ab Version 8)
+- QuizAcademy für das Wiederholungsquiz
+
+::: notes
+Die Vorlesung orientiert sich an zwei Lehrbüchern. Das Buch von Fricke ist ein Lehr- und Übungsbuch mit vielen Aufgaben und Lösungen und eignet sich besonders zum Üben. Das Buch von Gehrke und Winzker geht in einigen Bereichen weiter, etwa bei programmierbarer Logik und Halbleitertechnik. Für den heutigen Termin passen bei Fricke das Kapitel „Codierung und Zahlensysteme“ und bei Gehrke/Winzker die Kapitel „Einführung“ und „Digitale Codierung von Informationen“; die Zuordnung aller Termine steht im Kursplan. Beide Bücher sind über die Hochschulbibliothek erhältlich; prüfen Sie dort auch, ob ein elektronischer Zugang besteht.
+
+Folien, Handouts, Übungsblätter und Musterlösungen finden Sie auf der Kurswebsite. Die Materialien sind als Open Educational Resource unter der Lizenz CC BY 4.0 veröffentlicht; Sie dürfen sie also weitergeben und bearbeiten, solange Sie die Urheberschaft nennen.
+
+Ab Termin 6 arbeiten wir mit Digital, einem freien Simulationsprogramm für digitale Schaltungen. Es benötigt eine Java-Laufzeitumgebung ab Version 8 und läuft unter Windows, macOS und Linux. Installieren Sie es bitte rechtzeitig auf Ihrem Laptop. Das Wiederholungsquiz zu Beginn der Termine findet in QuizAcademy statt; den Zugang erhalten Sie über die Lehrveranstaltung.
+:::
+
+## Termin 1: Lernweg und Lernziele
+
+:::: {.columns .align-top}
+::: {.column width="55%"}
+1. Analog und digital
+2. Abtastung
+3. Quantisierung → Übung A
+4. Stellenwertsysteme → Übung B
+5. Oktal und hexadezimal → Übung C
+6. Abschluss und Selbststudium
+:::
+::: {.column width="45%"}
+Am Ende können Sie
+
+- analoge und digitale Signale unterscheiden,
+- Bitanzahl und Quantisierungsfehler berechnen,
+- Zahlen zwischen Dual-, Oktal-, Dezimal- und Hexadezimalsystem umrechnen.
+:::
+::::
+
+::: notes
+Der heutige Termin hat zwei Teile, die eng zusammenhängen. Im ersten Teil klären wir, was ein digitales Signal überhaupt ist und wie aus einer analogen Messgröße eine Folge von Zahlen wird. Dazu betrachten wir die beiden Schritte Abtastung und Quantisierung. Im zweiten Teil geht es darum, wie diese Zahlen mit nur zwei Zuständen dargestellt werden: im Dualsystem und in den kompakteren Schreibweisen oktal und hexadezimal.
+
+Die Pfeile in der Gliederung zeigen, wann Sie selbst rechnen: Nach dem Abschnitt Quantisierung bearbeiten Sie Übung A, das ist Aufgabe 1 des Übungsblatts 1. Nach den Stellenwertsystemen folgt Übung B mit Aufgabe 2, nach dem Abschnitt zur oktalen und hexadezimalen Darstellung Übung C mit Aufgabe 3. Die Aufgaben 4 bis 9 sind für das Selbststudium gedacht.
+
+Die drei Lernziele rechts sind bewusst als Tätigkeiten formuliert. Am Ende des Termins sollen Sie nicht nur wissen, was Quantisierung bedeutet, sondern für einen gegebenen Sensor die nötige Bitanzahl und den maximalen Quantisierungsfehler ausrechnen können. Ebenso sollen Sie Zahlen sicher und ohne Taschenrechner zwischen den vier Zahlensystemen umrechnen können. Prüfen Sie am Ende des Termins selbst, ob Ihnen das gelingt.
+:::
+
+## Abschnitt 1: Analog und digital
+
+Ausgangspunkt: Physikalische Größen ändern sich kontinuierlich.
+
+Frage dieses Abschnitts: Was genau macht ein Signal „digital“ – und warum lohnt sich der Aufwand?
+
+::: notes
+Wir beginnen mit der Grundfrage des Fachs. Im Alltag werden „analog“ und „digital“ oft unscharf verwendet: Eine Uhr mit Zeigern gilt als analog, eine mit Ziffernanzeige als digital. Für die Technik brauchen wir eine präzisere Unterscheidung. Wir werden sehen, dass sie sich an zwei Eigenschaften eines Signals festmachen lässt, nämlich an seiner Zeitachse und an seiner Wertachse.
+
+Danach beantworten wir die Frage, warum man den Aufwand der Digitalisierung überhaupt betreibt. Denn jede Umwandlung einer analogen Größe in Zahlen kostet Bauteile, Energie und Genauigkeit. Der Gewinn liegt in der Robustheit gegenüber Störungen und in der Möglichkeit, Information verlustfrei zu kopieren, zu speichern und mit Logik zu verarbeiten.
+
+Am Ende dieses Abschnitts steht der Übergang von der physikalischen Spannung zum logischen Zustand 0 oder 1 und damit zum Bit. Darauf bauen die folgenden Abschnitte auf: Wir wissen dann, was dargestellt werden soll, und klären anschließend, wie eine kontinuierliche Messgröße in endlich viele Werte überführt wird.
+:::
+
+## Die Welt ist analog
+
+- Temperatur, Druck, Schall, Licht und Spannung ändern sich stetig.
+- Zu jedem Zeitpunkt existiert ein Wert, und zwischen zwei Werten liegen beliebig viele weitere.
+- Ein analoges Signal bildet eine solche Größe direkt nach, etwa als Spannungsverlauf eines Mikrofons.
+
+::: notes
+Die meisten physikalischen Größen, mit denen Sie in der Elektrotechnik zu tun haben, ändern sich stetig. Die Temperatur in einem Raum springt nicht von 20 auf 21 Grad, sondern durchläuft alle Zwischenwerte. Ein Mikrofon setzt Schalldruckschwankungen in eine Spannung um, die ebenfalls kontinuierlich verläuft. Man spricht von einem analogen Signal, weil die elektrische Größe der physikalischen Größe analog, also entsprechend, folgt.
+
+Zwei Eigenschaften kennzeichnen ein solches Signal. Erstens ist es zeitkontinuierlich: Zu jedem beliebigen Zeitpunkt, nicht nur zu ausgewählten, existiert ein Signalwert. Zweitens ist es wertkontinuierlich: Der Signalwert kann jeden Wert innerhalb eines Bereichs annehmen, auch $1{,}2345\ldots\,\mathrm{V}$ mit beliebig vielen Nachkommastellen.
+
+Diese Vorstellung ist ein Modell. Auf atomarer Ebene ist auch Ladung gequantelt, und jede Messung ist durch Rauschen begrenzt. Für die Größen der Elektrotechnik ist das kontinuierliche Modell aber sehr gut geeignet. Die Frage ist nun, wie ein Rechner, der nur mit endlich vielen Zuständen arbeitet, mit solchen Größen umgehen kann – und warum man das überhaupt will.
+:::
+
+## Warum dann digital?
+
+:::: {.columns .align-top}
+::: {.column width="50%"}
+Analoge Übertragung und Kopie
+
+- Jede Störung wird Teil des Signals.
+- Störungen summieren sich bei jeder Kopie.
+:::
+::: {.column width="50%"}
+Digitale Übertragung und Kopie
+
+- Kleine Störungen ändern die Zahl nicht.
+- Das Signal lässt sich fehlerfrei regenerieren.
+- Zahlen lassen sich speichern, rechnen, prüfen.
+:::
+::::
+
+Der Preis: Abtastung und Quantisierung begrenzen die Genauigkeit.
+
+::: notes
+Ein Gedankenexperiment macht den Unterschied deutlich. Kopiert man eine Musikaufnahme analog, etwa von einer Kassette auf die nächste, wird bei jeder Kopie das Rauschen des Bandes und der Verstärker hinzugefügt. Nach zehn Generationen ist das Rauschen deutlich hörbar, denn eine analoge Kopie kann nicht unterscheiden, was Nutzsignal und was Störung ist: Beides ist einfach Teil der Spannung.
+
+Bei einer digitalen Kopie wird dagegen nicht die Spannung selbst übertragen, sondern eine Folge von Zahlen, die mit zwei klar getrennten Zuständen dargestellt ist. Solange eine Störung so klein bleibt, dass der Empfänger eine 0 noch sicher von einer 1 unterscheiden kann, kommt exakt dieselbe Zahlenfolge an. Der Empfänger kann das Signal deshalb fehlerfrei regenerieren, und auch die millionste Kopie ist bitgenau identisch mit dem Original. Hinzu kommt, dass Zahlen gespeichert, mit Logik verarbeitet und mit Prüfverfahren auf Fehler kontrolliert werden können; Letzteres behandeln wir in Termin 3.
+
+Der Gewinn hat einen Preis. Beim Übergang in die digitale Welt werden aus unendlich vielen Zeitpunkten endlich viele und aus unendlich vielen Werten endlich viele. Dabei geht Information verloren, und es entstehen Fehler, die man begrenzen, aber nicht vermeiden kann. Genau diese beiden Schritte, Abtastung und Quantisierung, schauen wir uns in diesem Termin an.
+:::
+
+## Vier Signalarten
+
+![Ein Signal in vier Varianten (schematisch, normierte Achsen).](../assets/images/t01_signalarten.svg){.fig-tall fig-alt="Vier Diagramme desselben Signals: oben links ein glatter analoger Verlauf; oben rechts nur einzelne Abtastwerte als rote Linien mit Punkten; unten links ein stufenförmiger, quantisierter Verlauf; unten rechts quantisierte Abtastwerte, die auf festen Stufen liegen."}
+
+::: notes
+Die Abbildung zeigt dasselbe Signal in vier Varianten. Die waagerechte Achse ist jeweils die Zeit $t$, die senkrechte der Signalwert $x$; beide Achsen sind normiert, es kommt hier nur auf die Form an. Gestrichelt ist in den Feldern 2 bis 4 zum Vergleich das ursprüngliche analoge Signal eingezeichnet.
+
+Feld 1 zeigt das analoge Signal: zu jedem Zeitpunkt ein Wert, und jeder Wert ist möglich. In Feld 2 wurde das Signal abgetastet. Es liegen nur noch Werte zu festen Zeitpunkten vor, dargestellt als rote Linien mit Punkt; die Werte selbst sind aber noch beliebig genau. Ein solches Signal heißt zeitdiskret und wertkontinuierlich. Feld 3 zeigt den umgekehrten Fall: Das Signal ist zu jedem Zeitpunkt definiert, kann aber nur noch die durch die gestrichelten Linien markierten Stufen annehmen. Es ist zeitkontinuierlich und wertdiskret, man spricht von einem quantisierten Signal.
+
+Feld 4 kombiniert beide Schritte: Werte nur zu festen Zeitpunkten, und jeder Wert liegt auf einer der Stufen. Ein solches zeit- und wertdiskretes Signal lässt sich vollständig durch eine endliche Folge ganzer Zahlen beschreiben, nämlich durch die Nummern der Stufen. Genau das meinen wir in der Digitaltechnik mit einem digitalen Signal. Vergleichen Sie Feld 4 mit Feld 1: Die Punkte folgen dem Original gut, liegen aber nicht exakt darauf. Die Abweichung ist der Quantisierungsfehler, den wir im Abschnitt Quantisierung genauer untersuchen.
+:::
+
+## Zeit und Wert: zwei unabhängige Schritte
+
+| | wertkontinuierlich | wertdiskret |
+|---|---|---|
+| zeitkontinuierlich | analog | quantisiert |
+| zeitdiskret | abgetastet | digital |
+
+- Abtastung macht ein Signal zeitdiskret.
+- Quantisierung macht ein Signal wertdiskret.
+- Digital = zeit- und wertdiskret, die Stufen werden als Zahlen codiert.
+
+::: notes
+Die Tabelle ordnet die vier Felder der vorherigen Abbildung systematisch an. Entscheidend ist die Einsicht, dass Zeit und Wert zwei voneinander unabhängige Eigenschaften sind. Ein Signal kann in der Zeit diskret und im Wert kontinuierlich sein und umgekehrt.
+
+Für die beiden Schritte gibt es feste Begriffe. Die Abtastung, englisch sampling, macht ein Signal zeitdiskret: Man misst den Signalwert nur zu bestimmten Zeitpunkten, meist in gleichen Abständen. Die Quantisierung, englisch quantization, macht ein Signal wertdiskret: Man ersetzt jeden Wert durch den nächstgelegenen Wert aus einer endlichen Menge erlaubter Stufen. Erst wenn beide Schritte erfolgt sind, liegt ein digitales Signal vor. Seine Stufen werden schließlich als Zahlen codiert, zum Beispiel als Dualzahlen; dieser dritte Schritt heißt Codierung.
+
+Diese Begriffe gehören zum festen Wortschatz dieses Kurses; das Kursglossar führt sie mit ihren Synonymen. Achten Sie darauf, sie nicht zu vermischen. „Digital“ bedeutet nicht einfach „mit Zahlen“, sondern zeit- und wertdiskret. Ein Signal, das nur zu bestimmten Zeitpunkten gemessen, aber mit beliebiger Genauigkeit notiert wird, ist zwar abgetastet, aber noch nicht digital.
+:::
+
+## Vom Sensor zur Zahl
+
+:::: {.columns}
+::: {.column width="40%"}
+```{mermaid}
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#FFFFFF', 'primaryColor': '#FFFFFF', 'primaryBorderColor': '#656D76', 'primaryTextColor': '#1D1D1F', 'lineColor': '#656D76', 'secondaryColor': '#F5F5F7', 'tertiaryColor': '#FFFFFF', 'mainBkg': '#FFFFFF', 'nodeBorder': '#656D76', 'edgeLabelBackground': '#FFFFFF'}}}%%
+graph TD
+  S[Sensor] --> A[Abtasten]
+  A --> Q[Quantisieren]
+  Q --> C[Codieren]
+  C --> D[Verarbeitung]
+  style A fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+  style Q fill:#FFFFFF,stroke:#E2001A,stroke-width:2px !important;
+```
+:::
+::: {.column width="60%"}
+- Sensor: physikalische Größe → Spannung (analog)
+- Abtasten, Quantisieren und Codieren übernimmt ein Analog-Digital-Umsetzer (A/D-Umsetzer).
+- Rot: Hier kann Information verloren gehen.
+- Ergebnis: eine Zahlenfolge für Prozessor, Speicher oder Übertragung
+:::
+::::
+
+::: notes
+Das Diagramm zeigt von oben nach unten den Weg einer Messgröße in ein digitales System. Am Anfang steht der Sensor: Er wandelt die physikalische Größe, die erfasst werden soll, etwa eine Temperatur, in eine elektrische Größe, meist eine Spannung, die noch analog ist. Anschließend wird diese Spannung in festen Zeitabständen abgetastet, jeder Abtastwert wird auf eine der erlaubten Stufen quantisiert, und die Nummer der Stufe wird als Zahl codiert. Am Ende steht eine Zahlenfolge, die ein Prozessor speichern, verarbeiten und übertragen kann; das ist der unterste Kasten im Diagramm.
+
+Die drei mittleren Schritte erledigt in der Praxis ein einziger Baustein, der Analog-Digital-Umsetzer, abgekürzt A/D-Umsetzer oder ADC für englisch analog-to-digital converter. Er ist heute oft schon in einen Mikrocontroller integriert. Für die Gegenrichtung gibt es den Digital-Analog-Umsetzer, der aus Zahlen wieder eine Spannung macht, etwa für einen Lautsprecher. Den inneren Aufbau solcher Umsetzer behandeln wir in dieser Vorlesung nicht; Gehrke/Winzker widmen ihnen ein eigenes Kapitel.
+
+Rot hervorgehoben sind die beiden Schritte, in denen Information verloren gehen kann. Beim Abtasten gehen die Werte zwischen den Abtastzeitpunkten verloren, beim Quantisieren die genaue Lage eines Werts innerhalb einer Stufe. Bevor wir diese beiden Schritte genauer betrachten, klären wir, wie die Zahlen am Ende elektrisch dargestellt werden.
+:::
+
+## Vom Pegel zum Bit
+
+![Logikpegel als Spannungsbereiche: Ein gestörtes Signal wird trotzdem eindeutig als 0 1 1 0 1 erkannt (schematisch).](../assets/images/t01_pegel.svg){.fig-tall fig-alt="Spannungsachse von 0 Volt bis zur Versorgungsspannung mit einem unteren L-Bereich für Zustand 0, einem undefinierten Bereich in der Mitte und einem oberen H-Bereich für Zustand 1. Ein verrauschtes rotes Signal bleibt jeweils in einem der Bereiche und wird als 0 1 1 0 1 gelesen."}
+
+Positive Logik: L-Pegel ↦ 0, H-Pegel ↦ 1
+
+::: notes
+Auch in einer digitalen Schaltung sind die Signale physikalisch Spannungen, und diese schwanken durch Rauschen und Störungen. Der Trick der Digitaltechnik besteht darin, nicht einzelne Spannungswerte, sondern Spannungsbereiche zu verwenden. Die Abbildung zeigt auf der senkrechten Achse die Spannung zwischen $0\,\mathrm{V}$ und der Versorgungsspannung $U_\mathrm{B}$. Ein unterer Bereich heißt L-Bereich (für low), ein oberer H-Bereich (für high). Dazwischen liegt ein Bereich, in dem die Zuordnung nicht festgelegt ist.
+
+Das rote Signal ist verrauscht, bleibt aber stets innerhalb eines der beiden äußeren Bereiche. Ein Empfänger erkennt es deshalb eindeutig als Folge 0 1 1 0 1. Das ist der Grund für die Robustheit, von der auf der Folie „Warum dann digital?“ die Rede war: Kleine Störungen verschieben die Spannung, ändern aber den erkannten Zustand nicht.
+
+Man unterscheidet dabei den Pegel, also den Spannungsbereich L oder H, vom logischen Zustand 0 oder 1. Die übliche Zuordnung L zu 0 und H zu 1 heißt positive Logik; sie wird in diesem Kurs verwendet, sofern nichts anderes angegeben ist. Die Grenzen der Bereiche hängen von der Logikfamilie und der Versorgungsspannung ab und stehen im Datenblatt des jeweiligen Bausteins. Mit konkreten Werten, Störspannungsabständen und Übergangskennlinien beschäftigen wir uns in Termin 14.
+:::
+
+## Bit, Byte und Wort
+
+- Bit: kleinste Informationseinheit mit zwei Zuständen 0 und 1
+- $n$ Bit unterscheiden $2^n$ Kombinationen
+- Nibble = 4 Bit, Byte = 8 Bit
+- Wortbreite: Anzahl der Bits, die ein System gemeinsam verarbeitet (z. B. 8, 16, 32, 64 Bit)
+- Höchstwertiges Bit (MSB) links, niederwertigstes Bit (LSB) rechts
+
+::: notes
+Ein Bit ist die kleinste Informationseinheit. Der Name ist ein Kunstwort aus dem Englischen *binary digit*, also Binärziffer, und ein Bit kann genau zwei Zustände annehmen, die wir 0 und 1 schreiben. Mit einem Bit lassen sich zwei Möglichkeiten unterscheiden, mit zwei Bit vier (00, 01, 10, 11), mit drei Bit acht. Jedes weitere Bit verdoppelt die Anzahl, weil sich jede bisherige Kombination einmal mit angehängter 0 und einmal mit angehängter 1 fortsetzen lässt. Allgemein unterscheiden $n$ Bit also $2^n$ Kombinationen. Diese Formel ist der Schlüssel zur Einstiegsfrage.
+
+Für Gruppen von Bits gibt es feste Namen. Vier Bit heißen Nibble, acht Bit ein Byte. Die Wortbreite eines Systems ist die Zahl der Bits, die es gemeinsam verarbeitet, etwa in einem Register oder auf einem Datenbus; ein 32-Bit-Prozessor verarbeitet Wörter mit 32 Bit. Die Wortbreite wird uns ab Termin 2 ständig begleiten, denn sie begrenzt, welche Zahlen ein System darstellen kann.
+
+Schließlich brauchen wir eine Konvention für die Reihenfolge. Wie bei Dezimalzahlen schreiben wir die Stelle mit dem größten Gewicht links. Dieses Bit heißt höchstwertiges Bit oder MSB (englisch most significant bit), das Bit ganz rechts niederwertigstes Bit oder LSB (least significant bit). Die Bits einer Zahl mit $n$ Stellen werden von rechts mit 0 beginnend nummeriert, von Bit 0 (LSB) bis Bit $n-1$ (MSB). Diese Nummerierung verwenden auch Datenblätter von Mikrocontrollern, wenn sie Registerinhalte beschreiben.
+:::
+
+## Abschnitt 2: Abtastung
+
+Bisher: Ein digitales Signal ist zeit- und wertdiskret.
+
+Frage dieses Abschnitts: Wie oft muss man messen, damit vom Signal nichts Wesentliches verloren geht?
+
+::: notes
+Im ersten Abschnitt haben wir gesehen, dass ein digitales Signal aus zwei Schritten hervorgeht. Der erste Schritt ist die Abtastung, die das Signal in der Zeit diskretisiert. Dabei stellt sich sofort eine praktische Frage: Wie dicht müssen die Abtastzeitpunkte liegen? Misst man zu selten, verpasst man schnelle Änderungen. Misst man unnötig oft, entstehen große Datenmengen, die übertragen, gespeichert und verarbeitet werden müssen.
+
+Die Antwort auf diese Frage gibt das Abtasttheorem, das wir in diesem Termin nur in seiner Grundaussage behandeln. Seine mathematische Begründung gehört in die Signal- und Systemtheorie. Für die Digitaltechnik genügt es, die Bedingung zu kennen, ihre Folgen an einem Beispiel zu verstehen und sie in einfachen Fällen anwenden zu können. Ein überraschender Effekt wird dabei eine wichtige Rolle spielen: Zu seltenes Abtasten führt nicht einfach zu fehlenden Details, sondern kann ein völlig falsches Signal vortäuschen.
+:::
+
+## Abtasten: Werte zu festen Zeitpunkten
+
+- Abtastperiode $T_\mathrm{s}$: Abstand zwischen zwei Abtastzeitpunkten
+- Abtastfrequenz $f_\mathrm{s} = \dfrac{1}{T_\mathrm{s}}$, z. B. $T_\mathrm{s} = 0{,}1\,\mathrm{ms} \;\Rightarrow\; f_\mathrm{s} = 10\,\mathrm{kHz}$
+- Abtastwerte $x[k] = x(k \cdot T_\mathrm{s})$ mit $k = 0, 1, 2, \ldots$
+- Zwischen den Abtastzeitpunkten ist das Signal unbekannt.
+
+::: notes
+Beim Abtasten wird der Wert eines Signals $x(t)$ in gleichen zeitlichen Abständen erfasst. Der Abstand heißt Abtastperiode $T_\mathrm{s}$; der Index s steht für englisch *sampling*. Ihr Kehrwert ist die Abtastfrequenz $f_\mathrm{s} = 1/T_\mathrm{s}$, die angibt, wie viele Abtastwerte pro Sekunde entstehen; synonym spricht man auch von Abtastrate. Beträgt die Abtastperiode beispielsweise $0{,}1\,\mathrm{ms}$, entstehen pro Sekunde $10\,000$ Abtastwerte, die Abtastfrequenz ist also $10\,\mathrm{kHz}$. Die Einheit ergibt sich direkt: $1/(0{,}1 \cdot 10^{-3}\,\mathrm{s}) = 10^4\,\mathrm{s}^{-1} = 10\,\mathrm{kHz}$.
+
+Das Ergebnis der Abtastung ist eine Folge von Zahlen. Wir schreiben sie als $x[k]$ mit eckigen Klammern, um sie vom zeitkontinuierlichen Signal $x(t)$ mit runden Klammern zu unterscheiden. Der Abtastwert mit der Nummer $k$ ist der Signalwert zum Zeitpunkt $k \cdot T_\mathrm{s}$. In der Praxis hält eine Abtast-Halte-Schaltung den Wert während der Umsetzung kurz fest; dieses Detail ist für unsere Überlegungen nicht wichtig.
+
+Wichtig ist die letzte Zeile der Folie: Über das Signal zwischen den Abtastzeitpunkten weiß das digitale System nichts. Ob man aus den Abtastwerten das ursprüngliche Signal trotzdem eindeutig rekonstruieren kann, hängt davon ab, wie schnell sich das Signal im Verhältnis zur Abtastfrequenz ändert. Die nächste Folie zeigt, was passiert, wenn es sich zu schnell ändert.
+:::
+
+## Wie oft muss man abtasten?
+
+![9 kHz und 1 kHz: gleiche Abtastwerte bei $f_\mathrm{s} = 10\,\mathrm{kHz}$.](../assets/images/t01_aliasing.svg){.fig-tall fig-alt="Zeitverlauf über 2 Millisekunden: eine schnelle schwarze Kosinusschwingung mit 9 Kilohertz und eine langsame gestrichelte Kosinusschwingung mit 1 Kilohertz. Die roten Abtastpunkte im Abstand von 0,1 Millisekunden liegen auf beiden Kurven zugleich."}
+
+Aliasing: Ein Anteil mit $f_\mathrm{s}/2 < f < f_\mathrm{s}$ erscheint als $f_\mathrm{s} - f$.
+
+::: notes
+Die Abbildung zeigt ein Gedankenexperiment, das die Grenzen der Abtastung sichtbar macht. Auf der waagerechten Achse ist die Zeit in Millisekunden aufgetragen, auf der senkrechten der normierte Signalwert. Die schwarze, schnell schwingende Kurve ist ein Kosinus mit $9\,\mathrm{kHz}$. Er wird mit $f_\mathrm{s} = 10\,\mathrm{kHz}$ abgetastet, also alle $0{,}1\,\mathrm{ms}$; die roten Punkte sind die Abtastwerte.
+
+Betrachtet man nur die roten Punkte, so liegen sie exakt auf der gestrichelten Kurve, einem Kosinus mit nur $1\,\mathrm{kHz}$. Das ist kein Zufall der Zeichnung, sondern lässt sich nachrechnen: Zum Zeitpunkt $t_k = k \cdot 0{,}1\,\mathrm{ms}$ gilt $\cos(2\pi \cdot 9\,\mathrm{kHz} \cdot t_k) = \cos(2\pi \cdot 0{,}9\,k) = \cos(2\pi k - 2\pi \cdot 0{,}1\,k) = \cos(2\pi \cdot 0{,}1\,k)$, und das ist genau der Abtastwert des 1-kHz-Kosinus. Aus den Abtastwerten allein kann also niemand entscheiden, welches der beiden Signale vorlag. Ein System, das die Abtastwerte weiterverarbeitet oder wiedergibt, wird das langsamere Signal annehmen.
+
+Dieser Effekt heißt Aliasing, nach dem englischen Wort *alias* für Deckname: Das schnelle Signal tritt nach der Abtastung unter falschem Namen, nämlich als langsames Signal auf. Die Regel unter der Abbildung fasst das für den hier relevanten Bereich zusammen: Ein Signalanteil mit einer Frequenz $f$ zwischen $f_\mathrm{s}/2$ und $f_\mathrm{s}$ erscheint nach der Abtastung wie ein Anteil mit $f_\mathrm{s} - f$. Für Frequenzen oberhalb von $f_\mathrm{s}$ gibt es entsprechende Regeln, die wir hier nicht benötigen. Im Beispiel ist das $10\,\mathrm{kHz} - 9\,\mathrm{kHz} = 1\,\mathrm{kHz}$. Vielleicht kennen Sie den Effekt aus Filmen, in denen sich Speichenräder scheinbar langsam oder rückwärts drehen: Die Bildfrequenz der Kamera tastet die Drehung zu selten ab.
+:::
+
+## Das Abtasttheorem (Grundaussage)
+
+Ein Signal, dessen Frequenzanteile höchstens $f_\mathrm{max}$ betragen, lässt sich aus seinen Abtastwerten eindeutig rekonstruieren, wenn gilt:
+
+$$f_\mathrm{s} > 2 \cdot f_\mathrm{max}$$
+
+- Vor dem A/D-Umsetzer begrenzt ein Tiefpass (Anti-Aliasing-Filter) $f_\mathrm{max}$.
+- Beispiel Audio-CD: Hörbereich bis etwa $20\,\mathrm{kHz}$, Abtastfrequenz $44{,}1\,\mathrm{kHz}$.
+
+::: notes
+Das Abtasttheorem, nach Nyquist und Shannon benannt, gibt die Bedingung an, unter der kein Aliasing auftritt. Enthält ein Signal nur Frequenzanteile bis zu einer höchsten Frequenz $f_\mathrm{max}$, dann genügen die Abtastwerte, um das Signal eindeutig zu rekonstruieren, sofern die Abtastfrequenz mehr als doppelt so groß ist wie $f_\mathrm{max}$. Die halbe Abtastfrequenz $f_\mathrm{s}/2$ wird deshalb auch Nyquist-Frequenz genannt: Sie ist die Grenze, oberhalb derer Frequenzanteile nicht mehr eindeutig erfasst werden. Im Beispiel der vorherigen Folie lag die Nyquist-Frequenz bei $5\,\mathrm{kHz}$, das 9-kHz-Signal also deutlich darüber.
+
+Wir verwenden das Theorem hier in seiner Grundaussage. Was „Frequenzanteile“ eines beliebigen Signals genau sind und warum die Rekonstruktion funktioniert, ist Gegenstand der Signal- und Systemtheorie. Für die Praxis sind zwei Folgerungen wichtig. Erstens muss die Bedingung mit echtem Größer-Zeichen erfüllt sein, und man hält in der Regel einen deutlichen Abstand. Zweitens muss sichergestellt sein, dass das Signal wirklich keine Anteile oberhalb von $f_\mathrm{max}$ enthält, denn auch Störungen und Rauschen werden sonst in den Nutzbereich gespiegelt. Deshalb sitzt vor jedem A/D-Umsetzer ein Tiefpassfilter, das hohe Frequenzen dämpft; es heißt Anti-Aliasing-Filter.
+
+Ein bekanntes Beispiel ist die Audio-CD. Das menschliche Gehör nimmt Töne bis etwa $20\,\mathrm{kHz}$ wahr, mit dem Alter meist deutlich weniger. Die CD tastet mit $44{,}1\,\mathrm{kHz}$ ab (festgelegt in der Norm IEC 60908) und erfüllt damit die Bedingung $44{,}1\,\mathrm{kHz} > 2 \cdot 20\,\mathrm{kHz}$ mit etwas Abstand, der für den Übergangsbereich des Filters benötigt wird.
+:::
+
+## Kurzcheck: Abtastung
+
+Ein Sensorsignal enthält Frequenzanteile bis $150\,\mathrm{Hz}$.
+
+Welche Abtastfrequenzen erfüllen das Abtasttheorem?
+
+$\quad 200\,\mathrm{Hz} \qquad 300\,\mathrm{Hz} \qquad 500\,\mathrm{Hz}$
+
+Ein Anteil mit $180\,\mathrm{Hz}$ wird mit $f_\mathrm{s} = 200\,\mathrm{Hz}$ abgetastet. Als welche Frequenz erscheint er?
+
+::: notes
+Dieser Kurzcheck dauert etwa drei Minuten: Überlegen Sie kurz allein und vergleichen Sie dann mit Ihrem Nachbarn. Die Werte sind didaktisch gewählt; es geht um die Anwendung der Bedingung, nicht um einen bestimmten Sensor.
+
+Zur ersten Frage: Die Bedingung lautet $f_\mathrm{s} > 2 \cdot 150\,\mathrm{Hz} = 300\,\mathrm{Hz}$. Mit $200\,\mathrm{Hz}$ ist sie klar verletzt. Mit genau $300\,\mathrm{Hz}$ ist sie ebenfalls nicht erfüllt, weil das Theorem ein echtes Größer verlangt; ein Signal genau bei der halben Abtastfrequenz kann je nach Phasenlage sogar vollständig verschwinden, wenn alle Abtastwerte auf den Nulldurchgängen liegen. Nur $500\,\mathrm{Hz}$ erfüllt die Bedingung, und zwar mit ausreichendem Abstand für ein reales Filter. Ein häufiger Fehler ist die Annahme, es genüge, schneller als $f_\mathrm{max}$ abzutasten; $200\,\mathrm{Hz}$ wäre dann ausreichend, ist es aber nicht.
+
+Zur zweiten Frage: $180\,\mathrm{Hz}$ liegt zwischen $f_\mathrm{s}/2 = 100\,\mathrm{Hz}$ und $f_\mathrm{s} = 200\,\mathrm{Hz}$. Nach der Regel von der vorherigen Folie erscheint der Anteil als $200\,\mathrm{Hz} - 180\,\mathrm{Hz} = 20\,\mathrm{Hz}$. Ein schneller Vorgang würde also als langsame Schwankung missverstanden. Genau solche Fehlinterpretationen verhindert die richtige Wahl der Abtastfrequenz zusammen mit dem Anti-Aliasing-Filter.
+:::
+
+## Abschnitt 3: Quantisierung
+
+Bisher: Abtastung macht ein Signal zeitdiskret.
+
+Frage dieses Abschnitts: Wie viele Stufen braucht man, wie viele Bit sind das – und wie groß wird der Fehler?
+
+::: notes
+Nach der Abtastung liegt eine Folge von Werten vor, die aber noch beliebig genau sein können. Ein digitales System kann jedoch nur endlich viele verschiedene Werte speichern. Der zweite Schritt, die Quantisierung, ordnet deshalb jedem Abtastwert einen von endlich vielen erlaubten Werten zu.
+
+In diesem Abschnitt klären wir drei Fragen, die bei jedem Sensor und jedem A/D-Umsetzer gestellt werden. Wie viele Stufen werden für einen geforderten Messbereich und eine geforderte Auflösung benötigt? Wie viele Bit braucht man, um diese Stufen zu unterscheiden? Und wie groß kann der Fehler werden, der durch das Runden auf die Stufen entsteht? Mit den Antworten können wir die Einstiegsfrage zum Thermometer vollständig beantworten. Anschließend wenden Sie dasselbe Vorgehen in Übung A auf einen anderen Sensor an.
+:::
+
+## Quantisieren: endlich viele Werte
+
+- Erlaubte Werte $x_k = x_\mathrm{min} + k \cdot \Delta$ mit $k = 0, 1, \ldots, N-1$
+- $\Delta$: Stufenbreite (Auflösung), $N$: Anzahl der Stufen
+- Beide Bereichsgrenzen darstellbar: $N = \dfrac{x_\mathrm{max} - x_\mathrm{min}}{\Delta} + 1$
+- Gespeichert wird nur die Stufennummer $k$.
+
+::: notes
+Wir beschreiben die Quantisierung mit einem einfachen Modell, das für dieses Modul durchgehend gilt. Die erlaubten Werte liegen in gleichen Abständen. Der kleinste erlaubte Wert ist $x_\mathrm{min}$, jeder weitere ist um die Stufenbreite $\Delta$ größer. Die Stufenbreite heißt auch Auflösung: Sie ist der kleinste Unterschied, den das System noch darstellen kann. Die Stufen werden mit $k = 0, 1, \ldots, N-1$ nummeriert, sodass es insgesamt $N$ Stufen gibt und der größte erlaubte Wert $x_\mathrm{min} + (N-1) \cdot \Delta$ ist.
+
+Soll der größte Wert genau $x_\mathrm{max}$ sein, muss der Bereich $x_\mathrm{max} - x_\mathrm{min}$ in $N - 1$ Schritte der Breite $\Delta$ zerfallen. Daraus folgt die dritte Zeile: $N = (x_\mathrm{max} - x_\mathrm{min})/\Delta + 1$. Das „$+1$“ ist der Zaunpfahl aus der Einstiegsfrage: Ein Zaun mit 140 Feldern hat 141 Pfähle. Prüfen Sie die Einheiten: Bereich und Stufenbreite haben dieselbe Einheit, $N$ ist also eine reine Anzahl.
+
+Der entscheidende Punkt für die Digitaltechnik steht in der letzten Zeile: Das System speichert nicht den physikalischen Wert, sondern nur die Nummer $k$ der Stufe. Den Wert erhält man jederzeit zurück, wenn $x_\mathrm{min}$ und $\Delta$ bekannt sind. Achtung: In Datenblättern von A/D-Umsetzern wird die Stufenbreite oft anders definiert, etwa als Referenzspannung geteilt durch $2^n$. Prüfen Sie deshalb immer, welche Konvention eine Quelle verwendet.
+:::
+
+## Die Quantisierungskennlinie
+
+![3-Bit-Quantisierer mit $\Delta = 0{,}25\,\mathrm{V}$: Kennlinie und Fehler (didaktisches Beispiel).](../assets/images/t01_quantisierung.svg){.fig-tall fig-alt="Oben eine rote Treppenkurve, die eine gestrichelte Diagonale umgibt; die acht Stufen von 0 bis 1,75 Volt sind rechts mit den Codes 000 bis 111 beschriftet. Unten ein Sägezahnverlauf des Quantisierungsfehlers zwischen minus 125 und plus 125 Millivolt."}
+
+::: notes
+Die Abbildung zeigt ein didaktisches Beispiel: einen Quantisierer mit acht Stufen, also drei Bit, und einer Stufenbreite von $\Delta = 0{,}25\,\mathrm{V}$. Der kleinste Wert ist $0\,\mathrm{V}$, der größte $7 \cdot 0{,}25\,\mathrm{V} = 1{,}75\,\mathrm{V}$. Im oberen Diagramm ist waagerecht die Eingangsspannung $u$ aufgetragen, senkrecht der quantisierte Wert $u_\mathrm{q}$. Die gestrichelte Gerade $u_\mathrm{q} = u$ wäre ein idealer Übertrager ohne Quantisierung. Die rote Treppe ist die tatsächliche Kennlinie: Jede Eingangsspannung wird auf die nächstgelegene Stufe gerundet. Rechts steht der 3-Bit-Code, der für jede Stufe gespeichert wird.
+
+Die Sprünge der Treppe liegen jeweils genau in der Mitte zwischen zwei Stufen, also bei $0{,}125\,\mathrm{V}$, $0{,}375\,\mathrm{V}$ und so weiter. Eine Eingangsspannung von $0{,}9\,\mathrm{V}$ liegt zwischen den Stufen $0{,}75\,\mathrm{V}$ und $1{,}00\,\mathrm{V}$, aber näher an $1{,}00\,\mathrm{V}$; sie wird deshalb als $1{,}00\,\mathrm{V}$ mit dem Code 100 gespeichert.
+
+Das untere Diagramm zeigt die Differenz zwischen quantisiertem und tatsächlichem Wert, den Quantisierungsfehler $e = u_\mathrm{q} - u$, in Millivolt. Er verläuft sägezahnförmig: Er beginnt bei einer Stufe mit null, wird kleiner, je weiter die Eingangsspannung über die Stufe steigt, und springt in der Mitte zwischen zwei Stufen von $-125\,\mathrm{mV}$ auf $+125\,\mathrm{mV}$. Sein Betrag überschreitet nie die halbe Stufenbreite. Das gilt allerdings nur innerhalb des Messbereichs: Liegt die Eingangsspannung mehr als eine halbe Stufe oberhalb von $1{,}75\,\mathrm{V}$, bleibt der Code bei 111 stehen, und der Fehler wächst unbegrenzt. Man spricht dann von Übersteuerung.
+:::
+
+## Der Quantisierungsfehler
+
+Quantisierungsfehler: $e = x_\mathrm{q} - x$
+
+- Runden auf die nächste Stufe: $|e| \le \dfrac{\Delta}{2}$
+- Abschneiden auf die darunterliegende Stufe: $-\Delta < e \le 0$
+- Der Fehler ist durch $\Delta$ begrenzt, lässt sich aber nicht vermeiden.
+- Kleinere Stufenbreite ⇒ kleinerer Fehler, aber mehr Stufen
+
+::: notes
+Der Quantisierungsfehler ist die Abweichung zwischen dem gespeicherten Wert $x_\mathrm{q}$ und dem tatsächlichen Wert $x$. Seine Größe hängt davon ab, wie ein Wert einer Stufe zugeordnet wird. Wird auf die nächstgelegene Stufe gerundet, wie in der Kennlinie der vorherigen Folie, liegt jeder Wert höchstens eine halbe Stufenbreite von seiner Stufe entfernt; der Betrag des Fehlers ist also höchstens $\Delta/2$. Bei $\Delta = 0{,}25\,\mathrm{V}$ sind das $125\,\mathrm{mV}$.
+
+Manche Umsetzer runden nicht, sondern schneiden ab: Sie wählen immer die nächstniedrigere Stufe. Dann ist der gespeicherte Wert nie größer als der tatsächliche, der Fehler liegt zwischen knapp $-\Delta$ und $0$, und sein Betrag kann fast doppelt so groß werden wie beim Runden. Zudem ist der Fehler dann systematisch, er hat im Mittel einen Versatz. Wenn eine Aufgabe nichts anderes sagt, gehen wir in diesem Kurs vom Runden aus.
+
+Die letzten beiden Zeilen ziehen die praktische Konsequenz. Der Quantisierungsfehler ist eine prinzipielle Eigenschaft jeder Digitalisierung und kann nicht beseitigt, sondern nur durch eine kleinere Stufenbreite verkleinert werden. Halbiert man $\Delta$, verdoppelt sich ungefähr die Zahl der Stufen, und man braucht ein Bit mehr. Die Frage „Wie genau muss es sein?“ ist deshalb immer auch die Frage „Wie viele Bit wollen wir dafür ausgeben?“. Die nächste Folie beantwortet die zweite Frage.
+:::
+
+## Wie viele Bit braucht man?
+
+Mit $n$ Bit lassen sich $2^n$ Stufen unterscheiden. Gesucht ist das kleinste $n$ mit
+
+$$2^n \ge N \qquad\Leftrightarrow\qquad n = \lceil \log_2 N \rceil$$
+
+Beispiel: $N = 1000$ Stufen: $2^9 = 512 < 1000 \le 1024 = 2^{10}$ ⇒ $n = 10$ Bit
+
+::: notes
+Wir verbinden jetzt die Quantisierung mit dem Bit. Jede Stufe erhält als Code eine eigene Kombination von Bits. Da $n$ Bit genau $2^n$ verschiedene Kombinationen bilden, müssen wir $n$ so groß wählen, dass $2^n$ mindestens so groß ist wie die Zahl $N$ der Stufen. Gesucht ist das kleinste solche $n$, mathematisch der aufgerundete Zweierlogarithmus von $N$; die eckigen Halbklammern $\lceil\cdot\rceil$ bedeuten Aufrunden auf die nächste ganze Zahl.
+
+Ohne Taschenrechner bestimmen Sie $n$ am einfachsten, indem Sie die Zweierpotenzen durchgehen, bis die erste mindestens so groß ist wie $N$. Im Beispiel auf der Folie sollen 1000 Stufen unterschieden werden. $2^9 = 512$ reicht nicht, $2^{10} = 1024$ reicht; also sind 10 Bit nötig. Von den 1024 möglichen Codes bleiben 24 ungenutzt. Das ist normal: Ungenutzte Codes entstehen immer dann, wenn $N$ keine Zweierpotenz ist.
+
+Ein typischer Fehler besteht darin, den Logarithmus abzurunden, etwa weil $\log_2 1000 \approx 9{,}97$ „ungefähr 10“ ist, oder bei $N = 141$ aus $\log_2 141 \approx 7{,}14$ auf 7 Bit zu schließen. Mit 7 Bit gibt es aber nur 128 Codes, für 13 der 141 Stufen bliebe dann kein Code übrig. Die Bedingung $2^n \ge N$ lässt sich in solchen Fällen leicht direkt prüfen.
+:::
+
+## Zweierpotenzen ohne Taschenrechner
+
+| $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| $2^n$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 |
+
+- $2^{16} = 65\,536$, $\quad 2^{20} = 1\,048\,576$, $\quad 2^{30} = 1\,073\,741\,824$
+- Faustregel: $2^{10} = 1024 \approx 10^3$, also $2^{20} \approx 10^6$, $2^{30} \approx 10^9$
+- Rechenregel: $2^{a+b} = 2^a \cdot 2^b$, z. B. $2^{13} = 2^{10} \cdot 2^3 = 8192$
+
+::: notes
+Weil in der Klausur kein Taschenrechner erlaubt ist, sollten Sie die Zweierpotenzen bis $2^{10}$ sicher kennen. Sie tauchen in der Digitaltechnik überall auf: als Zahl der Kombinationen, als Stellenwerte im Dualsystem und als Größen von Speichern. Die Tabelle gehört deshalb auch auf Ihre Formelsammlung, wenn Sie sie nicht auswendig wissen.
+
+Für größere Exponenten helfen zwei Werkzeuge. Erstens die Rechenregel $2^{a+b} = 2^a \cdot 2^b$: Man zerlegt den Exponenten in bekannte Teile, etwa $2^{13} = 2^{10} \cdot 2^3 = 1024 \cdot 8 = 8192$. Zweitens die Faustregel $2^{10} \approx 10^3$, die auf etwa zweieinhalb Prozent genau ist. Mit ihr schätzt man schnell ab, dass $2^{20}$ etwa eine Million und $2^{30}$ etwa eine Milliarde sind. Für eine Million Stufen braucht man also etwa 20 Bit; die genaue Prüfung $2^{20} = 1\,048\,576 \ge 10^6$ bestätigt das.
+
+Die Werte $2^{16}$, $2^{20}$ und $2^{30}$ in der zweiten Zeile kommen in der Praxis häufig vor, etwa als Zahl der Werte eines 16-Bit-Registers oder als Größe von Speichern. Auf die Frage, warum Speichergrößen oft in Zweierpotenzen angegeben werden und welche Vorsätze dafür korrekt sind, kommen wir im Abschnitt zur hexadezimalen Darstellung zurück.
+:::
+
+## Zurück zur Einstiegsfrage (1/2)
+
+Thermometer: $-20\,^\circ\mathrm{C}$ … $+50\,^\circ\mathrm{C}$, $\Delta = 0{,}5\,\mathrm{K}$
+
+- Stufen: $N = \dfrac{70\,\mathrm{K}}{0{,}5\,\mathrm{K}} + 1 = 141$
+- Bits: $2^7 = 128 < 141 \le 256 = 2^8$ ⇒ $n = 8$ Bit; 115 Codes bleiben ungenutzt
+- Maximaler Quantisierungsfehler bei Rundung: $\dfrac{\Delta}{2} = 0{,}25\,\mathrm{K}$
+
+::: notes
+Jetzt können wir die Einstiegsfrage beantworten. Der Messbereich reicht von $-20\,^\circ\mathrm{C}$ bis $+50\,^\circ\mathrm{C}$, umfasst also $70\,\mathrm{K}$. Temperaturdifferenzen geben wir in Kelvin an; eine Differenz von $1\,\mathrm{K}$ entspricht einer Differenz von $1\,^\circ\mathrm{C}$. Mit der Stufenbreite $0{,}5\,\mathrm{K}$ ergeben sich 140 Schritte und damit $N = 141$ Stufen, weil beide Bereichsgrenzen angezeigt werden. Wer 140 geschätzt hat, hat die Schritte statt der Werte gezählt.
+
+Für die Zahl der Ja/Nein-Stellen, also der Bits, gilt die Bedingung $2^n \ge 141$. Sieben Bit liefern nur 128 Codes, acht Bit dagegen 256. Das Thermometer braucht also mindestens 8 Bit, und $256 - 141 = 115$ Codes werden nie verwendet. Wer 70 Stellen oder eine ähnlich große Zahl geschätzt hat, hat übersehen, dass jedes zusätzliche Bit die Zahl der Möglichkeiten verdoppelt.
+
+Die Frage hatte noch eine versteckte dritte Antwort: Das Thermometer zeigt die Temperatur nicht exakt an. Unter der Annahme, dass auf die nächste Stufe gerundet wird, weicht die Anzeige höchstens um $0{,}25\,\mathrm{K}$ von dem Wert ab, den der Sensor liefert. Der Sensor selbst hat weitere Messabweichungen, die hier nicht betrachtet werden. Der zweite Teil der Auflösung folgt am Ende des Termins: Dann klären wir, welche Bitmuster das Thermometer konkret speichert.
+:::
+
+## Übung A: Füllstandssensor {.smaller}
+
+**Übungsblatt 1, Aufgabe 1** · Bearbeitung 15 min · Besprechung 5 min
+
+Ein Füllstandssensor misst $0$ bis $2{,}00\,\mathrm{m}$ in Schritten von $1\,\mathrm{cm}$ (Rundung).
+
+a) Wie viele Stufen und wie viele Bit werden benötigt?
+b) Wie groß ist der maximale Quantisierungsfehler?
+c) Wie viele Bit sind nötig, wenn in Schritten von $1\,\mathrm{mm}$ gemessen werden soll?
+d) Wie ändert sich b), wenn der Umsetzer abschneidet statt zu runden?
+e) Welcher Messbereich ab $0\,\mathrm{m}$ wäre mit 8 Bit und $1\,\mathrm{cm}$ Schrittweite maximal möglich?
+
+::: notes
+*Ablauf:* Bearbeiten Sie die Aufgabe einzeln oder zu zweit. Die Teilaufgaben a) bis c) wenden direkt an, was wir gerade erarbeitet haben; d) und e) verlangen, das Gelernte auf eine geänderte Fragestellung zu übertragen. Wer früh fertig ist, beginnt mit Aufgabe 4 des Übungsblatts.
+
+*Musterlösung:* a) Der Messbereich beträgt $200\,\mathrm{cm}$, die Stufenbreite $\Delta = 1\,\mathrm{cm}$. Damit ist $N = 200\,\mathrm{cm} / 1\,\mathrm{cm} + 1 = 201$. Wegen $2^7 = 128 < 201 \le 256 = 2^8$ sind 8 Bit nötig. b) Bei Rundung beträgt der maximale Quantisierungsfehler $\Delta/2 = 0{,}5\,\mathrm{cm}$. c) Mit $\Delta = 1\,\mathrm{mm}$ wird $N = 2000\,\mathrm{mm}/1\,\mathrm{mm} + 1 = 2001$. Wegen $2^{10} = 1024 < 2001 \le 2048 = 2^{11}$ sind 11 Bit nötig. Eine zehnfach feinere Auflösung erfordert also drei zusätzliche Bit. Allgemein liegt der Mehrbedarf für den Faktor 10 zwischen drei und vier Bit, weil $2^3 = 8 < 10 < 16 = 2^4$ gilt; hier genügen drei, weil 2001 noch unter $2^{11} = 2048$ liegt.
+
+d) Beim Abschneiden wird immer die nächstniedrigere Stufe gewählt. Der Fehler liegt dann zwischen knapp $-1\,\mathrm{cm}$ und $0$; sein Betrag kann also fast doppelt so groß werden wie beim Runden, und der angezeigte Füllstand ist nie zu hoch, sondern systematisch eher zu niedrig. e) Mit 8 Bit gibt es 256 Codes, also die Stufen $k = 0$ bis $255$. Mit $\Delta = 1\,\mathrm{cm}$ reicht der Bereich von $0$ bis $255\,\mathrm{cm} = 2{,}55\,\mathrm{m}$.
+
+*Typische Fehler:* Vergessen des „$+1$“ in a) und c), Abrunden des Logarithmus, und in e) die Antwort $2{,}56\,\mathrm{m}$, die übersieht, dass die Nummerierung bei 0 beginnt.
+:::
+
+## Abschnitt 4: Stellenwertsysteme
+
+Bisher: Jede Stufe erhält eine Nummer $k$, die mit $n$ Bit gespeichert wird.
+
+Frage dieses Abschnitts: Wie schreibt man eine Zahl mit den Ziffern 0 und 1 – und wie rechnet man zwischen Dezimal- und Dualsystem um?
+
+::: notes
+Am Ende des Abschnitts Quantisierung steht für jeden Messwert eine ganze Zahl, die Stufennummer $k$. Wir haben gesagt, dass diese Zahl mit $n$ Bit gespeichert wird, aber noch nicht, wie genau eine Zahl auf die Bits verteilt wird. Dafür gibt es viele Möglichkeiten, die man Codes nennt. Die wichtigste und natürlichste ist das Dualsystem, das nach demselben Prinzip funktioniert wie unser vertrautes Dezimalsystem.
+
+In diesem Abschnitt machen wir dieses Prinzip, das Stellenwertsystem, explizit. Daraus folgen direkt zwei Umrechnungsverfahren, eines in jede Richtung. Beide sind Werkzeuge, die Sie in diesem Modul und in der Mikrocomputertechnik ständig brauchen; in Übung B üben Sie sie ein. Andere Codes, etwa für Dezimalziffern oder Buchstaben, folgen in Termin 2.
+:::
+
+## Ein Stellenwertsystem: Ziffern und Gewichte
+
+$$Z = \sum_{i=0}^{n-1} z_i \cdot B^i \qquad z_i \in \{0, 1, \ldots, B-1\}$$
+
+Dezimal ($B = 10$): $\quad 4071_{10} = 4 \cdot 10^3 + 0 \cdot 10^2 + 7 \cdot 10^1 + 1 \cdot 10^0$
+
+- Basis $B$ bestimmt Ziffernvorrat und Stellenwerte $B^i$.
+- Stelle $i = 0$ ganz rechts, Gewichte wachsen nach links.
+
+::: notes
+Im Dezimalsystem hängt der Wert einer Ziffer von ihrer Position ab. In der Zahl 4071 steht die 4 für viertausend, weil sie an der Tausenderstelle steht, die 7 dagegen für siebzig. Jede Stelle hat ein Gewicht, das eine Potenz der Basis 10 ist, und der Wert der Zahl ist die Summe aus Ziffer mal Gewicht über alle Stellen. Die Null an der Hunderterstelle ist dabei wichtig: Sie trägt keinen Wert bei, hält aber die Position frei. Ein solches Zahlensystem heißt Stellenwertsystem.
+
+Die Formel verallgemeinert dieses Prinzip auf eine beliebige ganzzahlige Basis $B \ge 2$. Eine Zahl mit $n$ Stellen besteht aus den Ziffern $z_{n-1} \ldots z_1 z_0$, die von rechts mit 0 beginnend nummeriert werden. Die Ziffer an der Stelle $i$ hat das Gewicht $B^i$, und jede Ziffer muss kleiner als die Basis sein. Im Dezimalsystem gibt es deshalb die zehn Ziffern 0 bis 9, in einem System zur Basis 8 nur die Ziffern 0 bis 7.
+
+Damit klar ist, in welchem System eine Ziffernfolge gemeint ist, schreiben wir die Basis als tiefgestellten Index, also $4071_{10}$. Der Vorteil eines Stellenwertsystems gegenüber etwa römischen Zahlen ist, dass sich Rechenverfahren wie die schriftliche Addition für alle Stellen gleich anwenden lassen. Genau diese Gleichförmigkeit nutzt eine digitale Schaltung, wenn sie Zahlen Stelle für Stelle addiert.
+:::
+
+## Das Dualsystem
+
+Basis $B = 2$, Ziffern 0 und 1, Stellenwerte $2^i$
+
+| Stellenwert | $2^5$ | $2^4$ | $2^3$ | $2^2$ | $2^1$ | $2^0$ |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| Gewicht | 32 | 16 | 8 | 4 | 2 | 1 |
+| Ziffer | 1 | 0 | 1 | 1 | 0 | 1 |
+
+$101101_2 = 32 + 8 + 4 + 1 = 45_{10}$
+
+::: notes
+Das Dualsystem ist das Stellenwertsystem zur Basis 2. Es kommt mit den beiden Ziffern 0 und 1 aus und passt deshalb genau zu den zwei Zuständen eines Bits: Jede Stelle einer Dualzahl wird durch ein Bit dargestellt. Synonym spricht man auch vom Binärsystem und von Binärzahlen; im Kurs verwenden wir „Dualsystem“ und „Dualzahl“, wenn die Zahlendarstellung gemeint ist, und „binär“ allgemein für zweiwertige Größen.
+
+Die Stellenwerte sind die Zweierpotenzen: Von rechts nach links haben die Stellen die Gewichte 1, 2, 4, 8, 16, 32 und so weiter. Den Wert einer Dualzahl erhält man wie im Dezimalsystem als Summe aus Ziffer mal Gewicht. Da die Ziffern nur 0 oder 1 sind, vereinfacht sich das: Man addiert einfach die Gewichte aller Stellen, an denen eine 1 steht. Für $101101_2$ sind das die Stellen mit den Gewichten 32, 8, 4 und 1, zusammen 45.
+
+Ein praktischer Hinweis: Lange Dualzahlen sind schwer zu lesen. Man gliedert sie deshalb von rechts in Vierergruppen, etwa $1011\,0101_2$. Diese Gruppierung bereitet bereits die hexadezimale Schreibweise vor, die jede Vierergruppe durch ein einziges Zeichen ersetzt. Bevor wir dahin kommen, brauchen wir sichere Verfahren für die Umrechnung zwischen Dezimal- und Dualsystem.
+:::
+
+## Schreibweisen für die Basis
+
+| Schreibweise | Bedeutung | Beispiel |
+|---|---|---|
+| Index | Basis tiefgestellt | $101101_2$, $45_{10}$, $2\mathrm{D}_{16}$ |
+| Präfix `0b` | dual (z. B. Python, viele C-Compiler) | `0b101101` |
+| Präfix `0x` | hexadezimal (C, Python, Datenblätter) | `0x2D` |
+| Suffix | in manchen Datenblättern | `2Dh`, `101101b` |
+
+Ohne Kennzeichnung ist eine Zahl dezimal gemeint: $10 \ne 10_2$.
+
+::: notes
+Weil dieselbe Ziffernfolge in verschiedenen Systemen verschiedene Werte hat, muss die Basis immer erkennbar sein. Die Ziffernfolge 10 bedeutet dezimal zehn, dual dagegen zwei. In Rechnungen und auf Papier verwenden wir die Basis als tiefgestellten Index. In Programmiersprachen und Datenblättern haben sich Präfixe durchgesetzt: `0x` kennzeichnet eine hexadezimale Zahl, und zwar in C ebenso wie in Python und in den meisten Datenblättern von Mikrocontrollern. Das Präfix `0b` für Dualzahlen ist in Python Teil der Sprache, in C wurde es erst mit dem Standard C23 aufgenommen und war vorher nur als Erweiterung vieler Compiler verfügbar. Manche Datenblätter verwenden stattdessen nachgestellte Buchstaben wie `h` für hexadezimal.
+
+Die hexadezimale Ziffer D in der Tabelle steht für den Wert 13; die genaue Bedeutung der Buchstaben klären wir im nächsten Abschnitt. Hier geht es nur um das Prinzip der Kennzeichnung.
+
+In diesem Kurs gilt: Eine Zahl ohne Kennzeichnung ist dezimal. Dualzahlen und hexadezimale Zahlen werden immer gekennzeichnet, entweder mit Index oder mit Präfix. Gewöhnen Sie sich diese Disziplin von Anfang an an, auch in eigenen Notizen und in der Klausur. Viele Fehler beim Umrechnen entstehen nicht im Verfahren, sondern dadurch, dass irgendwann unklar ist, in welchem System eine Zwischenzahl notiert war.
+:::
+
+## Dual nach dezimal
+
+Summe der Gewichte aller Einsen:
+
+$$1100\,1011_2 = 128 + 64 + 8 + 2 + 1 = 203$$
+
+Horner-Schema (von links nach rechts: verdoppeln, Ziffer addieren):
+
+$$101101_2: \quad 1 \to 2 \to 5 \to 11 \to 22 \to 45$$
+
+::: notes
+Für die Umrechnung vom Dual- ins Dezimalsystem gibt es zwei gleichwertige Verfahren. Das erste haben Sie schon kennengelernt: Man schreibt die Gewichte über die Stellen und addiert die Gewichte aller Einsen. Für $1100\,1011_2$ sind das von links die Gewichte 128 und 64, dann 8, 2 und 1, zusammen 203. Dieses Verfahren ist anschaulich und für Zahlen bis 8 oder 10 Bit gut von Hand durchführbar, wenn man die Zweierpotenzen kennt.
+
+Das zweite Verfahren heißt Horner-Schema und kommt ohne die Tabelle der Gewichte aus. Man liest die Dualzahl von links nach rechts. Man beginnt mit der ersten Ziffer, und für jede weitere Ziffer verdoppelt man das bisherige Ergebnis und addiert die neue Ziffer. Für $101101_2$: Start mit 1; dann $2 \cdot 1 + 0 = 2$; dann $2 \cdot 2 + 1 = 5$; dann $2 \cdot 5 + 1 = 11$; dann $2 \cdot 11 + 0 = 22$; schließlich $2 \cdot 22 + 1 = 45$. Das stimmt mit dem Ergebnis der Folie „Das Dualsystem“ überein.
+
+Warum funktioniert das? Jedes Verdoppeln schiebt alle bisherigen Ziffern um eine Stelle nach links und verdoppelt damit ihr Gewicht. Die erste Ziffer wird insgesamt fünfmal verdoppelt und erhält so das Gewicht $2^5 = 32$, die letzte gar nicht. Das Verfahren funktioniert für jede Basis, wenn man statt mit 2 mit der jeweiligen Basis multipliziert. Es ist auch die Grundlage dafür, wie ein Programm eine Ziffernfolge Zeichen für Zeichen in eine Zahl umwandelt.
+:::
+
+## Dezimal nach dual: Divisionsrestverfahren
+
+:::: {.columns}
+::: {.column width="45%"}
+| Division | Quotient | Rest |
+|---|--:|:-:|
+| $89 : 2$ | 44 | 1 |
+| $44 : 2$ | 22 | 0 |
+| $22 : 2$ | 11 | 0 |
+| $11 : 2$ | 5 | 1 |
+| $5 : 2$ | 2 | 1 |
+| $2 : 2$ | 1 | 0 |
+| $1 : 2$ | 0 | 1 |
+:::
+::: {.column width="55%"}
+1. Ganzzahlig durch 2 teilen, Rest notieren
+2. Mit dem Quotienten wiederholen, bis er 0 ist
+3. Reste von unten nach oben lesen
+
+$89 = 1011001_2$
+
+Probe: $64 + 16 + 8 + 1 = 89$
+:::
+::::
+
+::: notes
+Für die Gegenrichtung, vom Dezimal- ins Dualsystem, ist das Divisionsrestverfahren das Standardverfahren. Man teilt die Zahl ganzzahlig durch 2 und notiert den Rest, der nur 0 oder 1 sein kann. Dann teilt man den Quotienten erneut durch 2, und so weiter, bis der Quotient 0 ist. Die Reste ergeben die Dualzahl, wobei der zuerst berechnete Rest die Stelle ganz rechts ist.
+
+Am Beispiel 89: $89 : 2 = 44$ Rest 1; $44 : 2 = 22$ Rest 0; $22 : 2 = 11$ Rest 0; $11 : 2 = 5$ Rest 1; $5 : 2 = 2$ Rest 1; $2 : 2 = 1$ Rest 0; $1 : 2 = 0$ Rest 1. Von unten nach oben gelesen ergibt sich $1011001_2$. Die Probe mit den Gewichten bestätigt das Ergebnis: $64 + 16 + 8 + 1 = 89$.
+
+Warum stimmt die Leserichtung? Der erste Rest gibt an, ob die Zahl gerade oder ungerade ist, und das entscheidet genau die Stelle mit dem Gewicht 1, also das LSB. Die Division durch 2 schiebt gedanklich alle übrigen Stellen um eine Position nach rechts, sodass der nächste Rest die Stelle mit dem Gewicht 2 liefert, und so weiter. Der letzte Rest gehört deshalb zum MSB. Der häufigste Fehler ist, die Reste von oben nach unten zu lesen; bei 89 erhielte man $1001101_2 = 77$. Eine kurze Probe deckt diesen Fehler sofort auf. Das Verfahren funktioniert für jede Basis $B$, wenn man durch $B$ statt durch 2 teilt.
+:::
+
+## Alternative: Zweierpotenzen abziehen
+
+| Gewicht | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Rest vorher | 89 | 25 | 25 | 9 | 1 | 1 | 1 |
+| passt? | ja | nein | ja | ja | nein | nein | ja |
+| Ziffer | 1 | 0 | 1 | 1 | 0 | 0 | 1 |
+
+Größte passende Zweierpotenz abziehen, mit dem Rest weitermachen.
+
+::: notes
+Ein zweites Verfahren arbeitet von der höchsten Stelle her und ist besonders bei kleineren Zahlen schnell, wenn man die Zweierpotenzen kennt. Man sucht die größte Zweierpotenz, die nicht größer als die Zahl ist; für 89 ist das 64, also hat die Dualzahl sieben Stellen und beginnt mit einer 1. Diese Zweierpotenz zieht man ab und erhält den Rest 25. Dann prüft man der Reihe nach die nächstkleineren Potenzen: 32 passt nicht in 25, also steht dort eine 0; 16 passt, Rest 9, also eine 1; 8 passt, Rest 1, also eine 1; 4 und 2 passen nicht, also zwei Nullen; 1 passt, Rest 0, also eine 1. Es ergibt sich wieder $1011001_2$.
+
+Beide Verfahren liefern natürlich dasselbe Ergebnis. Das Divisionsrestverfahren ist mechanischer und eignet sich gut für große Zahlen und für andere Basen. Das Abziehen von Zweierpotenzen ist anschaulicher und zeigt sofort, wie viele Stellen die Dualzahl hat; außerdem lässt es sich gut im Kopf durchführen. In der Praxis lohnt es sich, beide zu beherrschen und eines davon zur Probe zu verwenden.
+
+Eine nützliche Folgerung: Die Zahl der Dualstellen einer positiven ganzen Zahl $Z$ ist die kleinste Zahl $n$ mit $2^n > Z$. Für 89 ist das $n = 7$, denn $2^6 = 64 \le 89 < 128 = 2^7$. Beachten Sie den Unterschied zur Bitanzahl für $N$ Stufen: Dort sind die Werte $0$ bis $N-1$ darzustellen, und die Bedingung lautet $2^n \ge N$. Beide Bedingungen sind gleichwertig, wenn man $Z = N - 1$ setzt.
+:::
+
+## Übung B: Dezimal und dual {.smaller}
+
+**Übungsblatt 1, Aufgabe 2** · Bearbeitung 10 min · Besprechung 5 min
+
+a) Wandeln Sie $181$ mit dem Divisionsrestverfahren in eine Dualzahl um.
+b) Welchen Dezimalwert hat $1010\,0111_2$? Prüfen Sie mit dem Horner-Schema.
+c) Wie viele Dualstellen hat die Zahl $1000$? Begründen Sie ohne vollständige Umrechnung.
+
+::: notes
+*Ablauf:* Arbeiten Sie einzeln; vergleichen Sie danach mit Ihrem Nachbarn. Rechnen Sie bei a) und b) jeweils eine Probe mit dem anderen Verfahren.
+
+*Musterlösung:* a) $181 : 2 = 90$ Rest 1; $90 : 2 = 45$ Rest 0; $45 : 2 = 22$ Rest 1; $22 : 2 = 11$ Rest 0; $11 : 2 = 5$ Rest 1; $5 : 2 = 2$ Rest 1; $2 : 2 = 1$ Rest 0; $1 : 2 = 0$ Rest 1. Von unten gelesen: $181 = 1011\,0101_2$. Probe: $128 + 32 + 16 + 4 + 1 = 181$.
+
+b) Mit den Gewichten: $1010\,0111_2 = 128 + 32 + 4 + 2 + 1 = 167$. Horner-Schema von links: $1 \to 2 \to 5 \to 10 \to 20 \to 41 \to 83 \to 167$. Beide Verfahren liefern 167. Weil das LSB 1 ist, muss das Ergebnis ungerade sein – eine schnelle Plausibilitätsprüfung, die auch in der Klausur hilft.
+
+c) Gesucht ist die kleinste Zahl $n$ mit $2^n > 1000$. Wegen $2^9 = 512 \le 1000 < 1024 = 2^{10}$ hat die Dualzahl 10 Stellen, und ihr MSB hat das Gewicht 512. Wer möchte, kann die vollständige Umrechnung als Probe nachholen: $1000 = 11\,1110\,1000_2$.
+
+*Typische Fehler:* Reste in falscher Reihenfolge gelesen (bei a) ergibt sich dann $1010\,1101_2 = 173$), eine Stelle im Horner-Schema vergessen, oder in c) die Bedingung $2^n \ge 1000$ statt $2^n > 1000$ verwendet; bei 1000 führt beides zum selben Ergebnis, bei 1024 aber nicht.
+:::
+
+## Abschnitt 5: Oktal und hexadezimal
+
+Bisher: Zahlen lassen sich im Dualsystem darstellen und umrechnen.
+
+Frage dieses Abschnitts: Wie schreibt man lange Bitfolgen kompakt und fehlerarm?
+
+::: notes
+Das Dualsystem passt perfekt zur Hardware, ist für Menschen aber unhandlich. Schon ein 16-Bit-Wert ist eine Folge von sechzehn Nullen und Einsen, in der man sich leicht verzählt. Die Umrechnung ins Dezimalsystem hilft nur bedingt: Sie ist aufwendig, und aus der Dezimalzahl lässt sich nicht direkt ablesen, welches einzelne Bit gesetzt ist. Genau das ist aber oft die entscheidende Information, etwa bei einem Statusregister, in dem jedes Bit eine eigene Bedeutung hat.
+
+In diesem Abschnitt lernen Sie zwei Schreibweisen kennen, die beide Probleme lösen: das Oktal- und vor allem das Hexadezimalsystem. Ihr Vorteil beruht darauf, dass ihre Basen selbst Zweierpotenzen sind. Dadurch wird die Umrechnung von und ins Dualsystem zu einem einfachen Gruppieren von Bits, ganz ohne Rechnen. Zum Abschluss des Abschnitts klären wir außerdem, wie man Speichergrößen in Zweierpotenzen korrekt angibt, und bearbeiten Übung C.
+:::
+
+## Warum oktal und hexadezimal?
+
+- Oktal: Basis $8 = 2^3$, Ziffern 0 … 7, eine Ziffer = 3 Bit
+- Hexadezimal: Basis $16 = 2^4$, Ziffern 0 … 9, A … F, eine Ziffer = 4 Bit
+- Ein Byte = zwei Hexadezimalziffern, z. B. $1011\,0101_2 = \mathrm{B5}_{16}$ = `0xB5`
+- Heute vorherrschend: hexadezimal (Register, Speicheradressen, Farbwerte)
+
+::: notes
+Beide Systeme sind Stellenwertsysteme wie das Dezimalsystem, nur mit anderer Basis. Das Oktalsystem hat die Basis 8 und die Ziffern 0 bis 7. Das Hexadezimalsystem, auch Sedezimalsystem genannt, hat die Basis 16 und braucht deshalb sechzehn Ziffern. Für die Werte zehn bis fünfzehn verwendet man die Buchstaben A bis F, sodass zum Beispiel $\mathrm{F}_{16} = 15$ ist. Groß- und Kleinschreibung der Buchstaben ist gleichwertig.
+
+Der entscheidende Vorteil: Weil $8 = 2^3$ und $16 = 2^4$ gilt, entspricht jede Oktalziffer genau drei Bit und jede Hexadezimalziffer genau vier Bit. Ein Byte lässt sich deshalb immer mit genau zwei Hexadezimalziffern schreiben, ein 32-Bit-Wort mit acht. Diese feste Zuordnung macht die hexadezimale Schreibweise so beliebt: Sie ist viermal kürzer als die Dualzahl, und trotzdem lässt sich jedes einzelne Bit ohne Rechnung ablesen.
+
+Die oktale Schreibweise war bei älteren Rechnern verbreitet, deren Wortbreiten Vielfache von drei waren. Heute begegnet sie Ihnen vor allem noch bei Dateirechten in Unix-Systemen. Hexadezimal ist dagegen allgegenwärtig: Registerinhalte in Datenblättern, Speicheradressen in Debuggern und Farbwerte in Webseiten wie `#E2001A` für das DHBW-Rot werden hexadezimal angegeben. Diese Farbangabe besteht aus drei Bytes für Rot, Grün und Blau.
+:::
+
+## Die ersten 16 Zahlen in vier Systemen
+
+| dezimal | dual | oktal | hex | | dezimal | dual | oktal | hex |
+|--:|:-:|--:|:-:|---|--:|:-:|--:|:-:|
+| 0 | 0000 | 0 | 0 | | 8 | 1000 | 10 | 8 |
+| 1 | 0001 | 1 | 1 | | 9 | 1001 | 11 | 9 |
+| 2 | 0010 | 2 | 2 | | 10 | 1010 | 12 | A |
+| 3 | 0011 | 3 | 3 | | 11 | 1011 | 13 | B |
+| 4 | 0100 | 4 | 4 | | 12 | 1100 | 14 | C |
+| 5 | 0101 | 5 | 5 | | 13 | 1101 | 15 | D |
+| 6 | 0110 | 6 | 6 | | 14 | 1110 | 16 | E |
+| 7 | 0111 | 7 | 7 | | 15 | 1111 | 17 | F |
+
+::: notes
+Die Tabelle enthält die Grundlage für alle Umrechnungen zwischen dual, oktal und hexadezimal: die Werte 0 bis 15 in allen vier Systemen. Die Dualzahlen sind auf vier Stellen mit führenden Nullen aufgefüllt, weil jede Hexadezimalziffer genau vier Bit entspricht. Führende Nullen ändern den Wert nicht, machen aber die Zuordnung zu den Bitpositionen eindeutig.
+
+Schauen Sie sich einige Regelmäßigkeiten an, die beim Merken helfen. Die Spalte des niederwertigsten Bits wechselt in jeder Zeile zwischen 0 und 1, die nächste Spalte alle zwei Zeilen, die dritte alle vier und die vierte alle acht. Die Oktaldarstellung der Werte 8 bis 15 beginnt jeweils mit 1, weil diese Werte eine Achtergruppe plus Rest sind: $15 = 1 \cdot 8 + 7 = 17_8$. Und die Hexadezimalziffern A bis F sind einfach die Werte 10 bis 15.
+
+Für die Klausur ist es hilfreich, die Zuordnung zwischen den vier Bit und den Hexadezimalziffern sicher zu beherrschen, besonders für A bis F. Wenn Sie unsicher sind, können Sie jede Zeile mit den Gewichten 8, 4, 2, 1 schnell nachrechnen: $1101_2 = 8 + 4 + 1 = 13 = \mathrm{D}_{16}$. Die Tabelle ist außerdem ein guter Kandidat für Ihre Formelsammlung.
+:::
+
+## Umrechnen durch Gruppieren
+
+Dual → hexadezimal: von rechts in Vierergruppen teilen
+
+$$\underbrace{1011}_{\mathrm{B}}\;\underbrace{0101}_{5}\;\underbrace{1110}_{\mathrm{E}}{}_2 = \mathrm{B5E}_{16}$$
+
+Dual → oktal: von rechts in Dreiergruppen teilen
+
+$$\underbrace{101}_{5}\;\underbrace{101}_{5}\;\underbrace{011}_{3}\;\underbrace{110}_{6}{}_2 = 5536_8$$
+
+Fehlende Stellen links mit Nullen auffüllen; umgekehrt jede Ziffer in 4 bzw. 3 Bit zerlegen.
+
+::: notes
+Die Umrechnung zwischen Dual- und Hexadezimalsystem ist reines Gruppieren. Man teilt die Dualzahl von rechts beginnend in Gruppen zu vier Bit und ersetzt jede Gruppe durch die passende Hexadezimalziffer aus der Tabelle. Für $1011\,0101\,1110_2$ ergeben sich die Gruppen 1011, 0101 und 1110, also die Ziffern B, 5 und E. Die Richtung „von rechts“ ist wichtig: Die Gruppen müssen an der Einerstelle ausgerichtet sein, sonst verschieben sich alle Gewichte. Ist die linke Gruppe unvollständig, füllt man sie mit führenden Nullen auf.
+
+Für das Oktalsystem gilt dasselbe mit Dreiergruppen. Dieselbe Bitfolge zerfällt in 101, 101, 011 und 110, also in die Ziffern 5, 5, 3 und 6. Die Umkehrung ist ebenso einfach: Jede Hexadezimalziffer wird durch genau vier Bit ersetzt, jede Oktalziffer durch genau drei. Zwischen oktal und hexadezimal rechnet man am einfachsten über das Dualsystem um.
+
+Warum funktioniert das? Eine Gruppe von vier Bit an den Stellen $4j$ bis $4j+3$ hat die Gewichte $2^{4j} \cdot (1, 2, 4, 8)$; der Faktor $2^{4j} = 16^j$ ist genau das Gewicht der Hexadezimalstelle $j$. Zur Probe können Sie beide Ergebnisse ins Dezimalsystem umrechnen: $\mathrm{B5E}_{16} = 11 \cdot 256 + 5 \cdot 16 + 14 = 2910$ und $5536_8 = 5 \cdot 512 + 5 \cdot 64 + 3 \cdot 8 + 6 = 2910$.
+:::
+
+## Hexadezimal und dezimal
+
+Hexadezimal → dezimal mit Stellenwerten $16^i$:
+
+$$\mathrm{2D}_{16} = 2 \cdot 16 + 13 = 45 \quad\; \mathrm{1F4}_{16} = 1 \cdot 256 + 15 \cdot 16 + 4 = 500$$
+
+Dezimal → hexadezimal mit Divisionsrestverfahren:
+
+$$200 : 16 = 12 \;\text{Rest}\; 8 \quad\; 12 : 16 = 0 \;\text{Rest}\; 12 \;\Rightarrow\; 200 = \mathrm{C8}_{16}$$
+
+Alternative: über das Dualsystem, $200 = 1100\,1000_2 = \mathrm{C8}_{16}$
+
+::: notes
+Zwischen Hexadezimal- und Dezimalsystem rechnet man mit denselben Verfahren wie zwischen Dual- und Dezimalsystem, nur mit der Basis 16. Für die Richtung hexadezimal nach dezimal multipliziert man jede Ziffer mit ihrem Stellenwert $16^i$ und addiert. Die Stellenwerte sind 1, 16, 256, 4096; mehr als drei oder vier Stellen werden Sie von Hand selten umrechnen. Für $\mathrm{2D}_{16}$ ergibt sich $2 \cdot 16 + 13 = 45$, das ist dieselbe Zahl wie $101101_2$ aus dem Abschnitt Stellenwertsysteme. Für $\mathrm{1F4}_{16}$ erhält man $256 + 240 + 4 = 500$.
+
+Für die Gegenrichtung teilt man wiederholt durch 16 und liest die Reste von unten nach oben; Reste von 10 bis 15 werden als A bis F geschrieben. Für 200 ergibt sich der Rest 8, dann der Rest 12, also $\mathrm{C8}_{16}$. Alternativ rechnet man zuerst ins Dualsystem um und gruppiert dann; welcher Weg schneller ist, hängt von der Zahl und von Ihren Vorlieben ab. Ohne Taschenrechner ist die Division durch 16 oft mühsamer als der Weg über die Zweierpotenzen.
+
+Ein typischer Fehler entsteht, wenn man die Stellenwerte des Dezimalsystems verwendet, also $\mathrm{1F4}_{16}$ als $1 \cdot 100 + 15 \cdot 10 + 4 = 254$ berechnet. Ein anderer ist, Buchstabenziffern falsch zuzuordnen, etwa D als 14 statt 13. Prüfen Sie im Zweifel mit der Tabelle und mit einer Rückrechnung.
+:::
+
+## Binäre Vorsätze: Kibi statt Kilo
+
+| Vorsatz | Wert | | Binärvorsatz (IEC 80000-13) | Wert |
+|---|---|---|---|---|
+| k (Kilo) | $10^3 = 1000$ | | Ki (Kibi) | $2^{10} = 1024$ |
+| M (Mega) | $10^6$ | | Mi (Mebi) | $2^{20} = 1\,048\,576$ |
+| G (Giga) | $10^9$ | | Gi (Gibi) | $2^{30} = 1\,073\,741\,824$ |
+
+$1\,\mathrm{KiB} = 1024\,\mathrm{Byte}$, aber $1\,\mathrm{kB} = 1000\,\mathrm{Byte}$; bei Giga beträgt der Unterschied etwa $7\,\%$.
+
+::: notes
+Speichergrößen sind wegen der Adressierung mit Bits fast immer Zweierpotenzen. Ein Speicher, dessen Zellen mit 10 Adressbits angesprochen werden, hat $2^{10} = 1024$ Zellen. Lange Zeit hat man für solche Größen die SI-Vorsätze Kilo, Mega und Giga verwendet, obwohl diese eigentlich für Zehnerpotenzen stehen. Weil $2^{10}$ und $10^3$ nahe beieinander liegen, schien das unproblematisch.
+
+Bei größeren Werten wächst der Unterschied jedoch. $2^{30}$ ist um etwa 7,4 Prozent größer als $10^9$. Deshalb wurden eigene binäre Vorsätze eingeführt, die heute in der Norm IEC 80000-13 festgelegt sind: Kibi (Ki) für $2^{10}$, Mebi (Mi) für $2^{20}$ und Gibi (Gi) für $2^{30}$. Die Namen sind aus den SI-Vorsätzen und „binär“ zusammengesetzt. Korrekt ist also: $1\,\mathrm{KiB} = 1024\,\mathrm{Byte}$, $1\,\mathrm{kB} = 1000\,\mathrm{Byte}$. Beachten Sie auch, dass das Kilo ein kleines k hat, das Kibi ein großes K.
+
+In der Praxis werden die Vorsätze leider nicht einheitlich verwendet. Hersteller von Speichermedien geben Kapazitäten meist dezimal an, manche Software zeigt binär gerechnete Werte, aber mit den Symbolen KB, MB oder GB an. Deshalb wirkt ein Speichermedium im Rechner oft kleiner als auf der Verpackung. Wenn es auf den genauen Wert ankommt, etwa bei der Größe eines Adressraums, verwenden Sie in diesem Kurs die binären Vorsätze. Die Größenabschätzung $2^{10} \approx 10^3$ von der Folie zu den Zweierpotenzen bleibt für Überschlagsrechnungen trotzdem nützlich.
+:::
+
+## Übung C: Oktal und hexadezimal {.smaller}
+
+**Übungsblatt 1, Aufgabe 3** · Bearbeitung 15 min · Besprechung 5 min
+
+a) Wandeln Sie `0x3A7` in eine Dualzahl und in eine Oktalzahl um.
+b) Wandeln Sie $10\,1101\,1101_2$ in eine Hexadezimal- und eine Oktalzahl um.
+c) Ein 8-Bit-Statusregister (Bit 7 … Bit 0) enthält `0xC4`. Welche Bits sind gesetzt?
+d) Wandeln Sie `0xC8` in eine Dezimalzahl und $250$ in eine Hexadezimalzahl um.
+
+::: notes
+*Ablauf:* Bearbeiten Sie die Aufgabe einzeln. a) und b) üben das Gruppieren in beide Richtungen; c) überträgt das auf eine typische Situation aus der Mikrocomputertechnik; d) verbindet die hexadezimale Darstellung mit dem Dezimalsystem.
+
+*Musterlösung:* a) Jede Hexadezimalziffer wird durch vier Bit ersetzt: $3 = 0011$, $\mathrm{A} = 1010$, $7 = 0111$, also `0x3A7` $= 0011\,1010\,0111_2 = 11\,1010\,0111_2$. Für die Oktalzahl gruppiert man dieselbe Bitfolge von rechts in Dreiergruppen: $001\;110\;100\;111$, also $1647_8$. Probe: $3 \cdot 256 + 10 \cdot 16 + 7 = 935$ und $1 \cdot 512 + 6 \cdot 64 + 4 \cdot 8 + 7 = 935$.
+
+b) Vierergruppen von rechts: $0010\;1101\;1101$, also $\mathrm{2DD}_{16}$; Dreiergruppen von rechts: $001\;011\;011\;101$, also $1335_8$. Probe: $2 \cdot 256 + 13 \cdot 16 + 13 = 733$ und $512 + 3 \cdot 64 + 3 \cdot 8 + 5 = 733$.
+
+c) $\mathrm{C4}_{16} = 1100\,0100_2$. Mit der Nummerierung von rechts beginnend bei Bit 0 sind die Bits 7, 6 und 2 gesetzt, alle anderen sind 0. Die Aufgabe zeigt den Nutzen der hexadezimalen Schreibweise: Man liest die Bits direkt aus den beiden Ziffern ab, ohne den Dezimalwert 196 zu kennen.
+
+d) $\mathrm{C8}_{16} = 12 \cdot 16 + 8 = 200$. Für 250: $250 : 16 = 15$ Rest 10, $15 : 16 = 0$ Rest 15, also $\mathrm{FA}_{16}$. Probe: $15 \cdot 16 + 10 = 250$.
+
+*Typische Fehler:* In a) und b) wird von links statt von rechts gruppiert (bei b) erhielte man mit rechts aufgefüllter letzter Gruppe fälschlich $\mathrm{B74}_{16}$), in c) wird die Bitnummerierung von links begonnen, und in d) werden die Reste in falscher Reihenfolge gelesen.
+:::
+
+## Ausblick: Nachkommastellen
+
+Stellen rechts vom Komma haben die Gewichte $2^{-1} = 0{,}5$, $\;2^{-2} = 0{,}25$, $\;2^{-3} = 0{,}125$, …
+
+Multiplikationsverfahren: Nachkommateil wiederholt mit 2 multiplizieren, Vorkommastelle notieren
+
+$$0{,}625 \cdot 2 = 1{,}25 \to 1 \quad\; 0{,}25 \cdot 2 = 0{,}5 \to 0 \quad\; 0{,}5 \cdot 2 = 1{,}0 \to 1$$
+
+$2{,}625 = 10{,}101_2 \qquad 0{,}1 = 0{,}0\overline{0011}_2$ (periodisch, also nicht exakt darstellbar)
+
+::: notes
+Das Prinzip des Stellenwertsystems gilt auch rechts vom Komma: Die Stellen haben dort die Gewichte $2^{-1} = 0{,}5$, $2^{-2} = 0{,}25$, $2^{-3} = 0{,}125$ und so weiter. Die Dualzahl $10{,}101_2$ hat also den Wert $2 + 0{,}5 + 0{,}125 = 2{,}625$.
+
+Für die Umrechnung eines dezimalen Nachkommateils ins Dualsystem gibt es das Multiplikationsverfahren, das Gegenstück zum Divisionsrestverfahren. Man multipliziert den Nachkommateil mit 2; die Vorkommastelle des Ergebnisses, 0 oder 1, ist die nächste Dualstelle nach dem Komma. Mit dem verbleibenden Nachkommateil wiederholt man das, bis er 0 ist. Hier werden die Ziffern in der Reihenfolge ihrer Entstehung von links nach rechts notiert. Für 0,625 entstehen die Ziffern 1, 0, 1, also $0{,}101_2$. Ganzzahl- und Nachkommateil werden getrennt umgerechnet: $2 = 10_2$, zusammen $2{,}625 = 10{,}101_2$.
+
+Bemerkenswert ist das zweite Beispiel. Für 0,1 entstehen die Ziffern 0, 0, 0, 1, 1, 0, 0, 1, 1, … und das Verfahren endet nie: $0{,}1$ ist im Dualsystem ein periodischer Bruch, so wie $1/3 = 0{,}333\ldots$ im Dezimalsystem. Mit endlich vielen Bits lässt sich 0,1 deshalb nicht exakt darstellen, es entsteht wieder ein Quantisierungsfehler. Das erklärt, warum Programme beim Rechnen mit Kommazahlen manchmal überraschende Ergebnisse liefern. Wir vertiefen die Darstellung von Kommazahlen in dieser Vorlesung nicht weiter; Aufgabe 6 des Übungsblatts übt das Verfahren im Selbststudium.
+:::
+
+## Zurück zur Einstiegsfrage (2/2)
+
+Das Thermometer speichert die Stufennummer $k = \dfrac{T - (-20\,^\circ\mathrm{C})}{0{,}5\,\mathrm{K}}$ als 8-Bit-Dualzahl.
+
+| Temperatur | $k$ | dual | hex |
+|---|--:|:-:|:-:|
+| $-20{,}0\,^\circ\mathrm{C}$ | 0 | $0000\,0000_2$ | `0x00` |
+| $+21{,}0\,^\circ\mathrm{C}$ | 82 | $0101\,0010_2$ | `0x52` |
+| $+50{,}0\,^\circ\mathrm{C}$ | 140 | $1000\,1100_2$ | `0x8C` |
+
+Codes `0x8D` bis `0xFF` werden nie verwendet.
+
+::: notes
+Mit den Stellenwertsystemen können wir die Einstiegsfrage jetzt vollständig beantworten. Das Thermometer misst nicht „die Temperatur“, sondern speichert die Nummer der Stufe, auf die die gemessene Temperatur gerundet wurde. Die Stufennummer ergibt sich aus der Temperaturdifferenz zum unteren Bereichsende geteilt durch die Stufenbreite. Für $-20\,^\circ\mathrm{C}$ ist $k = 0$, für $+50\,^\circ\mathrm{C}$ ist $k = 70\,\mathrm{K}/0{,}5\,\mathrm{K} = 140$.
+
+Diese Zahl wird als Dualzahl mit 8 Bit gespeichert. Für $21{,}0\,^\circ\mathrm{C}$ ist die Differenz $41\,\mathrm{K}$, also $k = 82$. Mit den Gewichten erhält man $82 = 64 + 16 + 2 = 0101\,0010_2$, hexadezimal `0x52`. Für $k = 140 = 128 + 8 + 4$ ergibt sich $1000\,1100_2$ = `0x8C`. Wer die Werte aus einem Speicherauszug des Thermometers abliest, sieht nur diese Hexadezimalzahlen und muss die Umrechnung rückwärts durchführen: $T = -20\,^\circ\mathrm{C} + k \cdot 0{,}5\,\mathrm{K}$.
+
+Damit beantworten sich auch die übrigen Teile der Einstiegsfrage: 141 Werte, 8 Bit, Quantisierungsfehler höchstens $0{,}25\,\mathrm{K}$ bei Rundung. Die Codes von `0x8D` bis `0xFF` kommen im Normalbetrieb nicht vor. Ein sorgfältig geschriebenes Programm kann solche Codes deshalb als Fehler erkennen, etwa wenn ein Datenwert bei der Übertragung verfälscht wurde. Vergleichen Sie zum Schluss mit Ihrer Schätzung vom Beginn: Haben Sie Werte oder Schritte gezählt, und wie stark haben Sie die Zahl der Bits über- oder unterschätzt?
+:::
+
+## Zusammenfassung
+
+- Digital = zeitdiskret (Abtastung) und wertdiskret (Quantisierung)
+- Abtasttheorem: $f_\mathrm{s} > 2\,f_\mathrm{max}$, sonst Aliasing
+- $N$ Stufen benötigen $n$ Bit mit $2^n \ge N$; Quantisierungsfehler bei Rundung $|e| \le \Delta/2$
+- Stellenwertsystem: $Z = \sum z_i \cdot B^i$; Umrechnung mit Gewichten, Horner-Schema oder Divisionsrestverfahren
+- Hexadezimal = 4 Bit pro Ziffer, oktal = 3 Bit pro Ziffer: Umrechnung durch Gruppieren
+
+::: notes
+Fassen wir zusammen. Ein digitales Signal entsteht aus einem analogen durch zwei Schritte: Die Abtastung macht es zeitdiskret, die Quantisierung wertdiskret. Beide Schritte kosten Information. Bei der Abtastung bleibt das Signal nur dann eindeutig rekonstruierbar, wenn die Abtastfrequenz mehr als doppelt so groß ist wie die höchste Frequenz im Signal; andernfalls täuscht Aliasing ein falsches, langsameres Signal vor. Bei der Quantisierung entsteht ein Fehler, der bei Rundung höchstens eine halbe Stufenbreite beträgt und sich nur durch mehr Stufen, also mehr Bits, verkleinern lässt.
+
+Die Zahl der Bits ergibt sich aus der Bedingung $2^n \ge N$, die Sie ohne Taschenrechner mit der Tabelle der Zweierpotenzen prüfen. Gespeichert werden die Stufennummern als Dualzahlen, also in einem Stellenwertsystem zur Basis 2. Für die Umrechnung zwischen Dual- und Dezimalsystem kennen Sie jetzt drei Verfahren: die Summe der Gewichte und das Horner-Schema für die eine Richtung, das Divisionsrestverfahren und das Abziehen von Zweierpotenzen für die andere. Die oktale und vor allem die hexadezimale Schreibweise kürzen lange Bitfolgen ab, ohne dass die einzelnen Bits verloren gehen.
+
+Prüfen Sie sich anhand der Lernziele vom Beginn: Können Sie analoge und digitale Signale unterscheiden, für einen Sensor Bitanzahl und Quantisierungsfehler berechnen und Zahlen sicher zwischen den vier Systemen umrechnen? Wenn ja, sind Sie gut auf Termin 2 vorbereitet. Wenn nicht, helfen die Aufgaben des Übungsblatts gezielt weiter.
+:::
+
+## Selbststudium bis Termin 2
+
+Übungsblatt 1, Aufgaben 4–9 (ca. 3 h):
+
+- 4 Zweierpotenzen, Bitanzahl und Speichergrößen
+- 5 Stellenwertsysteme mit anderen Basen
+- 6 Nachkommastellen im Dualsystem
+- 7 Abtastung und Aliasing
+- 8 Fehlersuche in Umrechnungen
+- 9 Vertiefung: Thermometercodes lesen und prüfen
+
+Formelsammlung: Zweierpotenzen, Tabelle 0–15, Abtasttheorem, $2^n \ge N$, $|e| \le \Delta/2$
+
+::: notes
+Für das Selbststudium bis zum nächsten Termin sind die Aufgaben 4 bis 9 des Übungsblatts 1 vorgesehen; planen Sie dafür etwa drei Stunden ein, dazu eine Stunde für das Nacharbeiten des Handouts. Die Aufgaben sind so angelegt, dass sie über die Übungen im Termin hinausgehen. Aufgabe 4 festigt den Umgang mit Zweierpotenzen und binären Vorsätzen. Aufgabe 5 überträgt das Prinzip des Stellenwertsystems auf andere Basen, was zeigt, ob Sie das Prinzip verstanden haben und nicht nur die Verfahren für die Basis 2 anwenden. Aufgabe 6 übt das Multiplikationsverfahren, Aufgabe 7 die Anwendung des Abtasttheorems. In Aufgabe 8 sollen Sie Fehler in vorgegebenen Lösungen finden und erklären; das schult den Blick für typische Fehler, die Ihnen selbst unterlaufen können. Aufgabe 9 ist eine Vertiefung, die die Einstiegsfrage weiterführt.
+
+Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie und ohne Taschenrechner, so wie in der Klausur, und vergleichen Sie erst danach.
+
+Zu Beginn von Termin 2 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Beginnen Sie außerdem mit Ihrer Formelsammlung: Die Inhalte in der letzten Zeile der Folie sind gute Kandidaten. Zum Nachlesen eignen sich bei Fricke das Kapitel „Codierung und Zahlensysteme“ und bei Gehrke/Winzker das Kapitel „Digitale Codierung von Informationen“.
+:::
+
+## Ausblick auf Termin 2
+
+- Bisher: nur natürliche Zahlen $0, 1, 2, \ldots$
+- Wie stellt man negative Zahlen mit Bits dar?
+- Was passiert, wenn ein Ergebnis nicht mehr in die Wortbreite passt?
+- Wie codiert man Dezimalziffern und Buchstaben?
+
+::: notes
+Heute haben wir nur natürliche Zahlen betrachtet, also ganze Zahlen ab null. Viele Messgrößen und Rechenergebnisse sind aber negativ, etwa Temperaturen unter null oder die Differenz zweier Werte. Im Thermometer-Beispiel haben wir das Problem umgangen, indem wir statt der Temperatur die Stufennummer gespeichert haben. Ein Prozessor, der mit Differenzen rechnet, braucht dagegen eine Darstellung für negative Zahlen.
+
+Termin 2 beantwortet deshalb drei Fragen. Wie stellt man negative Zahlen so dar, dass ein Rechenwerk mit ihnen genauso einfach rechnen kann wie mit positiven? Was passiert, wenn das Ergebnis einer Rechnung nicht mehr in die feste Wortbreite passt, und wie erkennt man das? Und wie codiert man Dezimalziffern und Buchstaben, die keine Zahlen im mathematischen Sinn sind?
+
+Die Grundlagen von heute sind dafür unverzichtbar: Ohne sicheres Umrechnen ins Dualsystem und ohne das Rechnen mit Zweierpotenzen wird die Arithmetik mit fester Wortbreite schwierig. Nutzen Sie deshalb die Aufgaben des Selbststudiums, um die Verfahren bis Termin 2 zu festigen.
+:::

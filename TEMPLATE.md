@@ -27,9 +27,9 @@ Der obere, zusammenhängende Template-Teil ist durch `<!-- TODO TEMPLATE-TEIL BE
 
 1. Auf GitHub **Use this template** → neues Repository erstellen.
 2. Repository klonen und die unten beschriebene [Build-Umgebung einrichten](#build-umgebung-einrichten).
-3. Alle `[…]`-Platzhalter in `_quarto.yml`, im unteren Veranstaltungsteil der `README.md`, in `vorlesungen/01_kickoff.qmd` und optional in `AGENTS.md` ersetzen. Den vorbereiteten Kursrahmen samt Lernzielen ausfüllen und Kursübersicht, Literatur, Tools sowie Glossar anpassen.
+3. Alle `[…]`-Platzhalter in `_quarto.yml`, im unteren Veranstaltungsteil der `README.md`, in der ersten Vorlesung unter `vorlesungen/` und optional in `AGENTS.md` ersetzen. Den vorbereiteten Kursrahmen samt Lernzielen ausfüllen und Kursübersicht, Literatur, Tools sowie Glossar anpassen.
 4. Für die konkrete Kurswebsite den oberen Template-Block der README zwischen den TODO-Kommentaren vollständig einschließlich beider Markierungen löschen. Der Kursabschnitt ab `# [Modulname] ([Modulkürzel])` bleibt als Homepage erhalten; `index.qmd` behält seinen README-Include.
-5. Weitere Vorlesungen als `vorlesungen/0N_….qmd` anlegen (`format: revealjs`, jede Folie mit `## Titel`, Notizen in `::: notes`). Nach der Titelfolie mit einer [aktivierenden Vorwissensfrage](vorlesungen/AGENTS.md#aktivierende-einstiegsfrage-je-vorlesung) beginnen; die Beispielfrage in `01_kickoff.qmd` passend zum neuen Thema ersetzen und später auflösen.
+5. Weitere Vorlesungen als `vorlesungen/0N_….qmd` anlegen (`format: revealjs`, jede Folie mit `## Titel`, Notizen in `::: notes`). Nach der Titelfolie mit einer [aktivierenden Vorwissensfrage](vorlesungen/AGENTS.md#aktivierende-einstiegsfrage-je-vorlesung) beginnen; die Einstiegsfrage passend zum jeweiligen Thema wählen und später auflösen.
 6. Übungsblätter als `labs/lab_NN_….qmd` anlegen (Vorlage: `labs/lab_template.qmd`).
 7. Design/Livefigures möglichst unverändert lassen.
 
@@ -39,8 +39,8 @@ Der obere, zusammenhängende Template-Teil ist durch `<!-- TODO TEMPLATE-TEIL BE
 | `README.md` | **Anpassen:** unteren Kursabschnitt mit Kursrahmen, Lernzielen, Einheiten-Tabelle, Literatur und Tools ausfüllen; oberen Template-Block samt TODO-Markierungen löschen |
 | `GLOSSAR.md` | **Anpassen:** Template-Beispiele durch die im Kurs eingeführten Begriffe, Synonyme und API-Zuordnungen ersetzen |
 | `index.qmd` | **Beibehalten:** `{{< include README.md >}}` übernimmt die gesamte aktuelle README |
-| `vorlesungen/01_kickoff.qmd` | **Ersetzen:** Folieninhalt und Notizen |
-| `labs/lab_01_beispiel.qmd` | **Ersetzen** oder aus `lab_template.qmd` ableiten |
+| Beispielvorlesung unter `vorlesungen/` | **Ersetzen:** Folieninhalt und Notizen (in diesem Kurs durch `01_einfuehrung_zahlensysteme.qmd` ersetzt) |
+| Beispielblatt unter `labs/` | **Ersetzen** oder aus `lab_template.qmd` ableiten (in diesem Kurs durch `lab_01_zahlensysteme.qmd` ersetzt) |
 | `AGENTS.md`, `vorlesungen/AGENTS.md`, `quizacademy/AGENTS.md` | optional **Anpassen:** Modulbezug und Zielgruppe |
 
 ## Kurskontext festlegen
@@ -201,7 +201,7 @@ bash build_labs.sh
 
 # Vorschau nach Aktivierung der Build-Umgebung
 quarto preview
-quarto preview vorlesungen/01_kickoff.qmd
+quarto preview vorlesungen/01_einfuehrung_zahlensysteme.qmd
 ```
 
 Der gemeinsame Build erstellt die Website, zu allen Vorlesungen unter `vorlesungen/` ein PDF-Handout und zu nummerierten Übungsblättern sowie `probeklausur.qmd` beide PDF-Versionen. Bei Programmieraufgaben prüft er zusätzlich die deklarierten Codevarianten und entpackten Startcode-Pakete. Er berücksichtigt bei den Quarto-Quellen auch Unterordner; Vorlagen sowie versteckte und interne Verzeichnisse bleiben ausgenommen. Er rendert in ein frisches Arbeitsverzeichnis und übernimmt die Ergebnisse erst, wenn alle angeforderten Renderläufe und Codeprüfungen erfolgreich waren. Fehlende, leere oder fehlgeschlagene Pflichtausgaben führen zu einem Fehler.
@@ -210,15 +210,15 @@ Die veröffentlichbaren Dateien liegen gemeinsam in `_site/`:
 
 | Ausgabe für die Beispieldateien | Pfad |
 |--------------------------------|------|
-| Folien | `_site/vorlesungen/01_kickoff.html` |
-| PDF-Handout | `_site/vorlesungen/01_kickoff-handout.pdf` |
-| Übungsblatt für Studierende | `_site/labs/lab_01_beispiel.pdf` |
-| Musterlösung | `_site/labs/lab_01_beispiel-musterloesung.pdf` |
+| Folien | `_site/vorlesungen/01_einfuehrung_zahlensysteme.html` |
+| PDF-Handout | `_site/vorlesungen/01_einfuehrung_zahlensysteme-handout.pdf` |
+| Übungsblatt für Studierende | `_site/labs/lab_01_zahlensysteme.pdf` |
+| Musterlösung | `_site/labs/lab_01_zahlensysteme-musterloesung.pdf` |
 | Startcode-Paket | `_site/labs/lab_02_suchen-startcode.zip` |
 
 Für bestehende lokale Abläufe werden Handouts zusätzlich unter `_handout/vorlesungen/` und Lab-PDFs mit den Suffixen `-studierende.pdf` bzw. `-musterloesung.pdf` unter `labs/_output/` abgelegt. Vorhandene PDFs im Quellordner sind kein Nachweis für einen erfolgreichen Build. Nach einem fehlgeschlagenen Build können dort noch Ergebnisse eines früheren erfolgreichen Laufs liegen; veröffentlicht werden darf nur nach erfolgreichem vollständigem Build.
 
-Das reguläre Handout verwendet das Profil `handout` und PDF als Zielformat. Optional erzeugt `quarto render vorlesungen/01_kickoff.qmd --profile handout --to revealjs` ein HTML-Handout mit sichtbaren Notizen; es gehört nicht zum vollständigen Pflicht-Build. Vortrag und Handouts haben eigene Layoutvorgaben; das Erweiterungsformat `handout-revealjs` ist eine zusätzliche Variante. Details und Prüfungen stehen unter [Ausgabeformate und Prüfung](AGENTS.md#ausgabeformate-und-prüfung), die Werkzeugwahl unter [Diagramm-Entscheidungsbaum](AGENTS.md#diagramm-entscheidungsbaum).
+Das reguläre Handout verwendet das Profil `handout` und PDF als Zielformat. Optional erzeugt `quarto render vorlesungen/01_einfuehrung_zahlensysteme.qmd --profile handout --to revealjs` ein HTML-Handout mit sichtbaren Notizen; es gehört nicht zum vollständigen Pflicht-Build. Vortrag und Handouts haben eigene Layoutvorgaben; das Erweiterungsformat `handout-revealjs` ist eine zusätzliche Variante. Details und Prüfungen stehen unter [Ausgabeformate und Prüfung](AGENTS.md#ausgabeformate-und-prüfung), die Werkzeugwahl unter [Diagramm-Entscheidungsbaum](AGENTS.md#diagramm-entscheidungsbaum).
 
 ## Publish mit GitHub Actions
 

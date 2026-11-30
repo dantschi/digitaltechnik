@@ -1,12 +1,12 @@
 # =============================================================================
 # Profil „handout“ — Studierenden-Skript als PDF (Hochformat)
 # Aufruf:
-#   quarto render vorlesungen/01_kickoff.qmd --profile handout --to pdf
+#   quarto render vorlesungen/01_einfuehrung_zahlensysteme.qmd --profile handout --to pdf
 # Ausgabe:
-#   _handout/vorlesungen/01_kickoff.pdf
+#   _handout/vorlesungen/01_einfuehrung_zahlensysteme.pdf
 #
 # Optional HTML-Handout:
-#   quarto render vorlesungen/01_kickoff.qmd --profile handout --to revealjs
+#   quarto render vorlesungen/01_einfuehrung_zahlensysteme.qmd --profile handout --to revealjs
 # =============================================================================
 
 project:
