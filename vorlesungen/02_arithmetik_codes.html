@@ -151,17 +151,17 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="was-zeigt-der-kilometerzähler-nach-dem-rückwärtsfahren" class="slide level2">
 <h2>Was zeigt der Kilometerzähler nach dem Rückwärtsfahren?</h2>
-<p>Ein vierstelliger mechanischer Kilometerzähler steht auf 0000. Das Fahrzeug fährt <span class="math inline">\(1\,\mathrm{km}\)</span> rückwärts.</p>
+<p>Ein vierstelliger mechanischer Kilometerzähler steht auf 0000. Das Fahrzeug fährt <span class="math inline">\(1\,\mathrm{km}\)</span> rückwärts; nehmen Sie an, dass der Zähler dabei rückwärts zählt.</p>
 <ul>
 <li>Was zeigt der Zähler jetzt an?</li>
-<li>Wie könnte man diese Anzeige als „minus 1“ deuten – und damit sogar richtig weiterrechnen?</li>
+<li>Danach fährt das Fahrzeug <span class="math inline">\(3\,\mathrm{km}\)</span> vorwärts. Was zeigt der Zähler dann, und welche Rechnung steckt dahinter?</li>
 </ul>
 <p>Notieren Sie Ihre Vermutung mit Begründung.</p>
 <aside class="notes">
-<p>Zu Beginn des Termins haben Sie im Wiederholungsquiz die Inhalte von Termin 1 aufgefrischt. Die Einstiegsfrage leitet nun das neue Thema ein: Wie stellt man negative Zahlen dar, wenn nur eine feste Anzahl von Stellen zur Verfügung steht? Die Frage knüpft an eine Alltagserfahrung an, nämlich an Zählwerke mit Ziffernrollen, wie sie in älteren Fahrzeugen, Strom- und Wasserzählern vorkommen. Fachbegriffe werden dafür nicht benötigt.</p>
-<p><em>Moderation (ca. 10 min):</em> Kurz allein überlegen, dann mit der Nachbarin oder dem Nachbarn vergleichen. Sammeln Sie einige Antworten mit Begründung, ohne sie zu bewerten. Die Auflösung folgt schrittweise in Abschnitt 1 und vollständig am Ende des Termins.</p>
-<p>Erwartbar sind Antworten wie „9999“, „<span class="math inline">\(-0001\)</span>“, „0000 bleibt stehen“ oder „der Zähler geht kaputt“. Mechanisch dreht sich die Einerrolle von 0 auf 9 und nimmt die übrigen Rollen mit; der Zähler zeigt also 9999. Eine typische Vorstellung ist, man müsse für negative Zahlen zusätzlich ein Minuszeichen speichern. Das ist möglich, aber der Zähler zeigt einen anderen Weg: Er rechnet im Kreis, nach 9999 kommt wieder 0000.</p>
-<p>Den zweiten Teil der Frage, wie man 9999 als <span class="math inline">\(-1\)</span> deuten und damit weiterrechnen kann, beantworten wir nicht sofort. Halten Sie Ihre Ideen fest; genau dieser Gedanke führt zum Zweierkomplement, der Darstellung negativer Zahlen, die praktisch alle Prozessoren verwenden.</p>
+<p>Zu Beginn des Termins haben Sie im Wiederholungsquiz die Inhalte von Termin 1 aufgefrischt. Die Einstiegsfrage leitet nun das neue Thema ein: Wie stellt man negative Zahlen dar, wenn nur eine feste Anzahl von Stellen zur Verfügung steht? Die Frage knüpft an eine Alltagserfahrung an, nämlich an Zählwerke mit Ziffernrollen, wie sie in älteren Fahrzeugen, Strom- und Wasserzählern vorkommen. Fachbegriffe werden dafür nicht benötigt. Der vierstellige Zähler, der auch rückwärts zählt, ist eine didaktische Vereinfachung; viele reale Zählwerke haben mehr Stellen oder eine Rücklaufsperre.</p>
+<p><em>Moderation (ca. 8 min, danach 2 min für Rückblick und Lernweg):</em> Kurz allein überlegen, dann mit der Nachbarin oder dem Nachbarn vergleichen. Sammeln Sie einige Antworten mit Begründung, ohne sie zu bewerten. Die Auflösung folgt schrittweise in Abschnitt 1 und vollständig am Ende des Termins.</p>
+<p>Erwartbar sind Antworten wie „9999“, „<span class="math inline">\(-0001\)</span>“ oder „0000 bleibt stehen“; die letzte trifft auf Zähler mit Rücklaufsperre zu, die wir hier ausschließen. Zählt der Zähler rückwärts, dreht sich die Einerrolle von 0 auf 9 und nimmt die übrigen Rollen mit; er zeigt also 9999. Fährt das Fahrzeug anschließend <span class="math inline">\(3\,\mathrm{km}\)</span> vorwärts, zeigt er 0002. Eine typische Vorstellung ist, man müsse für negative Zahlen zusätzlich ein Minuszeichen speichern. Das ist möglich, aber der Zähler zeigt einen anderen Weg: Er rechnet im Kreis, nach 9999 kommt wieder 0000.</p>
+<p>Welche Rechnung hinter <span class="math inline">\(9999 + 3 = 0002\)</span> steckt, beantworten wir nicht sofort. Halten Sie Ihre Ideen fest; genau dieser Gedanke führt zum Zweierkomplement, der Darstellung negativer Zahlen, die praktisch alle Prozessoren verwenden.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -203,9 +203,9 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <div class="columns align-top">
 <div class="column" style="width:52%;">
 <ol type="1">
-<li>Negative Zahlen: Übung A</li>
-<li>Rechnen: Übung B</li>
-<li>Codes: Übung C</li>
+<li>Negative Zahlen → Übung A</li>
+<li>Addieren und Subtrahieren → Übung B</li>
+<li>Codes für Ziffern und Zeichen → Übung C</li>
 <li>Abschluss</li>
 </ol>
 </div><div class="column" style="width:48%;">
@@ -218,7 +218,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </div></div>
 <aside class="notes">
 <p>Der Termin hat drei Abschnitte. Im ersten entwickeln wir die Darstellung negativer Zahlen mit fester Wortbreite und landen beim Zweierkomplement. Im zweiten rechnen wir damit: Wir addieren und subtrahieren und klären, wie man erkennt, dass ein Ergebnis nicht mehr in die Wortbreite passt. Dabei unterscheiden wir sorgfältig zwei Begriffe, die oft verwechselt werden: den Übertrag (englisch carry) und den Überlauf (englisch overflow). Im dritten Abschnitt geht es um Codes, die keine Zahlen im mathematischen Sinn darstellen, sondern Dezimalziffern und Schriftzeichen.</p>
-<p>Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 2, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 9 sind für das Selbststudium vorgesehen.</p>
+<p>Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 2, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 10 sind für das Selbststudium vorgesehen.</p>
 <p>Die Lernziele rechts beschreiben, was Sie am Ende tun können sollen. Das Rechnen im Zweierkomplement mit Überlauferkennung gehört zu den typischen Klausuraufgaben; deshalb hat Übung B mit 35 Minuten den größten Zeitanteil dieses Termins. Wie in Termin 1 gilt: Alle Rechnungen sind ohne Taschenrechner lösbar, und Bitbreite sowie Interpretation werden in jeder Aufgabe ausdrücklich angegeben.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -339,7 +339,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p><span class="math display">\[\begin{array}{rr} &amp; 0011 \quad (+3)\\ + &amp; 1011 \quad (-3)\\ \hline &amp; 1110 \quad (-6\ ?) \end{array}\]</span></p>
 <p>Ziel: ein Rechenwerk, das ohne Fallunterscheidung richtig addiert</p>
 <aside class="notes">
-<p>Prüfen wir die Vorzeichen-Betrag-Darstellung mit einem gewöhnlichen Addierwerk, das zwei 4-Bit-Dualzahlen stellenweise addiert, so wie Sie es schriftlich tun würden. Wir addieren <span class="math inline">\(+3\)</span> und <span class="math inline">\(-3\)</span>, das Ergebnis sollte null sein. <span class="math inline">\(+3\)</span> ist 0011, <span class="math inline">\(-3\)</span> ist 1011. Die stellenweise Addition liefert 1110. In der Vorzeichen-Betrag-Darstellung bedeutet 1110 aber <span class="math inline">\(-6\)</span>. Das Addierwerk hat also falsch gerechnet, obwohl es die Bits korrekt addiert hat.</p>
+<p>Prüfen wir die Vorzeichen-Betrag-Darstellung mit einem gewöhnlichen Addierwerk, das zwei 4-Bit-Dualzahlen stellenweise addiert, so wie Sie es schriftlich tun würden. Dualzahlen werden genauso addiert wie Dezimalzahlen, nur mit zwei Ziffern: <span class="math inline">\(0 + 1 = 1\)</span>, und <span class="math inline">\(1 + 1 = 10_2\)</span> ergibt die Ziffer 0 mit einem Übertrag 1 in die nächste Stelle. Wir verwenden das ab hier in Beispielen; in Abschnitt 2 sehen wir das Verfahren genauer an. Wir addieren <span class="math inline">\(+3\)</span> und <span class="math inline">\(-3\)</span>, das Ergebnis sollte null sein. <span class="math inline">\(+3\)</span> ist 0011, <span class="math inline">\(-3\)</span> ist 1011. Die stellenweise Addition liefert 1110. In der Vorzeichen-Betrag-Darstellung bedeutet 1110 aber <span class="math inline">\(-6\)</span>. Das Addierwerk hat also falsch gerechnet, obwohl es die Bits korrekt addiert hat.</p>
 <p>Der Grund: Das Addierwerk behandelt das MSB wie eine gewöhnliche Stelle mit dem Gewicht 8, während es in dieser Darstellung nur ein Vorzeichen ist. Um mit Vorzeichen und Betrag richtig zu rechnen, müsste die Schaltung Fallunterscheidungen treffen: Bei gleichen Vorzeichen die Beträge addieren, bei verschiedenen Vorzeichen den kleineren Betrag vom größeren abziehen und das Vorzeichen des größeren übernehmen. Das kostet Schaltungsaufwand und Zeit.</p>
 <p>Daraus folgt das Ziel für eine bessere Darstellung: Dasselbe einfache Addierwerk soll für positive und negative Zahlen ohne Fallunterscheidung das richtige Bitmuster liefern, und die Null soll es nur einmal geben. Die Lösung steckt im Kilometerzähler aus der Einstiegsfrage.</p>
 <style type="text/css">
@@ -358,14 +358,14 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <h2>Zurück zur Einstiegsfrage (1/2)</h2>
 <p>Der Zähler rechnet im Kreis: <span class="math inline">\(0000 - 1 = 9999\)</span></p>
 <ul>
-<li>Deutet man 9999 als <span class="math inline">\(-1\)</span>, stimmt die gewöhnliche Addition: <span class="math inline">\(9999 + 0002 = 1\,0001 \to 0001\)</span></li>
+<li>Deutet man 9999 als <span class="math inline">\(-1\)</span>, stimmt die gewöhnliche Addition: <span class="math inline">\(9999 + 0003 = 1\,0002 \to 0002\)</span></li>
 <li>Dasselbe mit 4 Bit: <span class="math inline">\(0000 - 1 = 1111\)</span>, also steht 1111 für <span class="math inline">\(-1\)</span></li>
 <li>Probe: <span class="math inline">\(1111 + 0001 = 1\,0000 \to 0000\)</span> <span class="math inline">\(\checkmark\)</span></li>
 </ul>
 <aside class="notes">
-<p>Kehren wir zur Einstiegsfrage zurück. Der Kilometerzähler zeigt nach dem Rückwärtsfahren 9999, weil seine Rollen im Kreis zählen. Die überraschende Beobachtung ist: Wenn man 9999 als <span class="math inline">\(-1\)</span> deutet, rechnet der Zähler mit gewöhnlicher Addition richtig weiter. Fährt man von 9999 zwei Kilometer vorwärts, zeigt er 0001; rechnerisch ist <span class="math inline">\(9999 + 2 = 10\,001\)</span>, aber die führende 1 passt nicht in die vier Stellen und fällt weg. Das Ergebnis 0001 entspricht genau <span class="math inline">\(-1 + 2 = 1\)</span>.</p>
+<p>Kehren wir zur Einstiegsfrage zurück. Der Kilometerzähler zeigt nach dem Rückwärtsfahren 9999, weil seine Rollen im Kreis zählen. Die überraschende Beobachtung ist: Wenn man 9999 als <span class="math inline">\(-1\)</span> deutet, rechnet der Zähler mit gewöhnlicher Addition richtig weiter. Fährt man von 9999 drei Kilometer vorwärts, zeigt er 0002; rechnerisch ist <span class="math inline">\(9999 + 3 = 10\,002\)</span>, aber die führende 1 passt nicht in die vier Stellen und fällt weg. Das Ergebnis 0002 entspricht genau <span class="math inline">\(-1 + 3 = 2\)</span>.</p>
 <p>Dieses Prinzip heißt Zehnerkomplement: Die negative Zahl <span class="math inline">\(-x\)</span> wird durch <span class="math inline">\(10^4 - x\)</span> dargestellt, bei vier Stellen also <span class="math inline">\(-1\)</span> durch 9999 und <span class="math inline">\(-2\)</span> durch 9998. Weil der Zähler ohnehin modulo <span class="math inline">\(10^4\)</span> rechnet, ergibt die gewöhnliche Addition automatisch das richtige Ergebnis, solange es in den Bereich der darstellbaren Zahlen passt.</p>
-<p>Im Dualsystem funktioniert dasselbe. Ein 4-Bit-Rechenwerk rechnet modulo 16; von 0000 aus einen Schritt zurück landet man bei 1111. Also steht 1111 für <span class="math inline">\(-1\)</span>. Die Probe bestätigt das: <span class="math inline">\(1111 + 0001\)</span> ergibt <span class="math inline">\(1\,0000\)</span>, der Übertrag fällt aus der Wortbreite heraus, und es bleibt 0000, also null. Das gewöhnliche Addierwerk liefert damit ohne jede Fallunterscheidung das richtige Ergebnis. Die zweite Frage der Einstiegsfolie ist damit im Kern beantwortet; die vollständige Auflösung folgt am Ende des Termins.</p>
+<p>Im Dualsystem funktioniert dasselbe. Ein 4-Bit-Rechenwerk rechnet modulo 16; von 0000 aus einen Schritt zurück landet man bei 1111. Also steht 1111 für <span class="math inline">\(-1\)</span>. Die Probe bestätigt das: <span class="math inline">\(1111 + 0001\)</span> ergibt <span class="math inline">\(1\,0000\)</span>, der Übertrag fällt aus der Wortbreite heraus, und es bleibt 0000, also null. Das gewöhnliche Addierwerk liefert damit ohne jede Fallunterscheidung das richtige Ergebnis. Die Rechnung hinter der zweiten Frage der Einstiegsfolie ist damit im Kern geklärt; die vollständige Auflösung folgt am Ende des Termins.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -380,12 +380,12 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="das-zweierkomplement" class="slide level2">
 <h2>Das Zweierkomplement</h2>
-<p>Bei <span class="math inline">\(n\)</span> Bit wird <span class="math inline">\(-x\)</span> durch das Bitmuster von <span class="math inline">\(2^n - x\)</span> dargestellt.</p>
+<p>Bei <span class="math inline">\(n\)</span> Bit wird <span class="math inline">\(-x\)</span> (mit <span class="math inline">\(0 &lt; x \le 2^{n-1}\)</span>) durch das Bitmuster von <span class="math inline">\(2^n - x\)</span> dargestellt.</p>
 <p>Gleichwertig: Das MSB hat das negative Gewicht <span class="math inline">\(-2^{n-1}\)</span></p>
 <p><span class="math display">\[Z = -b_{n-1} \cdot 2^{n-1} + \sum_{i=0}^{n-2} b_i \cdot 2^i\]</span></p>
 <p>Beispiel mit 4 Bit: <span class="math inline">\(1011_2 = -8 + 2 + 1 = -5\)</span>, und tatsächlich <span class="math inline">\(2^4 - 5 = 11 = 1011_2\)</span></p>
 <aside class="notes">
-<p>Die Darstellung, die wir am Kilometerzähler entdeckt haben, heißt im Dualsystem Zweierkomplement. Die Definition lautet: Bei einer Wortbreite von <span class="math inline">\(n\)</span> Bit wird eine negative Zahl <span class="math inline">\(-x\)</span> durch das Bitmuster dargestellt, das als vorzeichenlose Dualzahl den Wert <span class="math inline">\(2^n - x\)</span> hat. Mit 4 Bit ist <span class="math inline">\(2^n = 16\)</span>; <span class="math inline">\(-1\)</span> wird also durch <span class="math inline">\(16 - 1 = 15 = 1111_2\)</span> dargestellt, <span class="math inline">\(-5\)</span> durch <span class="math inline">\(16 - 5 = 11 = 1011_2\)</span>. Positive Zahlen und die Null bleiben unverändert.</p>
+<p>Die Darstellung, die wir am Kilometerzähler entdeckt haben, heißt im Dualsystem Zweierkomplement. Die Definition lautet: Bei einer Wortbreite von <span class="math inline">\(n\)</span> Bit wird eine negative Zahl <span class="math inline">\(-x\)</span> durch das Bitmuster dargestellt, das als vorzeichenlose Dualzahl den Wert <span class="math inline">\(2^n - x\)</span> hat. Mit 4 Bit ist <span class="math inline">\(2^n = 16\)</span>; <span class="math inline">\(-1\)</span> wird also durch <span class="math inline">\(16 - 1 = 15 = 1111_2\)</span> dargestellt, <span class="math inline">\(-5\)</span> durch <span class="math inline">\(16 - 5 = 11 = 1011_2\)</span>. Das gilt für <span class="math inline">\(0 &lt; x \le 2^{n-1}\)</span>, also für die negativen Zahlen bis <span class="math inline">\(-2^{n-1}\)</span>; positive Zahlen bis <span class="math inline">\(2^{n-1} - 1\)</span> und die Null bleiben unverändert.</p>
 <p>Für das Ablesen des Werts ist eine zweite, gleichwertige Sicht praktischer: Das MSB erhält das negative Gewicht <span class="math inline">\(-2^{n-1}\)</span>, alle anderen Stellen behalten ihre gewohnten positiven Gewichte. Die Formel auf der Folie drückt das aus; <span class="math inline">\(b_i\)</span> ist das Bit an der Stelle <span class="math inline">\(i\)</span>. Für <span class="math inline">\(1011_2\)</span> ergibt sich <span class="math inline">\(-8 + 0 + 2 + 1 = -5\)</span>, also derselbe Wert wie nach der Definition.</p>
 <p>Warum sind beide Sichten gleich? Ist das MSB gesetzt, liest man das Muster vorzeichenlos als <span class="math inline">\(2^{n-1} + R\)</span>, wobei <span class="math inline">\(R\)</span> der Wert der übrigen Bits ist. Im Zweierkomplement bedeutet es dann <span class="math inline">\(2^{n-1} + R - 2^n = -2^{n-1} + R\)</span>; das ist genau die Formel mit dem negativen Gewicht. Eine Folgerung lesen Sie direkt ab: Ein gesetztes MSB bedeutet immer eine negative Zahl. Das MSB wirkt also wie ein Vorzeichenbit, ist aber zugleich eine vollwertige Stelle mit Gewicht. Genau deshalb kann das Addierwerk es wie jede andere Stelle behandeln.</p>
 <style type="text/css">
@@ -409,9 +409,10 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </figure>
 </div>
 <aside class="notes">
-<p>Die Abbildung zeigt denselben Kreis wie zu Beginn des Abschnitts, nun aber mit den Werten im Zweierkomplement. Die Bitmuster außen sind unverändert; nur ihre Bedeutung innen ist anders. Die rechte Hälfte mit MSB = 0 enthält wie bisher die Werte 0 bis <span class="math inline">\(+7\)</span>. Die grau hinterlegte linke Hälfte mit MSB = 1 enthält die negativen Werte: Gegen den Uhrzeigersinn von 0000 aus folgen <span class="math inline">\(-1\)</span> (1111), <span class="math inline">\(-2\)</span> (1110) bis <span class="math inline">\(-8\)</span> (1000).</p>
+<p>Die Abbildung zeigt denselben Kreis wie zu Beginn des Abschnitts, nun aber mit den Werten im Zweierkomplement. Die Bitmuster außen sind unverändert; nur ihre Bedeutung innen ist anders. Die rechte Hälfte mit MSB = 0 enthält wie bisher die Werte 0 bis <span class="math inline">\(+7\)</span>. Die linke, leicht grau hinterlegte Hälfte mit MSB = 1 enthält die negativen Werte: Gegen den Uhrzeigersinn von 0000 aus folgen <span class="math inline">\(-1\)</span> (1111), <span class="math inline">\(-2\)</span> (1110) bis <span class="math inline">\(-8\)</span> (1000).</p>
 <p>Eine Addition von 1 ist weiterhin ein Schritt im Uhrzeigersinn, und das gilt überall auf dem Kreis: Von <span class="math inline">\(-1\)</span> (1111) gelangt man zu 0 (0000). Dabei entsteht ein Übertrag aus der höchsten Stelle, gestrichelt markiert, doch das Ergebnis ist richtig. Im Zweierkomplement ist ein Übertrag also kein Fehler.</p>
-<p>Kritisch ist eine andere Stelle, rot markiert: der Übergang zwischen 0111 (<span class="math inline">\(+7\)</span>) und 1000 (<span class="math inline">\(-8\)</span>). Wer zu <span class="math inline">\(+7\)</span> eine 1 addiert, landet bei <span class="math inline">\(-8\)</span>; das richtige Ergebnis <span class="math inline">\(+8\)</span> ist mit 4 Bit im Zweierkomplement nicht darstellbar. Diese Grenzüberschreitung heißt Überlauf, englisch overflow. Halten Sie den Unterschied fest: Beim vorzeichenlosen Lesen ist der Übergang 1111 → 0000 die kritische Grenze, beim Zweierkomplement der Übergang 0111 → 1000. Im zweiten Abschnitt lernen Sie, wie ein Rechenwerk beide Fälle erkennt.</p>
+<p>Kritisch ist eine andere Stelle, rot markiert: der Übergang zwischen 0111 (<span class="math inline">\(+7\)</span>) und 1000 (<span class="math inline">\(-8\)</span>). Wer zu <span class="math inline">\(+7\)</span> eine 1 addiert, landet bei <span class="math inline">\(-8\)</span>; das richtige Ergebnis <span class="math inline">\(+8\)</span> ist mit 4 Bit im Zweierkomplement nicht darstellbar. Diese Grenzüberschreitung heißt Überlauf, englisch overflow. Halten Sie den Unterschied fest: Beim vorzeichenlosen Lesen ist der Übergang 1111 → 0000 die kritische Grenze, beim Zweierkomplement der Übergang 0111 → 1000.</p>
+<p>Für das Ablesen einer Addition auf dem Kreis ist die Laufrichtung wichtig. Im Zweierkomplement bedeutet das Addieren einer positiven Zahl <span class="math inline">\(x\)</span> genau <span class="math inline">\(x\)</span> Schritte im Uhrzeigersinn, das Addieren einer negativen Zahl <span class="math inline">\(-x\)</span> genau <span class="math inline">\(x\)</span> Schritte gegen den Uhrzeigersinn. Ein Überlauf liegt vor, wenn man dabei die Grenze zwischen 0111 und 1000 überschreitet. Für den Übertrag liest man dieselbe Addition vorzeichenlos, also immer im Uhrzeigersinn, und achtet auf die Grenze zwischen 1111 und 0000. So ist etwa <span class="math inline">\(0010 + 1100\)</span>, also <span class="math inline">\(2 + (-4)\)</span>, im Zweierkomplement ein Schritt von vier Feldern gegen den Uhrzeigersinn, der keine Grenze überschreitet. Im zweiten Abschnitt lernen Sie, wie ein Rechenwerk beide Fälle erkennt.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -525,7 +526,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p><span class="math display">\[\Rightarrow\quad \overline{x} + 1 = 2^n - x\]</span></p>
 <p>Das ist genau die Definition von <span class="math inline">\(-x\)</span> im Zweierkomplement.</p>
 <aside class="notes">
-<p>Das Verfahren „invertieren und 1 addieren“ ist kein Rechentrick, sondern folgt direkt aus der Definition. Addiert man ein Bitmuster <span class="math inline">\(x\)</span> und sein invertiertes Muster <span class="math inline">\(\overline{x}\)</span>, steht an jeder Stelle genau eine 1, denn eines der beiden Bits ist 1 und das andere 0. Es entstehen keine Überträge, und das Ergebnis besteht aus <span class="math inline">\(n\)</span> Einsen. Als Dualzahl ist das <span class="math inline">\(2^n - 1\)</span>, mit 4 Bit also <span class="math inline">\(1111_2 = 15\)</span>.</p>
+<p>Das Verfahren „invertieren und 1 addieren“ ist kein Rechentrick, sondern folgt direkt aus der Definition. Der Überstrich bezeichnet hier das bitweise Invertieren; in Termin 1 hatte er bei Nachkommastellen eine andere Bedeutung, dort markierte er eine Periode. Addiert man ein Bitmuster <span class="math inline">\(x\)</span> und sein invertiertes Muster <span class="math inline">\(\overline{x}\)</span>, steht an jeder Stelle genau eine 1, denn eines der beiden Bits ist 1 und das andere 0. Es entstehen keine Überträge, und das Ergebnis besteht aus <span class="math inline">\(n\)</span> Einsen. Als Dualzahl ist das <span class="math inline">\(2^n - 1\)</span>, mit 4 Bit also <span class="math inline">\(1111_2 = 15\)</span>.</p>
 <p>Stellt man die Gleichung <span class="math inline">\(x + \overline{x} = 2^n - 1\)</span> um, ergibt sich <span class="math inline">\(\overline{x} + 1 = 2^n - x\)</span>. Die rechte Seite ist nach der Definition auf der Folie „Das Zweierkomplement“ genau das Bitmuster von <span class="math inline">\(-x\)</span>. Invertieren und 1 addieren liefert also immer die negierte Zahl.</p>
 <p>Für die Hardware ist das eine gute Nachricht. Invertieren kostet pro Bit nur ein einfaches Logikgatter, und die Addition von 1 kann ein Addierwerk über seinen Übertragseingang gleich mit erledigen. Darauf beruht, dass ein Rechenwerk subtrahieren kann, ohne eine eigene Subtraktionsschaltung zu besitzen. Wir kommen im zweiten Abschnitt darauf zurück, und in Termin 6 bauen Sie ein solches Addierwerk auf.</p>
 <style type="text/css">
@@ -616,7 +617,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </ul>
 <aside class="notes">
 <p>Wegen der Asymmetrie des Wertebereichs gibt es eine Zahl, die man nicht negieren kann: die kleinste Zahl <span class="math inline">\(-2^{n-1}\)</span>. Mit 4 Bit ist das <span class="math inline">\(-8 = 1000_2\)</span>. Wendet man das Verfahren an, ergibt sich invertiert <span class="math inline">\(0111\)</span> und nach Addition von 1 wieder <span class="math inline">\(1000\)</span>, also erneut <span class="math inline">\(-8\)</span>. Das richtige Ergebnis <span class="math inline">\(+8\)</span> liegt außerhalb des Wertebereichs von <span class="math inline">\(-8\)</span> bis <span class="math inline">\(+7\)</span>; das Rechenwerk landet auf dem Zahlenkreis wieder beim Ausgangsmuster.</p>
-<p>Mit 8 Bit betrifft das <span class="math inline">\(-128 = 1000\,0000_2\)</span>, mit 16 Bit <span class="math inline">\(-32\,768\)</span>. Das ist kein theoretisches Detail. Programme, die den Betrag einer Zahl bilden, liefern für genau diesen Wert ein negatives Ergebnis, wenn sie nicht gesondert darauf achten. Solche Fehler treten typischerweise nur bei Grenzwerten auf und sind deshalb in Tests schwer zu finden.</p>
+<p>Mit 8 Bit betrifft das <span class="math inline">\(-128 = 1000\,0000_2\)</span>, mit 16 Bit <span class="math inline">\(-32\,768\)</span>. Das ist kein theoretisches Detail. Programme, die den Betrag einer Zahl bilden, liefern für genau diesen Wert je nach Programmiersprache und Prozessor ein falsches, wieder negatives Ergebnis oder ein gar nicht festgelegtes Verhalten, wenn sie nicht gesondert darauf achten. In C ist der Betrag der kleinsten darstellbaren Zahl eines vorzeichenbehafteten Typs beispielsweise undefiniert. Solche Fehler treten typischerweise nur bei Grenzwerten auf und sind deshalb in Tests schwer zu finden.</p>
 <p>Merken Sie sich deshalb: Auch eine Operation mit nur einem Operanden, wie das Negieren, kann den Wertebereich verlassen. Wir nennen das ebenfalls einen Überlauf; im zweiten Abschnitt sehen Sie, wie man Überläufe bei der Addition erkennt.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -666,14 +667,14 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </tbody>
 </table>
 <ul>
-<li>Erste Hexadezimalziffer 8 bis F: MSB = 1, also negativ</li>
+<li>Erste Hexadezimalziffer 8 bis F: MSB = 1, also negativ (bei 8, 12, 16 … Bit)</li>
 <li>Wert negativer Muster: vorzeichenloser Wert minus <span class="math inline">\(2^n\)</span>, z. B. <span class="math inline">\(246 - 256 = -10\)</span></li>
 </ul>
 <aside class="notes">
-<p>In Datenblättern und Debuggern stehen Bitmuster meist hexadezimal. Für das Zweierkomplement gibt es dafür zwei praktische Regeln. Erstens: Ob eine Zahl negativ ist, erkennt man an der ersten Hexadezimalziffer. Ist sie 8 oder größer, also 8 bis F, ist das MSB gesetzt und die Zahl negativ. Bei 8 Bit sind demnach 0x00 bis 0x7F nicht negativ und 0x80 bis 0xFF negativ.</p>
-<p>Zweitens: Den Wert eines negativen Musters erhält man, indem man es zunächst vorzeichenlos liest und dann <span class="math inline">\(2^n\)</span> abzieht. Das folgt direkt aus der Definition, denn das Muster von <span class="math inline">\(-x\)</span> hat vorzeichenlos den Wert <span class="math inline">\(2^n - x\)</span>. Für 0xF6 ergibt sich vorzeichenlos <span class="math inline">\(15 \cdot 16 + 6 = 246\)</span> und im Zweierkomplement <span class="math inline">\(246 - 256 = -10\)</span>.</p>
+<p>In Datenblättern und Debuggern stehen Bitmuster meist hexadezimal. Für das Zweierkomplement gibt es dafür zwei praktische Regeln. Erstens: Ob eine Zahl negativ ist, erkennt man an der ersten Hexadezimalziffer. Ist sie 8 oder größer, also 8 bis F, ist das MSB gesetzt und die Zahl negativ. Bei 8 Bit sind demnach 0x00 bis 0x7F nicht negativ und 0x80 bis 0xFF negativ. Diese Regel setzt voraus, dass die Wortbreite ein Vielfaches von 4 ist, die erste Hexadezimalziffer also vier volle Bit enthält. Bei 10 Bit etwa ist 0x2FF <span class="math inline">\(= 10\,1111\,1111_2\)</span> negativ, nämlich <span class="math inline">\(767 - 1024 = -257\)</span>, obwohl die erste Ziffer 2 ist.</p>
+<p>Zweitens: Den Wert eines negativen Musters erhält man, indem man es zunächst vorzeichenlos liest und dann <span class="math inline">\(2^n\)</span> abzieht. Das folgt direkt aus der Definition, denn das Muster von <span class="math inline">\(-x\)</span> hat vorzeichenlos den Wert <span class="math inline">\(2^n - x\)</span>. Für 0xF6 ergibt sich vorzeichenlos <span class="math inline">\(15 \cdot 16 + 6 = 246\)</span> und im Zweierkomplement <span class="math inline">\(246 - 256 = -10\)</span>. Auch das Negieren gelingt hexadezimal: Das Invertieren einer Hexadezimalziffer ergibt F minus diese Ziffer, weil die vier Bit zusammen mit ihren invertierten Bits 1111 ergeben. Aus 0xF6 wird so 0x09, plus 1 ergibt 0x0A <span class="math inline">\(= 10\)</span>; der Betrag ist also 10.</p>
 <p>Die Tabelle zeigt einige Muster, die Sie auswendig kennen sollten: 0xFF ist <span class="math inline">\(-1\)</span>, 0x80 ist die kleinste Zahl <span class="math inline">\(-128\)</span>, 0x7F die größte Zahl <span class="math inline">\(+127\)</span>. Dieselben Regeln gelten für größere Wortbreiten: Mit 16 Bit ist 0xFFFF der Wert <span class="math inline">\(-1\)</span> und 0x8000 der Wert <span class="math inline">\(-32\,768\)</span>. Diese Lesart brauchen Sie ständig, wenn Sie Sensorwerte oder Registerinhalte auswerten.</p>
-<p><em>Moderation:</em> Bei Zeitmangel genügt die Tabelle; die Regeln werden in Übung A angewandt.</p>
+<p><em>Moderation:</em> Bei Zeitmangel die Tabelle und die Regel „vorzeichenlos lesen, dann <span class="math inline">\(2^n\)</span> abziehen“ zeigen; diese Regel wird in Übung A, Teil e) benötigt.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -754,6 +755,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Plausibilitätsprüfung: Passt der Wert zum Messbereich des Sensors?</p>
 <aside class="notes">
 <p>Die Vorzeichenerweiterung ist kein Selbstzweck. Ein typischer Fall aus der Praxis: Ein Temperatursensor liefert seinen Messwert als 8-Bit-Zahl im Zweierkomplement, und zwar direkt in Grad Celsius. Diese Werte sind für das Beispiel didaktisch gewählt; reale Sensoren verwenden oft andere Auflösungen, die im Datenblatt angegeben sind. Ein Programm übernimmt den Wert in eine 16-Bit-Variable, um damit weiterzurechnen.</p>
+<p><em>Moderation:</em> Die Folie ist kurz zu halten (etwa eine Minute) und kann alternativ in der Besprechung von Übung A gezeigt werden.</p>
 <p>Der gelesene Wert ist 0xE2. Die erste Hexadezimalziffer E zeigt ein gesetztes MSB, der Wert ist also negativ: vorzeichenlos 226, im Zweierkomplement <span class="math inline">\(226 - 256 = -30\)</span>. Bei der Übernahme in 16 Bit muss das MSB in die acht neuen Stellen kopiert werden; es entsteht 0xFFE2, und das ist auch mit 16 Bit <span class="math inline">\(-30\)</span>. Füllt das Programm dagegen mit Nullen auf, etwa weil die 8-Bit-Variable versehentlich als vorzeichenlos deklariert wurde, entsteht 0x00E2, und das Programm rechnet mit <span class="math inline">\(+226\,^\circ\mathrm{C}\)</span>.</p>
 <p>Solche Fehler fallen bei Tests im Labor leicht nicht auf, weil dort meist positive Temperaturen gemessen werden. Erst im Winter, wenn die Temperatur unter null fällt, liefert das System plötzlich absurde Werte. Gewöhnen Sie sich deshalb an eine Plausibilitätsprüfung: Liegt der berechnete Wert im Messbereich des Sensors? Ein Außentemperatursensor, der <span class="math inline">\(+226\,^\circ\mathrm{C}\)</span> meldet, deutet fast immer auf eine falsche Interpretation hin und nicht auf einen Brand.</p>
 <style type="text/css">
@@ -777,7 +779,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </ul>
 <aside class="notes">
 <p>Der Kurzcheck dauert etwa zwei Minuten. 0xF0 ist <span class="math inline">\(1111\,0000_2\)</span>. Vorzeichenlos gelesen ist das <span class="math inline">\(15 \cdot 16 = 240\)</span>. Im Zweierkomplement ist das MSB gesetzt, die Zahl also negativ; ihr Wert ist <span class="math inline">\(240 - 256 = -16\)</span>. Zur Probe: Negieren ergibt <span class="math inline">\(0000\,1111 + 1 = 0001\,0000 = 16\)</span>.</p>
-<p>Die zweite Frage ist die wichtigere. Das Rechenwerk erkennt die gemeinte Bedeutung überhaupt nicht. Ein Register speichert nur Bits; ob sie eine vorzeichenlose Zahl, eine Zahl im Zweierkomplement oder etwas ganz anderes darstellen, legt das Programm fest, das sie verwendet. In einer Programmiersprache wie C geschieht das beispielsweise über den Datentyp einer Variablen. Viele Befehle eines Prozessors, insbesondere die Addition, liefern für beide Interpretationen dasselbe Bitmuster; andere, etwa Vergleiche oder Divisionen, gibt es in getrennten Varianten für vorzeichenlose und vorzeichenbehaftete Zahlen.</p>
+<p>Die zweite Frage ist die wichtigere. Das Rechenwerk erkennt die gemeinte Bedeutung überhaupt nicht. Ein Register speichert nur Bits; ob sie eine vorzeichenlose Zahl, eine Zahl im Zweierkomplement oder etwas ganz anderes darstellen, legt das Programm fest, das sie verwendet. In einer Programmiersprache wie C geschieht das beispielsweise über den Datentyp einer Variablen. Viele Operationen eines Prozessors, insbesondere die Addition, liefern für beide Interpretationen dasselbe Bitmuster. Bei anderen hängt das Ergebnis von der Interpretation ab, etwa bei der Division oder bei der Auswertung eines Größenvergleichs; Prozessoren bieten dafür getrennte Befehle oder getrennte Bedingungen für bedingte Sprünge an. Wie das im Einzelnen geregelt ist, beschreibt die Befehlssatzbeschreibung des jeweiligen Prozessors.</p>
 <p>Diese Einsicht trägt durch den ganzen nächsten Abschnitt: Weil dasselbe Bitmuster zwei Bedeutungen haben kann, kann auch dieselbe Addition für die eine Interpretation richtig und für die andere falsch sein. Deshalb liefert ein Rechenwerk zwei getrennte Informationen über die Gültigkeit des Ergebnisses.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -880,7 +882,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </div></div>
 <p>Wie im Dezimalsystem: stellenweise von rechts, Übertrag in die nächste Stelle</p>
 <aside class="notes">
-<p>Die Addition von Dualzahlen funktioniert wie die schriftliche Addition im Dezimalsystem, nur mit zwei Ziffern statt zehn. Man addiert stellenweise von rechts nach links. Ist die Summe einer Stelle größer als 1, entsteht ein Übertrag in die nächsthöhere Stelle. Die Tabelle links fasst alle Fälle zusammen: <span class="math inline">\(1 + 1 = 10_2\)</span> liefert die Summe 0 und einen Übertrag 1. Kommt zu zwei Einsen noch ein Übertrag aus der vorherigen Stelle hinzu, ergibt sich <span class="math inline">\(1 + 1 + 1 = 11_2\)</span>, also Summe 1 und Übertrag 1. Mehr als drei Einsen können in einer Stelle nicht zusammenkommen.</p>
+<p>Die Addition von Dualzahlen haben Sie in Abschnitt 1 schon mehrfach benutzt, etwa bei <span class="math inline">\(0011 + 1011\)</span> oder beim Addieren von 1 nach dem Invertieren. Jetzt sehen wir das Verfahren genauer an. Es funktioniert wie die schriftliche Addition im Dezimalsystem, nur mit zwei Ziffern statt zehn. Man addiert stellenweise von rechts nach links. Ist die Summe einer Stelle größer als 1, entsteht ein Übertrag in die nächsthöhere Stelle. Die Tabelle links fasst alle Fälle zusammen: <span class="math inline">\(1 + 1 = 10_2\)</span> liefert die Summe 0 und einen Übertrag 1. Kommt zu zwei Einsen noch ein Übertrag aus der vorherigen Stelle hinzu, ergibt sich <span class="math inline">\(1 + 1 + 1 = 11_2\)</span>, also Summe 1 und Übertrag 1. Mehr als drei Einsen können in einer Stelle nicht zusammenkommen.</p>
 <p>Im Beispiel rechts werden 45 und 28 mit 8 Bit addiert. In den beiden rechten Stellen entsteht kein Übertrag. In Stelle 2 ergibt <span class="math inline">\(1 + 1\)</span> die Summe 0 und einen Übertrag. Dieser wandert in Stelle 3 und erzeugt dort mit <span class="math inline">\(1 + 1 + 1\)</span> die Summe 1 und einen weiteren Übertrag. So läuft eine Kette von Überträgen bis Stelle 6. Die Zeile „Überträge“ zeigt für jede Stelle den Übertrag, der aus der rechten Nachbarstelle hereinkommt. Das Ergebnis ist <span class="math inline">\(0100\,1001_2 = 64 + 8 + 1 = 73\)</span>.</p>
 <p>Schreiben Sie die Überträge bei eigenen Rechnungen immer mit; sie sind die häufigste Fehlerquelle und werden gleich für die Überlauferkennung gebraucht. In Termin 6 sehen Sie, wie ein Addierwerk genau dieses Verfahren mit Gattern umsetzt: Pro Stelle verarbeitet ein Volladdierer zwei Operandenbits und den hereinkommenden Übertrag.</p>
 <style type="text/css">
@@ -907,7 +909,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Was passiert, wenn das Ergebnis mehr Stellen benötigt, als die Wortbreite hergibt? Im Beispiel addieren wir die vorzeichenlosen Zahlen 200 und 100 mit 8 Bit. Das richtige Ergebnis 300 liegt über dem Maximum 255. Die schriftliche Addition liefert ein Ergebnis mit neun Stellen, <span class="math inline">\(1\,0010\,1100_2\)</span>. Die neunte Stelle, fett gesetzt, ist der Übertrag aus der höchsten Stelle. Ein 8-Bit-Register kann sie nicht aufnehmen; gespeichert werden nur die unteren acht Bit, <span class="math inline">\(0010\,1100_2 = 44\)</span>.</p>
 <p>Das passt zum Zahlenkreis: Das Rechenwerk rechnet modulo <span class="math inline">\(2^8 = 256\)</span>, und <span class="math inline">\(300 - 256 = 44\)</span>. Das gespeicherte Ergebnis ist also nicht zufällig falsch, sondern genau um <span class="math inline">\(2^n\)</span> zu klein. Für vorzeichenlose Zahlen ist der Übertrag aus der höchsten Stelle deshalb das Kennzeichen eines ungültigen Ergebnisses: Ist er 1, hat die Summe den Wertebereich von 0 bis 255 verlassen.</p>
-<p>Das Rechenwerk wirft den Übertrag nicht einfach weg, sondern speichert ihn in einem eigenen Bit, dem Übertragsflag, kurz <span class="math inline">\(C\)</span> für carry. Ein Programm kann dieses Bit abfragen und reagieren, etwa eine Fehlermeldung ausgeben oder mit größerer Wortbreite weiterrechnen. Mit dem Übertrag als zusätzlicher Stelle lassen sich auch Zahlen addieren, die breiter als ein Register sind: Man addiert zuerst die unteren Bytes und nimmt den Übertrag in die Addition der oberen Bytes mit.</p>
+<p>Im Kursmodell hat das Addierwerk dafür einen eigenen Ausgang <span class="math inline">\(C\)</span> für carry; viele Prozessoren speichern dieses Bit nach einer Addition in einem eigenen Statusbit, dem Übertragsflag. Ein Programm kann dieses Bit abfragen und reagieren, etwa eine Fehlermeldung ausgeben oder mit größerer Wortbreite weiterrechnen. Mit dem Übertrag als zusätzlicher Stelle lassen sich auch Zahlen addieren, die breiter als ein Register sind: Man addiert zuerst die unteren Bytes und nimmt den Übertrag in die Addition der oberen Bytes mit.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -934,7 +936,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Jetzt prüfen wir das Versprechen aus dem ersten Abschnitt. Wir addieren Zahlen im 8-Bit-Zweierkomplement mit genau demselben Verfahren wie bisher, ohne jede Fallunterscheidung.</p>
 <p>Links wird <span class="math inline">\(-6\)</span> zu <span class="math inline">\(+5\)</span> addiert. <span class="math inline">\(-6\)</span> ist <span class="math inline">\(1111\,1010\)</span>, <span class="math inline">\(+5\)</span> ist <span class="math inline">\(0000\,0101\)</span>. Die stellenweise Addition liefert <span class="math inline">\(1111\,1111\)</span>, also <span class="math inline">\(-1\)</span>. Das ist richtig, und es entsteht kein Übertrag. Rechts wird <span class="math inline">\(-6\)</span> zu <span class="math inline">\(+9\)</span> addiert. Die Addition erzeugt einen Übertrag aus der höchsten Stelle, der nicht ins Register passt. Die unteren acht Bit lauten <span class="math inline">\(0000\,0011\)</span>, also <span class="math inline">\(+3\)</span>, und das ist ebenfalls richtig. Auf dem Zahlenkreis hat das Ergebnis die Grenze zwischen 1111 und 0000 überschritten, also den Übergang von <span class="math inline">\(-1\)</span> zu 0, und dieser Übergang ist im Zweierkomplement unkritisch.</p>
-<p>Daraus folgt eine wichtige Unterscheidung: Im Zweierkomplement ist der Übertrag aus der höchsten Stelle kein Fehlerkennzeichen. Er entsteht bei vielen richtigen Rechnungen, etwa immer dann, wenn eine negative Zahl und eine größere positive Zahl addiert werden. Liest man dieselben Bitmuster vorzeichenlos, ergeben sich links <span class="math inline">\(250 + 5 = 255\)</span>, richtig, und rechts <span class="math inline">\(250 + 9 = 259\)</span>, gespeichert 3, falsch. Dasselbe Bitmuster, dieselbe Addition: Ob <span class="math inline">\(C = 1\)</span> einen Fehler anzeigt, hängt allein von der Interpretation ab.</p>
+<p>Daraus folgt eine wichtige Unterscheidung: Im Zweierkomplement ist der Übertrag aus der höchsten Stelle kein Fehlerkennzeichen. Er entsteht bei vielen richtigen Rechnungen, etwa immer dann, wenn zu einer negativen Zahl eine positive Zahl mit mindestens gleichem Betrag addiert wird. Liest man dieselben Bitmuster vorzeichenlos, ergeben sich links <span class="math inline">\(250 + 5 = 255\)</span>, richtig, und rechts <span class="math inline">\(250 + 9 = 259\)</span>, gespeichert 3, falsch. Dasselbe Bitmuster, dieselbe Addition: Ob <span class="math inline">\(C = 1\)</span> einen Fehler anzeigt, hängt allein von der Interpretation ab.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -956,7 +958,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Ein Rechenwerk benötigt keine eigene Subtraktionsschaltung. Statt <span class="math inline">\(b\)</span> abzuziehen, addiert man die negierte Zahl <span class="math inline">\(-b\)</span>, und die erhält man im Zweierkomplement durch Invertieren und Addieren von 1. Die Subtraktion wird also auf eine Addition zurückgeführt: <span class="math inline">\(a - b = a + \overline{b} + 1\)</span>.</p>
 <p>Im Beispiel soll <span class="math inline">\(45 - 28\)</span> mit 8 Bit berechnet werden. <span class="math inline">\(28 = 0001\,1100_2\)</span>; invertiert ergibt sich <span class="math inline">\(1110\,0011\)</span>, plus 1 ergibt <span class="math inline">\(1110\,0100\)</span>, das Muster von <span class="math inline">\(-28\)</span>. Die Addition <span class="math inline">\(0010\,1101 + 1110\,0100\)</span> liefert <span class="math inline">\(1\,0001\,0001\)</span>. Die unteren acht Bit sind <span class="math inline">\(0001\,0001_2 = 17\)</span>, das richtige Ergebnis. Der Übertrag aus der höchsten Stelle ist für das Ergebnis im Zweierkomplement wieder ohne Bedeutung.</p>
 <p>In der Hardware wird die „+1“ nicht in einem eigenen Schritt addiert. Ein Addierwerk hat in der niederwertigsten Stelle einen Übertragseingang, der bei der Addition normalerweise 0 ist. Für die Subtraktion setzt man ihn auf 1 und invertiert gleichzeitig alle Bits von <span class="math inline">\(b\)</span>. So erledigt ein und dasselbe Addierwerk mit wenigen zusätzlichen Gattern Addition und Subtraktion. Das Addierwerk selbst bauen Sie in Termin 6 in Digital auf.</p>
-<p>Für Rechnungen von Hand empfiehlt sich dasselbe Vorgehen: zuerst <span class="math inline">\(-b\)</span> bilden und notieren, dann addieren. Das ist weniger fehleranfällig als das Subtrahieren mit Borgen.</p>
+<p>Für Rechnungen von Hand empfiehlt sich dasselbe Vorgehen: zuerst <span class="math inline">\(\overline{b} + 1\)</span> bilden und notieren, dann addieren. Das ist weniger fehleranfällig als das Subtrahieren mit Borgen. Für das Ergebnis ist es gleich, ob man <span class="math inline">\(\overline{b}\)</span> und den Übertragseingang 1 getrennt addiert oder vorab <span class="math inline">\(\overline{b} + 1\)</span> bildet. Für die Flags gibt es zwei Randfälle: Bei <span class="math inline">\(b = 0\)</span> entsteht der Übertrag <span class="math inline">\(C = 1\)</span> erst in der Addition <span class="math inline">\(a + \overline{b} + 1\)</span>, nicht schon beim Bilden von <span class="math inline">\(\overline{b} + 1\)</span>, und bei <span class="math inline">\(b = -2^{n-1}\)</span> ist <span class="math inline">\(-b\)</span> gar nicht darstellbar. Maßgeblich für <span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span> ist deshalb immer die vollständige Addition <span class="math inline">\(a + \overline{b} + 1\)</span>, wie sie das Addierwerk ausführt.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1005,7 +1007,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Nun der umgekehrte Fall: eine Addition ohne Übertrag aus der höchsten Stelle, deren Ergebnis im Zweierkomplement dennoch falsch ist. Wir addieren <span class="math inline">\(+100\)</span> und <span class="math inline">\(+50\)</span> im 8-Bit-Zweierkomplement. Das richtige Ergebnis <span class="math inline">\(+150\)</span> liegt über dem Maximum <span class="math inline">\(+127\)</span>. Die Addition liefert <span class="math inline">\(1001\,0110\)</span>. Weil das MSB gesetzt ist, liest man im Zweierkomplement eine negative Zahl, nämlich <span class="math inline">\(150 - 256 = -106\)</span>.</p>
 <p>Auf dem Zahlenkreis hat die Summe die Grenze zwischen dem größten positiven Wert 0111 1111 und dem kleinsten negativen Wert 1000 0000 überschritten. Diese Grenzüberschreitung heißt Überlauf, englisch overflow, und wird im Überlaufflag <span class="math inline">\(V\)</span> angezeigt. Ein Übertrag aus der höchsten Stelle ist dabei nicht entstanden. Vorzeichenlos gelesen ist das Ergebnis 150 übrigens richtig.</p>
-<p>Merken Sie sich das typische Erscheinungsbild eines Überlaufs: Zwei positive Zahlen ergeben eine negative Summe, oder zwei negative Zahlen ergeben eine positive. Solche Fehler haben in der Praxis ernste Folgen, wenn sie unbemerkt bleiben. Ein Regler, dessen aufsummierte Regelabweichung plötzlich das Vorzeichen wechselt, steuert in die falsche Richtung. Deshalb verwenden Programme für solche Größen ausreichend breite Datentypen oder begrenzen das Ergebnis gezielt auf den größten darstellbaren Wert.</p>
+<p>Merken Sie sich das typische Erscheinungsbild eines Überlaufs: Zwei positive Zahlen ergeben eine negative Summe, oder zwei negative Zahlen ergeben eine positive. Solche Fehler haben in der Praxis ernste Folgen, wenn sie unbemerkt bleiben. Ein Regler, dessen aufsummierte Regelabweichung plötzlich das Vorzeichen wechselt, steuert in die falsche Richtung. Deshalb verwenden Programme für solche Größen ausreichend breite Datentypen oder begrenzen das Ergebnis gezielt auf den größten bzw. kleinsten darstellbaren Wert.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1021,14 +1023,14 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <section id="überlauf-erkennen" class="slide level2">
 <h2>Überlauf erkennen</h2>
 <ul>
-<li>Von Hand: Summanden mit gleichem Vorzeichen, Summe mit anderem <span class="math inline">\(\Rightarrow\)</span> Überlauf</li>
-<li>Summanden mit verschiedenem Vorzeichen: nie Überlauf</li>
+<li>Addition: Summanden mit gleichem Vorzeichen, Summe mit anderem <span class="math inline">\(\Rightarrow\)</span> Überlauf</li>
+<li>Subtraktion <span class="math inline">\(a - b\)</span>: <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> mit verschiedenem Vorzeichen, Ergebnis mit anderem als <span class="math inline">\(a\)</span> <span class="math inline">\(\Rightarrow\)</span> Überlauf</li>
 <li>Im Rechenwerk: Überträge der beiden höchsten Stellen vergleichen</li>
 </ul>
 <p><span class="math display">\[V = 1 \quad\Leftrightarrow\quad c_n \ne c_{n-1}\]</span></p>
 <p><span class="math inline">\(c_{n-1}\)</span>: Übertrag ins MSB, <span class="math inline">\(c_n = C\)</span>: Übertrag aus dem MSB</p>
 <aside class="notes">
-<p>Für das Erkennen eines Überlaufs gibt es zwei gleichwertige Regeln. Die erste eignet sich für Rechnungen von Hand: Ein Überlauf liegt genau dann vor, wenn beide Summanden dasselbe Vorzeichen haben und die Summe ein anderes. Haben die Summanden verschiedene Vorzeichen, kann kein Überlauf entstehen. Der Grund ist anschaulich: Der Betrag der Summe ist dann höchstens so groß wie der größere Betrag der Summanden, und dieser Summand war ja darstellbar. Bei der Subtraktion wendet man die Regel auf die tatsächlich addierten Zahlen <span class="math inline">\(a\)</span> und <span class="math inline">\(-b\)</span> an.</p>
+<p>Für das Erkennen eines Überlaufs gibt es zwei gleichwertige Regeln. Die erste eignet sich für Rechnungen von Hand: Ein Überlauf liegt genau dann vor, wenn beide Summanden dasselbe Vorzeichen haben und die Summe ein anderes. Haben die Summanden verschiedene Vorzeichen, kann kein Überlauf entstehen. Der Grund ist anschaulich: Die Summe liegt dann zwischen den beiden Summanden, und beide waren darstellbar. Für die Subtraktion <span class="math inline">\(a - b\)</span> lautet die entsprechende Regel: Ein Überlauf liegt genau dann vor, wenn <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> verschiedene Vorzeichen haben und das Ergebnis ein anderes Vorzeichen als <span class="math inline">\(a\)</span> hat. Formulieren Sie die Regel für die Subtraktion mit <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> selbst, nicht mit <span class="math inline">\(-b\)</span>: Für <span class="math inline">\(b = -2^{n-1}\)</span> ist <span class="math inline">\(-b\)</span> nicht darstellbar, und <span class="math inline">\(0 - (-128)\)</span> mit 8 Bit wäre sonst fälschlich ohne Überlauf.</p>
 <p>Die zweite Regel eignet sich für die Hardware, weil sie die Vorzeichen nicht interpretieren muss. Sie vergleicht zwei Überträge: <span class="math inline">\(c_{n-1}\)</span> ist der Übertrag, der in die höchste Stelle hineingeht, <span class="math inline">\(c_n\)</span> der Übertrag, der aus ihr herauskommt. <span class="math inline">\(c_n\)</span> ist also genau das Übertragsflag <span class="math inline">\(C\)</span>. Ein Überlauf liegt genau dann vor, wenn sich die beiden unterscheiden. Im Beispiel <span class="math inline">\(100 + 50\)</span> geht ein Übertrag in das MSB hinein, <span class="math inline">\(c_7 = 1\)</span>, aber keiner heraus, <span class="math inline">\(c_8 = 0\)</span>; also <span class="math inline">\(V = 1\)</span>.</p>
 <p>Die Funktion „genau dann 1, wenn zwei Bits verschieden sind“ heißt Exklusiv-Oder, kurz XOR. Sie lernen sie in den kommenden Terminen als Verknüpfung der Schaltalgebra kennen; dann lässt sich die Regel als <span class="math inline">\(V = c_n \oplus c_{n-1}\)</span> schreiben. Die nächste Folie zeigt, warum die Regel stimmt.</p>
 <style type="text/css">
@@ -1104,7 +1106,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Die Tabelle betrachtet nur die höchste Stelle, denn dort entscheidet sich das Vorzeichen der Summe. <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> sind die MSB der beiden Summanden, also ihre Vorzeichen, <span class="math inline">\(c_{n-1}\)</span> ist der hereinkommende Übertrag, <span class="math inline">\(s\)</span> das Summenbit, also das Vorzeichen des Ergebnisses, und <span class="math inline">\(c_n\)</span> der herausgehende Übertrag.</p>
 <p>Sind beide Summanden positiv, <span class="math inline">\(a = b = 0\)</span>, dann hängt alles am hereinkommenden Übertrag. Ohne ihn ist die Summe positiv, das ist richtig. Mit ihm wird <span class="math inline">\(s = 1\)</span>, die Summe erscheint negativ: Überlauf. In diesem Fall ist <span class="math inline">\(c_{n-1} = 1\)</span> und <span class="math inline">\(c_n = 0\)</span>, die beiden Überträge sind verschieden. Sind beide Summanden negativ, <span class="math inline">\(a = b = 1\)</span>, entsteht in jedem Fall ein herausgehender Übertrag, <span class="math inline">\(c_n = 1\)</span>. Fehlt der hereinkommende Übertrag, ist <span class="math inline">\(s = 0\)</span>, die Summe erscheint positiv: Überlauf, und wieder sind die Überträge verschieden. Mit hereinkommendem Übertrag ist die Summe richtig negativ, und beide Überträge sind 1.</p>
 <p>Bleibt der Fall verschiedener Vorzeichen in der letzten Zeile. Dann ist <span class="math inline">\(a + b = 1\)</span>; mit dem hereinkommenden Übertrag <span class="math inline">\(x\)</span> ergibt sich <span class="math inline">\(s = \overline{x}\)</span> und <span class="math inline">\(c_n = x\)</span>. Die Überträge sind immer gleich, ein Überlauf ist nicht möglich. Damit ist die Regel für alle Fälle gezeigt: Ein Überlauf liegt genau dann vor, wenn <span class="math inline">\(c_n \ne c_{n-1}\)</span>.</p>
-<p><em>Moderation:</em> Bei Zeitmangel diese Folie für das Selbststudium empfehlen; für Übung B genügt die Regel der vorigen Folie.</p>
+<p><em>Moderation:</em> Diese Folie ist für das Selbststudium vorgesehen und wird im Termin nur kurz gezeigt; für Übung B genügt die Regel der vorigen Folie.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1119,7 +1121,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="übertrag-und-überlauf-vier-fälle" class="slide level2">
 <h2>Übertrag und Überlauf: vier Fälle</h2>
-<p>8-Bit-Additionen, Bitmuster hexadezimal:</p>
+<p>8-Bit-Additionen:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1132,28 +1134,28 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </thead>
 <tbody>
 <tr class="odd">
-<td>30 + 40 = 70</td>
+<td>0x30 + 0x40 = 0x70</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">0</td>
 <td>112, richtig</td>
 <td>112, richtig</td>
 </tr>
 <tr class="even">
-<td>F0 + 20 = 10</td>
+<td>0xF0 + 0x20 = 0x10</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">0</td>
 <td>16 statt 272</td>
 <td>16, richtig</td>
 </tr>
 <tr class="odd">
-<td>50 + 40 = 90</td>
+<td>0x50 + 0x40 = 0x90</td>
 <td style="text-align: center;">0</td>
 <td style="text-align: center;">1</td>
 <td>144, richtig</td>
 <td><span class="math inline">\(-112\)</span> statt 144</td>
 </tr>
 <tr class="even">
-<td>90 + A0 = 30</td>
+<td>0x90 + 0xA0 = 0x30</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">1</td>
 <td>48 statt 304</td>
@@ -1164,8 +1166,9 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p><span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span> sind unabhängig: Alle vier Kombinationen kommen vor.</p>
 <aside class="notes">
 <p>Die Tabelle fasst den Abschnitt zusammen. Jede Zeile ist eine 8-Bit-Addition in hexadezimaler Schreibweise, und für jede ist angegeben, welche Flags entstehen und für welche Interpretation das Ergebnis gültig ist.</p>
-<p>In der ersten Zeile liegen beide Summanden und die Summe im unteren Viertel des Zahlenkreises; weder <span class="math inline">\(C\)</span> noch <span class="math inline">\(V\)</span> werden gesetzt, und beide Interpretationen sind richtig. In der zweiten Zeile ist 0xF0 vorzeichenlos 240, im Zweierkomplement <span class="math inline">\(-16\)</span>. Die Summe überschreitet die Grenze zwischen 0xFF und 0x00, also entsteht ein Übertrag: Vorzeichenlos ist das Ergebnis falsch, im Zweierkomplement mit <span class="math inline">\(-16 + 32 = 16\)</span> richtig. In der dritten Zeile ist es umgekehrt: Die Summe überschreitet die Grenze zwischen 0x7F und 0x80, also ein Überlauf ohne Übertrag. In der vierten Zeile werden zwei im Zweierkomplement negative Zahlen addiert, deren Summe <span class="math inline">\(-208\)</span> unter <span class="math inline">\(-128\)</span> liegt; zugleich überschreitet die vorzeichenlose Summe 304 den Wert 255. Beide Flags sind gesetzt, und beide Interpretationen sind falsch.</p>
-<p>Die Kernaussage: Übertrag und Überlauf sind zwei unabhängige Informationen. Das Rechenwerk berechnet immer beide, weil es nicht weiß, welche Interpretation das Programm meint. Für vorzeichenlose Zahlen ist <span class="math inline">\(C\)</span> maßgeblich, für Zahlen im Zweierkomplement <span class="math inline">\(V\)</span>. Viele Prozessoren legen in ihrem Statusregister zusätzlich fest, ob das Ergebnis null ist und ob sein MSB gesetzt ist. Die Namen und Details der Statusbits unterscheiden sich je nach Prozessor; das gehört zur Mikrocomputertechnik.</p>
+<p>Hexadezimal addiert man stellenweise wie im Dezimalsystem, nur entsteht ein Übertrag erst ab 16: Bei 0xF0 + 0x20 ergibt die obere Stelle <span class="math inline">\(15 + 2 = 17 = 16 + 1\)</span>, also die Ziffer 1 und einen Übertrag; das Ergebnis ist 0x110, gespeichert 0x10. Wer unsicher ist, rechnet über das Dualsystem.</p>
+<p>In der ersten Zeile liegen beide Summanden und die Summe in der Hälfte mit MSB = 0, also zwischen 0x00 und 0x7F; keine der beiden Grenzen wird überschritten, weder <span class="math inline">\(C\)</span> noch <span class="math inline">\(V\)</span> werden gesetzt, und beide Interpretationen sind richtig. In der zweiten Zeile ist 0xF0 vorzeichenlos 240, im Zweierkomplement <span class="math inline">\(-16\)</span>. Die Summe überschreitet die Grenze zwischen 0xFF und 0x00, also entsteht ein Übertrag: Vorzeichenlos ist das Ergebnis falsch, im Zweierkomplement mit <span class="math inline">\(-16 + 32 = 16\)</span> richtig. In der dritten Zeile ist es umgekehrt: Die Summe überschreitet die Grenze zwischen 0x7F und 0x80, also ein Überlauf ohne Übertrag. In der vierten Zeile werden zwei im Zweierkomplement negative Zahlen addiert, deren Summe <span class="math inline">\(-208\)</span> unter <span class="math inline">\(-128\)</span> liegt; zugleich überschreitet die vorzeichenlose Summe 304 den Wert 255. Beide Flags sind gesetzt, und beide Interpretationen sind falsch.</p>
+<p>Die Kernaussage: Übertrag und Überlauf sind zwei unabhängige Informationen. Ein Addierwerk mit Ausgängen für <span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span>, wie im Kursmodell, liefert immer beide, weil es nicht weiß, welche Interpretation das Programm meint. Für vorzeichenlose Zahlen ist <span class="math inline">\(C\)</span> maßgeblich, für Zahlen im Zweierkomplement <span class="math inline">\(V\)</span>. Viele Prozessoren speichern diese Informationen in einem Statusregister, oft zusammen mit Bits dafür, ob das Ergebnis null ist und ob sein MSB gesetzt ist; es gibt aber auch Befehlssätze ohne solche Statusbits. Namen und Details unterscheiden sich je nach Prozessor; das gehört zur Mikrocomputertechnik.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1212,7 +1215,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Wie vermeidet man einen Überlauf? Die sicherste Möglichkeit ist, mit einer größeren Wortbreite zu rechnen. Dazu bringt man die Summanden mit der Vorzeichenerweiterung aus dem ersten Abschnitt auf die neue Wortbreite und addiert dann. Im Beispiel werden <span class="math inline">\(+100\)</span> und <span class="math inline">\(+50\)</span> auf 16 Bit erweitert; weil beide positiv sind, kommen führende Nullen hinzu. Die 16-Bit-Summe 0x0096 hat ein MSB von 0 und bedeutet <span class="math inline">\(+150\)</span>, das richtige Ergebnis.</p>
 <p>Für negative Zahlen funktioniert das ebenso, wenn man korrekt erweitert. <span class="math inline">\(-100\)</span> ist mit 8 Bit 0x9C und mit 16 Bit 0xFF9C, <span class="math inline">\(-50\)</span> ist 0xCE bzw. 0xFFCE. Die 16-Bit-Summe ist 0xFF6A, und <span class="math inline">\(\mathrm{FF6A}_{16} = 65\,386 - 65\,536 = -150\)</span>. Wer dagegen mit Nullen auffüllt, erhält <span class="math inline">\(156 + 206 = 362\)</span>, ein sinnloses Ergebnis.</p>
 <p>Wie viel breiter muss man rechnen? Bei einer einzelnen Addition genügt ein zusätzliches Bit. Im Zweierkomplement liegt die Summe zweier <span class="math inline">\(n\)</span>-Bit-Zahlen zwischen <span class="math inline">\(-2^n\)</span> und <span class="math inline">\(2^n - 2\)</span>, und mit <span class="math inline">\(n + 1\)</span> Bit lässt sich der Bereich von <span class="math inline">\(-2^n\)</span> bis <span class="math inline">\(2^n - 1\)</span> darstellen. In der Praxis rechnet man meist gleich mit der doppelten Wortbreite, etwa mit 16 statt 8 Bit, weil Register und Datentypen in solchen Stufen vorliegen. Bei Summen über viele Werte, wie bei einem Mittelwertfilter, muss man die Anzahl der Summanden zusätzlich berücksichtigen.</p>
-<p><em>Moderation:</em> Die Rechnung mit negativen Zahlen kann bei Zeitmangel entfallen; sie ist Teil von Aufgabe 5 des Selbststudiums.</p>
+<p><em>Moderation:</em> Die Rechnung mit negativen Zahlen kann bei Zeitmangel entfallen; Aufgabe 5f des Selbststudiums übt sie an einem anderen Beispiel.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1256,16 +1259,16 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li><span class="math inline">\(0110\,1010 + 0101\,0110\)</span></li>
 <li><span class="math inline">\(1110\,0100 + 1101\,1000\)</span></li>
 <li><span class="math inline">\(37 - 52\)</span> im Zweierkomplement</li>
-<li><span class="math inline">\((-100) - 50\)</span> im Zweierkomplement</li>
-<li>Ergebnis 0x05 mit <span class="math inline">\(C = 1\)</span>, <span class="math inline">\(V = 0\)</span>: Nennen Sie zwei mögliche Summanden. Welche Interpretation ist gültig?</li>
+<li><span class="math inline">\((-90) - 45\)</span> im Zweierkomplement</li>
+<li>Ergebnis 0x05 mit <span class="math inline">\(C = 1\)</span>, <span class="math inline">\(V = 0\)</span>: Nennen Sie zwei mögliche Summandenpaare. Welche Interpretation ist gültig?</li>
 </ol>
 <aside class="notes">
 <p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe zu zweit: Eine Person rechnet, die andere kontrolliert die Überträge, dann wechseln Sie. Wer früh fertig ist, beginnt mit Aufgabe 5. Für a) und b) bestimmen Sie Ergebnis, Flags und die Werte in beiden Interpretationen; für c) und d) führen Sie die Subtraktion zuerst auf eine Addition zurück. Teil e) dreht die Fragerichtung um: Aus den Flags ist auf mögliche Summanden zu schließen.</p>
-<p><em>Musterlösung:</em> a) <span class="math inline">\(0110\,1010 + 0101\,0110 = 1100\,0000\)</span>, <span class="math inline">\(C = 0\)</span>, <span class="math inline">\(V = 1\)</span>. Vorzeichenlos <span class="math inline">\(106 + 86 = 192\)</span>, richtig; im Zweierkomplement erscheinen zwei positive Summanden mit negativer Summe <span class="math inline">\(-64\)</span>, also Überlauf. b) <span class="math inline">\(1110\,0100 + 1101\,1000 = 1\,1011\,1100\)</span>, gespeichert <span class="math inline">\(1011\,1100\)</span>, <span class="math inline">\(C = 1\)</span>, <span class="math inline">\(V = 0\)</span>. Vorzeichenlos <span class="math inline">\(228 + 216 = 444\)</span>, ungültig (gespeichert 188); im Zweierkomplement <span class="math inline">\(-28 + (-40) = -68\)</span>, richtig. c) <span class="math inline">\(37 = 0010\,0101\)</span>, <span class="math inline">\(-52 = 1100\,1100\)</span>; Summe <span class="math inline">\(1111\,0001 = -15\)</span>, <span class="math inline">\(C = 0\)</span>, <span class="math inline">\(V = 0\)</span>; richtig im Zweierkomplement. Vorzeichenlos zeigt <span class="math inline">\(C = 0\)</span> das Borgen an: <span class="math inline">\(37 - 52\)</span> ist dort nicht darstellbar. d) <span class="math inline">\(-100 = 1001\,1100\)</span>, <span class="math inline">\(-50 = 1100\,1110\)</span>; Summe <span class="math inline">\(1\,0110\,1010\)</span>, gespeichert <span class="math inline">\(0110\,1010 = +106\)</span>, <span class="math inline">\(C = 1\)</span>, <span class="math inline">\(V = 1\)</span>. Das richtige Ergebnis <span class="math inline">\(-150\)</span> ist mit 8 Bit nicht darstellbar.</p>
+<p><em>Musterlösung:</em> a) <span class="math inline">\(0110\,1010 + 0101\,0110 = 1100\,0000\)</span>, <span class="math inline">\(C = 0\)</span>, <span class="math inline">\(V = 1\)</span>. Vorzeichenlos <span class="math inline">\(106 + 86 = 192\)</span>, richtig; im Zweierkomplement erscheinen zwei positive Summanden mit negativer Summe <span class="math inline">\(-64\)</span>, also Überlauf. b) <span class="math inline">\(1110\,0100 + 1101\,1000 = 1\,1011\,1100\)</span>, gespeichert <span class="math inline">\(1011\,1100\)</span>, <span class="math inline">\(C = 1\)</span>, <span class="math inline">\(V = 0\)</span>. Vorzeichenlos <span class="math inline">\(228 + 216 = 444\)</span>, ungültig (gespeichert 188); im Zweierkomplement <span class="math inline">\(-28 + (-40) = -68\)</span>, richtig. c) <span class="math inline">\(37 = 0010\,0101\)</span>, <span class="math inline">\(-52 = 1100\,1100\)</span>; Summe <span class="math inline">\(1111\,0001 = -15\)</span>, <span class="math inline">\(C = 0\)</span>, <span class="math inline">\(V = 0\)</span>; richtig im Zweierkomplement. Vorzeichenlos zeigt <span class="math inline">\(C = 0\)</span> das Borgen an: <span class="math inline">\(37 - 52\)</span> ist dort nicht darstellbar. d) <span class="math inline">\(-90 = 1010\,0110\)</span>, <span class="math inline">\(-45 = 1101\,0011\)</span>; Summe <span class="math inline">\(1\,0111\,1001\)</span>, gespeichert <span class="math inline">\(0111\,1001 = +121\)</span>, <span class="math inline">\(C = 1\)</span>, <span class="math inline">\(V = 1\)</span>. Das richtige Ergebnis <span class="math inline">\(-135\)</span> ist mit 8 Bit nicht darstellbar.</p>
 <ol start="5" type="a">
 <li>Wegen <span class="math inline">\(C = 1\)</span> ist die vorzeichenlose Summe der Summanden <span class="math inline">\(256 + 5 = 261\)</span>, das vorzeichenlose Ergebnis also ungültig. Wegen <span class="math inline">\(V = 0\)</span> ist das Ergebnis im Zweierkomplement gültig, die Summe dort also <span class="math inline">\(+5\)</span>. Ein mögliches Paar ist 0xFF und 0x06, also <span class="math inline">\(-1 + 6 = 5\)</span>; ebenso 0xFB und 0x0A, also <span class="math inline">\(-5 + 10 = 5\)</span>. Allgemein muss genau ein Summand negativ sein: Zwei positive Summanden erzeugen keinen Übertrag, zwei negative ergäben mit positivem Ergebnis einen Überlauf.</li>
 </ol>
-<p><em>Typische Fehler:</em> Überträge in der Spalte vergessen, Überlauf mit Übertrag gleichsetzen (in b) „<span class="math inline">\(C = 1\)</span>, also falsch“), in c) und d) die Addition von 1 beim Negieren vergessen.</p>
+<p><em>Typische Fehler:</em> Überträge in der Spalte vergessen, Überlauf mit Übertrag gleichsetzen (in b) „<span class="math inline">\(C = 1\)</span>, also falsch“), in c) und d) die Addition von 1 beim Negieren vergessen, in d) statt <span class="math inline">\(-45\)</span> die Zahl <span class="math inline">\(+45\)</span> addieren.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1284,7 +1287,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Frage dieses Abschnitts: Wie stellt man Dezimalziffern und Schriftzeichen mit Bits dar?</p>
 <aside class="notes">
 <p>Bisher haben wir Bitmuster immer als Zahlen gelesen, entweder vorzeichenlos oder im Zweierkomplement. Viele Informationen in einem digitalen System sind aber keine Zahlen im mathematischen Sinn. Eine Anzeige soll einzelne Dezimalziffern darstellen, ein Terminal soll Buchstaben ausgeben, eine Schnittstelle überträgt Text. Für solche Zwecke legt man fest, welches Bitmuster welches Zeichen bedeutet. Eine solche Festlegung heißt Code.</p>
-<p>Im dritten Abschnitt lernen Sie zwei Codes kennen, die in der Praxis ständig vorkommen. Der BCD-Code stellt jede Dezimalziffer einzeln mit vier Bit dar; er wird verwendet, wenn Zahlen dezimal angezeigt oder exakt dezimal verarbeitet werden sollen. Der ASCII-Code ordnet Buchstaben, Ziffern, Satz- und Steuerzeichen je ein 7-Bit-Muster zu und ist die Grundlage fast aller Textcodierungen.</p>
+<p>Im dritten Abschnitt lernen Sie zwei Codes kennen, die in der Praxis ständig vorkommen. Der BCD-Code stellt jede Dezimalziffer einzeln mit vier Bit dar; er wird verwendet, wenn Zahlen dezimal angezeigt oder exakt dezimal verarbeitet werden sollen. Der ASCII-Code ordnet Buchstaben, Ziffern, Satz- und Steuerzeichen je ein 7-Bit-Muster zu und ist die Grundlage fast aller heute verwendeten Zeichencodierungen.</p>
 <p>Der Abschnitt knüpft an die Erkenntnis aus dem Kurzcheck des ersten Abschnitts an: Ein Bitmuster hat keine Bedeutung an sich. Dasselbe Byte kann eine Zahl, eine BCD-codierte Dezimalzahl oder ein Buchstabe sein. Am Ende des Abschnitts vergleichen wir genau das an einem Beispiel und üben das Codieren und Decodieren in Übung C.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1300,7 +1303,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="was-ist-ein-code" class="slide level2">
 <h2>Was ist ein Code?</h2>
-<p>Ein Code ordnet jedem Zeichen eines Zeichenvorrats eindeutig ein Codewort zu.</p>
+<p>Ein Code ordnet jedem Zeichen eines Zeichenvorrats umkehrbar eindeutig ein Codewort zu.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1334,7 +1337,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </table>
 <p>Nicht jeder Code nutzt alle <span class="math inline">\(2^n\)</span> Bitmuster.</p>
 <aside class="notes">
-<p>Ein Code ist eine Vorschrift, die jedem Zeichen eines Zeichenvorrats eindeutig ein Codewort zuordnet. Der Zeichenvorrat ist die Menge der Zeichen, die dargestellt werden sollen, etwa die Dezimalziffern oder die Buchstaben. Ein Codewort ist hier ein Bitmuster, und alle Codewörter eines Codes haben in diesem Termin dieselbe Länge. Eindeutig bedeutet, dass sich jedes Codewort wieder genau einem Zeichen zuordnen lässt; nur dann ist eine Decodierung möglich.</p>
+<p>Ein Code ist eine Vorschrift, die jedem Zeichen eines Zeichenvorrats umkehrbar eindeutig ein Codewort zuordnet. Der Zeichenvorrat ist die Menge der Zeichen, die dargestellt werden sollen, etwa die Dezimalziffern oder die Buchstaben. Ein Codewort ist hier ein Bitmuster; bei BCD und ASCII haben alle Codewörter eines Codes dieselbe Länge, im Ausblick auf UTF-8 sehen Sie eine Ausnahme. Umkehrbar eindeutig bedeutet: Jedes Zeichen erhält genau ein Codewort, und verschiedene Zeichen erhalten verschiedene Codewörter. Dann lässt sich jedes verwendete Codewort wieder genau einem Zeichen zuordnen; nur so ist eine Decodierung möglich.</p>
 <p>Die Tabelle zeigt, dass Sie bereits Codes kennen. Die Dualzahlen und das Zweierkomplement sind Codes für Zahlen; beide verwenden alle <span class="math inline">\(2^8 = 256\)</span> Bitmuster eines Bytes, ordnen ihnen aber verschiedene Zahlen zu. Neu sind heute der BCD-Code und der ASCII-Code. Der BCD-Code hat nur zehn Zeichen, braucht dafür aber vier Bit, weil drei Bit nur acht Muster bieten. Von den 16 möglichen Mustern bleiben sechs ungenutzt.</p>
 <p>Dass ein Code nicht alle Bitmuster verwendet, kann ein Nachteil sein, weil Speicherplatz ungenutzt bleibt. Es kann aber auch ein Vorteil sein: Ein ungenutztes Muster, das trotzdem auftritt, verrät einen Fehler. Diesen Gedanken bauen wir in Termin 3 aus, wenn es um Codes zur Fehlererkennung geht. Dort lernen Sie außerdem den Gray-Code kennen, der für Positionsgeber wichtig ist.</p>
 <style type="text/css">
@@ -1409,8 +1412,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </ul>
 <aside class="notes">
 <p>Von den 16 möglichen Tetraden verwendet der BCD-Code nur zehn. Die sechs übrigen, 1010 bis 1111, entsprechen den Werten 10 bis 15 und damit keiner Dezimalziffer. Sie heißen Pseudotetraden. In einem korrekten BCD-Wert kommen sie nicht vor.</p>
-<p>Daraus folgt eine einfache Gültigkeitsprüfung. Man zerlegt das Bitmuster von rechts in Tetraden und prüft jede einzeln: Ist ihr Wert höchstens 9, also höchstens 1001, ist sie gültig. Das Muster <span class="math inline">\(0100\,1001\)</span> besteht aus den Tetraden 0100 und 1001, also den Ziffern 4 und 9; es stellt die Zahl 49 dar. Das Muster <span class="math inline">\(0111\,1100\)</span> enthält die Tetrade 1100 mit dem Wert 12; das ist keine Ziffer, das Muster ist kein gültiges BCD-Codewort. In hexadezimaler Schreibweise ist die Prüfung noch einfacher: Ein gültiger BCD-Wert enthält nur die Ziffern 0 bis 9, nie A bis F.</p>
-<p>Eine Schaltung, die BCD-Werte verarbeitet, etwa ein Decoder für eine Siebensegmentanzeige, muss für Pseudotetraden nichts Sinnvolles ausgeben. Im Entwurf darf man ihre Ausgabewerte deshalb frei wählen, um die Schaltung zu vereinfachen. Solche frei wählbaren Werte heißen Don’t-Cares; Sie lernen sie in Termin 5 bei der Minimierung kennen. Bei der Addition von BCD-Zahlen können Pseudotetraden als Zwischenergebnis entstehen; wie man sie korrigiert, ist Gegenstand der Vertiefungsaufgabe 9 des Übungsblatts.</p>
+<p>Daraus folgt eine einfache Gültigkeitsprüfung. Man zerlegt das Bitmuster von rechts in Tetraden und prüft jede einzeln: Ist ihr Wert höchstens 9, also höchstens 1001, ist sie gültig. Das Muster <span class="math inline">\(0100\,1001\)</span> besteht aus den Tetraden 0100 und 1001, also den Ziffern 4 und 9; es stellt die Zahl 49 dar. Das Muster <span class="math inline">\(0111\,1100\)</span> enthält die Tetrade 1100 mit dem Wert 12; das ist keine Ziffer, das Muster ist keine gültige BCD-Darstellung. In hexadezimaler Schreibweise ist die Prüfung noch einfacher: Ein gültiger BCD-Wert enthält nur die Ziffern 0 bis 9, nie A bis F.</p>
+<p>Eine Schaltung, die BCD-Werte verarbeitet, etwa ein Decoder für eine Siebensegmentanzeige, muss für Pseudotetraden nichts Sinnvolles ausgeben. Im Entwurf darf man ihre Ausgabewerte deshalb frei wählen, um die Schaltung zu vereinfachen. Solche frei wählbaren Werte heißen Don’t-Cares; Sie lernen sie in Termin 5 bei der Minimierung kennen. Bei der Addition von BCD-Zahlen können Pseudotetraden als Zwischenergebnis entstehen; wie man sie korrigiert, ist Gegenstand der Vertiefungsaufgabe 10 des Übungsblatts.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1501,10 +1504,10 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </tr>
 </tbody>
 </table>
-<p>Übrige Codes bis 0x7E: Satz- und Sonderzeichen · Norm: ANSI X3.4-1986, ISO/IEC 646</p>
+<p>Übrige Codes bis 0x7E: Satz- und Sonderzeichen · ANSI X3.4-1986, ISO/IEC 646:1991 (IRV)</p>
 <aside class="notes">
-<p>Für Schriftzeichen ist der ASCII-Code der grundlegende Standard. Die Abkürzung steht für American Standard Code for Information Interchange. Der Code verwendet 7 Bit und unterscheidet damit <span class="math inline">\(2^7 = 128\)</span> Zeichen. Festgelegt ist er in der amerikanischen Norm ANSI X3.4-1986; international entspricht ihm die Referenzversion der Norm ISO/IEC 646. In einem Byte bleibt bei ASCII das MSB 0.</p>
-<p>Die 128 Codes sind in sinnvolle Bereiche geordnet. Die ersten 32 Codes, 0x00 bis 0x1F, sowie 0x7F sind Steuerzeichen. Sie stellen kein sichtbares Zeichen dar, sondern steuern die Ausgabe, etwa der Zeilenvorschub 0x0A und der Wagenrücklauf 0x0D, die das Zeilenende in Textdateien markieren. Darauf folgen ab 0x20 das Leerzeichen sowie Satz- und Sonderzeichen, die Ziffern ab 0x30, die Großbuchstaben ab 0x41 und die Kleinbuchstaben ab 0x61.</p>
+<p>Für Schriftzeichen ist der ASCII-Code der grundlegende Standard. Die Abkürzung steht für American Standard Code for Information Interchange. Der Code verwendet 7 Bit und unterscheidet damit <span class="math inline">\(2^7 = 128\)</span> Zeichen. Festgelegt ist er in der amerikanischen Norm ANSI X3.4-1986, die heute unter der Bezeichnung INCITS 4-1986 geführt wird; international entspricht ihm die Referenzversion (IRV) der Norm ISO/IEC 646 in der Fassung von 1991. In einem Byte bleibt bei ASCII das MSB 0.</p>
+<p>Die 128 Codes sind in sinnvolle Bereiche geordnet. Die ersten 32 Codes, 0x00 bis 0x1F, sowie 0x7F sind Steuerzeichen. Sie stellen kein sichtbares Zeichen dar, sondern steuern die Ausgabe, etwa der Zeilenvorschub 0x0A und der Wagenrücklauf 0x0D. In Textdateien markiert je nach Betriebssystem der Zeilenvorschub allein oder die Folge Wagenrücklauf und Zeilenvorschub das Zeilenende. Darauf folgen ab 0x20 das Leerzeichen sowie Satz- und Sonderzeichen, die Ziffern ab 0x30, die Großbuchstaben ab 0x41 und die Kleinbuchstaben ab 0x61.</p>
 <p>Diese Ordnung ist kein Zufall, sondern erleichtert die Verarbeitung erheblich. Ziffern und Buchstaben liegen jeweils lückenlos hintereinander in der natürlichen Reihenfolge. Wer weiß, dass „A“ den Code 0x41 hat, kann jeden anderen Großbuchstaben durch Weiterzählen bestimmen: „D“ ist der vierte Buchstabe, also <span class="math inline">\(\mathrm{0x41} + 3 = \mathrm{0x44}\)</span>. Merken Sie sich deshalb die Eckwerte 0x20, 0x30, 0x41 und 0x61; sie sind auch gute Kandidaten für Ihre Formelsammlung.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1820,14 +1823,14 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <h2>Ausblick: Unicode und UTF-8</h2>
 <ul>
 <li>ASCII kennt keine Umlaute, kein „ß“, kein „€“.</li>
-<li>Unicode: jedem Zeichen eine Nummer (Codepunkt), z. B. „ä“ = U+00E4</li>
+<li>Unicode: Nummer (Codepunkt) je Zeichen, z. B. „ä“ = U+00E4</li>
 <li>UTF-8: Codepunkt in 1 bis 4 Byte; ASCII-Zeichen bleiben 1 Byte</li>
 </ul>
 <p><span class="math display">\[\text{ä}:\ \mathrm{E4}_{16} = 000\,1110\,0100_2 \;\mapsto\; \underbrace{110\,00011}_{\mathrm{0xC3}}\;\underbrace{10\,100100}_{\mathrm{0xA4}}\]</span></p>
 <aside class="notes">
-<p>Mit 7 Bit kann ASCII nur 128 Zeichen darstellen, und die sind für das amerikanische Englisch ausgelegt. Umlaute, das „ß“ oder das Eurozeichen fehlen. Früher behalf man sich mit zahlreichen nationalen 8-Bit-Erweiterungen, die untereinander nicht verträglich waren. Heute gibt es dafür Unicode: einen Zeichensatz, der jedem Zeichen aller Schriftsysteme eine eindeutige Nummer zuordnet, den sogenannten Codepunkt. Codepunkte schreibt man hexadezimal mit vorangestelltem „U+“; die ersten 128 Codepunkte stimmen mit ASCII überein.</p>
-<p>Wie ein Codepunkt als Bytefolge gespeichert wird, regelt eine Codierung. Die verbreitetste ist UTF-8, festgelegt in RFC 3629. Sie verwendet je nach Codepunkt 1 bis 4 Byte. ASCII-Zeichen werden unverändert mit einem Byte gespeichert, dessen MSB 0 ist. Deshalb ist jede ASCII-Datei zugleich eine gültige UTF-8-Datei. Für Codepunkte bis U+07FF verwendet UTF-8 zwei Byte nach dem Muster 110xxxxx 10xxxxxx, in die die elf Bit des Codepunkts verteilt werden. Für „ä“ mit dem Codepunkt U+00E4 ergibt sich die Bytefolge 0xC3 0xA4.</p>
-<p>Vielleicht haben Sie schon „Ã¤“ statt „ä“ auf einer Webseite gesehen. Dann wurde UTF-8-Text fälschlich mit einer 8-Bit-Codierung gelesen, die jedes Byte als eigenes Zeichen deutet: 0xC3 als „Ã“ und 0xA4 als „¤“. Wieder dasselbe Prinzip: falsche Interpretation, falsches Ergebnis.</p>
+<p>Mit 7 Bit kann ASCII nur 128 Zeichen darstellen, und die sind für das amerikanische Englisch ausgelegt. Umlaute, das „ß“ oder das Eurozeichen fehlen. Früher behalf man sich mit zahlreichen nationalen 8-Bit-Erweiterungen, die untereinander nicht verträglich waren. Heute gibt es dafür Unicode: einen Zeichensatz, der den Zeichen nahezu aller gebräuchlichen Schriftsysteme je eine eindeutige Nummer zuordnet, den sogenannten Codepunkt. Codepunkte schreibt man hexadezimal mit vorangestelltem „U+“; die ersten 128 Codepunkte stimmen mit ASCII überein.</p>
+<p>Wie ein Codepunkt als Bytefolge gespeichert wird, regelt eine Zeichencodierung. Eine weit verbreitete ist UTF-8, festgelegt in RFC 3629. Sie verwendet je nach Codepunkt 1 bis 4 Byte. ASCII-Zeichen werden unverändert mit einem Byte gespeichert, dessen MSB 0 ist. Deshalb ist jede ASCII-Datei zugleich eine gültige UTF-8-Datei. Für Codepunkte von U+0080 bis U+07FF verwendet UTF-8 zwei Byte nach dem Muster 110xxxxx 10xxxxxx, in die die elf Bit des Codepunkts verteilt werden. Für „ä“ mit dem Codepunkt U+00E4 ergibt sich die Bytefolge 0xC3 0xA4.</p>
+<p>Vielleicht haben Sie schon „Ã¤“ statt „ä“ auf einer Webseite gesehen. Dann wurde UTF-8-Text fälschlich mit einer 8-Bit-Zeichencodierung wie ISO 8859-1 (Latin-1) oder Windows-1252 gelesen, die jedes Byte als eigenes Zeichen deutet: 0xC3 als „Ã“ und 0xA4 als „¤“. Wieder dasselbe Prinzip: falsche Interpretation, falsches Ergebnis.</p>
 <p><em>Moderation:</em> Ausblicksfolie; bei Zeitmangel nur die erste Zeile nennen und auf das Handout verweisen. Nicht klausurrelevant.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1846,13 +1849,13 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p><strong>Übungsblatt 2, Aufgabe 3</strong> · Bearbeitung 15 min · Besprechung 5 min</p>
 <ol type="a">
 <li>1984 in BCD und als Dualzahl: Wie viele Bit jeweils?</li>
-<li>Gültige BCD-Codewörter? <span class="math inline">\(0110\,1001\)</span>, <span class="math inline">\(0101\,1011\)</span>, <span class="math inline">\(1001\,0000\)</span></li>
+<li>Gültige BCD-Darstellungen? <span class="math inline">\(0110\,1001\)</span>, <span class="math inline">\(0101\,1011\)</span>, <span class="math inline">\(1001\,0000\)</span></li>
 <li>Decodieren Sie die ASCII-Folge 0x44 0x48 0x42 0x57.</li>
 <li>Eingabe „73“ als ASCII: Wie wird daraus die Dualzahl?</li>
 <li>Wie wird aus „g“ ein „G“? Code vorher und nachher?</li>
 </ol>
 <aside class="notes">
-<p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe einzeln; die ASCII-Tabelle steht auf dem Übungsblatt. Wer früh fertig ist, beginnt mit Aufgabe 8. Die Teilaufgaben a) bis c) üben Codieren, Prüfen und Decodieren; d) und e) übertragen die Umrechnungsregeln auf eine Situation, wie sie in Programmen vorkommt.</p>
+<p><em>Ablauf:</em> Bearbeiten Sie die Aufgabe einzeln; die ASCII-Tabelle steht auf dem Übungsblatt. Wer früh fertig ist, beginnt mit Aufgabe 9. Die Teilaufgaben a) bis c) üben Codieren, Prüfen und Decodieren; d) und e) übertragen die Umrechnungsregeln auf eine Situation, wie sie in Programmen vorkommt.</p>
 <p><em>Musterlösung:</em> a) BCD: <span class="math inline">\(0001\,1001\,1000\,0100\)</span>, 16 Bit. Dual: <span class="math inline">\(1984 = 1024 + 512 + 256 + 128 + 64 = 111\,1100\,0000_2\)</span>, 11 Bit. b) <span class="math inline">\(0110\,1001\)</span>: Tetraden 6 und 9, gültig (69). <span class="math inline">\(0101\,1011\)</span>: Die Tetrade 1011 ist eine Pseudotetrade, ungültig. <span class="math inline">\(1001\,0000\)</span>: Tetraden 9 und 0, gültig (90). c) 0x44 = „D“, 0x48 = „H“, 0x42 = „B“, 0x57 = „W“, zusammen „DHBW“. Ohne Tabelle: <span class="math inline">\(\mathrm{0x44} = \mathrm{0x41} + 3\)</span> ist der vierte Buchstabe.</p>
 <ol start="4" type="a">
 <li>Die Eingabe besteht aus den Zeichen 0x37 und 0x33. Von beiden wird 0x30 abgezogen, es ergeben sich die Ziffernwerte 7 und 3. Die Zahl ist <span class="math inline">\(7 \cdot 10 + 3 = 73 = 0100\,1001_2\)</span>. Das ist das Horner-Schema aus Termin 1 zur Basis 10; bei mehr Stellen wird für jede weitere Ziffer das bisherige Ergebnis mit 10 multipliziert und der neue Ziffernwert addiert. e) „g“ = 0x67 = <span class="math inline">\(0110\,0111\)</span>. Löscht man Bit 5, entsteht <span class="math inline">\(0100\,0111\)</span> = 0x47 = „G“; gleichwertig ist das Abziehen von 0x20.</li>
@@ -1892,9 +1895,9 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <td style="text-align: center;"><span class="math inline">\(1111\,1111\)</span></td>
 </tr>
 <tr class="odd">
-<td><span class="math inline">\(-1 + 2\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(1\,0001 \to 0001\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(1\,0000\,0001 \to 0000\,0001\)</span></td>
+<td><span class="math inline">\(-1 + 3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\,0002 \to 0002\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\,0000\,0010 \to 0000\,0010\)</span></td>
 </tr>
 <tr class="even">
 <td>negative Zahlen</td>
@@ -1909,7 +1912,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </tbody>
 </table>
 <aside class="notes">
-<p>Jetzt können wir die Einstiegsfrage vollständig beantworten. Der Kilometerzähler zeigt nach einem Kilometer rückwärts 9999, weil er mit vier Stellen modulo <span class="math inline">\(10^4\)</span> rechnet. Deutet man 9999 als <span class="math inline">\(-1\)</span>, liefert die gewöhnliche Addition richtige Ergebnisse: <span class="math inline">\(9999 + 2 = 10\,001\)</span>, und nach Wegfall der fünften Stelle bleibt 0001. Das ist das Zehnerkomplement. Ein 8-Bit-Register rechnet genauso, nur modulo <span class="math inline">\(2^8\)</span>: <span class="math inline">\(0 - 1\)</span> ergibt <span class="math inline">\(1111\,1111\)</span>, und dieses Muster bedeutet im Zweierkomplement <span class="math inline">\(-1\)</span>.</p>
+<p>Jetzt können wir die Einstiegsfrage vollständig beantworten. Der Kilometerzähler zeigt nach einem Kilometer rückwärts 9999, weil er mit vier Stellen modulo <span class="math inline">\(10^4\)</span> rechnet. Deutet man 9999 als <span class="math inline">\(-1\)</span>, liefert die gewöhnliche Addition richtige Ergebnisse: <span class="math inline">\(9999 + 3 = 10\,002\)</span>, und nach Wegfall der fünften Stelle bleibt 0002, also <span class="math inline">\(-1 + 3 = 2\)</span>. Das ist das Zehnerkomplement. Ein 8-Bit-Register rechnet genauso, nur modulo <span class="math inline">\(2^8\)</span>: <span class="math inline">\(0 - 1\)</span> ergibt <span class="math inline">\(1111\,1111\)</span>, und dieses Muster bedeutet im Zweierkomplement <span class="math inline">\(-1\)</span>.</p>
 <p>Damit man das Verfahren konsequent anwenden kann, muss man festlegen, welche Codes negative Zahlen darstellen. Im Zweierkomplement ist das die Hälfte mit gesetztem MSB, also 0x80 bis 0xFF. Beim Kilometerzähler könnte man ebenso vereinbaren, dass 5000 bis 9999 negative Zahlen darstellen; der Wertebereich wäre dann <span class="math inline">\(-5000\)</span> bis <span class="math inline">\(+4999\)</span>, ebenso asymmetrisch wie im Zweierkomplement. Auch den Überlauf gäbe es: <span class="math inline">\(4999 + 1\)</span> ergäbe 5000, also <span class="math inline">\(-5000\)</span>.</p>
 <p>Vergleichen Sie mit Ihrer Vermutung vom Beginn. Wer ein Minuszeichen ergänzen wollte, hat die Idee der Vorzeichen-Betrag-Darstellung gehabt; sie funktioniert, verlangt aber ein Rechenwerk mit Fallunterscheidungen. Wer erkannt hat, dass der Zähler „im Kreis rechnet“, hatte bereits den Kern des Zweierkomplements gefunden. Halten Sie fest: Der Zähler weiß nicht, ob 9999 eine große positive oder eine negative Zahl ist. Diese Interpretation ist eine Vereinbarung, genau wie im Register.</p>
 <style type="text/css">
@@ -1930,7 +1933,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li>Zweierkomplement mit <span class="math inline">\(n\)</span> Bit: <span class="math inline">\(-x \mapsto 2^n - x\)</span>, Wertebereich <span class="math inline">\(-2^{n-1}\)</span> bis <span class="math inline">\(2^{n-1} - 1\)</span></li>
 <li>Negieren: invertieren und 1 addieren; Erweitern: MSB nach links kopieren</li>
 <li>Subtrahieren: <span class="math inline">\(a - b = a + \overline{b} + 1\)</span>, dasselbe Addierwerk</li>
-<li>Addition vorzeichenlos ungültig bei <span class="math inline">\(C = 1\)</span>, im Zweierkomplement bei <span class="math inline">\(V = 1\)</span>; <span class="math inline">\(V = 1 \Leftrightarrow c_n \ne c_{n-1}\)</span></li>
+<li>Vorzeichenlos ungültig: Addition <span class="math inline">\(C = 1\)</span>, Subtraktion <span class="math inline">\(C = 0\)</span>; Zweierkomplement: <span class="math inline">\(V = 1\)</span>, also <span class="math inline">\(c_n \ne c_{n-1}\)</span></li>
 <li>BCD: 4 Bit pro Dezimalziffer, Pseudotetraden 1010 bis 1111</li>
 <li>ASCII: 7 Bit; „0“ = 0x30, „A“ = 0x41, „a“ = 0x61</li>
 </ul>
@@ -1953,20 +1956,21 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="selbststudium-bis-termin-3" class="slide level2">
 <h2>Selbststudium bis Termin 3</h2>
-<p>Übungsblatt 2, Aufgaben 4–9 (ca. 2,5 h, dazu ca. 1 h Nacharbeit):</p>
+<p>Übungsblatt 2, Aufgaben 4–10, ca. 2,5 h:</p>
 <ul>
 <li>4 Wertebereiche und Wortbreiten</li>
-<li>5 Prüfungsnah: Rechnen mit wechselnden Wortbreiten</li>
-<li>6 Vorzeichen-Betrag und Zweierkomplement vergleichen</li>
+<li>5 Prüfungsnah: wechselnde Wortbreiten</li>
+<li>6 Vorzeichen-Betrag und Zweierkomplement</li>
 <li>7 Fehlersuche</li>
 <li>8 Sensorwert im Zweierkomplement</li>
-<li>9 Vertiefung: BCD-Addition mit Korrektur</li>
+<li>9 Codes ohne Tabelle</li>
+<li>10 Vertiefung: BCD-Addition</li>
 </ul>
-<p>Formelsammlung: Wertebereich, Negieren, Überlaufregel, ASCII-Eckwerte</p>
+<p>Formelsammlung: Wertebereich, Negieren, Flags, ASCII</p>
 <aside class="notes">
-<p>Für das Selbststudium bis Termin 3 sind die Aufgaben 4 bis 9 des Übungsblatts 2 vorgesehen; planen Sie dafür etwa zweieinhalb Stunden ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 festigt Wertebereiche und die Wahl der Wortbreite. Aufgabe 5 ist prüfungsnah: Sie rechnen mit 4, 8 und 16 Bit, teils hexadezimal, und beurteilen jeweils Übertrag und Überlauf ohne vorgegebene Zwischenschritte. Aufgabe 6 verlangt eine Begründung, warum sich das Zweierkomplement gegenüber der Vorzeichen-Betrag-Darstellung durchgesetzt hat. In Aufgabe 7 suchen Sie Fehler in vorgegebenen Lösungen. Aufgabe 8 überträgt den Stoff auf einen Temperatursensor, dessen Messwerte im Zweierkomplement geliefert werden. Aufgabe 9 ist eine Vertiefung zur Addition von BCD-Zahlen.</p>
+<p>Für das Selbststudium bis Termin 3 sind die Aufgaben 4 bis 10 des Übungsblatts 2 vorgesehen; planen Sie dafür etwa zweieinhalb Stunden ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 festigt Wertebereiche und die Wahl der Wortbreite. Aufgabe 5 ist prüfungsnah: Sie rechnen mit 4, 8, 12 und 16 Bit, teils hexadezimal, und beurteilen jeweils Übertrag und Überlauf ohne vorgegebene Zwischenschritte. Aufgabe 6 verlangt eine Begründung, warum sich das Zweierkomplement gegenüber der Vorzeichen-Betrag-Darstellung durchgesetzt hat. In Aufgabe 7 suchen Sie Fehler in vorgegebenen Lösungen. Aufgabe 8 überträgt den Stoff auf einen Temperatursensor, dessen Messwerte im Zweierkomplement geliefert werden. Aufgabe 9 übt BCD und ASCII ohne Tabelle, so wie in der Klausur, und verbindet beide Codes. Aufgabe 10 ist eine Vertiefung zur Addition von BCD-Zahlen.</p>
 <p>Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie und ohne Taschenrechner, und vergleichen Sie erst danach.</p>
-<p>Zu Beginn von Termin 3 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um den Wertebereich im Zweierkomplement, das Verfahren zum Negieren, die Überlaufregel und die ASCII-Eckwerte. Zum Nachlesen eignen sich bei Fricke das Kapitel „Codierung und Zahlensysteme“ und für das Rechenwerk der Anfang des Kapitels „Arithmetische Bausteine“, bei Gehrke/Winzker das Kapitel „Digitale Codierung von Informationen“.</p>
+<p>Zu Beginn von Termin 3 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um den Wertebereich im Zweierkomplement, das Verfahren zum Negieren, die Deutung von <span class="math inline">\(C\)</span> bei Addition und Subtraktion, die Überlaufregeln und die ASCII-Eckwerte. Zum Nachlesen eignen sich bei Fricke das Kapitel „Codierung und Zahlensysteme“ und für das Rechenwerk der Anfang des Kapitels „Arithmetische Bausteine“, bei Gehrke/Winzker das Kapitel „Digitale Codierung von Informationen“.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
