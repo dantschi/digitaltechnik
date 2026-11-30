@@ -22,8 +22,7 @@ noch kein ausgeführter Review oder Qualitätsnachweis.
 - Markiere fehlende Angaben als offen und Schätzungen als solche. Frage nur nach,
   wenn eine belastbare Prüfung davon abhängt; prüfe unabhängige Teile weiter.
 - Ein Paket kann direkt im Auftrag stehen. Eine gesonderte Datei ist nur nötig,
-  wenn sie angefordert oder für Wiederverwendung sinnvoll ist. Das
-  [Beispielpaket](../examples/pruefpaket-lab-02-suchen.md) zeigt einen konkreten Zuschnitt.
+  wenn sie angefordert oder für Wiederverwendung sinnvoll ist.
 
 ## Ausfüllbares Paket
 

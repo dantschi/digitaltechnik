@@ -101,7 +101,7 @@ python3 .agents/skills/quiz-erstellen/scripts/validate_quiz.py quizacademy/datei
 
 Dieser prüft das Dateiformat und die formalen Antwortbedingungen. Ob Fragen, Optionen und Erläuterungen fachlich richtig und didaktisch geeignet sind, wird gesondert geprüft. Die Skripttests laufen mit `python3 -m unittest discover -s tests -v`.
 
-Für größere Materialreviews gibt es eine [ausfüllbare Prüfpaket-Vorlage](.agents/skills/material-review/references/pruefpaket-vorlage.md) und ein [konkretes Beispiel für „Suchen und Zählen“](.agents/skills/material-review/examples/pruefpaket-lab-02-suchen.md). Das Paket grenzt Quellen, Lernziele, Voraussetzungen, Materialstand und Prüfaufträge ab. Wenn das KI-Tool neue Agenten ohne bisherigen Chatverlauf unterstützt, können Fachprüfung und Lernwegprüfung getrennt erfolgen; andernfalls benennt der Review diese Grenze. Paketvorbereitung ist noch keine ausgeführte Prüfung. Der [Review-Skill](.agents/skills/material-review/SKILL.md#optionales-review-mit-abgegrenztem-prüfpaket) beschreibt Ablauf und Zusammenführung.
+Für größere Materialreviews gibt es eine [ausfüllbare Prüfpaket-Vorlage](.agents/skills/material-review/references/pruefpaket-vorlage.md). Das Paket grenzt Quellen, Lernziele, Voraussetzungen, Materialstand und Prüfaufträge ab. Wenn das KI-Tool neue Agenten ohne bisherigen Chatverlauf unterstützt, können Fachprüfung und Lernwegprüfung getrennt erfolgen; andernfalls benennt der Review diese Grenze. Paketvorbereitung ist noch keine ausgeführte Prüfung. Der [Review-Skill](.agents/skills/material-review/SKILL.md#optionales-review-mit-abgegrenztem-prüfpaket) beschreibt Ablauf und Zusammenführung.
 
 ## Programmieraufgaben mit Startcode
 
@@ -110,8 +110,8 @@ Ein Übungsblatt kann optional ein Programmierprojekt enthalten. Aufgabenblatt u
 Unterstützt werden derzeit Projektordner direkt unter `code/labs/` mit der Kennung `lab_NN_thema` und dem zugehörigen Blatt direkt unter `labs/`. `NN` ist zweistellig; für das Thema sind ASCII-Buchstaben, Ziffern, Unterstriche und Bindestriche erlaubt. Kennungen mit `template` bleiben Vorlagen und sind nicht als Programmierprojekt zulässig.
 
 ```text
-labs/lab_02_suchen.qmd
-code/labs/lab_02_suchen/
+labs/lab_NN_thema.qmd
+code/labs/lab_NN_thema/
   README.md
   lab.json
   starter/
@@ -119,7 +119,7 @@ code/labs/lab_02_suchen/
   tests/
 ```
 
-Das [Python-Beispiel zur linearen Suche](code/labs/lab_02_suchen/README.md) verwendet Python 3.12.x und ausschließlich die Standardbibliothek. Es demonstriert importierbaren Startcode mit nummerierten TODOs, eine Referenzlösung mit gleichen Schnittstellen und öffentliche Prüfungen. Die Aufgaben-PDF enthält denselben Downloadlink wie die Kursübersicht.
+Der Kurs Digitaltechnik enthält derzeit kein Programmierprojekt; das Python-Beispiel des Templates wurde entfernt. Ein neues Projekt wird nach den folgenden Konventionen angelegt. Die Aufgaben-PDF enthält dann denselben Downloadlink wie die Kursübersicht.
 
 ### Anleitung und Ausgangszustand
 
@@ -129,7 +129,7 @@ Die Referenzlösung erfüllt die Aufgabenstellung und besteht alle deklarierten 
 
 ### Manifest und Prüfvertrag
 
-Jedes unterstützte Projekt besitzt eine [`lab.json`](code/labs/lab_02_suchen/lab.json) mit Schema-Version `1`:
+Jedes unterstützte Projekt besitzt eine `lab.json` mit Schema-Version `1`:
 
 | Feld | Bedeutung |
 |------|-----------|
@@ -158,9 +158,9 @@ python3 scripts/build-materials.py code
 
 `labs` und `all` prüfen vorhandene Programmierprojekte zusätzlich zu den PDF-Ausgaben; `code` prüft und paketiert nur die Projekte. Nur ausdrücklich in `student_files` genannte Dateien kommen in das Archiv; keine ungefilterten Verzeichnisse, Referenzlösungen, internen Tests, Caches oder Buildreste übernehmen. Das ZIP erhält den obersten Ordner `<lab_id>/`, wird frisch entpackt und erneut mit dem Startervertrag geprüft. Versionierte Quellen werden durch diese Prüfläufe nicht verändert. Fehlende Dateien, unpassende Laufzeiten und unerwartete Ergebnisse lassen den Build fehlschlagen.
 
-Das öffentliche Paket des Beispiels liegt unter `_site/labs/lab_02_suchen-startcode.zip`. Auf der Website wird es relativ als `labs/lab_02_suchen-startcode.zip` verlinkt; aus dem direkt unter `labs/` liegenden Aufgabenblatt als `lab_02_suchen-startcode.zip`. Referenzcode erhält kein automatisches Downloadpaket.
+Das öffentliche Paket eines Projekts liegt unter `_site/labs/<lab_id>-startcode.zip`. Auf der Website wird es relativ als `labs/<lab_id>-startcode.zip` verlinkt; aus dem direkt unter `labs/` liegenden Aufgabenblatt als `<lab_id>-startcode.zip`. Referenzcode erhält kein automatisches Downloadpaket.
 
-Ein öffentliches Git-Repository macht auch `solution/` lesbar. Getrennte ZIPs und das Quarto-Profil `solution` steuern die ausgelieferten Artefakte, verbergen aber keine Repository-Dateien. Sollen Lösungen erst später oder nur für Lehrende zugänglich sein, brauchen sie eine dafür geeignete getrennte Ablage. Die Beispielreferenz in diesem Template ist bewusst öffentlich.
+Ein öffentliches Git-Repository macht auch `solution/` lesbar. Getrennte ZIPs und das Quarto-Profil `solution` steuern die ausgelieferten Artefakte, verbergen aber keine Repository-Dateien. Sollen Lösungen erst später oder nur für Lehrende zugänglich sein, brauchen sie eine dafür geeignete getrennte Ablage.
 
 ## Build-Umgebung einrichten
 
@@ -214,7 +214,7 @@ Die veröffentlichbaren Dateien liegen gemeinsam in `_site/`:
 | PDF-Handout | `_site/vorlesungen/01_einfuehrung_zahlensysteme-handout.pdf` |
 | Übungsblatt für Studierende | `_site/labs/lab_01_zahlensysteme.pdf` |
 | Musterlösung | `_site/labs/lab_01_zahlensysteme-musterloesung.pdf` |
-| Startcode-Paket | `_site/labs/lab_02_suchen-startcode.zip` |
+| Startcode-Paket (nur bei Programmierprojekten) | `_site/labs/<lab_id>-startcode.zip` |
 
 Für bestehende lokale Abläufe werden Handouts zusätzlich unter `_handout/vorlesungen/` und Lab-PDFs mit den Suffixen `-studierende.pdf` bzw. `-musterloesung.pdf` unter `labs/_output/` abgelegt. Vorhandene PDFs im Quellordner sind kein Nachweis für einen erfolgreichen Build. Nach einem fehlgeschlagenen Build können dort noch Ergebnisse eines früheren erfolgreichen Laufs liegen; veröffentlicht werden darf nur nach erfolgreichem vollständigem Build.
 
