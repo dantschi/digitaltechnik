@@ -93,7 +93,7 @@ def zahlenkreis(zweierkomplement: bool) -> str:
     body.append(text(CX, CY - 10, "+1: ein Schritt", 18, "middle"))
     body.append(text(CX, CY + 16, "im Uhrzeigersinn", 18, "middle"))
     if zweierkomplement:
-        body.append(text(CX, CY + 60, "grau hinterlegt: MSB = 1, negativ", 16, "middle"))
+        body.append(text(CX, CY + 60, "linke Hälfte: MSB = 1, negativ", 16, "middle"))
         body += boundary(15.5, "Übertrag (Carry)", False, CX - 170, 40, "end")
         body += boundary(7.5, "Überlauf (Overflow)", True, CX + 170, H - 30, "start")
         title = "Zahlenkreis mit 4 Bit im Zweierkomplement"

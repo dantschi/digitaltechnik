@@ -12,13 +12,13 @@ subtitle: "Digitaltechnik (T4EIT1010)"
 Dieses Übungsblatt gehört zu Termin 2 „Binäre Arithmetik & Codes“. Sie üben, ganze Zahlen im Zweierkomplement darzustellen, zu addieren und zu subtrahieren, Übertrag und Überlauf zu erkennen und für die vorzeichenlose bzw. vorzeichenbehaftete Interpretation zu beurteilen sowie Dezimalziffern in BCD und Zeichen in ASCII zu codieren und zu decodieren.
 
 - **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
-- **Aufgaben 4–9** sind für das Selbststudium bis Termin 3 vorgesehen (zusammen etwa 2,5 Stunden). Aufgabe 9 ist eine Vertiefung.
+- **Aufgaben 4–10** sind für das Selbststudium bis Termin 3 vorgesehen (zusammen etwa 2,5 Stunden). Aufgabe 10 ist eine Vertiefung.
 
 Hilfsmittel wie in der Klausur: kein Taschenrechner. Alle Zahlenwerte sind von Hand lösbar. Es gelten folgende Festlegungen:
 
-- Zahlen ohne Kennzeichnung sind dezimal; Bits werden von rechts mit Bit 0 (LSB) beginnend nummeriert.
+- Folgen aus 0 und 1 in Vierergruppen ohne Index, etwa $0110\,1010$, sind Bitmuster der angegebenen Wortbreite; Hexadezimalzahlen tragen das Präfix `0x`. Alle übrigen Zahlen ohne Kennzeichnung sind dezimal. Bits werden von rechts mit Bit 0 (LSB) beginnend nummeriert.
 - Jede Aufgabe gibt die Wortbreite $n$ an. „Vorzeichenlos“ bedeutet Dualzahl mit dem Wertebereich $0$ bis $2^n - 1$, „Zweierkomplement“ den Wertebereich $-2^{n-1}$ bis $2^{n-1} - 1$.
-- $C$ ist der Übertrag aus der höchsten Stelle, $V$ der Überlauf im Zweierkomplement. Eine Subtraktion $a - b$ wird als Addition $a + \overline{b} + 1$ ausgeführt; $C$ ist dann der Übertrag aus der höchsten Stelle dieser Addition. Eine Ablage als invertiertes Borgebit wird hier nicht betrachtet.
+- $C$ ist der Übertrag aus der höchsten Stelle, $V$ der Überlauf im Zweierkomplement. Eine Subtraktion $a - b$ wird als Addition $a + \overline{b} + 1$ ausgeführt; $C$ und $V$ sind dann der Übertrag bzw. Überlauf dieser vollständigen Addition. Vorzeichenlos zeigt bei der Subtraktion $C = 0$ das Borgen an. Eine Ablage als invertiertes Borgebit wird hier nicht betrachtet.
 
 ## Aufgabe 1: Zweierkomplement (Übung A)
 
@@ -55,7 +55,7 @@ Alle Zahlen haben 8 Bit. Geben Sie bei a) bis d) jeweils das gespeicherte Ergebn
 a) $0110\,1010 + 0101\,0110$. Welche Werte haben Summanden und Ergebnis vorzeichenlos und im Zweierkomplement? Für welche Interpretation ist das Ergebnis gültig?
 b) $1110\,0100 + 1101\,1000$, Fragen wie in a)
 c) $37 - 52$ im Zweierkomplement
-d) $(-100) - 50$ im Zweierkomplement
+d) $(-90) - 45$ im Zweierkomplement
 e) Nach einer Addition meldet das Rechenwerk das Ergebnis `0x05` mit $C = 1$ und $V = 0$. Nennen Sie zwei mögliche Summandenpaare. Für welche Interpretation ist das Ergebnis gültig? Begründen Sie, warum genau einer der Summanden im Zweierkomplement negativ sein muss.
 
 ### Ihre Lösung {.unnumbered}
@@ -75,11 +75,11 @@ b) $1110\,0100 + 1101\,1000 = 1\,1011\,1100$; gespeichert wird $1011\,1100$, $C 
 
 c) $37 = 0010\,0101_2$, $52 = 0011\,0100_2$, $\overline{52} + 1 = 1100\,1011 + 1 = 1100\,1100_2$. Addition: $0010\,0101 + 1100\,1100 = 1111\,0001$, $C = 0$, $V = 0$ (verschiedene Vorzeichen). $1111\,0001_2 = 241 - 256 = -15$, das Ergebnis im Zweierkomplement ist richtig. Vorzeichenlos zeigt $C = 0$ das Borgen an: $37 - 52$ ist dort nicht darstellbar.
 
-d) $-100$: $100 = 0110\,0100_2$, negiert $1001\,1100_2$. $-50$: $50 = 0011\,0010_2$, negiert $1100\,1110_2$. Die Subtraktion $(-100) - 50$ ist die Addition $(-100) + (-50)$: $1001\,1100 + 1100\,1110 = 1\,0110\,1010$, gespeichert $0110\,1010 = +106$, $C = 1$, $V = 1$ (zwei negative Summanden, positive Summe). Das richtige Ergebnis $-150$ liegt unter $-128$ und ist mit 8 Bit nicht darstellbar.
+d) $-90$: $90 = 0101\,1010_2$, negiert $1010\,0110_2$. $45 = 0010\,1101_2$, also $\overline{45} + 1 = 1101\,0010 + 1 = 1101\,0011_2$. Die Subtraktion $(-90) - 45$ ist die Addition $1010\,0110 + 1101\,0011 = 1\,0111\,1001$, gespeichert $0111\,1001 = +121$, $C = 1$, $V = 1$: Die Summanden der Addition sind beide negativ, das Ergebnis ist positiv; gleichwertig haben $a = -90$ und $b = 45$ verschiedene Vorzeichen, und das Ergebnis hat ein anderes Vorzeichen als $a$. Das richtige Ergebnis $-135$ liegt unter $-128$ und ist mit 8 Bit nicht darstellbar.
 
 e) Wegen $C = 1$ ist die vorzeichenlose Summe der Summanden $256 + 5 = 261$; das vorzeichenlose Ergebnis ist ungültig. Wegen $V = 0$ ist das Ergebnis im Zweierkomplement gültig, die Summe dort also $+5$. Mögliche Paare: `0xFF` + `0x06` ($-1 + 6$), `0xFB` + `0x0A` ($-5 + 10$), allgemein zwei Bitmuster mit der vorzeichenlosen Summe 261, von denen genau eines das MSB gesetzt hat. Begründung: Zwei Summanden mit MSB = 0 sind vorzeichenlos jeweils höchstens 127, ihre Summe höchstens 254; es kann kein Übertrag entstehen. Zwei Summanden mit MSB = 1 sind im Zweierkomplement negativ; ein positives Ergebnis wie `0x05` wäre dann ein Überlauf, also $V = 1$.
 
-*Typische Fehler:* Überträge in der Spalte vergessen; Überlauf und Übertrag gleichsetzen (in b) „$C = 1$, also falsch“); beim Negieren die Addition von 1 vergessen; in d) die Subtraktion eines negativen Werts mit dem falschen Vorzeichen ansetzen.
+*Typische Fehler:* Überträge in der Spalte vergessen; Überlauf und Übertrag gleichsetzen (in b) „$C = 1$, also falsch“); beim Negieren die Addition von 1 vergessen; in d) statt $-45$ die Zahl $+45$ addieren.
 :::
 
 ## Aufgabe 3: BCD und ASCII (Übung C)
@@ -96,7 +96,7 @@ Verwenden Sie für c) bis e) die folgende Tabelle der druckbaren ASCII-Zeichen. 
 | 0x7_ | p | q | r | s | t | u | v | w | x | y | z | \{ | \| | \} | \~ | DEL |
 
 a) Codieren Sie die Jahreszahl 1984 im BCD-Code und als Dualzahl. Wie viele Bit benötigt jede Darstellung?
-b) Welche der folgenden 8-Bit-Muster sind gültige BCD-Codewörter? Geben Sie bei gültigen Mustern die Dezimalzahl an: $0110\,1001$, $0101\,1011$, $1001\,0000$.
+b) Welche der folgenden 8-Bit-Muster sind gültige BCD-Darstellungen zweistelliger Dezimalzahlen? Geben Sie bei gültigen Mustern die Dezimalzahl an: $0110\,1001$, $0101\,1011$, $1001\,0000$.
 c) Decodieren Sie die ASCII-Folge `0x44` `0x48` `0x42` `0x57`.
 d) Über eine Tastatur wird die Zeichenfolge „73“ als ASCII eingelesen. Beschreiben Sie, wie ein Programm daraus die Dualzahl berechnet, und geben Sie das Ergebnis an.
 e) Ein Programm soll den Kleinbuchstaben „g“ in einen Großbuchstaben umwandeln. Welches Bit muss es ändern? Geben Sie die Codes vorher und nachher an.
@@ -160,13 +160,14 @@ c) Gespeichert wird die Zahl der Schritte: $-60\,\mathrm{K}/0{,}5\,\mathrm{K} = 
 
 ## Aufgabe 5: Prüfungsnah: Rechnen mit wechselnden Wortbreiten
 
-Führen Sie die Rechnungen in der angegebenen Wortbreite aus. Geben Sie jeweils das gespeicherte Ergebnis in der Schreibweise der Aufgabe, $C$ und $V$ an, und entscheiden Sie, ob das Ergebnis vorzeichenlos und im Zweierkomplement gültig ist.
+Führen Sie die Rechnungen in der angegebenen Wortbreite aus. Geben Sie jeweils das gespeicherte Ergebnis in der Schreibweise der Aufgabe, $C$ und $V$ an, und entscheiden Sie, ob das Ergebnis vorzeichenlos und im Zweierkomplement gültig ist. Hexadezimal rechnen Sie stellenweise wie im Dezimalsystem, nur mit einem Übertrag ab 16, oder über das Dualsystem; beim Invertieren wird jede Hexadezimalziffer $z$ zu $\mathrm{F} - z$.
 
 a) 4 Bit: $0101 + 0100$
 b) 16 Bit: `0x7FF0` + `0x0020`
 c) 16 Bit: `0xFFFE` + `0x0003`
 d) 8 Bit: `0x45` − `0x6A`
 e) 12 Bit: `0x800` − `0x001`
+f) 16 Bit: Wiederholen Sie Aufgabe 2d), $(-90) - 45$, nachdem Sie beide Operanden auf 16 Bit erweitert haben.
 
 ### Ihre Lösung {.unnumbered}
 
@@ -182,6 +183,7 @@ e) 12 Bit: `0x800` − `0x001`
 | c) | `0x0001` | 1 | 0 | $65\,534 + 3$, ungültig | $-2 + 3 = 1$, gültig |
 | d) | `0xDB` | 0 | 0 | $69 - 106$, Borgen, ungültig | $69 - 106 = -37$, gültig |
 | e) | `0x7FF` | 1 | 1 | $2048 - 1 = 2047$, gültig | $-2048 - 1$ ergibt $+2047$, ungültig |
+| f) | `0xFF79` | 1 | 0 | $65\,446 - 45$, gültig (kein Borgen) | $-90 - 45 = -135$, gültig |
 
 Rechenwege:
 
@@ -195,7 +197,9 @@ d) $\overline{\mathtt{0x6A}} + 1 =$ `0x95` $+ 1 =$ `0x96` (das ist $-106$). `0x4
 
 e) $\overline{\mathtt{0x001}} + 1 =$ `0xFFE` $+ 1 =$ `0xFFF`. `0x800` + `0xFFF` $=$ `0x17FF`; gespeichert `0x7FF`, $C = 1$. Beide Summanden der Addition sind negativ (`0x800` $= -2048$, `0xFFF` $= -1$), das Ergebnis ist positiv: $V = 1$. Das richtige Ergebnis $-2049$ liegt unter der kleinsten 12-Bit-Zahl $-2048$. Vorzeichenlos bedeutet $C = 1$ bei der Subtraktion, dass nicht geborgt wurde: $2048 - 1 = 2047$ ist richtig.
 
-*Typische Fehler:* in b) und e) die Wortbreite aus dem Blick verlieren und mit 8 Bit rechnen; in d) und e) $C$ bei der Subtraktion wie bei der Addition deuten; in c) $C = 1$ als Fehler im Zweierkomplement werten.
+f) $-90$ wird zu `0xFFA6`, $45$ zu `0x002D`; $\overline{\mathtt{0x002D}} + 1 =$ `0xFFD2` $+ 1 =$ `0xFFD3`. `0xFFA6` + `0xFFD3` $=$ `0x1FF79`; gespeichert `0xFF79`, $C = 1$. $a = -90$ und $b = 45$ haben verschiedene Vorzeichen, das Ergebnis ist wie $a$ negativ: $V = 0$. `0xFF79` $= 65\,401 - 65\,536 = -135$. Mit 16 Bit ist das Ergebnis also darstellbar; vorzeichenlos ist $65\,446 - 45 = 65\,401$ ebenfalls richtig, weil `0xFFA6` vorzeichenlos 65 446 ist.
+
+*Typische Fehler:* in b) und e) die Wortbreite aus dem Blick verlieren und mit 8 Bit rechnen; in f) mit Nullen statt mit Einsen erweitern; in d) und e) $C$ bei der Subtraktion wie bei der Addition deuten; in c) $C = 1$ als Fehler im Zweierkomplement werten.
 :::
 
 ## Aufgabe 6: Vorzeichen-Betrag-Darstellung und Zweierkomplement vergleichen
@@ -232,7 +236,7 @@ In jeder der folgenden Lösungen steckt genau ein Fehler. Finden Sie ihn, erklä
 a) „$-20$ im 8-Bit-Zweierkomplement: $20 = 0001\,0100_2$, invertiert ergibt sich $1110\,1011_2$. Ergebnis: $1110\,1011_2$.“
 b) „`0x80` + `0x80` im 8-Bit-Zweierkomplement ergibt `0x00` mit Übertrag. Da der Übertrag im Zweierkomplement keinen Fehler anzeigt, ist das Ergebnis richtig; es liegt kein Überlauf vor.“
 c) „Der 4-Bit-Wert $1010$ im Zweierkomplement wird auf 8 Bit erweitert: $0000\,1010$. Der Wert $-6$ bleibt erhalten.“
-d) „Das BCD-Codewort $0100\,0101$ bedeutet $64 + 4 + 1 = 69$.“
+d) „8 Bit: `0x20` − `0x30` ergibt `0xF0` mit $C = 0$. Weil kein Übertrag entstanden ist, ist das vorzeichenlose Ergebnis 240 gültig.“
 
 ### Ihre Lösung {.unnumbered}
 
@@ -247,14 +251,14 @@ b) Richtig ist, dass der Übertrag im Zweierkomplement nichts über die Gültigk
 
 c) Es wurde mit Nullen statt mit dem MSB aufgefüllt; $0000\,1010_2$ ist $+10$. Richtig ist $1111\,1010_2$, und das ist wie $1010_2$ im 4-Bit-Zweierkomplement $-6$.
 
-d) Das Codewort wurde als Dualzahl gelesen. Im BCD-Code wird jede Tetrade einzeln gelesen: $0100 = 4$, $0101 = 5$, also $45$.
+d) Die Rechnung `0x20` + `0xD0` $=$ `0xF0` mit $C = 0$ stimmt, die Deutung von $C$ nicht: Bei der Subtraktion als $a + \overline{b} + 1$ zeigt $C = 0$ das Borgen an. Vorzeichenlos ist $32 - 48$ nicht darstellbar, das Ergebnis 240 also ungültig. Im Zweierkomplement ist `0xF0` $= -16$ dagegen richtig ($V = 0$).
 
-*Hinweis zum Denkschritt:* Gefragt ist eine Diagnose, nicht nur das richtige Ergebnis. In b) ist ein Teil der Begründung richtig; der Fehler liegt im Schluss vom Übertrag auf den Überlauf.
+*Hinweis zum Denkschritt:* Gefragt ist eine Diagnose, nicht nur das richtige Ergebnis. In b) und d) ist ein Teil der Begründung richtig; der Fehler liegt jeweils in der Deutung der Flags.
 :::
 
 ## Aufgabe 8: Sensorwert im Zweierkomplement
 
-Ein Temperatursensor liefert seinen Messwert in einem 16-Bit-Register im Zweierkomplement. Ein Bit mit dem Wert 1 entspricht $0{,}01\,^\circ\mathrm{C}$ (didaktisch gewählte Annahme; bei realen Sensoren stehen Format und Auflösung im Datenblatt).
+Ein Temperatursensor liefert seinen Messwert in einem 16-Bit-Register im Zweierkomplement. Die Stufenbreite beträgt $0{,}01\,\mathrm{K}$: Der Registerwert $k$ bedeutet die Temperatur $k \cdot 0{,}01\,^\circ\mathrm{C}$ (didaktisch gewählte Annahme; bei realen Sensoren stehen Format und Auflösung im Datenblatt).
 
 a) Das Register enthält `0xFC18`. Welche Temperatur wurde gemessen?
 b) Welchen Registerinhalt (hexadezimal) erwarten Sie bei $-0{,}50\,^\circ\mathrm{C}$?
@@ -276,12 +280,39 @@ c) Der Registerwert reicht von $-32\,768$ bis $+32\,767$, die Temperatur also vo
 
 d) Die Summe von vier Werten liegt zwischen $4 \cdot (-32\,768) = -131\,072 = -2^{17}$ und $4 \cdot 32\,767 = 131\,068$. Mit $n$ Bit reicht das Zweierkomplement von $-2^{n-1}$ bis $2^{n-1} - 1$. Für $n = 17$ ist der kleinste Wert $-65\,536$; das genügt nicht. Für $n = 18$ reicht der Bereich von $-131\,072$ bis $+131\,071$; das genügt. Die Summenvariable braucht also mindestens **18 Bit**. Jede Verdopplung der Anzahl der Summanden kostet ein zusätzliches Bit; vier Summanden kosten zwei. In der Praxis verwendet man meist eine 32-Bit-Variable.
 
-*Typische Fehler:* in a) `0xFC18` vorzeichenlos lesen ($+645{,}36\,^\circ\mathrm{C}$); in b) die Einheit $0{,}01\,^\circ\mathrm{C}$ nicht berücksichtigen (`0xFFFF` oder `0xFFFB`); in d) mit 16 Bit weiterrechnen oder den negativen Grenzwert übersehen.
+*Typische Fehler:* in a) `0xFC18` vorzeichenlos lesen ($+645{,}36\,^\circ\mathrm{C}$); in b) die Einheit $0{,}01\,^\circ\mathrm{C}$ nicht berücksichtigen (`0xFFFF` oder `0xFFFB`); in d) mit 16 Bit weiterrechnen, den negativen Grenzwert übersehen oder pro Addition ein Bit hinzufügen (19 Bit); für vier Summanden genügen zwei zusätzliche Bit.
 :::
 
-## Aufgabe 9 (Vertiefung): BCD-Addition mit Korrektur
+## Aufgabe 9: Codes ohne Tabelle
 
-Addiert man zwei BCD-Ziffern mit einem gewöhnlichen 4-Bit-Addierwerk, ist das Ergebnis nur dann eine richtige BCD-Ziffer, wenn die Summe höchstens 9 beträgt. Ist die Summe einer Tetrade größer als 9, wird zu dieser Tetrade $0110$ addiert; der dabei entstehende Übertrag wird in die nächsthöhere Tetrade weitergegeben. Eine Summe über 9 erkennt man daran, dass eine Pseudotetrade entsteht oder dass aus der Tetrade ein Übertrag herausgeht.
+Lösen Sie die Aufgabe ohne ASCII-Tabelle, so wie in der Klausur. Bekannt sind nur die Eckwerte „0“ = `0x30`, „A“ = `0x41` und „a“ = `0x61`.
+
+a) Ein Messgerät sendet einen Wert als zweistellige Hexadezimalzahl in ASCII-Zeichen, hier die Zeichenfolge „7C“. Welche Codes werden übertragen, und welcher Zahlenwert ist gemeint?
+b) Ein Programm soll aus einem ASCII-Zeichen „0“ bis „9“ oder „A“ bis „F“ den Wert der Hexadezimalziffer berechnen. Formulieren Sie die Regel in Worten. Warum genügt es nicht, wie bei den Dezimalziffern einfach `0x30` abzuziehen?
+c) Eine Uhr liefert die Minuten als gepackten BCD-Wert in einem Byte (didaktisches Modell). Das Byte lautet `0x59`. Welche Minutenzahl ist gemeint, und welche beiden ASCII-Codes gibt ein Programm aus, das sie als Text anzeigt?
+d) Nach einer Störung liefert die Uhr das Byte `0x5C`. Woran erkennt das Programm den Fehler? Welches Zeichen würde ein Programm ausgeben, das die Regel aus c) ohne Prüfung anwendet?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 9**
+
+a) „7“ hat den Code $\mathtt{0x30} + 7 =$ `0x37`, „C“ als dritter Buchstabe den Code $\mathtt{0x41} + 2 =$ `0x43`. Ziffernwerte: $\mathtt{0x37} - \mathtt{0x30} = 7$ und für „C“ $\mathtt{0x43} - \mathtt{0x41} + 10 = 12$. Der Wert ist $\mathrm{7C}_{16} = 7 \cdot 16 + 12 = 124$.
+
+b) Regel: Liegt der Code zwischen `0x30` und `0x39`, ist der Wert Code minus `0x30`. Liegt er zwischen `0x41` und `0x46`, ist der Wert Code minus `0x41` plus 10, also Code minus `0x37`. Alle anderen Codes sind keine Hexadezimalziffern und werden als Fehler gemeldet. Das Abziehen von `0x30` genügt nicht, weil die Buchstaben nicht direkt auf die Ziffer „9“ folgen: Zwischen `0x39` und `0x41` liegen sieben Satzzeichen (`0x3A` bis `0x40`). Für „C“ ergäbe $\mathtt{0x43} - \mathtt{0x30} = \mathtt{0x13} = 19$ statt 12.
+
+c) Gepackte BCD-Darstellung: obere Tetrade 0101 = 5, untere Tetrade 1001 = 9, also 59 Minuten. Für die Ausgabe wird zu jedem Ziffernwert `0x30` addiert: „5“ = `0x35`, „9“ = `0x39`. BCD und ASCII passen gut zusammen, weil jede Tetrade direkt eine Ziffer liefert; bei einer Dualzahl wäre zuvor eine Division durch 10 nötig.
+
+d) Die untere Tetrade 1100 (Wert 12) ist eine Pseudotetrade; `0x5C` ist also keine gültige BCD-Darstellung. Ein Programm ohne Prüfung gäbe für die untere Ziffer $\mathtt{0x0C} + \mathtt{0x30} = \mathtt{0x3C}$ aus, also das Zeichen „<“, und zeigte „5<“ an.
+
+*Typische Fehler:* in a) die Buchstaben wie Ziffern behandeln (`0x43` $- \mathtt{0x30} = 19$); in b) die Lücke zwischen „9“ und „A“ übersehen; in c) `0x59` als Dualzahl lesen (89 Minuten); in d) den Fehler nicht erkennen, weil `0x5C` als Byte unauffällig ist.
+:::
+
+## Aufgabe 10 (Vertiefung): BCD-Addition mit Korrektur
+
+Addiert man zwei BCD-Ziffern mit einem gewöhnlichen 4-Bit-Addierwerk, ist das Ergebnis nur dann eine richtige BCD-Ziffer, wenn die Summe höchstens 9 beträgt. Für jede Tetrade, von rechts beginnend, gilt deshalb folgende Regel: Man addiert die beiden Tetraden und einen Übertrag aus der rechten Nachbartetrade. Ist diese Summe größer als 9, addiert man $0110$ zur Tetrade, behält davon die unteren vier Bit und gibt einen Übertrag 1 an die nächsthöhere Tetrade weiter, gleich ob er schon bei der Addition oder erst bei der Korrektur entstanden ist. Eine Summe über 9 erkennt man daran, dass eine Pseudotetrade entsteht oder dass schon bei der Addition ein Übertrag aus der Tetrade herausgeht.
 
 a) Berechnen Sie $45 + 38$ in BCD Tetrade für Tetrade.
 b) Berechnen Sie $59 + 59$ in BCD. An welcher Stelle versagt die Prüfung „Pseudotetrade?“ allein?
@@ -292,7 +323,7 @@ c) Begründen Sie, warum gerade $6$ addiert wird.
 *(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 9**
+**Musterlösung Aufgabe 10**
 
 a) $45 = 0100\,0101$, $38 = 0011\,1000$. Untere Tetrade: $0101 + 1000 = 1101$ (13), Pseudotetrade, also Korrektur: $1101 + 0110 = 1\,0011$; Ziffer $0011 = 3$, Übertrag 1. Obere Tetrade: $0100 + 0011 + 1 = 1000$ (8), keine Korrektur. Ergebnis $1000\,0011$ = 83. Probe: $45 + 38 = 83$.
 
@@ -300,7 +331,7 @@ b) $59 = 0101\,1001$. Untere Tetrade: $1001 + 1001 = 1\,0010$ (18). Die Tetrade 
 
 c) Eine Tetrade zählt bis 16, bevor sie einen Übertrag erzeugt, eine Dezimalstelle nur bis 10. Die Differenz $16 - 10 = 6$ entspricht genau den sechs Pseudotetraden. Die Addition von 6 überspringt sie, sodass der Übertrag in die nächste Tetrade bei einer Summe von 10 statt 16 entsteht und die verbleibende Tetrade die richtige Ziffer enthält.
 
-*Typische Fehler:* in b) die untere Tetrade nicht korrigieren, weil $0010$ gültig aussieht (Ergebnis wäre $1\,0001\,0010$, also 112 statt 118); den Korrekturübertrag vergessen.
+*Typische Fehler:* in b) die untere Tetrade nicht korrigieren, weil $0010$ gültig aussieht (Ergebnis wäre $1\,0001\,0010$, also 112 statt 118); in b) zwar korrigieren, aber den Übertrag aus der ursprünglichen Addition nicht weitergeben (Ergebnis 108); den Korrekturübertrag vergessen.
 :::
 
 ::: {.content-visible when-profile="solution"}
@@ -312,11 +343,12 @@ c) Eine Tetrade zählt bis 16, bevor sie einen Übertrag erzeugt, eine Dezimalst
 | 2 | Addieren, subtrahieren, Übertrag und Überlauf beurteilen | a)–d) beide Interpretationen getrennt beurteilen; e) Umkehrung: aus den Flags auf Summanden schließen und begründen | Anwendung und Analyse, 25 min + 10 min |
 | 3 | BCD und ASCII codieren und decodieren | a)–c) Codieren, Gültigkeit prüfen, Decodieren; d) Ziffernfolge in eine Zahl umrechnen (Verbindung zum Horner-Schema); e) Bitoperation begründen | Anwendung, 15 min + 5 min |
 | 4 | Wertebereich und Wortbreite bestimmen | Mindestwortbreite für einen Bereich; c) Verbindung mit der Quantisierung aus Termin 1 | Anwendung und Transfer, ca. 20 min |
-| 5 | Übertrag und Überlauf bei wechselnden Wortbreiten beurteilen | Ohne vorgegebene Zwischenschritte, 4/8/12/16 Bit, hexadezimal, Subtraktion mit Deutung von $C$ | prüfungsnah, ca. 30 min |
-| 6 | Darstellungen vergleichen und begründen | Addierwerk auf beide Darstellungen anwenden; c) eigene Erweiterungsregel formulieren; d) Entscheidung begründen | Analyse und Begründung, ca. 20 min |
-| 7 | Rechnungen prüfen | Fehler diagnostizieren und Ursache benennen; b) teilweise richtige Begründung | Analyse, ca. 20 min |
+| 5 | Übertrag und Überlauf bei wechselnden Wortbreiten beurteilen | Ohne vorgegebene Zwischenschritte, 4/8/12/16 Bit, hexadezimal, Subtraktion mit Deutung von $C$; f) Überlauf durch Vorzeichenerweiterung vermeiden | prüfungsnah (Annahme), ca. 30 min |
+| 6 | Darstellungen vergleichen und begründen | a), b) Einstieg nahe an den Folien; c) eigene Erweiterungsregel formulieren; d) Entscheidung begründen | Analyse und Begründung, ca. 15 min |
+| 7 | Rechnungen prüfen | Fehler diagnostizieren und Ursache benennen; a)–c) greifen typische Fehler aus den Notizen auf, b) und d) verlangen die Deutung der Flags | Analyse, ca. 15 min |
 | 8 | Zweierkomplement auf einen Sensor anwenden | Einheit und Format verbinden; d) Wortbreite für eine Summe herleiten | Transfer, ca. 25 min |
-| 9 | BCD-Arithmetik (Vertiefung) | Neue Regel anwenden; b) Grenzfall erkennen; c) Regel begründen | Vertiefung, ca. 25 min |
+| 9 | BCD und ASCII ohne Tabelle anwenden | a), b) Hexadezimalziffern als Zeichen, Lücke zwischen „9“ und „A“ erkennen; c), d) BCD und ASCII verbinden, ungültige Werte erkennen | Transfer, ca. 15 min |
+| 10 | BCD-Arithmetik (Vertiefung) | Neue Regel anwenden; b) Grenzfall erkennen; c) Regel begründen | Vertiefung, ca. 25 min |
 
-Summe Selbststudium (Aufgaben 4–9): etwa 140 min. Aufgabe 5 entspricht dem erwarteten Klausurniveau für Rechenaufgaben zu diesem Termin; die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden. Die Korrekturregel der BCD-Addition wird im Termin nicht behandelt und ist deshalb in Aufgabe 9 vollständig angegeben.
+Summe Selbststudium (Aufgaben 4–10): etwa 145 min. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 5 als prüfungsnah ist eine Annahme. Sie folgt der Festlegung im Kursplan, bitweise Rechnungen auf 8 Bit zu begrenzen und größere Wortbreiten nur hexadezimal oder über Zweierpotenzen zu verwenden. Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden. Die Korrekturregel der BCD-Addition wird im Termin nicht behandelt und ist deshalb in Aufgabe 10 vollständig angegeben.
 :::
