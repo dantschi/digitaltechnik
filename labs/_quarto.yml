@@ -1,0 +1,16 @@
+project:
+  type: default
+
+format:
+  pdf:
+    toc: false
+    number-sections: false
+    colorlinks: true
+    highlight-style: github
+    papersize: a4
+    subtitle: "[Modulname] ([Modulkürzel])"
+    geometry:
+      - top=25mm
+      - left=25mm
+      - right=25mm
+      - bottom=25mm

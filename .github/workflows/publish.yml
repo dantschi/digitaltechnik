@@ -1,0 +1,99 @@
+name: Build and publish Quarto materials
+
+# Das bestehende Veröffentlichungsziel bleibt der Branch `gh-pages`.
+# Pull Requests prüfen alle Ausgabeformate und stellen sie als Artefakt bereit.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    concurrency:
+      group: ${{ github.workflow }}-build-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python for the programming example
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test build scripts
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Install system dependencies
+        run: bash scripts/setup.sh --system-deps
+
+      - name: Set up pinned toolchain
+        run: bash scripts/setup.sh
+
+      - name: Build website, PDFs and verified starter packages
+        run: |
+          source scripts/activate.sh
+          python3 scripts/build-materials.py all
+
+      - name: Upload validated materials
+        uses: actions/upload-artifact@v4
+        with:
+          name: course-materials
+          path: _site/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download validated materials
+        uses: actions/download-artifact@v4
+        with:
+          name: course-materials
+          path: _site/
+
+      # Für das Veröffentlichen der fertigen Dateien genügen Quarto und Git.
+      - name: Set up pinned Quarto
+        run: |
+          bash scripts/setup.sh --quarto-only
+          source scripts/activate.sh
+          dirname "$(command -v quarto)" >> "$GITHUB_PATH"
+
+      # Quarto publish verlangt einen bestehenden Remote-Branch `gh-pages`.
+      - name: Fetch gh-pages branch
+        run: git fetch origin gh-pages:gh-pages
+
+      - name: Publish validated materials to GitHub Pages
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+          render: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
