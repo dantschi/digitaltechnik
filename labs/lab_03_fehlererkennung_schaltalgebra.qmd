@@ -1,0 +1,339 @@
+---
+title: "Übungsblatt 3: Fehlererkennung und Schaltalgebra"
+subtitle: "Digitaltechnik (T4EIT1010)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 3 „Fehlererkennung & Boolesche Algebra“. Sie üben, einen Gray-Code zu bilden und seinen Einsatz bei Positionsgebern zu begründen, Paritätsbits und Hamming-Distanzen zu bestimmen, mit dem Hamming-Code zu codieren und Einzelfehler zu korrigieren sowie Ausdrücke mit den Regeln der Schaltalgebra und den De-Morgan-Regeln umzuformen.
+
+- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4–10** sind für das Selbststudium bis Termin 4 vorgesehen (zusammen etwa 2,5 Stunden). Aufgabe 10 ist eine Vertiefung.
+
+Hilfsmittel wie in der Klausur: kein Taschenrechner. Es gelten folgende Festlegungen:
+
+- Folgen aus 0 und 1 sind Bitmuster bzw. Codewörter; Zahlen ohne Kennzeichnung sind dezimal. Bei Dualzahlen und Gray-Codewörtern steht das MSB links.
+- Gray-Code bedeutet den reflektierten Gray-Code: $g_{n-1} = b_{n-1}$ und $g_i = b_i \oplus b_{i+1}$.
+- Hamming-Code (7,4): Positionen 1 bis 7 von links nach rechts; Prüfbits $p_1$, $p_2$, $p_4$ an den Positionen 1, 2 und 4; Datenbits $d_1$ bis $d_4$ an den Positionen 3, 5, 6 und 7; gerade Parität in jeder Prüfgruppe. Das Prüfbit an Position $2^j$ überwacht alle Positionen, deren Nummer das Bit $j$ enthält.
+- Schaltalgebra: $\overline{a}$ (NICHT), $a \cdot b$ oder $ab$ (UND), $a + b$ (ODER); Vorrang NICHT vor UND vor ODER.
+
+## Aufgabe 1: Gray-Code (Übung A)
+
+a) Bilden Sie den 4-Bit-Gray-Code durch Spiegeln für die Positionen 0 bis 15.
+b) Tragen Sie ihn in die Codescheibe ein: dunkel für 1, hell für 0; innerste Spur MSB, äußerste Spur LSB.
+c) Wandeln Sie die Dualzahl 1011 in den Gray-Code um.
+d) Welche Dualzahl gehört zum Gray-Code 1101?
+
+![Leere Codescheibe mit vier Spuren und den Positionen 0 bis 15 (Position 0 oben, im Uhrzeigersinn).](../assets/images/t03_codescheibe_4bit_vorlage.svg){width=60% fig-alt="Kreisscheibe mit vier leeren Spuren und sechzehn Positionen 0 bis 15 im Uhrzeigersinn, Position 0 oben; innen das MSB, außen das LSB."}
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a) Die 3-Bit-Liste 000, 001, 011, 010, 110, 111, 101, 100 wird abgeschrieben und gespiegelt darunter angehängt; oben wird 0, unten 1 vorangestellt:
+
+| Position | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Gray-Code | 0000 | 0001 | 0011 | 0010 | 0110 | 0111 | 0101 | 0100 |
+| Position | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| Gray-Code | 1100 | 1101 | 1111 | 1110 | 1010 | 1011 | 1001 | 1000 |
+
+b) Innerste Spur (MSB) dunkel bei den Positionen 8 bis 15; zweite Spur dunkel bei 4 bis 11; dritte Spur dunkel bei 2 bis 5 und 10 bis 13; äußerste Spur (LSB) dunkel bei 1, 2, 5, 6, 9, 10, 13 und 14. An jeder Grenze, auch zwischen 15 und 0, wechselt genau eine Spur.
+
+![Ausgefüllte Codescheibe im 4-Bit-Gray-Code.](../assets/images/t03_codescheibe_4bit_gray.svg){width=60% fig-alt="Kreisscheibe mit vier Spuren und sechzehn Positionen im 4-Bit-Gray-Code; dunkle Felder bedeuten 1. Zwischen benachbarten Positionen wechselt jeweils genau eine Spur."}
+
+c) $1011_2$: Das MSB 1 wird übernommen. Dann werden benachbarte Dualbits verglichen: 1 und 0 verschieden → 1, 0 und 1 verschieden → 1, 1 und 1 gleich → 0. Gray-Code 1110.
+
+d) Gray 1101: $b_3 = g_3 = 1$, $b_2 = b_3 \oplus g_2 = 1 \oplus 1 = 0$, $b_1 = b_2 \oplus g_1 = 0 \oplus 0 = 0$, $b_0 = b_1 \oplus g_0 = 0 \oplus 1 = 1$. Dualzahl $1001_2 = 9$. Probe mit der Hinrichtung: 1001 ergibt 1, 1, 0, 1, also 1101.
+
+*Typische Fehler:* beim Spiegeln die Reihenfolge nicht umkehren; innere und äußere Spur vertauschen; in d) die Gray-Bits untereinander statt mit dem jeweils berechneten Dualbit verknüpfen (das ergäbe 1011).
+:::
+
+## Aufgabe 2: Hamming-Code und Parität (Übung B)
+
+a) Codieren Sie die Datenbits $d_1 d_2 d_3 d_4 = 0110$ mit dem Hamming-Code (7,4).
+b) Empfangen wird das Wort 0011101. Bestimmen Sie das Syndrom, korrigieren Sie das Wort und geben Sie die Datenbits an.
+c) Das 7-Bit-ASCII-Zeichen „S“ (101 0011) wird mit einem Paritätsbit übertragen. Wie lautet das Paritätsbit bei gerader und bei ungerader Parität?
+d) Ein Code besteht aus den Codewörtern 00000, 01110, 10101 und 11011. Bestimmen Sie $d_{\min}$. Wie viele Bitfehler erkennt der Code sicher, wie viele kann er korrigieren?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) $d_1 = 0$, $d_2 = 1$, $d_3 = 1$, $d_4 = 0$ an den Positionen 3, 5, 6, 7.
+$p_1 = d_1 \oplus d_2 \oplus d_4 = 0 \oplus 1 \oplus 0 = 1$ (Gruppe 1, 3, 5, 7),
+$p_2 = d_1 \oplus d_3 \oplus d_4 = 0 \oplus 1 \oplus 0 = 1$ (Gruppe 2, 3, 6, 7),
+$p_4 = d_2 \oplus d_3 \oplus d_4 = 1 \oplus 1 \oplus 0 = 0$ (Gruppe 4, 5, 6, 7).
+Codewort (Positionen 1 bis 7): 1100110.
+
+b) Empfangen 0011101:
+
+| Prüfgruppe | Positionen | Bits | Parität |
+|---|---|---|---|
+| $p_1$ | 1, 3, 5, 7 | 0, 1, 1, 1 | ungerade, falsch |
+| $p_2$ | 2, 3, 6, 7 | 0, 1, 0, 1 | gerade, stimmt |
+| $p_4$ | 4, 5, 6, 7 | 1, 1, 0, 1 | ungerade, falsch |
+
+Syndrom $1 + 4 = 5$. Bit 5 wird umgekehrt: 0011001. Datenbits an den Positionen 3, 5, 6, 7: $d_1 d_2 d_3 d_4 = 1001$. Probe: Alle drei Gruppen des korrigierten Worts haben gerade Parität.
+
+c) 101 0011 enthält vier Einsen. Gerade Parität: Paritätsbit 0 (insgesamt vier Einsen). Ungerade Parität: Paritätsbit 1 (insgesamt fünf Einsen).
+
+d) Paarweise Distanzen: $d(00000, 01110) = 3$, $d(00000, 10101) = 3$, $d(00000, 11011) = 4$, $d(01110, 10101) = 4$, $d(01110, 11011) = 3$, $d(10101, 11011) = 3$. Also $d_{\min} = 3$. Der Code erkennt sicher bis zu $d_{\min} - 1 = 2$ Fehler oder korrigiert einen Fehler ($2t + 1 \le 3$, also $t = 1$), aber nicht beides zugleich.
+
+*Typische Fehler:* Datenbits an die Positionen 1 bis 4 statt 3, 5, 6, 7 schreiben; beim Syndrom die Positionsnummern der falschen Gruppen statt der Prüfbitnummern addieren; nach der Korrektur die Prüfbits als Daten ausgeben; in d) nur einige Paare prüfen.
+:::
+
+## Aufgabe 3: Schaltalgebra (Übung C)
+
+a) Zeigen Sie mit einer Wahrheitstabelle: $a + \overline{a} b = a + b$.
+b) Zeigen Sie dieselbe Gleichung algebraisch und nennen Sie zu jedem Schritt die verwendete Regel.
+c) Vereinfachen Sie $(a + b)(a + \overline{b})$.
+d) Formen Sie mit den De-Morgan-Regeln um, bis Negationen nur noch über einzelnen Variablen stehen: $\overline{\overline{a} \cdot b}$ und $\overline{(a + b) \cdot \overline{c}}$.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a)
+
+| $a$ | $b$ | $\overline{a}$ | $\overline{a} b$ | $a + \overline{a} b$ | $a + b$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 1 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 1 | 1 |
+
+Die beiden letzten Spalten stimmen in allen Zeilen überein.
+
+b) $a + \overline{a} b = (a + \overline{a})(a + b)$ (Distributivgesetz, ODER-Form) $= 1 \cdot (a + b)$ (Komplement) $= a + b$ (neutrales Element).
+
+c) Mit dem Distributivgesetz in der ODER-Form rückwärts: $(a + b)(a + \overline{b}) = a + b \overline{b}$ $= a + 0$ (Komplement) $= a$ (neutrales Element). Alternativ: Die Gleichung ist dual zu $a b + a \overline{b} = a$ von den Folien.
+
+d) $\overline{\overline{a} \cdot b} = \overline{\overline{a}} + \overline{b} = a + \overline{b}$ (De Morgan, doppelte Negation).
+$\overline{(a + b) \cdot \overline{c}} = \overline{a + b} + \overline{\overline{c}} = \overline{a} \cdot \overline{b} + c$ (De Morgan zweimal, doppelte Negation).
+
+*Typische Fehler:* in b) mit dem ersten Distributivgesetz ansetzen und steckenbleiben; in c) ausmultiplizieren und $a + a \overline{b} + a b + b \overline{b}$ nicht weiter vereinfachen (richtig wäre dann: Idempotenz, Absorption, Komplement); in d) den Strich teilen, ohne das Zeichen zu tauschen.
+:::
+
+## Aufgabe 4: Gray-Code bei einem Lineargeber
+
+Ein Lineargeber misst die Stellung eines Schlittens in 16 Positionen von 0 bis 15 mit einem Abstand von je $1\,\mathrm{mm}$ (didaktisch gewählte Werte). Er liefert den 4-Bit-Gray-Code der Position.
+
+a) Der Geber liefert 1011. Welche Stellung hat der Schlitten?
+b) Ein älteres Modell lieferte stattdessen die Dualzahl. Welche Werte konnte es beim Übergang von Position 7 nach Position 8 kurzzeitig liefern? Wie groß konnte die Abweichung von der tatsächlichen Stellung werden?
+c) Welche Werte kann der Gray-Code-Geber beim selben Übergang liefern?
+d) Bei langsamer Bewegung ändert sich die Stellung zwischen zwei Abfragen um höchstens eine Position. Die Auswertung liest nacheinander 0110, 0111, 0101, 1101, 1100. Welche Lesung ist unplausibel? Warum genügt es nicht zu prüfen, ob sich zwei aufeinanderfolgende Lesungen in genau einem Bit unterscheiden?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Gray 1011: $b_3 = 1$, $b_2 = 1 \oplus 0 = 1$, $b_1 = 1 \oplus 1 = 0$, $b_0 = 0 \oplus 1 = 1$, also $1101_2 = 13$. Der Schlitten steht bei $13\,\mathrm{mm}$.
+
+b) Dual geht der Übergang von 0111 nach 1000; alle vier Bits wechseln. Je nachdem, welche Bits zuerst schalten, kann jeder der 14 übrigen Werte 0 bis 6 und 9 bis 15 erscheinen. Im ungünstigsten Fall meldet der Geber 15 oder 0, also eine Abweichung von etwa $7\,\mathrm{mm}$ bis $8\,\mathrm{mm}$ von der tatsächlichen Stellung zwischen 7 und 8.
+
+c) Gray-Code: Position 7 ist 0100, Position 8 ist 1100; nur das MSB wechselt. Der Geber liefert entweder 7 oder 8, die Abweichung beträgt höchstens eine Position.
+
+d) Umgerechnet: 0110 = 4, 0111 = 5, 0101 = 6, 1101 = 9, 1100 = 8. Der Sprung von 6 auf 9 ist bei langsamer Bewegung unmöglich; die Lesung 1101 ist unplausibel (Bitfehler oder zu schnelle Bewegung). Die Prüfung „genau ein Bit verschieden“ hätte das nicht bemerkt: 0101 und 1101 unterscheiden sich nur im MSB. Beim Gray-Code gilt: Benachbarte Positionen unterscheiden sich in einem Bit, aber nicht jedes Paar mit einem Bit Unterschied ist benachbart. Die Eigenschaft ist notwendig, nicht hinreichend. Sicher prüft man, indem man in Positionen umrechnet und deren Differenz bildet.
+
+*Typische Fehler:* in b) nur die Werte 0 und 15 nennen; in d) die Lesungen direkt als Dualzahlen deuten.
+:::
+
+## Aufgabe 5: Hamming-Distanz bekannter Codes
+
+a) Bestimmen Sie $d_{\min}$ des BCD-Codes. Geben Sie ein Beispiel für einen Einzelfehler, der erkannt wird, und einen, der nicht erkannt wird.
+b) Der 2-aus-5-Code codiert Dezimalziffern mit 5 Bit, von denen genau zwei den Wert 1 haben. Wie viele Codewörter gibt es? Bestimmen Sie $d_{\min}$ und begründen Sie, welche Fehler sicher erkannt werden.
+c) Der Wiederholungscode sendet jedes Bit dreimal (0 → 000, 1 → 111). Welche minimale Distanz hat er, und was kann er leisten? Wie decodiert der Empfänger das Wort 101?
+d) Welche minimale Distanz hat der 4-Bit-Gray-Code, wenn man ihn als Code mit 16 Codewörtern betrachtet? Was folgt daraus für die Fehlererkennung?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) $d(0000, 0001) = 1$, also $d_{\min} = 1$. Erkannt wird etwa 1001 → 1011 (Pseudotetrade 1011). Nicht erkannt wird etwa 0101 → 0100: Aus der Ziffer 5 wird die gültige Ziffer 4.
+
+b) Die Codewörter entsprechen den Möglichkeiten, zwei von fünf Stellen auszuwählen: $\binom{5}{2} = 10$, genau eines je Dezimalziffer. Zwei verschiedene Codewörter unterscheiden sich in mindestens zwei Stellen (eine 1 wandert an eine andere Stelle), etwa $d(11000, 10100) = 2$; also $d_{\min} = 2$. Jeder Einzelfehler ändert die Anzahl der Einsen auf 1 oder 3 und wird erkannt. Nicht jeder Doppelfehler wird erkannt: Kippt eine 1 zu 0 und eine 0 zu 1, entsteht wieder ein gültiges Codewort. Korrigieren kann der Code nicht.
+
+c) $d(000, 111) = 3$, also $d_{\min} = 3$: Der Code korrigiert einen Fehler oder erkennt zwei. Der Empfänger entscheidet nach der Mehrheit: 101 liegt näher an 111 (Distanz 1) als an 000 (Distanz 2) und wird als 1 decodiert. Der Preis ist hoch: drei Bits je Datenbit.
+
+d) Der 4-Bit-Gray-Code verwendet alle 16 Bitmuster; benachbarte Codewörter haben die Distanz 1. Also $d_{\min} = 1$, und kein Einzelfehler wird erkannt. Der Gray-Code ist ein Code für Positionen, kein fehlererkennender Code.
+
+*Typische Fehler:* in a) aus den Pseudotetraden auf $d_{\min} > 1$ schließen; in b) annehmen, dass der Code auch alle Doppelfehler erkennt.
+:::
+
+## Aufgabe 6: Prüfungsnah: Hamming-Code decodieren
+
+Die folgenden Wörter wurden mit dem Hamming-Code (7,4) empfangen. Bestimmen Sie jeweils das Syndrom, korrigieren Sie, wenn nötig, und geben Sie die Datenbits $d_1 d_2 d_3 d_4$ an.
+
+a) 1011010 b) 0100100 c) 0101101
+
+d) Gesendet wurde 1001100, empfangen 1001111. Welches Ergebnis liefert die Decodierung? Begründen Sie mit $d_{\min}$, warum das passiert.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+| Wort | Gruppe $p_1$ (1, 3, 5, 7) | Gruppe $p_2$ (2, 3, 6, 7) | Gruppe $p_4$ (4, 5, 6, 7) | Syndrom | korrigiert | Daten |
+|---|---|---|---|:-:|---|:-:|
+| a) 1011010 | 1, 1, 0, 0: stimmt | 0, 1, 1, 0: stimmt | 1, 0, 1, 0: stimmt | 0 | 1011010 | 1010 |
+| b) 0100100 | 0, 0, 1, 0: falsch | 1, 0, 0, 0: falsch | 0, 1, 0, 0: falsch | 7 | 0100101 | 0101 |
+| c) 0101101 | 0, 0, 1, 1: stimmt | 1, 0, 0, 1: stimmt | 1, 1, 0, 1: falsch | 4 | 0100101 | 0101 |
+
+a) ist ein gültiges Codewort. In b) ist das Datenbit $d_4$ an Position 7 gekippt. In c) ist das Prüfbit $p_4$ gekippt; die Datenbits sind unverändert.
+
+d) 1001111 (Fehler an den Positionen 6 und 7): Gruppe $p_1$ mit 1, 0, 1, 1 falsch, Gruppe $p_2$ mit 0, 0, 1, 1 stimmt, Gruppe $p_4$ mit 1, 1, 1, 1 stimmt. Syndrom 1; der Decoder kehrt Bit 1 um und liefert 0001111 mit den Daten 0111 statt der gesendeten 0100. Mit $d_{\min} = 3$ kann ein Wort mit zwei Fehlern näher an einem anderen Codewort liegen als am gesendeten (hier Distanz 1 zu 0001111, Distanz 2 zu 1001100). Der Decoder korrigiert dann zum falschen Codewort, ohne den Fehler zu bemerken.
+
+*Typische Fehler:* die Prüfbits als Daten ausgeben; in c) die Daten ändern, obwohl nur ein Prüfbit betroffen ist; in d) annehmen, dass der Code Doppelfehler meldet.
+:::
+
+## Aufgabe 7: Fehlersuche
+
+In jeder der folgenden Lösungen steckt genau ein Fehler. Finden Sie ihn, erklären Sie seine Ursache und geben Sie das richtige Ergebnis an.
+
+a) „Gray-Code 0111 in eine Dualzahl umwandeln: MSB übernehmen, dann benachbarte Gray-Bits vergleichen: 0, 1, 0, 0. Ergebnis 0100 = 4.“
+b) „Das Byte 1011 0110 soll mit gerader Parität gesichert werden. Die Anzahl der Einsen ist gerade, also ist das Paritätsbit 0.“
+c) „$\overline{a b + c} = (\overline{a} + \overline{b}) + \overline{c}$“
+d) „Ein Code mit $d_{\min} = 3$ erkennt sicher bis zu drei Bitfehler.“
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 7**
+
+a) Es wurde die Regel der Hinrichtung (Dual → Gray) verwendet. Für Gray → Dual wird jedes Gray-Bit mit dem gerade berechneten Dualbit verknüpft: $b_3 = 0$, $b_2 = 0 \oplus 1 = 1$, $b_1 = 1 \oplus 1 = 0$, $b_0 = 0 \oplus 1 = 1$, also 0101 = 5. Probe: 5 = 0101 ergibt den Gray-Code 0111.
+
+b) Die Einsen wurden falsch gezählt: 1011 0110 enthält fünf Einsen, eine ungerade Anzahl. Für gerade Parität ist das Paritätsbit 1.
+
+c) Die äußere De-Morgan-Regel wurde nur halb angewandt: Aus dem ODER zwischen $ab$ und $c$ muss ein UND werden. Richtig: $\overline{a b + c} = \overline{a b} \cdot \overline{c} = (\overline{a} + \overline{b}) \cdot \overline{c}$. Gegenbeispiel zur falschen Form: $a = b = 0$, $c = 1$ ergibt links 0, in der falschen Form 1.
+
+d) Sicher erkannt werden bis zu $d_{\min} - 1 = 2$ Fehler. Drei Fehler können ein Codewort in ein anderes Codewort mit der Distanz 3 verwandeln und bleiben dann unerkannt.
+
+*Hinweis zum Denkschritt:* Gefragt ist die Diagnose der Ursache. In a) und c) wurde jeweils eine richtige Regel an der falschen Stelle oder unvollständig angewandt.
+:::
+
+## Aufgabe 8: Ausdrücke vereinfachen
+
+Vereinfachen Sie algebraisch und nennen Sie die verwendeten Regeln. Prüfen Sie jedes Ergebnis mit mindestens zwei Belegungen.
+
+a) $a \overline{b} + a b + \overline{a} b$
+b) $(a + \overline{b})(a + b)(\overline{a} + b)$
+c) $\overline{a}\,\overline{b} c + \overline{a} b c + a c$
+d) $a + \overline{a + b}$
+e) Bilden Sie die duale Gleichung zu $a + \overline{a} b = a + b$ und prüfen Sie sie mit einer Wahrheitstabelle.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 8**
+
+a) $a \overline{b} + a b = a(\overline{b} + b) = a$ (Distributivgesetz, Komplement, neutrales Element). Dann $a + \overline{a} b = a + b$ (Ergebnis von Aufgabe 3). Ergebnis: $a + b$.
+
+b) $(a + \overline{b})(a + b) = a + \overline{b} b = a$ (Distributivgesetz in ODER-Form, Komplement, neutrales Element). Dann $a(\overline{a} + b) = a \overline{a} + a b = 0 + a b = a b$ (Distributivgesetz, Komplement, neutrales Element). Ergebnis: $a b$.
+
+c) $\overline{a}\,\overline{b} c + \overline{a} b c = \overline{a} c (\overline{b} + b) = \overline{a} c$. Dann $\overline{a} c + a c = c (\overline{a} + a) = c$. Ergebnis: $c$.
+
+d) $a + \overline{a + b} = a + \overline{a}\,\overline{b}$ (De Morgan) $= (a + \overline{a})(a + \overline{b})$ (Distributivgesetz, ODER-Form) $= a + \overline{b}$ (Komplement, neutrales Element).
+
+e) Dual: UND und ODER tauschen, Variablen und Negationen bleiben: $a \cdot (\overline{a} + b) = a \cdot b$. Wahrheitstabelle: Für $a = 0$ sind beide Seiten 0; für $a = 1$ ist die linke Seite $0 + b = b$, die rechte $b$. Die Gleichung gilt.
+
+Alle Ergebnisse wurden zusätzlich über sämtliche Belegungen geprüft.
+
+*Typische Fehler:* in b) nach dem ersten Schritt $a$ und $\overline{a} + b$ addieren statt multiplizieren; in d) De Morgan ohne Zeichentausch; in e) beim Dualisieren auch die Negationen umkehren.
+:::
+
+## Aufgabe 9: De Morgan in Anforderungen
+
+Eine Maschine darf starten ($s = 1$), wenn die Schutztür geschlossen ist ($t = 1$), der Not-Halt-Taster nicht gedrückt ist ($n = 0$) und entweder der Druck im Hydrauliksystem ausreicht ($p = 1$) oder ein Wartungsschlüssel steckt ($k = 1$): $s = t \cdot \overline{n} \cdot (p + k)$. Die Werte sind ein didaktisches Beispiel, keine vollständige Sicherheitsanforderung.
+
+a) Formen Sie die Bedingung $\overline{s}$ für „darf nicht starten“ so um, dass Negationen nur noch über einzelnen Variablen stehen.
+b) Formulieren Sie das Ergebnis in Worten.
+c) Ein Kollege schreibt $\overline{s} = \overline{t} \cdot n \cdot \overline{p} + \overline{k}$. Nennen Sie eine Belegung, an der man sieht, dass das falsch ist, und erklären Sie den Fehler.
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 9**
+
+a) $\overline{s} = \overline{t \cdot \overline{n} \cdot (p + k)} = \overline{t} + \overline{\overline{n}} + \overline{p + k} = \overline{t} + n + \overline{p} \cdot \overline{k}$ (De Morgan für drei Faktoren, doppelte Negation, De Morgan für die Summe).
+
+b) Die Maschine darf nicht starten, wenn die Schutztür offen ist oder der Not-Halt-Taster gedrückt ist oder weder ausreichender Druck vorhanden ist noch ein Wartungsschlüssel steckt.
+
+c) Beispiel: Tür offen, sonst alles in Ordnung: $t = 0$, $n = 0$, $p = 1$, $k = 1$. Richtig ist $\overline{s} = 1$ (die Maschine darf nicht starten). Die Formel des Kollegen liefert $1 \cdot 0 \cdot 0 + 0 = 0$, also „darf starten“. Fehler: Beim Auflösen der äußeren Negation wurden die UND-Verknüpfungen nicht in ODER getauscht, und die innere Summe $p + k$ wurde nicht als Ganzes negiert. Die richtige Form verknüpft die drei Gründe für „nicht starten“ mit ODER.
+
+*Typische Fehler:* Zeichentausch vergessen; die Klammer um $p + k$ übersehen und nur $\overline{p} + \overline{k}$ schreiben.
+:::
+
+## Aufgabe 10 (Vertiefung): CRC von Hand
+
+Bei der zyklischen Redundanzprüfung werden die Daten als Bitfolge durch ein Generatorpolynom geteilt; gerechnet wird modulo 2, also mit Exklusiv-Oder statt Subtraktion und ohne Überträge. Der Sender hängt so viele Nullen an, wie der Grad des Generators angibt, teilt und ersetzt die Nullen durch den Rest.
+
+a) Berechnen Sie für die Daten 1001 und das Generatorpolynom $x^3 + x + 1$ (Bitfolge 1011) den Prüfwert und die gesendete Bitfolge.
+b) Zeigen Sie, dass der Empfänger beim fehlerfreien Empfang den Rest 000 erhält.
+c) Durch einen Bitfehler kommt 1011110 an. Welchen Rest erhält der Empfänger?
+
+### Ihre Lösung {.unnumbered}
+
+*(Notieren Sie Ihre Lösung hier.)*
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 10**
+
+a) Drei Nullen anhängen: 1001000. Division modulo 2, jeweils den Generator unter die führende 1 schieben:
+
+$$\begin{array}{rcl} 1001000 \oplus 1011000 &=& 0010000\\ 0010000 \oplus 0010110 &=& 0000110 \end{array}$$
+
+Rest 110. Gesendet wird 1001110.
+
+b) $1001110 \oplus 1011000 = 0010110$, $0010110 \oplus 0010110 = 0000000$; Rest 000.
+
+c) $1011110 \oplus 1011000 = 0000110$; die ersten vier Stellen sind null, Rest 110 $\ne$ 000. Der Fehler wird erkannt.
+
+*Hinweis:* Die Rechnungen wurden mit einem Skript nachgeprüft. Eine CRC-Rechnung von Hand ist in der Klausur nicht vorgesehen; die Aufgabe dient dem Verständnis des Prinzips.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
+|---|---|---|---|
+| 1 | Gray-Code bilden und umrechnen | a) Spiegelverfahren von 3 auf 4 Bit übertragen; b) einschrittige Eigenschaft an der Scheibe sichtbar machen; c), d) Umrechnung in beide Richtungen | Einstieg bis Anwendung, 8 min + 2 min Besprechung |
+| 2 | Parität, Hamming-Code, $d_{\min}$ | a), b) Codieren und Korrigieren nach festgelegter Variante; c) zwei Paritätsvereinbarungen; d) Regeln auf einen unbekannten Code anwenden | Anwendung, 18 min + 7 min |
+| 3 | Schaltalgebra anwenden | a) Wahrheitstabelle; b) passende Regel auswählen; c) Dualität erkennen; d) De Morgan an zusammengesetzten Ausdrücken | Anwendung, 14 min + 6 min |
+| 4 | Gray-Code bei Positionsgebern begründen | Fehlwerte beim Dualcode abschätzen; d) notwendige vs. hinreichende Eigenschaft | Transfer und Analyse, ca. 20 min |
+| 5 | $d_{\min}$ bekannter Codes bestimmen | Distanz und Leistungsfähigkeit für BCD, 2-aus-5, Wiederholungs- und Gray-Code begründen | Transfer, ca. 20 min |
+| 6 | Hamming-Code decodieren | Ohne Zwischenschritte; Fehler in Daten- und Prüfbit; d) Fehlkorrektur mit $d_{\min}$ begründen | prüfungsnah (Annahme), ca. 25 min |
+| 7 | Lösungen prüfen | Fehler diagnostizieren und Ursache benennen | Analyse, ca. 15 min |
+| 8 | Ausdrücke vereinfachen | Regelauswahl über mehrere Schritte; e) Dualität | Anwendung, ca. 25 min |
+| 9 | De Morgan auf Anforderungen anwenden | Negation einer technischen Bedingung, Gegenbeispiel finden | Transfer, ca. 20 min |
+| 10 | CRC-Prinzip (Vertiefung) | Division modulo 2 ausführen und deuten | Vertiefung, ca. 20 min |
+
+Summe Selbststudium (Aufgaben 4–10): etwa 145 min. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 6 als prüfungsnah ist eine Annahme. Alle Ergebnisse wurden mit einem Skript nachgerechnet (Gray-Code, Hamming-Codierung und -Decodierung, Distanzen, CRC sowie alle Gleichungen über sämtliche Belegungen). Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
+:::
