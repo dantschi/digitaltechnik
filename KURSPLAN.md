@@ -150,24 +150,26 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 
 #### Termin 3 – Fehlererkennung & Boolesche Algebra
 
-- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 85 · Übungen 55 · Abschluss 15 min
+- **Ablauf:** Quiz 15 · Einstiegsfrage 8 und Rückblick mit Lernweg 2 · Theorie 85 (Abschnitte 20/35/30) · Übungen 55 · Abschluss 15 min
+- **Materialien:** [Folien](vorlesungen/03_fehlererkennung_schaltalgebra.qmd), [Übungsblatt 3](labs/lab_03_fehlererkennung_schaltalgebra.qmd), [Quiz zu Termin 3](quizacademy/termin_03.csv) (Einsatz zu Beginn von Termin 4)
 - **Voraussetzungen:** Termine 1–2
 - **Inhalte:** Gray-Code (wichtig für KV-Diagramme), Parität, Hamming-Distanz, CRC (Konzept); Axiome der Schaltalgebra, De-Morgan-Regeln
 - **Lernziele:** Die Studierenden können
   - einen Gray-Code bilden und seinen Einsatz bei Positionsgebern begründen;
-  - Paritätsbits berechnen und aus der minimalen Hamming-Distanz eines Codes ableiten, wie viele Bitfehler erkannt bzw. korrigiert werden können;
+  - Paritätsbits berechnen, mit dem Hamming-Code (7,4) codieren und Einzelfehler korrigieren sowie aus der minimalen Hamming-Distanz eines Codes ableiten, wie viele Bitfehler erkannt bzw. korrigiert werden können;
   - Ausdrücke mit den Axiomen der Schaltalgebra und den De-Morgan-Regeln umformen.
 - **Wiederholungsquiz (Termin 2):** sechs Fragen in `quizacademy/termin_02.csv`: Wertebereich im Zweierkomplement, Bitmuster im Zweierkomplement lesen, Übertrag und Überlauf an einer Subtraktion beurteilen, Vorzeichenerweiterung von 8 auf 16 Bit, gültige BCD-Darstellung, ASCII-Code eines Kleinbuchstabens.
-- **Einstiegsfrage:** Ein Drehgeber meldet seine Winkelposition über drei Schleifkontakte als Dualzahl. Was kann die Auswertung beim Übergang von Position 3 (011) zu Position 4 (100) kurzzeitig lesen, wenn die Kontakte nicht exakt gleichzeitig umschalten?
+- **Einstiegsfrage:** Ein Drehgeber meldet seine Winkelposition 0 bis 7 über drei Schleifkontakte als Dualzahl. Die Welle dreht langsam von Position 3 (011) nach Position 4 (100). Welche Werte kann die Auswertung während dieses Übergangs lesen? (Die Annahme gleichzeitig schaltender Kontakte wird bewusst nicht vorgegeben.)
   - Auflösung: Alle drei Bits wechseln; je nach Schaltreihenfolge sind kurzzeitig beliebige andere Codewörter lesbar, etwa 111 (Position 7) oder 000. Beim Gray-Code ändert sich zwischen benachbarten Positionen genau ein Bit, sodass keine fremde Position entstehen kann.
   - Typische Fehlvorstellung: Mechanische Kontakte schalten gleichzeitig.
 - **Theorie mit eingestreuten Übungen:**
-  1. Gray-Code (20 min) → Übung: Gray-Code-Rad zeichnen (10 min)
-  2. Parität, Hamming-Distanz, Hamming-Code, CRC als Konzept (35 min) → Übung: Hamming-Code-Beispiel codieren und einen Einzelfehler korrigieren (25 min)
-  3. Axiome der Schaltalgebra, De-Morgan-Regeln (30 min) → Übung: Terme mit De Morgan vereinfachen (20 min)
-- **Fachliche Festlegungen:** Gerade oder ungerade Parität ausdrücklich festlegen. Für den Hamming-Code Variante und Bitpositionen festlegen. Bei mehr als zwei Eingängen Paritätsfunktion und Genau-eins-Funktion unterscheiden ([Fachregeln Digitaltechnik](FACHREGELN.md#digitaltechnik)). CRC nur konzeptionell.
+  1. Codescheibe im Dualcode, Auflösung der Einstiegsfrage (1/2), Gray-Code, Spiegeln, Umrechnung in beide Richtungen, Anwendungen, Kurzcheck (20 min; Anwendungsfolie bei Zeitmangel kürzen) → Übung A, Übungsblatt 3 Aufgabe 1: 4-Bit-Gray-Code bilden, Codescheibe ausfüllen, umrechnen (10 min)
+  2. Bitfehler, Paritätsbit, Hamming-Distanz, $d_{\min}$ mit Würfelbild, Regeln für Erkennen und Korrigieren, Hamming-Code (7,4) mit Codieren, Syndrom und Grenzen, CRC als Konzept mit optionalem Beispiel, Kurzcheck (35 min; CRC-Beispiel bei Zeitmangel nur als Ergebnis) → Übung B, Aufgabe 2: Hamming-Code codieren und korrigieren, Parität, $d_{\min}$ eines Codes (25 min)
+  3. Schalter in Reihe und parallel, Grundverknüpfungen, Schreibweise und Vorrang, Axiome, Dualität, abgeleitete Regeln, Wahrheitstabellen-Nachweis, Vereinfachen, De Morgan mit Anwendung, Kurzcheck (30 min) → Übung C, Aufgabe 3: Nachweis per Tabelle und algebraisch, Vereinfachen, De Morgan (20 min)
+- **Selbststudium:** Übungsblatt 3, Aufgaben 4–10, etwa 2,5 h (Gray-Code bei einem Lineargeber, Hamming-Distanz bekannter Codes, prüfungsnah Hamming-Code decodieren, Fehlersuche, Ausdrücke vereinfachen, De Morgan in Anforderungen, Vertiefung CRC von Hand)
+- **Fachliche Festlegungen:** Gerade oder ungerade Parität ausdrücklich festlegen. Hamming-Code (7,4): Positionen 1 bis 7 von links, Prüfbits an 1, 2, 4, gerade Parität je Gruppe. Reflektierter Gray-Code, MSB links; Codescheiben mit innerster Spur als MSB. Schaltalgebra-Schreibweise $\overline{a}$, $a \cdot b$, $a + b$; Vorrang NICHT vor UND vor ODER; Axiome nach Huntington (1904). Bei mehr als zwei Eingängen Paritätsfunktion und Genau-eins-Funktion unterscheiden ([Fachregeln Digitaltechnik](FACHREGELN.md#digitaltechnik)). CRC nur konzeptionell.
 - **Literatur:** Fricke, „Codierung und Zahlensysteme“ (S. 3–14) und „Schaltalgebra“ (S. 15–30); Gehrke/Winzker, „Digitale Codierung von Informationen“ (S. 17–50) und „Kombinatorische Schaltungen“ (S. 85–114)
-- **Prüfungsbezug:** Hamming-Distanz und Parität als Kurzaufgabe; De-Morgan-Umformungen als Teil von Entwurfsaufgaben.
+- **Prüfungsbezug:** Hamming-Distanz, Parität sowie Codieren und Korrigieren mit dem Hamming-Code (7,4) als Kurzaufgaben; De-Morgan-Umformungen als Teil von Entwurfsaufgaben.
 
 #### Termin 4 – Logische Funktionen & Normalformen
 
@@ -178,7 +180,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - aus einer verbalen Spezifikation eine Wahrheitstabelle aufstellen und daraus DNF und KNF ableiten;
   - Gatterschaltungen mit Schaltzeichen nach IEC 60617 lesen und zeichnen;
   - eine gegebene Schaltung ausschließlich mit NAND- bzw. NOR-Gattern realisieren.
-- **Wiederholungsquiz (Termin 3):** Nächstes Codewort eines Gray-Codes, Erkennbarkeit von Fehlern bei gegebener Hamming-Distanz, korrekte De-Morgan-Umformung.
+- **Wiederholungsquiz (Termin 3):** sechs Fragen in `quizacademy/termin_03.csv`: nächstes Codewort im Gray-Code, Erkennen und Korrigieren bei gegebener Hamming-Distanz, De-Morgan-Umformung eines zusammengesetzten Ausdrucks, Paritätsbit bei ungerader Parität, Fehlerposition aus dem Syndrom, Begründung für den Gray-Code bei Drehgebern.
 - **Einstiegsfrage:** Eine Treppenhausbeleuchtung lässt sich unten und oben schalten. Beschreiben Sie vollständig, wann die Lampe leuchtet.
   - Auflösung: Die Lampe leuchtet genau dann, wenn die beiden Schalterstellungen ungleich (bzw. je nach Festlegung der Stellungen gleich) sind; das ist die XOR- bzw. XNOR-Funktion. Die Beschreibung über die Stellungen ist vollständig, ohne die Bedienreihenfolge zu kennen.
   - Typische Fehlvorstellung: Beschreibung über Vorgänge („wenn man umschaltet“) statt über die aktuellen Eingangszustände. Das bereitet die spätere Unterscheidung von Schaltnetz und Schaltwerk vor.

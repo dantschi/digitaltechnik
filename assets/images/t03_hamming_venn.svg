@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="615" viewBox="0 0 760 615" role="img">
+<title>Prüfgruppen des Hamming-(7,4)-Codes</title>
+<desc>Drei sich überlappende Kreise für die Prüfgruppen von p1, p2 und p4. Position 3 (d1) liegt in den Gruppen von p1 und p2, Position 5 (d2) in p1 und p4, Position 6 (d3) in p2 und p4, Position 7 (d4) in allen drei. Die Prüfbits p1, p2 und p4 an den Positionen 1, 2 und 4 liegen jeweils nur in ihrer eigenen Gruppe.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .axis { stroke: #656D76; stroke-width: 2; fill: none; }
+  .grid { stroke: #656D76; stroke-width: 1.5; stroke-dasharray: 1 6; stroke-linecap: round; fill: none; }
+  .curve { stroke: #1D1D1F; stroke-width: 2.5; fill: none; }
+  .curve2 { stroke: #656D76; stroke-width: 2.5; fill: none; stroke-dasharray: 10 6; }
+  .stem { stroke: #E2001A; stroke-width: 2; }
+  .dot { fill: #E2001A; stroke: #E2001A; }
+  .step { stroke: #E2001A; stroke-width: 2.5; fill: none; }
+  .panel { fill: #FFFFFF; stroke: #656D76; stroke-width: 1.5; }
+</style>
+<rect x="0" y="0" width="760" height="615" fill="#FFFFFF"/>
+<circle cx="290" cy="250" r="165" fill="none" stroke="#656D76" stroke-width="2.5"/>
+<text x="130.0" y="62.0" font-size="26" text-anchor="middle" font-weight="600" >Gruppe von p1</text>
+<circle cx="470" cy="250" r="165" fill="none" stroke="#656D76" stroke-width="2.5"/>
+<text x="630.0" y="62.0" font-size="26" text-anchor="middle" font-weight="600" >Gruppe von p2</text>
+<circle cx="380" cy="405" r="165" fill="none" stroke="#656D76" stroke-width="2.5"/>
+<text x="380.0" y="600.0" font-size="26" text-anchor="middle" font-weight="600" >Gruppe von p4</text>
+<rect x="175" y="174" width="80" height="52" rx="8" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="215.0" y="195.0" font-size="19" text-anchor="middle" font-weight="normal" >Pos. 1</text>
+<text x="215.0" y="219.0" font-size="22" text-anchor="middle" font-weight="600" >p1</text>
+<rect x="505" y="174" width="80" height="52" rx="8" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="545.0" y="195.0" font-size="19" text-anchor="middle" font-weight="normal" >Pos. 2</text>
+<text x="545.0" y="219.0" font-size="22" text-anchor="middle" font-weight="600" >p2</text>
+<rect x="340" y="469" width="80" height="52" rx="8" fill="#F5F5F7" stroke="#656D76" stroke-width="1.5"/>
+<text x="380.0" y="490.0" font-size="19" text-anchor="middle" font-weight="normal" >Pos. 4</text>
+<text x="380.0" y="514.0" font-size="22" text-anchor="middle" font-weight="600" >p4</text>
+<rect x="340" y="174" width="80" height="52" rx="8" fill="#FFFFFF" stroke="#656D76" stroke-width="1.5"/>
+<text x="380.0" y="195.0" font-size="19" text-anchor="middle" font-weight="normal" >Pos. 3</text>
+<text x="380.0" y="219.0" font-size="22" text-anchor="middle" font-weight="600" >d1</text>
+<rect x="240" y="342" width="80" height="52" rx="8" fill="#FFFFFF" stroke="#656D76" stroke-width="1.5"/>
+<text x="280.0" y="363.0" font-size="19" text-anchor="middle" font-weight="normal" >Pos. 5</text>
+<text x="280.0" y="387.0" font-size="22" text-anchor="middle" font-weight="600" >d2</text>
+<rect x="440" y="342" width="80" height="52" rx="8" fill="#FFFFFF" stroke="#656D76" stroke-width="1.5"/>
+<text x="480.0" y="363.0" font-size="19" text-anchor="middle" font-weight="normal" >Pos. 6</text>
+<text x="480.0" y="387.0" font-size="22" text-anchor="middle" font-weight="600" >d3</text>
+<rect x="340" y="264" width="80" height="52" rx="8" fill="#FFFFFF" stroke="#656D76" stroke-width="1.5"/>
+<text x="380.0" y="285.0" font-size="19" text-anchor="middle" font-weight="normal" >Pos. 7</text>
+<text x="380.0" y="309.0" font-size="22" text-anchor="middle" font-weight="600" >d4</text>
+</svg>
