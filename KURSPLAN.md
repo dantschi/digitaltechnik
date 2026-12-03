@@ -35,7 +35,7 @@ Alle Termine haben denselben Umfang. Die Schwerpunkte der Gliederung zeigen sich
 | Nr. | Thema | Quiz | Einstieg | Theorie | Übungen | Abschluss | Summe (min) |
 |----:|-------|-----:|---------:|--------:|--------:|----------:|------------:|
 | | **Kapitel 1: Grundlagen und kombinatorische Logik (28 UE)** | | | | | | |
-| 1 | Einführung & Zahlensysteme | 20 (Rückblick, Org.) | 10 | 80 | 55 | 15 | 180 |
+| 1 | Einführung & Zahlensysteme | 20 (Org., Rückblick) | 10 | 80 | 55 | 15 | 180 |
 | 2 | Binäre Arithmetik & Codes | 15 | 10 | 65 | 75 | 15 | 180 |
 | 3 | Fehlererkennung & Boolesche Algebra | 15 | 10 | 85 | 55 | 15 | 180 |
 | 4 | Logische Funktionen & Normalformen | 15 | 10 | 70 | 70 | 15 | 180 |
@@ -105,7 +105,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 
 #### Termin 1 – Einführung & Zahlensysteme
 
-- **Ablauf:** Einstiegsfrage 10 · historischer Rückblick 10 · Kursorganisation 10 · Theorie 80 · Übungen 55 · Abschluss 15 min (Einstiegsfrage als erste Folie, danach „Was ist Digitaltechnik?“, Rückblick und Organisation)
+- **Ablauf:** Einstiegsfrage 10 · Kursorganisation 10 · historischer Rückblick 10 · Theorie 80 · Übungen 55 · Abschluss 15 min (Einstiegsfrage als erste Folie, danach „Was ist Digitaltechnik?“, Organisation und Rückblick, dann Lernweg und Lernziele)
 - **Materialien:** [Folien](vorlesungen/01_einfuehrung_zahlensysteme.qmd), [Übungsblatt 1](labs/lab_01_zahlensysteme.qmd), [Quiz zu Termin 1](quizacademy/termin_01.csv) (Einsatz zu Beginn von Termin 2)
 - **Voraussetzungen:** Schulmathematik (Potenzen, Logarithmen)
 - **Inhalte:** Historischer Überblick (von mechanischen Rechenmaschinen bis zum Mikroprozessor; Dualsystem, Boolesche Algebra, Schaltalgebra, Mooresches Gesetz), Analog vs. Digital, Quantisierung, Abtastung (Nyquist grob), Dual-, Oktal-, Hexadezimalsystem, Umrechnungen
