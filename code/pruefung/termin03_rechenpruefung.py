@@ -56,13 +56,9 @@ check("Gray 0101 -> Dual", gray_zu_dual(0b0101, 4), 6)
 check("Übung A c", fmt(gray(0b1011), 4), "1110")
 check("Übung A d", gray_zu_dual(0b1101, 4), 9)
 check("Kurzcheck Gray", (gray_zu_dual(0b0110, 4), fmt(gray(5), 4)), (4, "0111"))
-check("Aufgabe 4a", gray_zu_dual(0b1011, 4), 13)
-check("Aufgabe 4d", [gray_zu_dual(int(w, 2), 4) for w in ("0110", "0111", "0101", "1101", "1100")],
-      [4, 5, 6, 9, 8])
-check("Aufgabe 7a", gray_zu_dual(0b0111, 4), 5)
+check("Aufgabe 5a", gray_zu_dual(0b0111, 4), 5)
 # Zwischenwerte beim Übergang 011 -> 100 bzw. 0111 -> 1000 (echte Teilmengen umgeschalteter Bits)
 check("Einstieg Zwischenwerte", sorted(0b011 ^ m for m in range(1, 7)), [0, 1, 2, 5, 6, 7])
-check("Aufgabe 4b", sorted(7 ^ m for m in range(1, 15)), [0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15])
 
 
 # --- Parität und Hamming-Distanz ---------------------------------------------
@@ -77,15 +73,12 @@ def dist(a: str, b: str) -> int:
 check("Parität A (gerade)", einsen(0x41) % 2, 0)
 check("Parität C (gerade)", einsen(0x43) % 2, 1)
 check("Übung B c, S", einsen(0x53), 4)
-check("Aufgabe 7b", einsen(0b10110110), 5)
+check("Aufgabe 5b", einsen(0b10110110), 5)
 check("Quiz Parität", einsen(0b01101101), 5)
 check("d(1011,1110)", dist("1011", "1110"), 2)
 code = ["00000", "01110", "10101", "11011"]
 check("Übung B d", min(dist(a, b) for a, b in combinations(code, 2)), 3)
-check("BCD dmin", min(dist(fmt(a, 4), fmt(b, 4)) for a, b in combinations(range(10), 2)), 1)
-zwei_aus_fuenf = ["".join("1" if i in c else "0" for i in range(5)) for c in combinations(range(5), 2)]
-check("2-aus-5 Anzahl", len(zwei_aus_fuenf), 10)
-check("2-aus-5 dmin", min(dist(a, b) for a, b in combinations(zwei_aus_fuenf, 2)), 2)
+check("Folie BCD dmin", min(dist(fmt(a, 4), fmt(b, 4)) for a, b in combinations(range(10), 2)), 1)
 check("Paritätscode dmin", min(dist(a, b) for a, b in combinations(["000", "011", "101", "110"], 2)), 2)
 
 
@@ -120,11 +113,11 @@ check("Folie Syndrom", decodiere("0110001"), (6, "0110011", "1011"))
 check("Folie Doppelfehler", decodiere("1010011"), (3, "1000011", "0011"))
 check("Übung B a", hamming("0110"), "1100110")
 check("Übung B b", decodiere("0011101"), (5, "0011001", "1001"))
-check("Aufgabe 6a", decodiere("1011010"), (0, "1011010", "1010"))
-check("Aufgabe 6b", decodiere("0100100"), (7, "0100101", "0101"))
-check("Aufgabe 6c", decodiere("0101101"), (4, "0100101", "0101"))
-check("Aufgabe 6d gesendet gültig", syndrom("1001100"), 0)
-check("Aufgabe 6d", decodiere("1001111"), (1, "0001111", "0111"))
+check("Aufgabe 4a", decodiere("1011010"), (0, "1011010", "1010"))
+check("Aufgabe 4b", decodiere("0100100"), (7, "0100101", "0101"))
+check("Aufgabe 4c", decodiere("0101101"), (4, "0100101", "0101"))
+check("Aufgabe 4d gesendet gültig", syndrom("1001100"), 0)
+check("Aufgabe 4d", decodiere("1001111"), (1, "0001111", "0111"))
 check("Quiz Syndrom p1,p2", 1 + 2, 3)
 
 
@@ -140,9 +133,6 @@ def crc_rest(bits: str, gen: str) -> str:
 
 check("Folie CRC Rest", crc_rest("1101000", "1011"), "001")
 check("Folie CRC Empfang", crc_rest("1101001", "1011"), "000")
-check("Aufgabe 10a", crc_rest("1001000", "1011"), "110")
-check("Aufgabe 10b", crc_rest("1001110", "1011"), "000")
-check("Aufgabe 10c", crc_rest("1011110", "1011"), "110")
 
 
 # --- Schaltalgebra über alle Belegungen ----------------------------------------
@@ -175,15 +165,13 @@ GLEICHUNGEN = {
     "Übung C c": (2, lambda a, b: (a | b) & (a | nicht(b)), lambda a, b: a),
     "Übung C d1": (2, lambda a, b: nicht(nicht(a) & b), lambda a, b: a | nicht(b)),
     "Übung C d2": (3, lambda a, b, c: nicht((a | b) & nicht(c)), lambda a, b, c: (nicht(a) & nicht(b)) | c),
-    "Aufgabe 7c": (3, lambda a, b, c: nicht((a & b) | c), lambda a, b, c: (nicht(a) | nicht(b)) & nicht(c)),
-    "Aufgabe 8a": (2, lambda a, b: (a & nicht(b)) | (a & b) | (nicht(a) & b), lambda a, b: a | b),
-    "Aufgabe 8b": (2, lambda a, b: (a | nicht(b)) & (a | b) & (nicht(a) | b), lambda a, b: a & b),
-    "Aufgabe 8c": (3, lambda a, b, c: (nicht(a) & nicht(b) & c) | (nicht(a) & b & c) | (a & c),
+    "Aufgabe 5c": (3, lambda a, b, c: nicht((a & b) | c), lambda a, b, c: (nicht(a) | nicht(b)) & nicht(c)),
+    "Aufgabe 6a": (2, lambda a, b: (a & nicht(b)) | (a & b) | (nicht(a) & b), lambda a, b: a | b),
+    "Aufgabe 6b": (2, lambda a, b: (a | nicht(b)) & (a | b) & (nicht(a) | b), lambda a, b: a & b),
+    "Aufgabe 6c": (3, lambda a, b, c: (nicht(a) & nicht(b) & c) | (nicht(a) & b & c) | (a & c),
                    lambda a, b, c: c),
-    "Aufgabe 8d": (2, lambda a, b: a | nicht(a | b), lambda a, b: a | nicht(b)),
-    "Aufgabe 8e": (2, lambda a, b: a & (nicht(a) | b), lambda a, b: a & b),
-    "Aufgabe 9a": (4, lambda t, n, p, k: nicht(t & nicht(n) & (p | k)),
-                   lambda t, n, p, k: nicht(t) | n | (nicht(p) & nicht(k))),
+    "Aufgabe 6d": (2, lambda a, b: a | nicht(a | b), lambda a, b: a | nicht(b)),
+    "Aufgabe 6b Teilschritt": (2, lambda a, b: a & (nicht(a) | b), lambda a, b: a & b),
     "Quiz De Morgan": (3, lambda a, b, c: nicht(a | (nicht(b) & c)), lambda a, b, c: nicht(a) & (b | nicht(c))),
 }
 for name, (n, links, rechts) in GLEICHUNGEN.items():
@@ -193,8 +181,6 @@ for name, (n, links, rechts) in GLEICHUNGEN.items():
 # Gegenbeispiele für falsche Umformungen (müssen verschieden sein)
 check("Kurzcheck De Morgan falsch", nicht(1 | 0) != (nicht(1) | nicht(0)), True)
 check("Klammerfehler De Morgan", nicht((0 & 1) | nicht(0)) != (nicht(0) | (nicht(1) & 0)), True)
-check("Aufgabe 9c Gegenbeispiel", (nicht(0) | 0 | (nicht(1) & nicht(1)),
-                                   (nicht(0) & 0 & nicht(1)) | nicht(1)), (1, 0))
 
 if FEHLER:
     print("\n".join(FEHLER))

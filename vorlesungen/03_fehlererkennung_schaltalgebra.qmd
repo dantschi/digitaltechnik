@@ -57,7 +57,7 @@ Der Termin hat drei Abschnitte, die zwei verschiedene Themen verbinden. Die erst
 
 Der dritte Abschnitt schlägt die Brücke zum Kern der Digitaltechnik: der Schaltalgebra. Sie liefert die Rechenregeln für Variablen, die nur die Werte 0 und 1 annehmen, und ist das Werkzeug für alle folgenden Termine.
 
-Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 3, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 10 sind für das Selbststudium vorgesehen.
+Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 3, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.
 :::
 
 ## Termin 3: Lernziele
@@ -260,7 +260,7 @@ c) Wandeln Sie die Dualzahl 1011 in den Gray-Code um.
 d) Welche Dualzahl gehört zum Gray-Code 1101?
 
 ::: notes
-*Ablauf:* Einzeln bearbeiten; die leere Codescheibe steht auf dem Übungsblatt. Wer früh fertig ist, beginnt mit Aufgabe 4. Teil a) überträgt das Spiegelverfahren von drei auf vier Bit; b) macht die einschrittige Eigenschaft an der Scheibe sichtbar; c) und d) üben die Umrechnung in beide Richtungen.
+*Ablauf:* Einzeln bearbeiten; die leere Codescheibe steht auf dem Übungsblatt. Wer früh fertig ist, bearbeitet Teilaufgabe a) von Aufgabe 5. Teil a) überträgt das Spiegelverfahren von drei auf vier Bit; b) macht die einschrittige Eigenschaft an der Scheibe sichtbar; c) und d) üben die Umrechnung in beide Richtungen.
 
 *Musterlösung:* a) Die 3-Bit-Liste mit vorangestellter 0: 0000, 0001, 0011, 0010, 0110, 0111, 0101, 0100. Darunter gespiegelt mit vorangestellter 1: 1100, 1101, 1111, 1110, 1010, 1011, 1001, 1000. b) Innerste Spur (MSB) dunkel bei den Positionen 8 bis 15; zweite Spur dunkel bei 4 bis 11; dritte Spur dunkel bei 2 bis 5 und 10 bis 13; äußerste Spur dunkel bei 1, 2, 5, 6, 9, 10, 13 und 14. An jeder Grenze wechselt genau eine Spur; an der Grenze 7/8 (0100 → 1100) nur die innerste, sodass nur 7 oder 8 gelesen werden kann. c) $1011_2$: MSB 1 übernehmen, dann Nachbarn vergleichen: 1/0 verschieden → 1, 0/1 verschieden → 1, 1/1 gleich → 0. Gray-Code 1110. d) Gray 1101: $b_3 = 1$, $b_2 = 1 \oplus 1 = 0$, $b_1 = 0 \oplus 0 = 0$, $b_0 = 0 \oplus 1 = 1$, also $1001_2 = 9$. Probe: Hinrichtung von 1001 ergibt 1101.
 
@@ -523,7 +523,7 @@ Ein kleines Beispiel zeigt die Rechnung. Die Daten sind 1101, das Generatorpolyn
 
 Die Division funktioniert wie die schriftliche Division, nur mit Exklusiv-Oder statt Subtraktion. Man sucht die am weitesten links stehende 1, schiebt den Generator so darunter, dass seine führende 1 unter ihr steht, und verknüpft stellenweise mit XOR. Auf der Folie ist der Generator dafür jeweils mit Nullen auf sieben Stellen aufgefüllt. Im ersten Schritt ergibt $1101000 \oplus 1011000 = 0110000$. Die führende 1 steht jetzt an der zweiten Stelle; der Generator wird um eine Stelle nach rechts geschoben, und so weiter. Man wiederholt das, bis alle Stellen der ursprünglichen Daten, hier die ersten vier, null sind; dann bleibt der Rest in den letzten drei Stellen: 001. Hier sind dafür vier Schritte nötig; stehen in den Daten Nullen, braucht man entsprechend weniger. Das entspricht der schriftlichen Division, bei der man jeweils die nächste Stelle herunterholt.
 
-Der Sender ersetzt die drei angehängten Nullen durch den Rest und sendet 1101001. Der Empfänger teilt diese Folge durch 1011 und erhält den Rest 000. Kippt unterwegs ein Bit, ergibt sich ein Rest ungleich null. Eine solche Rechnung von Hand ist in der Klausur nicht vorgesehen; die Vertiefungsaufgabe 10 des Übungsblatts vertieft das Verfahren für Interessierte.
+Der Sender ersetzt die drei angehängten Nullen durch den Rest und sendet 1101001. Der Empfänger teilt diese Folge durch 1011 und erhält den Rest 000. Kippt unterwegs ein Bit, ergibt sich ein Rest ungleich null. Eine solche Rechnung von Hand ist in der Klausur nicht vorgesehen.
 
 *Moderation:* Optional; bei Zeitmangel nur das Ergebnis zeigen und auf das Handout verweisen.
 :::
@@ -556,7 +556,7 @@ c) Paritätsbit für 7-Bit-ASCII „S“ (101 0011) bei gerader und bei ungerade
 d) Bestimmen Sie $d_{\min}$ des Codes {00000, 01110, 10101, 11011}. Was erkennt, was korrigiert er?
 
 ::: notes
-*Ablauf:* Bearbeiten Sie die Aufgabe zu zweit: Eine Person codiert bzw. prüft, die andere kontrolliert anhand der Positionstabelle; dann tauschen Sie. Wer früh fertig ist, beginnt mit Aufgabe 6. Teile a) und b) üben die Verfahren; c) verlangt die Unterscheidung der beiden Paritätsvereinbarungen; d) überträgt die Regeln auf einen unbekannten Code.
+*Ablauf:* Bearbeiten Sie die Aufgabe zu zweit: Eine Person codiert bzw. prüft, die andere kontrolliert anhand der Positionstabelle; dann tauschen Sie. Wer früh fertig ist, beginnt mit Aufgabe 4. Teile a) und b) üben die Verfahren; c) verlangt die Unterscheidung der beiden Paritätsvereinbarungen; d) überträgt die Regeln auf einen unbekannten Code.
 
 *Musterlösung:* a) $d_1 = 0$, $d_2 = 1$, $d_3 = 1$, $d_4 = 0$. $p_1 = d_1 \oplus d_2 \oplus d_4 = 1$, $p_2 = d_1 \oplus d_3 \oplus d_4 = 1$, $p_4 = d_2 \oplus d_3 \oplus d_4 = 0$. Codewort 1100110. b) Empfangen 0011101. Gruppe $p_1$ (Positionen 1, 3, 5, 7): 0, 1, 1, 1, ungerade, falsch. Gruppe $p_2$ (2, 3, 6, 7): 0, 1, 0, 1, gerade, stimmt. Gruppe $p_4$ (4, 5, 6, 7): 1, 1, 0, 1, ungerade, falsch. Syndrom $1 + 4 = 5$; Bit 5 umkehren ergibt 0011001, Daten an den Positionen 3, 5, 6, 7: 1001. c) 101 0011 enthält vier Einsen. Gerade Parität: Paritätsbit 0; ungerade Parität: Paritätsbit 1. d) Die paarweisen Distanzen sind 3, 3, 4, 4, 3 und 3, also $d_{\min} = 3$. Der Code erkennt sicher zwei Fehler oder korrigiert einen.
 
@@ -812,7 +812,7 @@ c) Vereinfachen Sie $(a + b)(a + \overline{b})$.
 d) Formen Sie mit De Morgan um, bis Negationen nur noch über einzelnen Variablen stehen: $\overline{\overline{a} \cdot b}$ und $\overline{(a + b) \cdot \overline{c}}$.
 
 ::: notes
-*Ablauf:* Einzeln bearbeiten, dann mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 8. Teil a) übt den Nachweis mit der Wahrheitstabelle; b) verlangt denselben Nachweis algebraisch und damit die Auswahl einer passenden Regel; c) überträgt das Vereinfachungsmuster der Folie über das Dualitätsprinzip; d) übt De Morgan an zusammengesetzten Ausdrücken.
+*Ablauf:* Einzeln bearbeiten, dann mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 6. Teil a) übt den Nachweis mit der Wahrheitstabelle; b) verlangt denselben Nachweis algebraisch und damit die Auswahl einer passenden Regel; c) überträgt das Vereinfachungsmuster der Folie über das Dualitätsprinzip; d) übt De Morgan an zusammengesetzten Ausdrücken.
 
 *Musterlösung:* a) Für $a = 0$ ist die linke Seite $0 + 1 \cdot b = b$, die rechte $0 + b = b$. Für $a = 1$ sind beide Seiten 1. Die vier Zeilen (00, 01, 10, 11) ergeben links 0, 1, 1, 1 und rechts 0, 1, 1, 1. b) Mit dem Distributivgesetz in der ODER-Form: $a + \overline{a} b = (a + \overline{a})(a + b) = 1 \cdot (a + b) = a + b$ (Komplement, neutrales Element). c) Dual zum Folienbeispiel oder mit dem Distributivgesetz in der ODER-Form rückwärts: $(a + b)(a + \overline{b}) = a + b \overline{b} = a + 0 = a$. d) $\overline{\overline{a} \cdot b} = \overline{\overline{a}} + \overline{b} = a + \overline{b}$. $\overline{(a + b) \cdot \overline{c}} = \overline{a + b} + \overline{\overline{c}} = \overline{a} \cdot \overline{b} + c$.
 
@@ -858,20 +858,16 @@ Prüfen Sie sich anhand der Lernziele: Können Sie einen Gray-Code bilden und be
 
 ## Selbststudium bis Termin 4
 
-Übungsblatt 3, Aufgaben 4–10, ca. 2,5 h:
+Übungsblatt 3, Aufgaben 4–6 (ca. 1 h, dazu ca. 1 h Nacharbeit):
 
-- 4 Gray-Code bei einem Lineargeber
-- 5 Hamming-Distanz bekannter Codes
-- 6 Prüfungsnah: Hamming-Code decodieren
-- 7 Fehlersuche
-- 8 Ausdrücke vereinfachen
-- 9 De Morgan in Anforderungen
-- 10 Vertiefung: CRC von Hand
+- 4 Prüfungsnah: Hamming-Code decodieren
+- 5 Fehlersuche
+- 6 Ausdrücke vereinfachen
 
 Formelsammlung: Gray-Umrechnung, $d_{\min}$-Regeln, Hamming-Positionen, Axiome, De Morgan
 
 ::: notes
-Für das Selbststudium bis Termin 4 sind die Aufgaben 4 bis 10 des Übungsblatts 3 vorgesehen; planen Sie dafür etwa zweieinhalb Stunden ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 überträgt den Gray-Code auf einen Lineargeber und fragt, welche Messwerte bei einem Fehler möglich sind. Aufgabe 5 bestimmt die minimale Hamming-Distanz bekannter Codes, darunter BCD und ein 2-aus-5-Code, und leitet daraus ab, was diese Codes erkennen. Aufgabe 6 ist prüfungsnah: Sie decodieren mehrere empfangene Hamming-Codewörter und beurteilen, wann die Korrektur versagt. In Aufgabe 7 suchen Sie Fehler in vorgegebenen Lösungen. Aufgabe 8 übt das Vereinfachen mit den Regeln der Schaltalgebra, Aufgabe 9 das Negieren von Bedingungen aus technischen Anforderungen. Aufgabe 10 ist eine Vertiefung zur CRC.
+Für das Selbststudium bis Termin 4 sind die Aufgaben 4 bis 6 des Übungsblatts 3 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Sie decodieren mehrere empfangene Hamming-Codewörter und beurteilen, wann die Korrektur versagt. In Aufgabe 5 suchen Sie Fehler in vorgegebenen Lösungen zu Gray-Code, Parität, De Morgan und minimaler Hamming-Distanz. Aufgabe 6 übt das Vereinfachen mit den Regeln der Schaltalgebra, das Sie in den nächsten Terminen ständig brauchen.
 
 Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie und ohne Taschenrechner. Zu Beginn von Termin 4 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um die Umrechnung zwischen Dualzahl und Gray-Code, die Regeln für $d_{\min}$, die Positionen des Hamming-Codes, die Axiome und die De-Morgan-Regeln. Zum Nachlesen eignen sich bei Fricke die Kapitel „Codierung und Zahlensysteme“ und „Schaltalgebra“, bei Gehrke/Winzker die Kapitel „Digitale Codierung von Informationen“ und „Kombinatorische Schaltungen“.
 :::
