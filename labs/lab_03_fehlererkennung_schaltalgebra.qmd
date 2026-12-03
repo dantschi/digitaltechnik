@@ -12,14 +12,14 @@ subtitle: "Digitaltechnik (T4EIT1010)"
 Dieses Übungsblatt gehört zu Termin 3 „Fehlererkennung & Boolesche Algebra“. Sie üben, einen Gray-Code zu bilden und seinen Einsatz bei Positionsgebern zu begründen, Paritätsbits und Hamming-Distanzen zu bestimmen, mit dem Hamming-Code zu codieren und Einzelfehler zu korrigieren sowie Ausdrücke mit den Regeln der Schaltalgebra und den De-Morgan-Regeln umzuformen.
 
 - **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
-- **Aufgaben 4–10** sind für das Selbststudium bis Termin 4 vorgesehen (zusammen etwa 2,5 Stunden). Aufgabe 10 ist eine Vertiefung.
+- **Aufgaben 4–6** sind für das Selbststudium bis Termin 4 vorgesehen (zusammen etwa 1 Stunde).
 
 Hilfsmittel wie in der Klausur: kein Taschenrechner. Es gelten folgende Festlegungen:
 
 - Folgen aus 0 und 1 sind Bitmuster bzw. Codewörter; Zahlen ohne Kennzeichnung sind dezimal. Bei Dualzahlen und Gray-Codewörtern steht das MSB links.
 - Gray-Code bedeutet den reflektierten Gray-Code: $g_{n-1} = b_{n-1}$ und $g_i = b_i \oplus b_{i+1}$.
 - Hamming-Code (7,4): Positionen 1 bis 7 von links nach rechts; Prüfbits $p_1$, $p_2$, $p_4$ an den Positionen 1, 2 und 4; Datenbits $d_1$ bis $d_4$ an den Positionen 3, 5, 6 und 7; gerade Parität in jeder Prüfgruppe. Das Prüfbit an Position $2^j$ überwacht alle Positionen, deren Nummer das Bit $j$ enthält.
-- Schaltalgebra: $\overline{a}$ (NICHT), $a \cdot b$ oder $ab$ (UND), $a + b$ (ODER); Vorrang NICHT vor UND vor ODER.
+- Schaltalgebra: $\overline{a}$ (NICHT), $a \wedge b$ (UND), $a \vee b$ (ODER); Vorrang NICHT vor UND vor ODER. Die Zeichen $\cdot$ und $+$ stehen nur für Multiplikation und Addition von Zahlen.
 
 ## Aufgabe 1: Gray-Code (Übung A)
 
@@ -87,17 +87,17 @@ d) Paarweise Distanzen: $d(00000, 01110) = 3$, $d(00000, 10101) = 3$, $d(00000, 
 
 ## Aufgabe 3: Schaltalgebra (Übung C)
 
-a) Zeigen Sie mit einer Wahrheitstabelle: $a + \overline{a} b = a + b$.
+a) Zeigen Sie mit einer Wahrheitstabelle: $a \vee (\overline{a} \wedge b) = a \vee b$.
 b) Zeigen Sie dieselbe Gleichung algebraisch und nennen Sie zu jedem Schritt die verwendete Regel.
-c) Vereinfachen Sie $(a + b)(a + \overline{b})$.
-d) Formen Sie mit den De-Morgan-Regeln um, bis Negationen nur noch über einzelnen Variablen stehen: $\overline{\overline{a} \cdot b}$ und $\overline{(a + b) \cdot \overline{c}}$.
+c) Vereinfachen Sie $(a \vee b) \wedge (a \vee \overline{b})$.
+d) Formen Sie mit den De-Morgan-Regeln um, bis Negationen nur noch über einzelnen Variablen stehen: $\overline{\overline{a} \wedge b}$ und $\overline{(a \vee b) \wedge \overline{c}}$.
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
 
 a)
 
-| $a$ | $b$ | $\overline{a}$ | $\overline{a} b$ | $a + \overline{a} b$ | $a + b$ |
+| $a$ | $b$ | $\overline{a}$ | $\overline{a} \wedge b$ | $a \vee (\overline{a} \wedge b)$ | $a \vee b$ |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 0 | 1 | 1 | 1 | 1 | 1 |
@@ -106,61 +106,17 @@ a)
 
 Die beiden letzten Spalten stimmen in allen Zeilen überein.
 
-b) $a + \overline{a} b = (a + \overline{a})(a + b)$ (Distributivgesetz, ODER-Form) $= 1 \cdot (a + b)$ (Komplement) $= a + b$ (neutrales Element).
+b) $a \vee (\overline{a} \wedge b) = (a \vee \overline{a}) \wedge (a \vee b)$ (Distributivgesetz, ODER-Form) $= 1 \wedge (a \vee b)$ (Komplement) $= a \vee b$ (neutrales Element).
 
-c) Mit dem Distributivgesetz in der ODER-Form rückwärts: $(a + b)(a + \overline{b}) = a + b \overline{b}$ $= a + 0$ (Komplement) $= a$ (neutrales Element). Alternativ: Die Gleichung ist dual zu $a b + a \overline{b} = a$ von den Folien.
+c) Mit dem Distributivgesetz in der ODER-Form rückwärts: $(a \vee b) \wedge (a \vee \overline{b}) = a \vee (b \wedge \overline{b})$ $= a \vee 0$ (Komplement) $= a$ (neutrales Element). Alternativ: Die Gleichung ist dual zu $(a \wedge b) \vee (a \wedge \overline{b}) = a$ von den Folien.
 
-d) $\overline{\overline{a} \cdot b} = \overline{\overline{a}} + \overline{b} = a + \overline{b}$ (De Morgan, doppelte Negation).
-$\overline{(a + b) \cdot \overline{c}} = \overline{a + b} + \overline{\overline{c}} = \overline{a} \cdot \overline{b} + c$ (De Morgan zweimal, doppelte Negation).
+d) $\overline{\overline{a} \wedge b} = \overline{\overline{a}} \vee \overline{b} = a \vee \overline{b}$ (De Morgan, doppelte Negation).
+$\overline{(a \vee b) \wedge \overline{c}} = \overline{a \vee b} \vee \overline{\overline{c}} = (\overline{a} \wedge \overline{b}) \vee c$ (De Morgan zweimal, doppelte Negation).
 
-*Typische Fehler:* in b) mit dem Distributivgesetz in der UND-Form ansetzen und steckenbleiben; in c) ausmultiplizieren und $a + a \overline{b} + a b + b \overline{b}$ nicht weiter vereinfachen (richtig wäre dann: Idempotenz, Absorption, Komplement); in d) den Strich teilen, ohne das Zeichen zu tauschen.
+*Typische Fehler:* in b) mit dem Distributivgesetz in der UND-Form ansetzen und steckenbleiben; in c) ausmultiplizieren und $a \vee (a \wedge \overline{b}) \vee (a \wedge b) \vee (b \wedge \overline{b})$ nicht weiter vereinfachen (richtig wäre dann: Idempotenz, Absorption, Komplement); in d) den Strich teilen, ohne das Zeichen zu tauschen.
 :::
 
-## Aufgabe 4: Gray-Code bei einem Lineargeber
-
-Ein Lineargeber misst die Stellung eines Schlittens in 16 Positionen von 0 bis 15 mit einem Abstand von je $1\,\mathrm{mm}$ (didaktisch gewählte Werte). Er liefert den 4-Bit-Gray-Code der Position.
-
-a) Der Geber liefert 1011. Welche Stellung hat der Schlitten?
-b) Ein älteres Modell lieferte stattdessen die Dualzahl. Welche Werte konnte es beim Übergang von Position 7 nach Position 8 kurzzeitig liefern? Wie weit konnte der gelieferte Wert höchstens von Position 7 bzw. 8 abweichen?
-c) Welche Werte kann der Gray-Code-Geber beim selben Übergang liefern?
-d) Bei langsamer Bewegung ändert sich die Stellung zwischen zwei Abfragen um höchstens eine Position. Die Auswertung liest nacheinander die Werte 0110, 0111, 0101, 1101, 1100. Welcher gelesene Wert ist unplausibel? Warum genügt es nicht zu prüfen, ob sich zwei aufeinanderfolgende Werte in genau einem Bit unterscheiden?
-
-::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 4**
-
-a) Gray 1011: $b_3 = 1$, $b_2 = 1 \oplus 0 = 1$, $b_1 = 1 \oplus 1 = 0$, $b_0 = 0 \oplus 1 = 1$, also $1101_2 = 13$. Der Schlitten steht bei $13\,\mathrm{mm}$.
-
-b) Dual geht der Übergang von 0111 nach 1000; alle vier Bits wechseln. Je nachdem, welche Bits zuerst schalten, kann jeder der 14 übrigen Werte 0 bis 6 und 9 bis 15 erscheinen. Im ungünstigsten Fall meldet der Geber 15 (8 Positionen von 7 entfernt, 7 von 8) oder 0 (7 von 7, 8 von 8); der gelieferte Wert kann also bis zu $8\,\mathrm{mm}$ von Position 7 bzw. 8 abweichen.
-
-c) Gray-Code: Position 7 ist 0100, Position 8 ist 1100; nur das MSB wechselt. Der Geber liefert entweder 7 oder 8, die Abweichung beträgt höchstens eine Position.
-
-d) Umgerechnet: 0110 = 4, 0111 = 5, 0101 = 6, 1101 = 9, 1100 = 8. Der Sprung von 6 auf 9 ist bei langsamer Bewegung unmöglich; der gelesene Wert 1101 ist unplausibel (Bitfehler oder zu schnelle Bewegung). Die Prüfung „genau ein Bit verschieden“ hätte das nicht bemerkt: 0101 und 1101 unterscheiden sich nur im MSB. Beim Gray-Code gilt: Benachbarte Positionen unterscheiden sich in einem Bit, aber nicht jedes Paar mit einem Bit Unterschied ist benachbart. Die Eigenschaft ist notwendig, nicht hinreichend. Unplausible Sprünge erkennt man, indem man in Positionen umrechnet und deren Differenz bildet. Bitfehler, die auf eine Nachbarposition führen, bleiben auch so unerkannt (vgl. Aufgabe 5 d).
-
-*Typische Fehler:* in b) nur die Werte 0 und 15 nennen; in d) die gelesenen Werte direkt als Dualzahlen deuten.
-:::
-
-## Aufgabe 5: Hamming-Distanz bekannter Codes
-
-a) Der BCD-Code hat $d_{\min} = 1$. Geben Sie ein Beispiel für einen Einzelfehler, der erkannt wird, und eines für einen Einzelfehler im MSB einer Tetrade, der nicht erkannt wird.
-b) Der 2-aus-5-Code codiert Dezimalziffern mit 5 Bit, von denen genau zwei den Wert 1 haben. Wie viele Codewörter gibt es? Bestimmen Sie $d_{\min}$ und begründen Sie, welche Fehler sicher erkannt werden.
-c) Der Wiederholungscode sendet jedes Bit dreimal (0 → 000, 1 → 111). Welche minimale Distanz hat er, und was kann er leisten? Wie decodiert der Empfänger das Wort 101?
-d) Welche minimale Distanz hat der 4-Bit-Gray-Code, wenn man ihn als Code mit 16 Codewörtern betrachtet? Was folgt daraus für die Fehlererkennung?
-
-::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 5**
-
-a) Erkannt wird etwa 1001 → 1011 (Pseudotetrade 1011). Nicht erkannt wird etwa 0001 → 1001: Kippt das MSB, wird aus der Ziffer 1 die gültige Ziffer 9; ebenso 0000 → 1000 (aus 0 wird 8).
-
-b) Die Codewörter entsprechen den Möglichkeiten, zwei von fünf Stellen auszuwählen: $\binom{5}{2} = 10$, genau eines je Dezimalziffer. Zwei verschiedene Codewörter unterscheiden sich in mindestens zwei Stellen (eine 1 wandert an eine andere Stelle), etwa $d(11000, 10100) = 2$; also $d_{\min} = 2$. Jeder Einzelfehler ändert die Anzahl der Einsen auf 1 oder 3 und wird erkannt; ebenso jede ungerade Anzahl von Fehlern, weil die Anzahl der Einsen dann ungerade wird. Nicht jeder Doppelfehler wird erkannt: Kippt eine 1 zu 0 und eine 0 zu 1, entsteht wieder ein gültiges Codewort. Korrigieren kann der Code nicht.
-
-c) $d(000, 111) = 3$, also $d_{\min} = 3$: Der Code korrigiert einen Fehler oder erkennt zwei. Der Empfänger entscheidet nach der Mehrheit: 101 liegt näher an 111 (Distanz 1) als an 000 (Distanz 2) und wird als 1 decodiert. Der Preis ist hoch: drei Bits je Datenbit.
-
-d) Der 4-Bit-Gray-Code verwendet alle 16 Bitmuster; benachbarte Codewörter haben die Distanz 1. Also $d_{\min} = 1$, und kein Einzelfehler wird erkannt. Der Gray-Code ist ein Code für Positionen, kein fehlererkennender Code.
-
-*Typische Fehler:* in a) aus den Pseudotetraden auf $d_{\min} > 1$ schließen; in b) annehmen, dass der Code auch alle Doppelfehler erkennt.
-:::
-
-## Aufgabe 6: Prüfungsnah: Hamming-Code decodieren
+## Aufgabe 4: Prüfungsnah: Hamming-Code decodieren
 
 Die folgenden Wörter wurden mit dem Hamming-Code (7,4) empfangen. Bestimmen Sie jeweils das Syndrom, korrigieren Sie, wenn nötig, und geben Sie die Datenbits $d_1 d_2 d_3 d_4$ an.
 
@@ -170,7 +126,7 @@ c) 0101101
 d) Gesendet wurde 1001100, empfangen 1001111. Welches Ergebnis liefert die Decodierung? Begründen Sie mit $d_{\min}$, warum das passiert.
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 6**
+**Musterlösung Aufgabe 4**
 
 | Wort | Gruppe $p_1$ (1, 3, 5, 7) | Gruppe $p_2$ (2, 3, 6, 7) | Gruppe $p_4$ (4, 5, 6, 7) | Syndrom | korrigiert | Daten |
 |---|---|---|---|:-:|---|:-:|
@@ -185,99 +141,52 @@ d) 1001111 (Fehler an den Positionen 6 und 7): Gruppe $p_1$ mit 1, 0, 1, 1 falsc
 *Typische Fehler:* die Prüfbits als Daten ausgeben; in c) die Daten ändern, obwohl nur ein Prüfbit betroffen ist; in d) annehmen, dass der Code Doppelfehler meldet.
 :::
 
-## Aufgabe 7: Fehlersuche
+## Aufgabe 5: Fehlersuche
 
 In jeder der folgenden Lösungen steckt genau ein Fehler. Finden Sie ihn, erklären Sie seine Ursache und geben Sie das richtige Ergebnis an.
 
 a) „Gray-Code 0111 in eine Dualzahl umwandeln: MSB übernehmen, dann benachbarte Gray-Bits vergleichen: 0, 1, 0, 0. Ergebnis 0100 = 4.“
 b) „Das Byte 1011 0110 soll mit ungerader Parität gesichert werden. Die Anzahl der Einsen ist ungerade, also ist das Paritätsbit 1.“
-c) „$\overline{a b + c} = (\overline{a} + \overline{b}) + \overline{c}$“
+c) „$\overline{(a \wedge b) \vee c} = (\overline{a} \vee \overline{b}) \vee \overline{c}$“
 d) „Ein Code mit $d_{\min} = 3$ erkennt sicher bis zu drei Bitfehler.“
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 7**
+**Musterlösung Aufgabe 5**
 
 a) Es wurde die Regel der Hinrichtung (Dual → Gray) verwendet. Für Gray → Dual wird jedes Gray-Bit mit dem gerade berechneten Dualbit verknüpft: $b_3 = 0$, $b_2 = 0 \oplus 1 = 1$, $b_1 = 1 \oplus 1 = 0$, $b_0 = 0 \oplus 1 = 1$, also 0101 = 5. Probe: 5 = 0101 ergibt den Gray-Code 0111.
 
 b) Die Anzahl der Einsen ist richtig bestimmt (fünf), aber es wurde die Regel der geraden Parität angewandt. Bei ungerader Parität muss die Gesamtzahl der Einsen ungerade sein; das ist schon der Fall, also ist das Paritätsbit 0.
 
-c) Die äußere De-Morgan-Regel wurde nur halb angewandt: Aus dem ODER zwischen $ab$ und $c$ muss ein UND werden. Richtig: $\overline{a b + c} = \overline{a b} \cdot \overline{c} = (\overline{a} + \overline{b}) \cdot \overline{c}$. Gegenbeispiel zur falschen Form: $a = b = 0$, $c = 1$ ergibt links 0, in der falschen Form 1.
+c) Die äußere De-Morgan-Regel wurde nur halb angewandt: Der Strich wurde geteilt, das Zeichen aber nicht getauscht (Merksatz: Strich teilen, Zeichen tauschen; engl. *break the line, switch the sign*). Aus dem ODER zwischen $a \wedge b$ und $c$ muss ein UND werden. Richtig: $\overline{(a \wedge b) \vee c} = \overline{a \wedge b} \wedge \overline{c} = (\overline{a} \vee \overline{b}) \wedge \overline{c}$. Gegenbeispiel zur falschen Form: $a = b = 0$, $c = 1$ ergibt links 0, in der falschen Form 1.
 
 d) Sicher erkannt werden bis zu $d_{\min} - 1 = 2$ Fehler. Drei Fehler können ein Codewort in ein anderes Codewort mit der Distanz 3 verwandeln und bleiben dann unerkannt.
 
 *Hinweis zum Denkschritt:* Gefragt ist die Diagnose der Ursache. In a) und b) wurde jeweils eine richtige Regel an der falschen Stelle angewandt, in c) eine Regel unvollständig.
 :::
 
-## Aufgabe 8: Ausdrücke vereinfachen
+## Aufgabe 6: Ausdrücke vereinfachen
 
 Vereinfachen Sie algebraisch und nennen Sie die verwendeten Regeln. Prüfen Sie jedes Ergebnis mit mindestens zwei Belegungen.
 
-a) $a \overline{b} + a b + \overline{a} b$
-b) $(a + \overline{b})(a + b)(\overline{a} + b)$
-c) $\overline{a}\,\overline{b} c + \overline{a} b c + a c$
-d) $a + \overline{a + b}$
-e) Bilden Sie die duale Gleichung zu $a + \overline{a} b = a + b$ und prüfen Sie sie mit einer Wahrheitstabelle.
+a) $(a \wedge \overline{b}) \vee (a \wedge b) \vee (\overline{a} \wedge b)$
+b) $(a \vee \overline{b}) \wedge (a \vee b) \wedge (\overline{a} \vee b)$
+c) $(\overline{a} \wedge \overline{b} \wedge c) \vee (\overline{a} \wedge b \wedge c) \vee (a \wedge c)$
+d) $a \vee \overline{a \vee b}$
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 8**
+**Musterlösung Aufgabe 6**
 
-a) $a \overline{b} + a b = a(\overline{b} + b) = a$ (Distributivgesetz, Komplement, neutrales Element). Dann $a + \overline{a} b = a + b$ (Ergebnis von Aufgabe 3). Ergebnis: $a + b$.
+a) $(a \wedge \overline{b}) \vee (a \wedge b) = a \wedge (\overline{b} \vee b) = a$ (Distributivgesetz, Komplement, neutrales Element). Dann $a \vee (\overline{a} \wedge b) = a \vee b$ (Ergebnis von Aufgabe 3). Ergebnis: $a \vee b$.
 
-b) $(a + \overline{b})(a + b) = a + \overline{b} b = a$ (Distributivgesetz in ODER-Form, Komplement, neutrales Element). Dann $a(\overline{a} + b) = a \overline{a} + a b = 0 + a b = a b$ (Distributivgesetz, Komplement, neutrales Element). Ergebnis: $a b$.
+b) $(a \vee \overline{b}) \wedge (a \vee b) = a \vee (\overline{b} \wedge b) = a$ (Distributivgesetz in ODER-Form, Komplement, neutrales Element). Dann $a \wedge (\overline{a} \vee b) = (a \wedge \overline{a}) \vee (a \wedge b) = 0 \vee (a \wedge b) = a \wedge b$ (Distributivgesetz, Komplement, neutrales Element). Ergebnis: $a \wedge b$.
 
-c) $\overline{a}\,\overline{b} c + \overline{a} b c = \overline{a} c (\overline{b} + b) = \overline{a} c$. Dann $\overline{a} c + a c = c (\overline{a} + a) = c$. Ergebnis: $c$.
+c) $(\overline{a} \wedge \overline{b} \wedge c) \vee (\overline{a} \wedge b \wedge c) = (\overline{a} \wedge c) \wedge (\overline{b} \vee b) = \overline{a} \wedge c$. Dann $(\overline{a} \wedge c) \vee (a \wedge c) = c \wedge (\overline{a} \vee a) = c$. Ergebnis: $c$.
 
-d) $a + \overline{a + b} = a + \overline{a}\,\overline{b}$ (De Morgan) $= (a + \overline{a})(a + \overline{b})$ (Distributivgesetz, ODER-Form) $= a + \overline{b}$ (Komplement, neutrales Element).
-
-e) Dual: UND und ODER tauschen, Variablen und Negationen bleiben: $a \cdot (\overline{a} + b) = a \cdot b$. Wahrheitstabelle: Für $a = 0$ sind beide Seiten 0; für $a = 1$ ist die linke Seite $0 + b = b$, die rechte $b$. Die Gleichung gilt.
+d) $a \vee \overline{a \vee b} = a \vee (\overline{a} \wedge \overline{b})$ (De Morgan) $= (a \vee \overline{a}) \wedge (a \vee \overline{b})$ (Distributivgesetz, ODER-Form) $= a \vee \overline{b}$ (Komplement, neutrales Element).
 
 Alle Ergebnisse wurden zusätzlich über sämtliche Belegungen geprüft.
 
-*Typische Fehler:* in b) nach dem ersten Schritt $a$ und $\overline{a} + b$ addieren statt multiplizieren; in d) De Morgan ohne Zeichentausch; in e) beim Dualisieren auch die Negationen umkehren.
-:::
-
-## Aufgabe 9: De Morgan in Anforderungen
-
-Eine Maschine darf starten ($s = 1$), wenn die Schutztür geschlossen ist ($t = 1$), der Not-Halt-Taster nicht gedrückt ist ($n = 0$) und der Druck im Hydrauliksystem ausreicht ($p = 1$) oder ein Wartungsschlüssel steckt ($k = 1$), wobei auch beides zugleich zulässig ist: $s = t \cdot \overline{n} \cdot (p + k)$. Die Werte sind ein didaktisches Beispiel, keine vollständige Sicherheitsanforderung.
-
-a) Formen Sie die Bedingung $\overline{s}$ für „darf nicht starten“ so um, dass Negationen nur noch über einzelnen Variablen stehen.
-b) Formulieren Sie das Ergebnis in Worten.
-c) Ein Kollege schreibt $\overline{s} = \overline{t} \cdot n \cdot \overline{p} + \overline{k}$. Nennen Sie eine Belegung, an der man sieht, dass das falsch ist, und erklären Sie den Fehler.
-
-::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 9**
-
-a) $\overline{s} = \overline{t \cdot \overline{n} \cdot (p + k)} = \overline{t} + \overline{\overline{n}} + \overline{p + k} = \overline{t} + n + \overline{p} \cdot \overline{k}$ (De Morgan für drei Faktoren, doppelte Negation, De Morgan für die Summe).
-
-b) Die Maschine darf nicht starten, wenn die Schutztür offen ist oder der Not-Halt-Taster gedrückt ist oder weder ausreichender Druck vorhanden ist noch ein Wartungsschlüssel steckt.
-
-c) Beispiel: Tür offen, sonst alles in Ordnung: $t = 0$, $n = 0$, $p = 1$, $k = 1$. Richtig ist $\overline{s} = 1$ (die Maschine darf nicht starten). Die Formel des Kollegen liefert $1 \cdot 0 \cdot 0 + 0 = 0$, also „darf starten“. Fehler: Beim Auflösen der äußeren Negation wurden die UND-Verknüpfungen nicht in ODER getauscht, und die innere Summe $p + k$ wurde nicht als Ganzes negiert. Die richtige Form verknüpft die drei Gründe für „nicht starten“ mit ODER.
-
-*Typische Fehler:* Zeichentausch vergessen; die Klammer um $p + k$ übersehen und nur $\overline{p} + \overline{k}$ schreiben.
-:::
-
-## Aufgabe 10 (Vertiefung): CRC von Hand
-
-Bei der zyklischen Redundanzprüfung werden die Daten als Bitfolge durch ein Generatorpolynom geteilt; gerechnet wird modulo 2, also mit Exklusiv-Oder statt Subtraktion und ohne Überträge. Der Sender hängt so viele Nullen an, wie der Grad des Generators angibt, teilt und ersetzt die Nullen durch den Rest. Beim Teilen schiebt man den Generator jeweils unter die am weitesten links stehende 1 und verknüpft mit Exklusiv-Oder, bis alle Stellen der ursprünglichen Daten null sind; der Rest steht dann in den letzten Stellen.
-
-a) Berechnen Sie für die Daten 1001 und das Generatorpolynom $x^3 + x + 1$ (Bitfolge 1011) den Prüfwert und die gesendete Bitfolge.
-b) Zeigen Sie, dass der Empfänger beim fehlerfreien Empfang den Rest 000 erhält.
-c) Durch einen Bitfehler kommt 1011110 an. Welchen Rest erhält der Empfänger?
-
-::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 10**
-
-a) Drei Nullen anhängen: 1001000. Division modulo 2, jeweils den Generator unter die führende 1 schieben:
-
-$$\begin{array}{rcl} 1001000 \oplus 1011000 &=& 0010000\\ 0010000 \oplus 0010110 &=& 0000110 \end{array}$$
-
-Rest 110. Gesendet wird 1001110.
-
-b) $1001110 \oplus 1011000 = 0010110$, $0010110 \oplus 0010110 = 0000000$; Rest 000.
-
-c) $1011110 \oplus 1011000 = 0000110$; die ersten vier Stellen sind null, Rest 110 $\ne$ 000. Der Fehler wird erkannt.
-
-*Hinweis:* Die Rechnungen wurden mit dem Skript `code/pruefung/termin03_rechenpruefung.py` nachgeprüft. Eine CRC-Rechnung von Hand ist in der Klausur nicht vorgesehen; die Aufgabe dient dem Verständnis des Prinzips.
+*Typische Fehler:* in b) nach dem ersten Schritt $a$ und $\overline{a} \vee b$ ODER- statt UND-verknüpfen; in d) De Morgan ohne Zeichentausch.
 :::
 
 ::: {.content-visible when-profile="solution"}
@@ -288,13 +197,9 @@ c) $1011110 \oplus 1011000 = 0000110$; die ersten vier Stellen sind null, Rest 1
 | 1 | Gray-Code bilden, umrechnen und begründen | a) Spiegelverfahren von 3 auf 4 Bit übertragen; b) einschrittige Eigenschaft an der Scheibe sichtbar machen und an der Grenze 7/8 begründen; c), d) Umrechnung in beide Richtungen | Einstieg bis Anwendung, 8 min + 2 min Besprechung |
 | 2 | Parität, Hamming-Code codieren und korrigieren, $d_{\min}$ | a), b) Codieren und Korrigieren nach festgelegter Variante; c) zwei Paritätsvereinbarungen; d) Regeln auf einen unbekannten Code anwenden | Anwendung, 18 min + 7 min |
 | 3 | Schaltalgebra anwenden | a) Wahrheitstabelle; b) passende Regel auswählen; c) Dualität erkennen; d) De Morgan an zusammengesetzten Ausdrücken | Anwendung, 14 min + 6 min |
-| 4 | Gray-Code bei Positionsgebern begründen | Fehlwerte beim Dualcode abschätzen; d) notwendige vs. hinreichende Eigenschaft | Transfer und Analyse, ca. 20 min |
-| 5 | $d_{\min}$ bekannter Codes bestimmen | Distanz und Leistungsfähigkeit für BCD, 2-aus-5, Wiederholungs- und Gray-Code begründen | Transfer, ca. 20 min |
-| 6 | Hamming-Code decodieren und Einzelfehler korrigieren | Ohne Zwischenschritte; Fehler in Daten- und Prüfbit; d) Fehlkorrektur mit $d_{\min}$ begründen | prüfungsnah (Annahme), ca. 25 min |
-| 7 | Lösungen prüfen | Ursache bekannter Fehlerarten erkennen; b) Verwechslung der Paritätsvereinbarung | Anwendung (Diagnose), ca. 15 min |
-| 8 | Ausdrücke vereinfachen | Regelauswahl über mehrere Schritte; e) Dualität | Anwendung, ca. 25 min |
-| 9 | De Morgan auf Anforderungen anwenden | Negation einer technischen Bedingung, Gegenbeispiel finden | Transfer, ca. 20 min |
-| 10 | CRC-Prinzip (Vertiefung) | Division modulo 2 ausführen und deuten | Vertiefung, ca. 20 min |
+| 4 | Hamming-Code decodieren und Einzelfehler korrigieren | Ohne Zwischenschritte; Fehler in Daten- und Prüfbit; d) Fehlkorrektur mit $d_{\min}$ begründen | prüfungsnah (Annahme), ca. 25 min |
+| 5 | Lösungen prüfen | Ursache bekannter Fehlerarten erkennen; b) Verwechslung der Paritätsvereinbarung | Anwendung (Diagnose), ca. 15 min |
+| 6 | Ausdrücke vereinfachen | Regelauswahl über mehrere Schritte | Anwendung, ca. 20 min |
 
-Summe Selbststudium (Aufgaben 4–10): etwa 145 min. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 6 als prüfungsnah ist eine Annahme. Alle Ergebnisse werden mit dem Skript `code/pruefung/termin03_rechenpruefung.py` nachgerechnet (Gray-Code, Hamming-Codierung und -Decodierung, Distanzen, CRC sowie alle Gleichungen über sämtliche Belegungen). Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
+Summe Selbststudium (Aufgaben 4–6): etwa 60 min; der Selbststudiumsanteil ist laut Kursplan auf etwa 1 h je Übungsblatt begrenzt. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 4 als prüfungsnah ist eine Annahme. Alle Ergebnisse werden mit dem Skript `code/pruefung/termin03_rechenpruefung.py` nachgerechnet (Gray-Code, Hamming-Codierung und -Decodierung, Distanzen, CRC sowie alle Gleichungen über sämtliche Belegungen). Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
 :::

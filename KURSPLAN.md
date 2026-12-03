@@ -121,7 +121,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   1. Analog und digital mit Kurzcheck, Logikpegel und Bits, Abtastung mit Abtasttheorem und Kurzcheck, Quantisierung (47 min) → Übung A, Übungsblatt 1 Aufgabe 1: Stufen, Bitanzahl und Quantisierungsfehler eines Füllstandssensors (20 min)
   2. Stellenwertsysteme, Umrechnung dual ↔ dezimal (16 min) → Übung B, Aufgabe 2: Divisionsrestverfahren, Horner-Schema, Stellenzahl (15 min)
   3. Oktal und hexadezimal, binäre Vorsätze, Ausblick Nachkommastellen (17 min; Vorsätze und Ausblick bei Zeitmangel kürzen) → Übung C, Aufgabe 3: Gruppieren, Statusregister, hexadezimal ↔ dezimal (20 min)
-- **Selbststudium:** Übungsblatt 1, Aufgaben 4–9, etwa 2,5 h (Zweierpotenzen und Speichergrößen, andere Basen, Vertiefung Nachkommastellen, Abtastung und Aliasing, Fehlersuche, Vertiefung Thermometercodes und Messbereich)
+- **Selbststudium:** Übungsblatt 1, Aufgaben 4–6, etwa 1 h (Zweierpotenzen und Speichergrößen, Abtastung und Aliasing, Fehlersuche in Umrechnungen)
 - **Literatur:** Fricke, „Einleitung“ und „Codierung und Zahlensysteme“ (S. 1–14); Gehrke/Winzker, „Einführung“ und „Digitale Codierung von Informationen“ (S. 1–50), zur Quantisierung „Analog-Digital- und Digital-Analog-Umsetzer“ (S. 363–407)
 - **Prüfungsbezug:** Umrechnungen und Quantisierung als kurze Rechenteilaufgaben.
 
@@ -143,7 +143,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   1. Feste Wortbreite und Zahlenkreis, Vorzeichen-Betrag-Darstellung, Zweierkomplement mit Wertebereich, Negieren und Vorzeichenerweiterung, Praxisbeispiel Sensorwert, Kurzcheck (30 min; bei Zeitmangel die Abkürzung beim Negieren kürzen und das Praxisbeispiel in die Besprechung von Übung A verlegen; die Regel „vorzeichenlos lesen, dann $2^n$ abziehen“ bleibt für Übung A erhalten) → Übung A, Übungsblatt 2 Aufgabe 1: Darstellen, Lesen, Wertebereiche, Erweitern, 12-Bit-Sensorwert (20 min)
   2. Binäre Addition, Übertrag, Subtraktion als Addition, Überlauf und seine Erkennung, vier Fälle von $C$ und $V$, breiter rechnen, Kurzcheck (20 min; die Begründung der Überlaufregel wird nur kurz gezeigt und ist für das Selbststudium vorgesehen) → Übung B, Aufgabe 2: Addieren und Subtrahieren mit Beurteilung von $C$ und $V$, Umkehraufgabe (35 min)
   3. Code-Begriff, BCD und Pseudotetraden, ASCII mit Umrechnungen, Kurzcheck, Ausblick Unicode/UTF-8 (15 min; Ausblick bei Zeitmangel kürzen) → Übung C, Aufgabe 3: BCD codieren und prüfen, ASCII decodieren und umrechnen (20 min)
-- **Selbststudium:** Übungsblatt 2, Aufgaben 4–10, etwa 2,5 h (Wertebereiche und Wortbreiten, prüfungsnahes Rechnen mit wechselnden Wortbreiten, Vergleich mit der Vorzeichen-Betrag-Darstellung, Fehlersuche, Sensorwert im Zweierkomplement, BCD und ASCII ohne Tabelle, Vertiefung BCD-Addition)
+- **Selbststudium:** Übungsblatt 2, Aufgaben 4–6, etwa 1 h (prüfungsnahes Rechnen mit wechselnden Wortbreiten, Fehlersuche, BCD und ASCII ohne Tabelle)
 - **Fachliche Festlegungen:** Wortbreite und Interpretation (vorzeichenlos oder Zweierkomplement) in jeder Aufgabe angeben. $C$ bezeichnet den Übertrag aus der höchsten Stelle, $V$ den Überlauf; Subtraktion als $a + \overline{b} + 1$, Flags aus dieser vollständigen Addition (bei der Subtraktion vorzeichenlos ungültig bei $C = 0$), die prozessorabhängige Ablage als Borgebit wird nur erwähnt. Überlaufregel der Subtraktion mit $a$ und $b$ formulieren, nicht mit $-b$ (Randfall $b = -2^{n-1}$). ASCII nach ANSI X3.4-1986 (heute INCITS 4-1986) bzw. ISO/IEC 646:1991, Referenzversion; UTF-8 nach RFC 3629 nur als Ausblick. Die Normtexte wurden nicht im Volltext eingesehen; Abschnittsangaben stehen noch aus.
 - **Literatur:** Fricke, „Codierung und Zahlensysteme“ (S. 3–14), Rechenwerke in „Arithmetische Bausteine“ (S. 139–154); Gehrke/Winzker, „Digitale Codierung von Informationen“ (S. 17–50)
 - **Prüfungsbezug:** Zentraler Klausurinhalt laut Gliederung; im Selbststudium Aufgaben mit wechselnden Bitbreiten und ohne Zwischenschritte.
@@ -166,8 +166,8 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   1. Codescheibe im Dualcode, Auflösung der Einstiegsfrage (1/2), Gray-Code, Spiegeln, Umrechnung in beide Richtungen, Anwendungen, Kurzcheck (20 min; Anwendungsfolie bei Zeitmangel kürzen) → Übung A, Übungsblatt 3 Aufgabe 1: 4-Bit-Gray-Code bilden, Codescheibe ausfüllen, umrechnen (10 min)
   2. Bitfehler, Paritätsbit, Hamming-Distanz, $d_{\min}$ mit Würfelbild, Regeln für Erkennen und Korrigieren, Hamming-Code (7,4) mit Codieren, Syndrom und Grenzen, CRC als Konzept mit optionalem Beispiel, Kurzcheck (35 min; CRC-Beispiel bei Zeitmangel nur als Ergebnis) → Übung B, Aufgabe 2: Hamming-Code codieren und korrigieren, Parität, $d_{\min}$ eines Codes (25 min)
   3. Schalter in Reihe und parallel, Grundverknüpfungen, Schreibweise und Vorrang, Axiome, Dualität, abgeleitete Regeln, Wahrheitstabellen-Nachweis, Vereinfachen, De Morgan mit Anwendung, Kurzcheck (30 min) → Übung C, Aufgabe 3: Nachweis per Tabelle und algebraisch, Vereinfachen, De Morgan (20 min)
-- **Selbststudium:** Übungsblatt 3, Aufgaben 4–10, etwa 2,5 h (Gray-Code bei einem Lineargeber, Hamming-Distanz bekannter Codes, prüfungsnah Hamming-Code decodieren, Fehlersuche, Ausdrücke vereinfachen, De Morgan in Anforderungen, Vertiefung CRC von Hand)
-- **Fachliche Festlegungen:** Gerade oder ungerade Parität ausdrücklich festlegen. Hamming-Code (7,4): Positionen 1 bis 7 von links, Prüfbits an 1, 2, 4, gerade Parität je Gruppe. Reflektierter Gray-Code, MSB links; Codescheiben mit innerster Spur als MSB. Schaltalgebra-Schreibweise $\overline{a}$, $a \cdot b$, $a + b$; Vorrang NICHT vor UND vor ODER; Axiome nach Huntington (1904). Bei mehr als zwei Eingängen Paritätsfunktion und Genau-eins-Funktion unterscheiden ([Fachregeln Digitaltechnik](FACHREGELN.md#digitaltechnik)). CRC nur konzeptionell.
+- **Selbststudium:** Übungsblatt 3, Aufgaben 4–6, etwa 1 h (prüfungsnah Hamming-Code decodieren, Fehlersuche, Ausdrücke vereinfachen)
+- **Fachliche Festlegungen:** Gerade oder ungerade Parität ausdrücklich festlegen. Hamming-Code (7,4): Positionen 1 bis 7 von links, Prüfbits an 1, 2, 4, gerade Parität je Gruppe. Reflektierter Gray-Code, MSB links; Codescheiben mit innerster Spur als MSB. Schaltalgebra-Schreibweise $\overline{a}$, $a \wedge b$, $a \vee b$, ab Termin 3 in allen Materialien (nicht $\cdot$ und $+$, siehe [Fachregeln Digitaltechnik](FACHREGELN.md#digitaltechnik)); Vorrang NICHT vor UND vor ODER; Axiome nach Huntington (1904). Bei mehr als zwei Eingängen Paritätsfunktion und Genau-eins-Funktion unterscheiden ([Fachregeln Digitaltechnik](FACHREGELN.md#digitaltechnik)). CRC nur konzeptionell.
 - **Literatur:** Fricke, „Codierung und Zahlensysteme“ (S. 3–14) und „Schaltalgebra“ (S. 15–30); Gehrke/Winzker, „Digitale Codierung von Informationen“ (S. 17–50) und „Kombinatorische Schaltungen“ (S. 85–114)
 - **Prüfungsbezug:** Hamming-Distanz, Parität sowie Codieren und Korrigieren mit dem Hamming-Code (7,4) als Kurzaufgaben; De-Morgan-Umformungen als Teil von Entwurfsaufgaben.
 
@@ -201,8 +201,8 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - Don't-Care-Zustände begründet nutzen;
   - bei Funktionen mit mehreren Ausgängen gemeinsame Terme erkennen (Bündelminimierung).
 - **Wiederholungsquiz (Termin 4):** DNF zu einer Wahrheitstabelle auswählen, NAND-Realisierung einer Grundfunktion, Wahrheitstabelle eines Gatternetzes.
-- **Einstiegsfrage:** Für dieselbe Alarmfunktion liegen zwei Ausdrücke vor: $y_1 = \overline{a}\,\overline{b}\,c + \overline{a}\,b\,c + a\,\overline{b}\,c + a\,b\,c$ und $y_2 = c$. Beschreiben beide dieselbe Funktion? Wie würden Sie bei einer größeren Funktion sicher die kürzeste Form finden?
-  - Auflösung: Ja, durch Ausklammern von $c$ ergibt sich $y_1 = c\,(\overline{a}\,\overline{b} + \overline{a}\,b + a\,\overline{b} + a\,b) = c$. Die algebraische Vereinfachung hängt von Geschick ab; das KV-Diagramm macht zusammenfassbare Terme systematisch sichtbar.
+- **Einstiegsfrage:** Für dieselbe Alarmfunktion liegen zwei Ausdrücke vor: $y_1 = \overline{a} \wedge \overline{b} \wedge c \vee \overline{a} \wedge b \wedge c \vee a \wedge \overline{b} \wedge c \vee a \wedge b \wedge c$ und $y_2 = c$. Beschreiben beide dieselbe Funktion? Wie würden Sie bei einer größeren Funktion sicher die kürzeste Form finden?
+  - Auflösung: Ja, durch Ausklammern von $c$ ergibt sich $y_1 = c \wedge (\overline{a} \wedge \overline{b} \vee \overline{a} \wedge b \vee a \wedge \overline{b} \vee a \wedge b) = c$. Die algebraische Vereinfachung hängt von Geschick ab; das KV-Diagramm macht zusammenfassbare Terme systematisch sichtbar.
   - Typische Fehlvorstellung: Die längere Form sei „genauer“.
 - **Theorie mit eingestreuten Übungen:**
   1. KV-Diagramm bis 4 Variablen, Blockbildung, minimale Formen (30 min) → Übung: Funktionen mit 3 und 4 Variablen minimieren (40 min)
@@ -416,13 +416,16 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 - **Literatur:** Fricke, „Schaltungstechnik“ (S. 39–52); Gehrke/Winzker, „Halbleitertechnik“ (S. 295–322)
 - **Prüfungsbezug:** Pull-up-Dimensionierung als Rechenaufgabe; Busanschaltung als Begründungsaufgabe.
 
-## Selbststudium (90 h)
+## Selbststudium (90 h laut Modulhandbuch)
+
+Festlegung des Dozenten: Der im Modulhandbuch ausgewiesene Umfang von 90 h Selbststudium ist nicht realistisch. Jedes Übungsblatt enthält deshalb neben den Präsenzübungen Aufgaben für das Selbststudium im Umfang von etwa 1 h; zusätzliche Vertiefungsaufgaben entfallen. Die verplante Zeit beträgt damit etwa 60 h; der Rest ist freie Vertiefung nach Bedarf.
 
 | Anteil | Umfang | Inhalt |
 |--------|-------:|--------|
-| Nachbereitung und Übungsblätter | 60 h | 4 h je Termin: Nachbereitung mit der zentralen Literatur, Übungsblatt mit Musterlösung |
+| Übungsblätter und Nachbereitung | 30 h | 2 h je Termin: etwa 1 h Aufgaben des Selbststudiums mit Musterlösung, etwa 1 h Nacharbeit von Folien und Handout |
 | Simulationsaufgaben mit Digital | 10 h | 4-Bit-Addierer und Multiplexer (Termine 6–7), Zähler (Termin 10), Automat (Termin 12); im Rahmen des begleiteten Selbststudiums (laut Modulhandbuch bis 12 h) möglich |
 | Probeklausur, Quiz zu Termin 15 und Klausurvorbereitung | 20 h | Probeklausur vor Termin 15 bearbeiten, Wiederholung der zentralen Aufgabentypen, Vorbereitung der Formelsammlung |
+| Freie Vertiefung nach Bedarf | 30 h | Nachlesen in der zentralen Literatur, zusätzliche Übungsaufgaben aus den Lehrbüchern, Schließen individueller Lücken; nicht durch Übungsblätter verplant |
 | **Summe** | **90 h** | |
 
 Die Aufteilung ist eine Planungsannahme und anhand tatsächlicher Bearbeitungszeiten zu kalibrieren.

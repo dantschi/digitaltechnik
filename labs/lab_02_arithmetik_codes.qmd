@@ -12,7 +12,7 @@ subtitle: "Digitaltechnik (T4EIT1010)"
 Dieses Übungsblatt gehört zu Termin 2 „Binäre Arithmetik & Codes“. Sie üben, ganze Zahlen im Zweierkomplement darzustellen, zu addieren und zu subtrahieren, Übertrag und Überlauf zu erkennen und für die vorzeichenlose bzw. vorzeichenbehaftete Interpretation zu beurteilen sowie Dezimalziffern in BCD und Zeichen in ASCII zu codieren und zu decodieren.
 
 - **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
-- **Aufgaben 4–10** sind für das Selbststudium bis Termin 3 vorgesehen (zusammen etwa 2,5 Stunden). Aufgabe 10 ist eine Vertiefung.
+- **Aufgaben 4–6** sind für das Selbststudium bis Termin 3 vorgesehen (zusammen etwa 1 Stunde).
 
 Hilfsmittel wie in der Klausur: kein Taschenrechner. Alle Zahlenwerte sind von Hand lösbar. Es gelten folgende Festlegungen:
 
@@ -109,40 +109,7 @@ e) „g“ = `0x67` $= 0110\,0111_2$. Groß- und Kleinbuchstaben unterscheiden s
 *Typische Fehler:* in a) die ganze Zahl wie eine Dualzahl umrechnen und das Ergebnis „BCD“ nennen; in b) eine Pseudotetrade übersehen, weil das ganze Byte unter 255 liegt; in d) mit den ASCII-Codes statt mit den Ziffernwerten rechnen ($55 \cdot 10 + 51$); in e) Bit 6 statt Bit 5 ändern.
 :::
 
-## Aufgabe 4: Wertebereiche und Wortbreiten
-
-a) Ergänzen Sie die Tabelle.
-
-| Wortbreite | vorzeichenlos | Zweierkomplement | kleinste Zahl im Zweierkomplement (hex) | größte Zahl im Zweierkomplement (hex) |
-|---|---|---|---|---|
-| 8 Bit | | | | |
-| 12 Bit | | | | |
-| 16 Bit | | | | |
-
-b) Ganze Zahlen von $-300$ bis $+300$ sollen im Zweierkomplement gespeichert werden. Welche Wortbreite ist mindestens nötig?
-c) Ein Temperaturregler speichert die Regelabweichung, also die Differenz zwischen Soll- und Isttemperatur, in Schritten von $0{,}5\,\mathrm{K}$ als ganze Zahl im Zweierkomplement. Abweichungen von $-60\,\mathrm{K}$ bis $+60\,\mathrm{K}$ sollen darstellbar sein. Wie viele Bit werden benötigt, und welches Bitmuster gehört zu $-12{,}5\,\mathrm{K}$?
-
-::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 4**
-
-a)
-
-| Wortbreite | vorzeichenlos | Zweierkomplement | kleinste Zahl (hex) | größte Zahl (hex) |
-|---|---|---|---|---|
-| 8 Bit | $0$ … $255$ | $-128$ … $+127$ | `0x80` | `0x7F` |
-| 12 Bit | $0$ … $4095$ | $-2048$ … $+2047$ | `0x800` | `0x7FF` |
-| 16 Bit | $0$ … $65\,535$ | $-32\,768$ … $+32\,767$ | `0x8000` | `0x7FFF` |
-
-Die kleinste Zahl hat stets nur das MSB gesetzt, die größte alle Bits außer dem MSB.
-
-b) Mit 9 Bit reicht der Bereich von $-256$ bis $+255$; das genügt nicht. Mit 10 Bit reicht er von $-512$ bis $+511$. Es sind also **10 Bit** nötig.
-
-c) Gespeichert wird die Zahl der Schritte: $-60\,\mathrm{K}/0{,}5\,\mathrm{K} = -120$ bis $+60\,\mathrm{K}/0{,}5\,\mathrm{K} = +120$. Das 8-Bit-Zweierkomplement reicht von $-128$ bis $+127$, also genügen **8 Bit**; 7 Bit ($-64$ bis $+63$) reichen nicht. Für $-12{,}5\,\mathrm{K}$ ist die Schrittzahl $-25$: $25 = 0001\,1001_2$, invertiert $1110\,0110$, plus 1 ergibt $1110\,0111_2$ = `0xE7`. Probe: $231 - 256 = -25$.
-
-*Typische Fehler:* in b) nur den Betrag 300 betrachten und 9 Bit wählen (vorzeichenlos würde das genügen); in c) die Temperaturdifferenz direkt statt der Schrittzahl codieren.
-:::
-
-## Aufgabe 5: Prüfungsnah: Rechnen mit wechselnden Wortbreiten
+## Aufgabe 4: Prüfungsnah: Rechnen mit wechselnden Wortbreiten
 
 Führen Sie die Rechnungen in der angegebenen Wortbreite aus. Geben Sie jeweils das gespeicherte Ergebnis in der Schreibweise der Aufgabe, $C$ und $V$ an, und entscheiden Sie, ob das Ergebnis vorzeichenlos und im Zweierkomplement gültig ist. Hexadezimal rechnen Sie stellenweise wie im Dezimalsystem, nur mit einem Übertrag ab 16, oder über das Dualsystem; beim Invertieren wird jede Hexadezimalziffer $z$ zu $\mathrm{F} - z$.
 
@@ -154,7 +121,7 @@ e) 12 Bit: `0x800` − `0x001`
 f) 16 Bit: Wiederholen Sie Aufgabe 2d), $(-90) - 45$, nachdem Sie beide Operanden auf 16 Bit erweitert haben.
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 5**
+**Musterlösung Aufgabe 4**
 
 | | Ergebnis | $C$ | $V$ | vorzeichenlos | Zweierkomplement |
 |---|---|:-:|:-:|---|---|
@@ -182,30 +149,7 @@ f) $-90$ wird zu `0xFFA6`, $45$ zu `0x002D`; $\overline{\mathtt{0x002D}} + 1 =$ 
 *Typische Fehler:* in b) und e) die Wortbreite aus dem Blick verlieren und mit 8 Bit rechnen; in f) mit Nullen statt mit Einsen erweitern; in d) und e) $C$ bei der Subtraktion wie bei der Addition deuten; in c) $C = 1$ als Fehler im Zweierkomplement werten.
 :::
 
-## Aufgabe 6: Vorzeichen-Betrag-Darstellung und Zweierkomplement vergleichen
-
-In der Vorzeichen-Betrag-Darstellung ist das MSB das Vorzeichen (0 positiv, 1 negativ), die übrigen Bits sind der Betrag als Dualzahl.
-
-a) Geben Sie $+5$ und $-5$ mit 4 Bit in beiden Darstellungen an.
-b) Ein gewöhnliches 4-Bit-Addierwerk addiert jeweils die Muster für $+5$ und $-5$. Welches Bitmuster entsteht in beiden Darstellungen, und welche Zahl bedeutet es dort?
-c) Formulieren Sie eine Regel, mit der man eine Zahl in Vorzeichen-Betrag-Darstellung von 4 auf 8 Bit erweitert, und wenden Sie sie auf $-5$ an. Vergleichen Sie mit der Vorzeichenerweiterung im Zweierkomplement.
-d) Jemand schlägt vor, Messwerte in Vorzeichen-Betrag-Darstellung zu speichern, weil man den Betrag direkt ablesen kann. Nennen Sie zwei Gründe, aus denen Rechenwerke das Zweierkomplement verwenden.
-
-::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 6**
-
-a) Vorzeichen-Betrag: $+5 = 0101$, $-5 = 1101$. Zweierkomplement: $+5 = 0101$, $-5 = 1011$ (invertiert $1010$, plus 1).
-
-b) Vorzeichen-Betrag: $0101 + 1101 = 1\,0010$; gespeichert $0010$, das bedeutet $+2$ statt $0$. Zweierkomplement: $0101 + 1011 = 1\,0000$; gespeichert $0000$, also $0$, richtig. Das gewöhnliche Addierwerk rechnet nur im Zweierkomplement ohne Fallunterscheidung richtig.
-
-c) Regel: Das Vorzeichen wandert in das neue MSB, der Betrag wird links mit Nullen aufgefüllt. $-5 = 1101 \mapsto 1000\,0101$. Im Zweierkomplement wird dagegen das MSB in alle neuen Stellen kopiert: $1011 \mapsto 1111\,1011$. Die Regeln unterscheiden sich, weil das MSB im Zweierkomplement eine Stelle mit Gewicht $-2^{n-1}$ ist, in der Vorzeichen-Betrag-Darstellung dagegen nur ein Vorzeichen.
-
-d) Mögliche Gründe: Addition und Subtraktion funktionieren mit einem gewöhnlichen Addierwerk ohne Fallunterscheidung; die Subtraktion lässt sich auf eine Addition zurückführen; es gibt nur eine Null, also kein verschenktes Bitmuster und keinen doppelten Nullvergleich. Der Betrag lässt sich bei Bedarf für eine Anzeige durch Negieren gewinnen.
-
-*Typische Fehler:* in a) beide Darstellungen verwechseln; in c) die Regel des Zweierkomplements übernehmen ($1101 \mapsto 1111\,1101$ wäre in Vorzeichen-Betrag-Darstellung $-125$).
-:::
-
-## Aufgabe 7: Fehlersuche
+## Aufgabe 5: Fehlersuche
 
 In jeder der folgenden Lösungen steckt genau ein Fehler. Finden Sie ihn, erklären Sie seine Ursache und geben Sie das richtige Ergebnis an.
 
@@ -215,7 +159,7 @@ c) „Der 4-Bit-Wert $1010$ im Zweierkomplement wird auf 8 Bit erweitert: $0000\
 d) „8 Bit: `0x20` − `0x30` ergibt `0xF0` mit $C = 0$. Weil kein Übertrag entstanden ist, ist das vorzeichenlose Ergebnis 240 gültig.“
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 7**
+**Musterlösung Aufgabe 5**
 
 a) Nach dem Invertieren fehlt die Addition von 1; $1110\,1011_2$ ist $-21$. Richtig: $1110\,1011 + 1 = 1110\,1100_2$ = `0xEC`. Probe: $-128 + 64 + 32 + 8 + 4 = -20$.
 
@@ -228,30 +172,7 @@ d) Die Rechnung `0x20` + `0xD0` $=$ `0xF0` mit $C = 0$ stimmt, die Deutung von $
 *Hinweis zum Denkschritt:* Gefragt ist eine Diagnose, nicht nur das richtige Ergebnis. In b) und d) ist ein Teil der Begründung richtig; der Fehler liegt jeweils in der Deutung der Flags.
 :::
 
-## Aufgabe 8: Sensorwert im Zweierkomplement
-
-Ein Temperatursensor liefert seinen Messwert in einem 16-Bit-Register im Zweierkomplement. Die Stufenbreite beträgt $0{,}01\,\mathrm{K}$: Der Registerwert $k$ bedeutet die Temperatur $k \cdot 0{,}01\,^\circ\mathrm{C}$ (didaktisch gewählte Annahme; bei realen Sensoren stehen Format und Auflösung im Datenblatt).
-
-a) Das Register enthält `0xFC18`. Welche Temperatur wurde gemessen?
-b) Welchen Registerinhalt (hexadezimal) erwarten Sie bei $-0{,}50\,^\circ\mathrm{C}$?
-c) Welche Temperaturen sind mit diesem Format höchstens bzw. mindestens darstellbar?
-d) Ein Programm bildet den Mittelwert aus vier aufeinanderfolgenden Registerwerten, indem es zuerst die vier Werte addiert. Wie viele Bit muss die Summenvariable im Zweierkomplement mindestens haben, damit bei keiner Kombination darstellbarer Registerwerte ein Überlauf entsteht? Begründen Sie.
-
-::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 8**
-
-a) Die erste Hexadezimalziffer F zeigt ein gesetztes MSB, der Wert ist negativ. Negieren: invertiert `0x03E7`, plus 1 ergibt `0x03E8` $= 3 \cdot 256 + 14 \cdot 16 + 8 = 768 + 224 + 8 = 1000$. Der Registerwert ist also $-1000$, die Temperatur $-1000 \cdot 0{,}01\,^\circ\mathrm{C} = -10{,}00\,^\circ\mathrm{C}$.
-
-b) $-0{,}50\,^\circ\mathrm{C}$ entspricht dem Registerwert $-50$. $50 =$ `0x0032`, invertiert `0xFFCD`, plus 1 ergibt `0xFFCE`.
-
-c) Der Registerwert reicht von $-32\,768$ bis $+32\,767$, die Temperatur also von $-327{,}68\,^\circ\mathrm{C}$ bis $+327{,}67\,^\circ\mathrm{C}$. Der tatsächliche Messbereich des Sensors ist in der Regel kleiner; das Format legt nur fest, was darstellbar ist.
-
-d) Die Summe von vier Werten liegt zwischen $4 \cdot (-32\,768) = -131\,072 = -2^{17}$ und $4 \cdot 32\,767 = 131\,068$. Mit $n$ Bit reicht das Zweierkomplement von $-2^{n-1}$ bis $2^{n-1} - 1$. Für $n = 17$ ist der kleinste Wert $-65\,536$; das genügt nicht. Für $n = 18$ reicht der Bereich von $-131\,072$ bis $+131\,071$; das genügt. Die Summenvariable braucht also mindestens **18 Bit**. Jede Verdopplung der Anzahl der Summanden kostet ein zusätzliches Bit; vier Summanden kosten zwei. In der Praxis verwendet man meist eine 32-Bit-Variable.
-
-*Typische Fehler:* in a) `0xFC18` vorzeichenlos lesen ($+645{,}36\,^\circ\mathrm{C}$); in b) die Einheit $0{,}01\,^\circ\mathrm{C}$ nicht berücksichtigen (`0xFFFF` oder `0xFFFB`); in d) mit 16 Bit weiterrechnen, den negativen Grenzwert übersehen oder pro Addition ein Bit hinzufügen (19 Bit); für vier Summanden genügen zwei zusätzliche Bit.
-:::
-
-## Aufgabe 9: Codes ohne Tabelle
+## Aufgabe 6: Codes ohne Tabelle
 
 Lösen Sie die Aufgabe ohne ASCII-Tabelle, so wie in der Klausur. Bekannt sind nur die Eckwerte „0“ = `0x30`, „A“ = `0x41` und „a“ = `0x61`.
 
@@ -261,7 +182,7 @@ c) Eine Uhr liefert die Minuten als gepackten BCD-Wert in einem Byte (didaktisch
 d) Nach einer Störung liefert die Uhr das Byte `0x5C`. Woran erkennt das Programm den Fehler? Welches Zeichen würde ein Programm ausgeben, das die Regel aus c) ohne Prüfung anwendet?
 
 ::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 9**
+**Musterlösung Aufgabe 6**
 
 a) „7“ hat den Code $\mathtt{0x30} + 7 =$ `0x37`, „C“ als dritter Buchstabe den Code $\mathtt{0x41} + 2 =$ `0x43`. Ziffernwerte: $\mathtt{0x37} - \mathtt{0x30} = 7$ und für „C“ $\mathtt{0x43} - \mathtt{0x41} + 10 = 12$. Der Wert ist $\mathrm{7C}_{16} = 7 \cdot 16 + 12 = 124$.
 
@@ -274,26 +195,6 @@ d) Die untere Tetrade 1100 (Wert 12) ist eine Pseudotetrade; `0x5C` ist also kei
 *Typische Fehler:* in a) die Buchstaben wie Ziffern behandeln (`0x43` $- \mathtt{0x30} = 19$); in b) die Lücke zwischen „9“ und „A“ übersehen; in c) `0x59` als Dualzahl lesen (89 Minuten); in d) den Fehler nicht erkennen, weil `0x5C` als Byte unauffällig ist.
 :::
 
-## Aufgabe 10 (Vertiefung): BCD-Addition mit Korrektur
-
-Addiert man zwei BCD-Ziffern mit einem gewöhnlichen 4-Bit-Addierwerk, ist das Ergebnis nur dann eine richtige BCD-Ziffer, wenn die Summe höchstens 9 beträgt. Für jede Tetrade, von rechts beginnend, gilt deshalb folgende Regel: Man addiert die beiden Tetraden und einen Übertrag aus der rechten Nachbartetrade. Ist diese Summe größer als 9, addiert man $0110$ zur Tetrade, behält davon die unteren vier Bit und gibt einen Übertrag 1 an die nächsthöhere Tetrade weiter, gleich ob er schon bei der Addition oder erst bei der Korrektur entstanden ist. Eine Summe über 9 erkennt man daran, dass eine Pseudotetrade entsteht oder dass schon bei der Addition ein Übertrag aus der Tetrade herausgeht.
-
-a) Berechnen Sie $45 + 38$ in BCD Tetrade für Tetrade.
-b) Berechnen Sie $59 + 59$ in BCD. An welcher Stelle versagt die Prüfung „Pseudotetrade?“ allein?
-c) Begründen Sie, warum gerade $6$ addiert wird.
-
-::: {.content-visible when-profile="solution"}
-**Musterlösung Aufgabe 10**
-
-a) $45 = 0100\,0101$, $38 = 0011\,1000$. Untere Tetrade: $0101 + 1000 = 1101$ (13), Pseudotetrade, also Korrektur: $1101 + 0110 = 1\,0011$; Ziffer $0011 = 3$, Übertrag 1. Obere Tetrade: $0100 + 0011 + 1 = 1000$ (8), keine Korrektur. Ergebnis $1000\,0011$ = 83. Probe: $45 + 38 = 83$.
-
-b) $59 = 0101\,1001$. Untere Tetrade: $1001 + 1001 = 1\,0010$ (18). Die Tetrade $0010$ sieht gültig aus, aber aus der Tetrade geht ein Übertrag heraus; die Summe ist größer als 9, also Korrektur: $0010 + 0110 = 1000$; Ziffer 8, und der Übertrag aus der ursprünglichen Addition geht in die nächste Tetrade. Obere Tetrade: $0101 + 0101 + 1 = 1011$ (11), Pseudotetrade, Korrektur: $1011 + 0110 = 1\,0001$; Ziffer 1, Übertrag 1 in eine neue Tetrade. Ergebnis $0001\,0001\,1000$ = 118. Die Prüfung auf Pseudotetraden allein versagt in der unteren Tetrade: Dort muss der Übertrag aus der Tetrade ausgewertet werden.
-
-c) Eine Tetrade zählt bis 16, bevor sie einen Übertrag erzeugt, eine Dezimalstelle nur bis 10. Die Differenz $16 - 10 = 6$ entspricht genau den sechs Pseudotetraden. Die Addition von 6 überspringt sie, sodass der Übertrag in die nächste Tetrade bei einer Summe von 10 statt 16 entsteht und die verbleibende Tetrade die richtige Ziffer enthält.
-
-*Typische Fehler:* in b) die untere Tetrade nicht korrigieren, weil $0010$ gültig aussieht (Ergebnis wäre $1\,0001\,0010$, also 112 statt 118); in b) zwar korrigieren, aber den Übertrag aus der ursprünglichen Addition nicht weitergeben (Ergebnis 108); den Korrekturübertrag vergessen.
-:::
-
 ::: {.content-visible when-profile="solution"}
 ## Hinweise für Lehrende {.unnumbered}
 
@@ -302,13 +203,9 @@ c) Eine Tetrade zählt bis 16, bevor sie einen Übertrag erzeugt, eine Dezimalst
 | 1 | Zahlen im Zweierkomplement darstellen | a)–d) Verfahren anwenden; e) Übertrag auf 12 Bit und hexadezimale Schreibweise | Einstieg bis Anwendung, 15 min + 5 min Besprechung |
 | 2 | Addieren, subtrahieren, Übertrag und Überlauf beurteilen | a)–d) beide Interpretationen getrennt beurteilen; e) Umkehrung: aus den Flags auf Summanden schließen und begründen | Anwendung und Analyse, 25 min + 10 min |
 | 3 | BCD und ASCII codieren und decodieren | a)–c) Codieren, Gültigkeit prüfen, Decodieren; d) Ziffernfolge in eine Zahl umrechnen (Verbindung zum Horner-Schema); e) Bitoperation begründen | Anwendung, 15 min + 5 min |
-| 4 | Wertebereich und Wortbreite bestimmen | Mindestwortbreite für einen Bereich; c) Verbindung mit der Quantisierung aus Termin 1 | Anwendung und Transfer, ca. 20 min |
-| 5 | Übertrag und Überlauf bei wechselnden Wortbreiten beurteilen | Ohne vorgegebene Zwischenschritte, 4/8/12/16 Bit, hexadezimal, Subtraktion mit Deutung von $C$; f) Überlauf durch Vorzeichenerweiterung vermeiden | prüfungsnah (Annahme), ca. 30 min |
-| 6 | Darstellungen vergleichen und begründen | a), b) Einstieg nahe an den Folien; c) eigene Erweiterungsregel formulieren; d) Entscheidung begründen | Analyse und Begründung, ca. 15 min |
-| 7 | Rechnungen prüfen | Fehler diagnostizieren und Ursache benennen; a)–c) greifen typische Fehler aus den Notizen auf, b) und d) verlangen die Deutung der Flags | Analyse, ca. 15 min |
-| 8 | Zweierkomplement auf einen Sensor anwenden | Einheit und Format verbinden; d) Wortbreite für eine Summe herleiten | Transfer, ca. 25 min |
-| 9 | BCD und ASCII ohne Tabelle anwenden | a), b) Hexadezimalziffern als Zeichen, Lücke zwischen „9“ und „A“ erkennen; c), d) BCD und ASCII verbinden, ungültige Werte erkennen | Transfer, ca. 15 min |
-| 10 | BCD-Arithmetik (Vertiefung) | Neue Regel anwenden; b) Grenzfall erkennen; c) Regel begründen | Vertiefung, ca. 25 min |
+| 4 | Übertrag und Überlauf bei wechselnden Wortbreiten beurteilen | Ohne vorgegebene Zwischenschritte, 4/8/12/16 Bit, hexadezimal, Subtraktion mit Deutung von $C$; f) Überlauf durch Vorzeichenerweiterung vermeiden | prüfungsnah (Annahme), ca. 30 min |
+| 5 | Rechnungen prüfen | Fehler diagnostizieren und Ursache benennen; a)–c) greifen typische Fehler aus den Notizen auf, b) und d) verlangen die Deutung der Flags | Analyse, ca. 15 min |
+| 6 | BCD und ASCII ohne Tabelle anwenden | a), b) Hexadezimalziffern als Zeichen, Lücke zwischen „9“ und „A“ erkennen; c), d) BCD und ASCII verbinden, ungültige Werte erkennen | Transfer, ca. 15 min |
 
-Summe Selbststudium (Aufgaben 4–10): etwa 145 min. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 5 als prüfungsnah ist eine Annahme. Sie folgt der Festlegung im Kursplan, bitweise Rechnungen auf 8 Bit zu begrenzen und größere Wortbreiten nur hexadezimal oder über Zweierpotenzen zu verwenden. Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden. Die Korrekturregel der BCD-Addition wird im Termin nicht behandelt und ist deshalb in Aufgabe 10 vollständig angegeben.
+Summe Selbststudium (Aufgaben 4–6): etwa 60 min; der Selbststudiumsanteil ist laut Kursplan auf etwa 1 h je Übungsblatt begrenzt. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 4 als prüfungsnah ist eine Annahme. Sie folgt der Festlegung im Kursplan, bitweise Rechnungen auf 8 Bit zu begrenzen und größere Wortbreiten nur hexadezimal oder über Zweierpotenzen zu verwenden. Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
 :::

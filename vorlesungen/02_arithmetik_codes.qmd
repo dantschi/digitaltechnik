@@ -54,7 +54,7 @@ Bisher haben wir mit diesen Werkzeugen nur natürliche Zahlen dargestellt, also 
 ::: notes
 Der Termin hat drei Abschnitte. Im ersten entwickeln wir die Darstellung negativer Zahlen mit fester Wortbreite und landen beim Zweierkomplement. Im zweiten rechnen wir damit: Wir addieren und subtrahieren und klären, wie man erkennt, dass ein Ergebnis nicht mehr in die Wortbreite passt. Dabei unterscheiden wir sorgfältig zwei Begriffe, die oft verwechselt werden: den Übertrag (englisch carry) und den Überlauf (englisch overflow). Im dritten Abschnitt geht es um Codes, die keine Zahlen im mathematischen Sinn darstellen, sondern Dezimalziffern und Schriftzeichen.
 
-Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 2, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 10 sind für das Selbststudium vorgesehen.
+Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 2, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.
 :::
 
 ## Termin 2: Lernziele
@@ -120,7 +120,7 @@ Die Vorzeichen-Betrag-Darstellung ist deshalb nicht falsch, sondern für das Rec
 1. Zwei Nullen: 0000 und 1000
 2. Das gewöhnliche Addierwerk rechnet falsch:
 
-$$\begin{array}{rr} & 0011 \quad (+3)\\ + & 1011 \quad (-3)\\ \hline & 1110 \quad (-6\ ?) \end{array}$$
+$$\begin{array}{rrl} & 0011 & (+3)\\ + & 1011 & (-3)\\ \hline & 1110 & (-6\ ?) \end{array}$$
 
 Ziel: ein Rechenwerk, das ohne Fallunterscheidung richtig addiert
 
@@ -376,7 +376,7 @@ d) $-13$ auf 16 Bit erweitern (hexadezimal)?
 e) Ein 12-Bit-Sensor liefert 0xF9C im Zweierkomplement. Welcher Wert?
 
 ::: notes
-*Ablauf:* Einzeln bearbeiten, dann vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 4 des Übungsblatts. Die Teilaufgaben a) bis d) wenden die Verfahren des Abschnitts an; e) überträgt sie auf eine ungewohnte Wortbreite und die hexadezimale Schreibweise.
+*Ablauf:* Einzeln bearbeiten, dann vergleichen. Wer früh fertig ist, bearbeitet die Teilaufgaben a) und c) von Aufgabe 5 des Übungsblatts. Die Teilaufgaben a) bis d) wenden die Verfahren des Abschnitts an; e) überträgt sie auf eine ungewohnte Wortbreite und die hexadezimale Schreibweise.
 
 *Musterlösung:* a) $+13 = 0000\,1101_2$ = 0x0D. Negieren: invertiert $1111\,0010$, plus 1 ergibt $1111\,0011_2$ = 0xF3. Probe: $243 - 256 = -13$. b) $1010\,1100_2$: MSB gesetzt, also negativ; $-128 + 32 + 8 + 4 = -84$. Probe durch Negieren: $0101\,0011 + 1 = 0101\,0100 = 84$. $0111\,1111_2$: MSB 0, also $+127$, die größte 8-Bit-Zahl. c) Mit 6 Bit: $-2^5 = -32$ bis $2^5 - 1 = +31$. Mit 12 Bit: $-2^{11} = -2048$ bis $+2047$.
 
@@ -582,7 +582,7 @@ Für negative Zahlen funktioniert das ebenso, wenn man korrekt erweitert. $-100$
 
 Wie viel breiter muss man rechnen? Bei einer einzelnen Addition genügt ein zusätzliches Bit. Im Zweierkomplement liegt die Summe zweier $n$-Bit-Zahlen zwischen $-2^n$ und $2^n - 2$, und mit $n + 1$ Bit lässt sich der Bereich von $-2^n$ bis $2^n - 1$ darstellen. In der Praxis rechnet man meist gleich mit der doppelten Wortbreite, etwa mit 16 statt 8 Bit, weil Register und Datentypen in solchen Stufen vorliegen. Bei Summen über viele Werte, wie bei einem Mittelwertfilter, muss man die Anzahl der Summanden zusätzlich berücksichtigen.
 
-*Moderation:* Die Rechnung mit negativen Zahlen kann bei Zeitmangel entfallen; Aufgabe 5f des Selbststudiums übt sie an einem anderen Beispiel.
+*Moderation:* Die Rechnung mit negativen Zahlen kann bei Zeitmangel entfallen; Aufgabe 4f des Selbststudiums übt sie an einem anderen Beispiel.
 :::
 
 ## Kurzcheck: Flags deuten
@@ -613,7 +613,7 @@ d) $(-90) - 45$ im Zweierkomplement
 e) Ergebnis 0x05 mit $C = 1$, $V = 0$: Nennen Sie zwei mögliche Summandenpaare. Welche Interpretation ist gültig?
 
 ::: notes
-*Ablauf:* Bearbeiten Sie die Aufgabe zu zweit: Eine Person rechnet, die andere kontrolliert die Überträge, dann wechseln Sie. Wer früh fertig ist, beginnt mit Aufgabe 5. Für a) und b) bestimmen Sie Ergebnis, Flags und die Werte in beiden Interpretationen; für c) und d) führen Sie die Subtraktion zuerst auf eine Addition zurück. Teil e) dreht die Fragerichtung um: Aus den Flags ist auf mögliche Summanden zu schließen.
+*Ablauf:* Bearbeiten Sie die Aufgabe zu zweit: Eine Person rechnet, die andere kontrolliert die Überträge, dann wechseln Sie. Wer früh fertig ist, beginnt mit Aufgabe 4. Für a) und b) bestimmen Sie Ergebnis, Flags und die Werte in beiden Interpretationen; für c) und d) führen Sie die Subtraktion zuerst auf eine Addition zurück. Teil e) dreht die Fragerichtung um: Aus den Flags ist auf mögliche Summanden zu schließen.
 
 *Musterlösung:* a) $0110\,1010 + 0101\,0110 = 1100\,0000$, $C = 0$, $V = 1$. Vorzeichenlos $106 + 86 = 192$, richtig; im Zweierkomplement erscheinen zwei positive Summanden mit negativer Summe $-64$, also Überlauf. b) $1110\,0100 + 1101\,1000 = 1\,1011\,1100$, gespeichert $1011\,1100$, $C = 1$, $V = 0$. Vorzeichenlos $228 + 216 = 444$, ungültig (gespeichert 188); im Zweierkomplement $-28 + (-40) = -68$, richtig. c) $37 = 0010\,0101$, $-52 = 1100\,1100$; Summe $1111\,0001 = -15$, $C = 0$, $V = 0$; richtig im Zweierkomplement. Vorzeichenlos zeigt $C = 0$ das Borgen an: $37 - 52$ ist dort nicht darstellbar. d) $-90 = 1010\,0110$, $-45 = 1101\,0011$; Summe $1\,0111\,1001$, gespeichert $0111\,1001 = +121$, $C = 1$, $V = 1$. Das richtige Ergebnis $-135$ ist mit 8 Bit nicht darstellbar.
 
@@ -690,7 +690,7 @@ Von den 16 möglichen Tetraden verwendet der BCD-Code nur zehn. Die sechs übrig
 
 Daraus folgt eine einfache Gültigkeitsprüfung. Man zerlegt das Bitmuster von rechts in Tetraden und prüft jede einzeln: Ist ihr Wert höchstens 9, also höchstens 1001, ist sie gültig. Das Muster $0100\,1001$ besteht aus den Tetraden 0100 und 1001, also den Ziffern 4 und 9; es stellt die Zahl 49 dar. Das Muster $0111\,1100$ enthält die Tetrade 1100 mit dem Wert 12; das ist keine Ziffer, das Muster ist keine gültige BCD-Darstellung. In hexadezimaler Schreibweise ist die Prüfung noch einfacher: Ein gültiger BCD-Wert enthält nur die Ziffern 0 bis 9, nie A bis F.
 
-Eine Schaltung, die BCD-Werte verarbeitet, etwa ein Decoder für eine Siebensegmentanzeige, muss für Pseudotetraden nichts Sinnvolles ausgeben. Im Entwurf darf man ihre Ausgabewerte deshalb frei wählen, um die Schaltung zu vereinfachen. Solche frei wählbaren Werte heißen Don't-Cares; Sie lernen sie in Termin 5 bei der Minimierung kennen. Bei der Addition von BCD-Zahlen können Pseudotetraden als Zwischenergebnis entstehen; wie man sie korrigiert, ist Gegenstand der Vertiefungsaufgabe 10 des Übungsblatts.
+Eine Schaltung, die BCD-Werte verarbeitet, etwa ein Decoder für eine Siebensegmentanzeige, muss für Pseudotetraden nichts Sinnvolles ausgeben. Im Entwurf darf man ihre Ausgabewerte deshalb frei wählen, um die Schaltung zu vereinfachen. Solche frei wählbaren Werte heißen Don't-Cares; Sie lernen sie in Termin 5 bei der Minimierung kennen. Bei der Addition von BCD-Zahlen können Pseudotetraden als Zwischenergebnis entstehen; wie man sie korrigiert, vertiefen wir in dieser Vorlesung nicht.
 :::
 
 ## BCD oder Dualzahl?
@@ -837,7 +837,7 @@ d) Eingabe „73“ als ASCII: Wie wird daraus die Dualzahl?
 e) Wie wird aus „g“ ein „G“? Code vorher und nachher?
 
 ::: notes
-*Ablauf:* Bearbeiten Sie die Aufgabe einzeln; die ASCII-Tabelle steht auf dem Übungsblatt. Wer früh fertig ist, beginnt mit Aufgabe 9. Die Teilaufgaben a) bis c) üben Codieren, Prüfen und Decodieren; d) und e) übertragen die Umrechnungsregeln auf eine Situation, wie sie in Programmen vorkommt.
+*Ablauf:* Bearbeiten Sie die Aufgabe einzeln; die ASCII-Tabelle steht auf dem Übungsblatt. Wer früh fertig ist, beginnt mit Aufgabe 6. Die Teilaufgaben a) bis c) üben Codieren, Prüfen und Decodieren; d) und e) übertragen die Umrechnungsregeln auf eine Situation, wie sie in Programmen vorkommt.
 
 *Musterlösung:* a) BCD: $0001\,1001\,1000\,0100$, 16 Bit. Dual: $1984 = 1024 + 512 + 256 + 128 + 64 = 111\,1100\,0000_2$, 11 Bit. b) $0110\,1001$: Tetraden 6 und 9, gültig (69). $0101\,1011$: Die Tetrade 1011 ist eine Pseudotetrade, ungültig. $1001\,0000$: Tetraden 9 und 0, gültig (90). c) 0x44 = „D“, 0x48 = „H“, 0x42 = „B“, 0x57 = „W“, zusammen „DHBW“. Ohne Tabelle: $\mathrm{0x44} = \mathrm{0x41} + 3$ ist der vierte Buchstabe.
 
@@ -885,20 +885,16 @@ Prüfen Sie sich anhand der Lernziele vom Beginn: Können Sie Zahlen im Zweierko
 
 ## Selbststudium bis Termin 3
 
-Übungsblatt 2, Aufgaben 4–10, ca. 2,5 h:
+Übungsblatt 2, Aufgaben 4–6 (ca. 1 h, dazu ca. 1 h Nacharbeit):
 
-- 4 Wertebereiche und Wortbreiten
-- 5 Prüfungsnah: wechselnde Wortbreiten
-- 6 Vorzeichen-Betrag und Zweierkomplement
-- 7 Fehlersuche
-- 8 Sensorwert im Zweierkomplement
-- 9 Codes ohne Tabelle
-- 10 Vertiefung: BCD-Addition
+- 4 Prüfungsnah: wechselnde Wortbreiten
+- 5 Fehlersuche
+- 6 Codes ohne Tabelle
 
 Formelsammlung: Wertebereich, Negieren, Flags, ASCII
 
 ::: notes
-Für das Selbststudium bis Termin 3 sind die Aufgaben 4 bis 10 des Übungsblatts 2 vorgesehen; planen Sie dafür etwa zweieinhalb Stunden ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 festigt Wertebereiche und die Wahl der Wortbreite. Aufgabe 5 ist prüfungsnah: Sie rechnen mit 4, 8, 12 und 16 Bit, teils hexadezimal, und beurteilen jeweils Übertrag und Überlauf ohne vorgegebene Zwischenschritte. Aufgabe 6 verlangt eine Begründung, warum sich das Zweierkomplement gegenüber der Vorzeichen-Betrag-Darstellung durchgesetzt hat. In Aufgabe 7 suchen Sie Fehler in vorgegebenen Lösungen. Aufgabe 8 überträgt den Stoff auf einen Temperatursensor, dessen Messwerte im Zweierkomplement geliefert werden. Aufgabe 9 übt BCD und ASCII ohne Tabelle, so wie in der Klausur, und verbindet beide Codes. Aufgabe 10 ist eine Vertiefung zur Addition von BCD-Zahlen.
+Für das Selbststudium bis Termin 3 sind die Aufgaben 4 bis 6 des Übungsblatts 2 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Sie rechnen mit 4, 8, 12 und 16 Bit, teils hexadezimal, und beurteilen jeweils Übertrag und Überlauf ohne vorgegebene Zwischenschritte. In Aufgabe 5 suchen Sie Fehler in vorgegebenen Lösungen; dabei geht es um das Negieren, die Vorzeichenerweiterung und die Deutung der Flags. Aufgabe 6 übt BCD und ASCII ohne Tabelle, so wie in der Klausur, und verbindet beide Codes.
 
 Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie und ohne Taschenrechner, und vergleichen Sie erst danach.
 

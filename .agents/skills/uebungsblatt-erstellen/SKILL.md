@@ -48,6 +48,7 @@ Bereits beauftragte Änderungen direkt ausarbeiten; das Blatt nicht an einer Zwi
 3. **Aufgaben formulieren.** Voraussetzungen, benötigte Hilfsmittel, Eingaben und erwartete Arbeitsergebnisse angeben.
    Relevante Randbedingungen, Darstellungen und Bewertungskriterien verständlich beschreiben.
    Aufgaben müssen mit den bereitgestellten Informationen lösbar sein.
+   Den Umfang der Aufgaben für das Selbststudium an der Festlegung im Kursplan ausrichten (in diesem Kurs etwa 1 h je Übungsblatt zusätzlich zu den Präsenzübungen); keine zusätzlichen Vertiefungsaufgaben darüber hinaus.
    Keinen Platz für Lösungen der Studierenden vorsehen (keine Abschnitte wie „Ihre Lösung“, Leerzeilen oder Freiflächen); die Studierenden lösen auf eigenen Blättern.
    Tabellen, Diagramme oder Vorlagen, die als Teil der Aufgabe ergänzt werden sollen, bleiben zulässig.
    Für Transfer bekanntes Wissen auf eine neue Situation, einen Ablauf, eine Fehlerdiagnose, eine Begründung oder veränderte Annahmen anwenden lassen;
