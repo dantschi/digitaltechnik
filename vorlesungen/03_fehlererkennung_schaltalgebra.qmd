@@ -579,7 +579,7 @@ Wir beginnen mit einem Bild, das die Grundverknüpfungen anschaulich macht: Scha
 
 ## Schalter in Reihe und parallel
 
-![Reihen- und Parallelschaltung zweier Schließer mit Lampe.](../assets/images/t03_schalter.svg){fig-alt="Links liegen zwei Schließer a und b in Reihe zwischen +U und einer Lampe y; rechts liegen a und b parallel. Die Schalter sind in Ruhelage offen gezeichnet. Unter den Schaltungen steht: Schalter betätigt: 1, nicht betätigt: 0, Lampe leuchtet: y = 1."}
+![Reihen- und Parallelschaltung zweier Schließer mit Lampe.](../assets/images/t03_schalter.svg){fig-alt="Links liegen zwei Schließer a und b in Reihe zwischen +U und einer Lampe y, überschrieben mit Reihenschaltung: y = a UND b; rechts liegen a und b parallel, überschrieben mit Parallelschaltung: y = a ODER b. Die Schalter sind in Ruhelage offen gezeichnet. Unter den Schaltungen steht: Schalter betätigt: 1, nicht betätigt: 0; Lampe leuchtet: y = 1."}
 
 - Reihe: leuchtet nur, wenn a und b betätigt sind (UND)
 - Parallel: leuchtet, wenn a oder b oder beide betätigt sind (ODER)
@@ -594,7 +594,7 @@ Genau diese Beobachtung machte Shannon 1937 zur Grundlage seiner Arbeit: Reihen-
 
 ## Die drei Grundverknüpfungen
 
-| $a$ | $b$ | NICHT $\overline{a}$ | UND $a \cdot b$ | ODER $a + b$ |
+| $a$ | $b$ | NICHT $\overline{a}$ | UND $a \wedge b$ | ODER $a \vee b$ |
 |:-:|:-:|:-:|:-:|:-:|
 | 0 | 0 | 1 | 0 | 0 |
 | 0 | 1 | 1 | 0 | 1 |
@@ -616,33 +616,33 @@ Mit diesen drei Verknüpfungen lässt sich jede logische Funktion ausdrücken, w
 | Verknüpfung | im Kurs | auch üblich |
 |---|:-:|:-:|
 | NICHT | $\overline{a}$ | $\neg a$, $a'$ |
-| UND | $a \cdot b$ oder $ab$ | $a \wedge b$, $a \,\&\, b$ |
-| ODER | $a + b$ | $a \vee b$ |
+| UND | $a \wedge b$ | $a \cdot b$, $ab$, $a \,\&\, b$ |
+| ODER | $a \vee b$ | $a + b$ |
 
-- Vorrang: NICHT vor UND vor ODER (wie Punkt vor Strich)
-- Achtung: $1 + 1 = 1$, nicht 2
+- Vorrang: NICHT vor UND vor ODER; im Zweifel klammern
+- $\cdot$ und $+$ bleiben der Arithmetik vorbehalten: $1 \vee 1 = 1$, aber $1 + 1 = 2$
 
 ::: notes
-Für die Verknüpfungen gibt es mehrere Schreibweisen. Im Kurs verwenden wir die in der Digitaltechnik verbreitete Schreibweise: einen Überstrich für die Negation, einen Punkt für UND und ein Pluszeichen für ODER. Den Punkt darf man weglassen, wenn keine Verwechslung droht; $ab$ bedeutet also $a \cdot b$. In der Mathematik und Informatik sind die Zeichen $\neg$, $\wedge$ und $\vee$ üblich, in Programmiersprachen Zeichen wie `!`, `&&` und `||`. Sie bedeuten dasselbe. Der Überstrich kann sich über einen ganzen Ausdruck erstrecken; $\overline{a + b}$ negiert die gesamte Summe.
+Für die Verknüpfungen gibt es mehrere Schreibweisen. Im Kurs verwenden wir einen Überstrich für die Negation, das Zeichen $\wedge$ für UND und das Zeichen $\vee$ für ODER. Als Eselsbrücke kann das lateinische Wort *vel* („oder“) dienen, an dessen Anfangsbuchstaben das Zeichen $\vee$ erinnert; $\wedge$ ist dasselbe Zeichen auf den Kopf gestellt. In Teilen der Literatur und in vielen Schaltungsunterlagen finden Sie für UND auch einen Punkt oder bloßes Nebeneinanderschreiben, also $a \cdot b$ oder $ab$, und für ODER ein Pluszeichen, $a + b$. In der Logik ist für die Negation auch $\neg$ verbreitet, in Programmiersprachen sind es Zeichen wie `!`, `&&` und `||`. Alle diese Schreibweisen bedeuten dasselbe. Der Überstrich kann sich über einen ganzen Ausdruck erstrecken; $\overline{a \vee b}$ negiert die gesamte ODER-Verknüpfung.
 
-Beim Vorrang gilt dieselbe Vereinbarung wie in der Schulalgebra: NICHT bindet am stärksten, danach UND, dann ODER, also „Punkt vor Strich“. Der Ausdruck $a + b \cdot c$ bedeutet $a + (b \cdot c)$. Wer etwas anderes meint, muss klammern.
+Beim Vorrang gilt: NICHT bindet am stärksten, danach UND, dann ODER. Der Ausdruck $a \vee b \wedge c$ bedeutet also $a \vee (b \wedge c)$. Wer etwas anderes meint, muss klammern. Klammern, die den Vorrang nur verdeutlichen, sind immer erlaubt; wir setzen sie in längeren Ausdrücken häufig, weil sie das Lesen erleichtern.
 
-Die Ähnlichkeit zur gewöhnlichen Algebra ist bequem, aber auch eine Falle. Viele Regeln gelten wie gewohnt, einige nicht. Am deutlichsten: $1 + 1 = 1$, denn „1 oder 1“ ist 1. Ebenso gilt $a + a = a$ und $a \cdot a = a$. Rechnen Sie deshalb nie mit Zahlenwerten im gewohnten Sinn, sondern nur mit den Regeln der Schaltalgebra, die als Nächstes folgen.
+Warum nicht Punkt und Plus? Mit diesen Zeichen sähen viele Regeln aus wie in der Schulalgebra, und genau das ist eine Falle: Einige Regeln gelten wie gewohnt, andere nicht. So ist $1 \vee 1 = 1$, denn „1 oder 1“ ist 1, während für Zahlen $1 + 1 = 2$ gilt. Ebenso gilt $a \vee a = a$ und $a \wedge a = a$. Außerdem rechnen wir im Kurs weiterhin mit Zahlen, etwa mit Stellenwerten oder beim Syndrom des Hamming-Codes. Die eigenen Zeichen $\wedge$ und $\vee$ halten beide Welten auseinander: $\cdot$ und $+$ bedeuten immer Multiplikation und Addition, $\wedge$ und $\vee$ immer UND und ODER. Formen Sie logische Ausdrücke deshalb nur mit den Regeln der Schaltalgebra um, die als Nächstes folgen.
 :::
 
 ## Die Axiome der Schaltalgebra
 
 | Name | UND-Form | ODER-Form |
-|---|---|---|
-| Kommutativgesetz | $a \cdot b = b \cdot a$ | $a + b = b + a$ |
-| Distributivgesetz | $a \cdot (b + c) = a b + a c$ | $a + b c = (a + b)(a + c)$ |
-| Neutrales Element | $a \cdot 1 = a$ | $a + 0 = a$ |
-| Komplement | $a \cdot \overline{a} = 0$ | $a + \overline{a} = 1$ |
+|------|---------|---------|
+| Kommutativgesetz | $a \wedge b = b \wedge a$ | $a \vee b = b \vee a$ |
+| Distributivgesetz | $a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)$ | $a \vee (b \wedge c) = (a \vee b) \wedge (a \vee c)$ |
+| Neutrales Element | $a \wedge 1 = a$ | $a \vee 0 = a$ |
+| Komplement | $a \wedge \overline{a} = 0$ | $a \vee \overline{a} = 1$ |
 
 ::: notes
 Eine Algebra wird durch wenige Grundregeln festgelegt, die Axiome. Aus ihnen lassen sich alle weiteren Regeln ableiten. Für die Schaltalgebra ist das Axiomensystem von Huntington aus dem Jahr 1904 gebräuchlich; in der in Lehrbüchern üblichen Form besteht es aus vier Paaren von Gleichungen. Das Original enthält zusätzlich Existenzaussagen, etwa dass es die Elemente 0 und 1 und zu jedem Element ein Komplement gibt, die wir hier stillschweigend voraussetzen. Das Distributivgesetz unterscheiden wir im Kurs nach seiner äußeren Verknüpfung als UND-Form und ODER-Form.
 
-Das Kommutativgesetz besagt, dass die Reihenfolge der Operanden keine Rolle spielt. Das Distributivgesetz erlaubt das Ausmultiplizieren. In der UND-Form sieht es aus wie in der Schulalgebra. In der ODER-Form, $a + b c = (a + b)(a + c)$, gilt es nur in der Schaltalgebra; in der gewöhnlichen Algebra wäre es falsch. Diese zweite Form ist ungewohnt und gleichzeitig eine der nützlichsten Regeln beim Vereinfachen. Wir weisen sie gleich mit einer Wahrheitstabelle nach.
+Das Kommutativgesetz besagt, dass die Reihenfolge der Operanden keine Rolle spielt. Das Distributivgesetz erlaubt das Ausklammern und Ausmultiplizieren. Die UND-Form entspricht dem Distributivgesetz der Schulalgebra, wenn man $\wedge$ wie eine Multiplikation und $\vee$ wie eine Addition liest. Für die ODER-Form, $a \vee (b \wedge c) = (a \vee b) \wedge (a \vee c)$, gibt es dagegen kein Gegenstück: Die entsprechende Gleichung $a + bc = (a + b)(a + c)$ wäre für Zahlen falsch. Diese zweite Form ist ungewohnt und gleichzeitig eine der nützlichsten Regeln beim Vereinfachen. Wir weisen sie gleich mit einer Wahrheitstabelle nach.
 
 Die neutralen Elemente verändern einen Wert nicht: UND mit 1 und ODER mit 0. Das Komplementgesetz schließlich verbindet eine Variable mit ihrer Negation: $a$ und $\overline{a}$ sind nie gleichzeitig 1, also ist ihr UND immer 0; einer von beiden ist immer 1, also ist ihr ODER immer 1.
 
@@ -658,44 +658,44 @@ Aus jeder gültigen Gleichung entsteht wieder eine gültige Gleichung, wenn man
 - UND und ODER vertauscht und
 - 0 und 1 vertauscht.
 
-Beispiel: $a + a b = a$ ist dual zu $a \cdot (a + b) = a$
+Beispiel: $a \vee a \wedge b = a$ ist dual zu $a \wedge (a \vee b) = a$
 
 Die Variablen und ihre Negationen bleiben unverändert.
 
 ::: notes
 Das Dualitätsprinzip folgt unmittelbar aus der Gestalt der Axiome. Weil jedes Axiom zusammen mit seinem dualen Gegenstück gilt, gilt auch jede daraus abgeleitete Gleichung zusammen mit ihrer dualen Form. Man erhält die duale Form, indem man überall UND durch ODER und ODER durch UND ersetzt und die Konstanten 0 und 1 vertauscht. Die Variablen und die Negationsstriche bleiben, wie sie sind.
 
-Im Beispiel ist $a + a b = a$ eine gültige Regel, die wir gleich kennenlernen. Ihre duale Form ist $a \cdot (a + b) = a$. Beachten Sie die Klammer: In $a + a b$ wird wegen des Vorrangs zuerst $a b$ gebildet. Beim Vertauschen muss diese Struktur erhalten bleiben, also wird aus dem Produkt $a b$ die Summe $(a + b)$ in Klammern.
+Im Beispiel ist $a \vee a \wedge b = a$ eine gültige Regel, die wir gleich kennenlernen. Ihre duale Form ist $a \wedge (a \vee b) = a$. Beachten Sie die Klammer: In $a \vee a \wedge b$ wird wegen des Vorrangs zuerst $a \wedge b$ gebildet; der Ausdruck bedeutet $a \vee (a \wedge b)$. Beim Vertauschen muss diese Struktur erhalten bleiben, also wird aus der UND-Verknüpfung $a \wedge b$ die ODER-Verknüpfung $(a \vee b)$ in Klammern.
 
-Für die Praxis bedeutet das Dualitätsprinzip: Man muss nur die Hälfte der Regeln lernen und beweisen; die andere Hälfte folgt automatisch. Es bedeutet nicht, dass ein Ausdruck und sein dualer Ausdruck denselben Wert haben. $a + b$ und $a \cdot b$ sind duale Ausdrücke mit verschiedenen Werten. Dual zueinander sind Gleichungen, nicht Ausdrücke mit gleichem Wert. Ein häufiger Fehler ist, beim Dualisieren die Negationen ebenfalls umzukehren; das führt zu den De-Morgan-Regeln, die etwas anderes aussagen.
+Für die Praxis bedeutet das Dualitätsprinzip: Man muss nur die Hälfte der Regeln lernen und beweisen; die andere Hälfte folgt automatisch. Es bedeutet nicht, dass ein Ausdruck und sein dualer Ausdruck denselben Wert haben. $a \vee b$ und $a \wedge b$ sind duale Ausdrücke mit verschiedenen Werten. Dual zueinander sind Gleichungen, nicht Ausdrücke mit gleichem Wert. Ein häufiger Fehler ist, beim Dualisieren die Negationen ebenfalls umzukehren; das führt zu den De-Morgan-Regeln, die etwas anderes aussagen.
 :::
 
 ## Abgeleitete Regeln
 
 | Name | UND-Form | ODER-Form |
 |---|---|---|
-| Idempotenz | $a \cdot a = a$ | $a + a = a$ |
-| Dominanz | $a \cdot 0 = 0$ | $a + 1 = 1$ |
-| Absorption | $a \cdot (a + b) = a$ | $a + a b = a$ |
-| Assoziativgesetz | $(ab)c = a(bc)$ | $(a + b) + c = a + (b + c)$ |
+| Idempotenz | $a \wedge a = a$ | $a \vee a = a$ |
+| Dominanz | $a \wedge 0 = 0$ | $a \vee 1 = 1$ |
+| Absorption | $a \wedge (a \vee b) = a$ | $a \vee (a \wedge b) = a$ |
+| Assoziativgesetz | $(a \wedge b) \wedge c = a \wedge (b \wedge c)$ | $(a \vee b) \vee c = a \vee (b \vee c)$ |
 | Doppelte Negation | $\overline{\overline{a}} = a$ | |
 
 ::: notes
-Aus den Axiomen folgen weitere Regeln, die man beim Vereinfachen ständig braucht. Die Idempotenz besagt, dass eine Variable mit sich selbst verknüpft wieder sich selbst ergibt: $a \cdot a = a$ und $a + a = a$. Daran sieht man noch einmal, dass $+$ und $\cdot$ hier keine Addition und Multiplikation von Zahlen sind.
+Aus den Axiomen folgen weitere Regeln, die man beim Vereinfachen ständig braucht. Die Idempotenz besagt, dass eine Variable mit sich selbst verknüpft wieder sich selbst ergibt: $a \wedge a = a$ und $a \vee a = a$. Daran sieht man noch einmal, dass $\wedge$ und $\vee$ keine Multiplikation und Addition von Zahlen sind.
 
 Die Dominanz, auch Regel vom Null- und Einselement genannt, besagt: UND mit 0 ergibt immer 0, ODER mit 1 ergibt immer 1. Im Schalterbild: Ein Kontakt, der immer offen ist, unterbricht eine Reihenschaltung vollständig; ein Kontakt, der immer geschlossen ist, überbrückt eine Parallelschaltung.
 
-Die Absorption ist die wichtigste Vereinfachungsregel dieser Tabelle. $a + a b = a$ bedeutet: Ist $a$ schon 1, spielt $a b$ keine Rolle mehr; ist $a$ gleich 0, ist auch $a b$ gleich 0. Der Term $a b$ wird von $a$ „aufgesogen“. Das Assoziativgesetz erlaubt, Klammern bei gleichartigen Verknüpfungen wegzulassen; man schreibt einfach $abc$ oder $a + b + c$. Die doppelte Negation hebt sich auf.
+Die Absorption ist die wichtigste Vereinfachungsregel dieser Tabelle. $a \vee (a \wedge b) = a$ bedeutet: Ist $a$ schon 1, spielt $a \wedge b$ keine Rolle mehr; ist $a$ gleich 0, ist auch $a \wedge b$ gleich 0. Der Term $a \wedge b$ wird von $a$ „aufgesogen“. Das Assoziativgesetz erlaubt, Klammern bei gleichartigen Verknüpfungen wegzulassen; man schreibt einfach $a \wedge b \wedge c$ oder $a \vee b \vee c$. Die doppelte Negation hebt sich auf.
 
 Alle diese Regeln lassen sich aus den Axiomen herleiten. Schneller und für die Klausur ebenso gültig ist der Nachweis mit der Wahrheitstabelle, den die nächste Folie zeigt.
 :::
 
 ## Nachweis mit der Wahrheitstabelle
 
-Zu zeigen: $a + b c = (a + b)(a + c)$
+Zu zeigen: $a \vee (b \wedge c) = (a \vee b) \wedge (a \vee c)$
 
-| $a$ | $b$ | $c$ | $bc$ | $a + bc$ | $a + b$ | $a + c$ | $(a+b)(a+c)$ |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $a$ | $b$ | $c$ | $b \wedge c$ | $a \vee (b \wedge c)$ | $a \vee b$ | $a \vee c$ | $(a \vee b) \wedge (a \vee c)$ |
+|:-:|:-:|:-:|:---:|:-------:|:---:|:---:|:---------:|
 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 0 |
 | 0 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
@@ -708,115 +708,115 @@ Zu zeigen: $a + b c = (a + b)(a + c)$
 ::: notes
 Weil jede Variable nur zwei Werte annehmen kann, gibt es für einen Ausdruck mit $n$ Variablen nur $2^n$ Belegungen. Man kann eine Gleichung deshalb nachweisen, indem man beide Seiten für alle Belegungen ausrechnet und vergleicht. Dieses Verfahren nennt man Beweis durch vollständige Fallunterscheidung; in Lehrbüchern der Digitaltechnik heißt es oft „perfekte Induktion“, was nicht mit der vollständigen Induktion der Mathematik verwechselt werden sollte. Genau genommen zeigt die Tabelle, dass die Gleichung im Modell mit den beiden Werten 0 und 1 gilt; das ist das Modell, mit dem wir in der Digitaltechnik arbeiten.
 
-Die Tabelle weist das Distributivgesetz in der ODER-Form nach. Für drei Variablen gibt es acht Zeilen. Man berechnet Schritt für Schritt Hilfsspalten: zuerst $b c$, dann die linke Seite $a + b c$; dann $a + b$ und $a + c$ und daraus die rechte Seite. Vergleicht man die fünfte und die letzte Spalte, stimmen sie in allen acht Zeilen überein. Damit ist die Gleichung bewiesen.
+Die Tabelle weist das Distributivgesetz in der ODER-Form nach. Für drei Variablen gibt es acht Zeilen. Man berechnet Schritt für Schritt Hilfsspalten: zuerst $b \wedge c$, dann die linke Seite $a \vee (b \wedge c)$; dann $a \vee b$ und $a \vee c$ und daraus die rechte Seite. Vergleicht man die fünfte und die letzte Spalte, stimmen sie in allen acht Zeilen überein. Damit ist die Gleichung bewiesen.
 
-An der Tabelle sieht man auch, warum die Regel gilt. Ist $a = 1$, sind beide Seiten 1, wie die unteren vier Zeilen zeigen. Ist $a = 0$, reduziert sich die linke Seite auf $b c$ und die rechte auf $b \cdot c$; beide sind gleich.
+An der Tabelle sieht man auch, warum die Regel gilt. Ist $a = 1$, sind beide Seiten 1, wie die unteren vier Zeilen zeigen. Ist $a = 0$, reduzieren sich beide Seiten auf $b \wedge c$, denn $0 \vee x = x$.
 
 Für Gleichungen mit bis zu drei oder vier Variablen ist die Wahrheitstabelle ein sicheres Verfahren. Für mehr Variablen wird sie unhandlich, und man braucht die algebraischen Umformungen. Die Tabelle eignet sich aber immer, um ein Umformungsergebnis zu prüfen.
 :::
 
 ## Vereinfachen mit den Regeln
 
-$$\begin{aligned} a b + a \overline{b} &= a (b + \overline{b}) &&\text{Distributivgesetz}\\ &= a \cdot 1 &&\text{Komplement}\\ &= a &&\text{neutrales Element}\\[0.6em] a + a b &= a \cdot 1 + a b &&\text{neutrales Element}\\ &= a (1 + b) &&\text{Distributivgesetz}\\ &= a \cdot 1 = a &&\text{Dominanz, neutr. Element} \end{aligned}$$
+$$\begin{aligned} (a \wedge b) \vee (a \wedge \overline{b}) &= a \wedge (b \vee \overline{b}) &&\text{Distributivgesetz}\\ &= a \wedge 1 &&\text{Komplement}\\ &= a &&\text{neutrales Element}\\[0.6em] a \vee (a \wedge b) &= (a \wedge 1) \vee (a \wedge b) &&\text{neutrales Element}\\ &= a \wedge (1 \vee b) &&\text{Distributivgesetz}\\ &= a \wedge 1 = a &&\text{Dominanz, neutr. Element} \end{aligned}$$
 
 ::: notes
 Algebraisches Vereinfachen bedeutet, einen Ausdruck mit den Regeln Schritt für Schritt in einen einfacheren gleichwertigen Ausdruck umzuformen. Zu jedem Schritt notiert man die verwendete Regel. Das macht die Rechnung nachprüfbar, und in der Klausur gehört die Begründung zum Lösungsweg.
 
-Das erste Beispiel ist das wichtigste Vereinfachungsmuster der Digitaltechnik: $a b + a \overline{b} = a$. Zwei Terme, die sich nur in einer Variablen unterscheiden, die einmal negiert und einmal nicht negiert vorkommt, lassen sich zusammenfassen; diese Variable fällt heraus. Man klammert $a$ aus, $b + \overline{b}$ ist nach dem Komplementgesetz 1, und $a \cdot 1 = a$. Anschaulich: Ob $b$ den Wert 0 oder 1 hat, ist egal, solange $a = 1$ ist. Genau dieses Muster nutzt in Termin 5 das KV-Diagramm, in dem solche Terme als benachbarte Felder erscheinen.
+Das erste Beispiel ist das wichtigste Vereinfachungsmuster der Digitaltechnik: $(a \wedge b) \vee (a \wedge \overline{b}) = a$. Zwei Terme, die sich nur in einer Variablen unterscheiden, die einmal negiert und einmal nicht negiert vorkommt, lassen sich zusammenfassen; diese Variable fällt heraus. Man klammert $a$ aus, $b \vee \overline{b}$ ist nach dem Komplementgesetz 1, und $a \wedge 1 = a$. Anschaulich: Ob $b$ den Wert 0 oder 1 hat, ist egal, solange $a = 1$ ist. Genau dieses Muster nutzt in Termin 5 das KV-Diagramm, in dem solche Terme als benachbarte Felder erscheinen.
 
-Das zweite Beispiel leitet die Absorption $a + a b = a$ her. Der Trick besteht darin, $a$ als $a \cdot 1$ zu schreiben, damit man $a$ ausklammern kann. Danach ist $1 + b = 1$ nach der Dominanz. Das Kommutativgesetz verwenden wir dabei und in allen folgenden Umformungen stillschweigend, hier etwa für $1 + b = b + 1$.
+Das zweite Beispiel leitet die Absorption $a \vee (a \wedge b) = a$ her. Der Trick besteht darin, $a$ als $a \wedge 1$ zu schreiben, damit man $a$ ausklammern kann. Danach ist $1 \vee b = 1$ nach der Dominanz. Das Kommutativgesetz verwenden wir dabei und in allen folgenden Umformungen stillschweigend, hier etwa für $1 \vee b = b \vee 1$.
 
 Beim Vereinfachen gibt es meist mehrere Wege, und nicht jeder führt direkt zum Ziel. Hilfreich ist die Frage, welche Regel einen Term verschwinden lässt: Komplement, Dominanz und Absorption sind die stärksten Werkzeuge.
 :::
 
 ## Die De-Morgan-Regeln
 
-$$\overline{a \cdot b} = \overline{a} + \overline{b} \qquad\qquad \overline{a + b} = \overline{a} \cdot \overline{b}$$
+$$\overline{a \wedge b} = \overline{a} \vee \overline{b} \qquad\qquad \overline{a \vee b} = \overline{a} \wedge \overline{b}$$
 
-| $a$ | $b$ | $\overline{a \cdot b}$ | $\overline{a} + \overline{b}$ | $\overline{a + b}$ | $\overline{a} \cdot \overline{b}$ |
+| $a$ | $b$ | $\overline{a \wedge b}$ | $\overline{a} \vee \overline{b}$ | $\overline{a \vee b}$ | $\overline{a} \wedge \overline{b}$ |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | 0 | 0 | 1 | 1 | 1 | 1 |
 | 0 | 1 | 1 | 1 | 0 | 0 |
 | 1 | 0 | 1 | 1 | 0 | 0 |
 | 1 | 1 | 0 | 0 | 0 | 0 |
 
-Merkhilfe: Strich teilen, Zeichen tauschen
+Merkhilfe: Strich teilen, Zeichen tauschen (engl. *break the line, switch the sign*)
 
 ::: notes
 Die De-Morgan-Regeln, benannt nach dem Mathematiker Augustus De Morgan, beschreiben, wie man eine Negation über einen ganzen Ausdruck auflöst. Die erste Regel: Die Negation eines UND ist das ODER der Negationen. Die zweite Regel: Die Negation eines ODER ist das UND der Negationen. Beide Regeln sind zueinander dual.
 
-Die Wahrheitstabelle weist beide Regeln nach. In der ersten Regel ist $\overline{a \cdot b}$ nur dann 0, wenn beide Variablen 1 sind, und ebenso $\overline{a} + \overline{b}$. In der zweiten Regel ist $\overline{a + b}$ nur dann 1, wenn beide Variablen 0 sind, und ebenso $\overline{a} \cdot \overline{b}$.
+Die Wahrheitstabelle weist beide Regeln nach. In der ersten Regel ist $\overline{a \wedge b}$ nur dann 0, wenn beide Variablen 1 sind, und ebenso $\overline{a} \vee \overline{b}$. In der zweiten Regel ist $\overline{a \vee b}$ nur dann 1, wenn beide Variablen 0 sind, und ebenso $\overline{a} \wedge \overline{b}$.
 
 Sprachlich lassen sich die Regeln gut nachvollziehen. „Nicht beide Taster sind gedrückt“ bedeutet dasselbe wie „mindestens ein Taster ist nicht gedrückt“. Und „keiner der beiden Taster ist gedrückt“, also „nicht a oder b“, bedeutet „a ist nicht gedrückt und b ist nicht gedrückt“.
 
-Als Merkhilfe dient: Man teilt den langen Negationsstrich in einzelne Striche über den Variablen und tauscht das Verknüpfungszeichen, aus UND wird ODER und umgekehrt. Der häufigste Fehler ist, nur den Strich zu teilen und das Zeichen nicht zu tauschen. Die Regeln sind der Schlüssel zu den NAND- und NOR-Gattern, die Sie in Termin 4 kennenlernen.
+Als Merkhilfe dient: Man teilt den langen Negationsstrich in einzelne Striche über den Variablen und tauscht das Verknüpfungszeichen, aus UND wird ODER und umgekehrt. Im Englischen lautet der Merksatz kurz *break the line, switch the sign*: den Strich brechen, das Zeichen wechseln. Mit den Zeichen $\wedge$ und $\vee$ ist das Tauschen auch grafisch gut zu sehen, denn das Zeichen wird einfach auf den Kopf gestellt. Der häufigste Fehler ist, nur den Strich zu teilen und das Zeichen nicht zu tauschen. Die Regeln sind der Schlüssel zu den NAND- und NOR-Gattern, die Sie in Termin 4 kennenlernen.
 :::
 
 ## De Morgan anwenden
 
-Mehr Variablen: $\overline{a \cdot b \cdot c} = \overline{a} + \overline{b} + \overline{c}$
+Mehr Variablen: $\overline{a \wedge b \wedge c} = \overline{a} \vee \overline{b} \vee \overline{c}$
 
 Zusammengesetzter Ausdruck, von außen nach innen:
 
-$$\begin{aligned} \overline{a b + \overline{c}} &= \overline{a b} \cdot \overline{\overline{c}} &&\text{De Morgan}\\ &= (\overline{a} + \overline{b}) \cdot c &&\text{De Morgan, doppelte Negation} \end{aligned}$$
+$$\begin{aligned} \overline{a \wedge b \vee \overline{c}} &= \overline{a \wedge b} \wedge \overline{\overline{c}} &&\text{De Morgan}\\ &= (\overline{a} \vee \overline{b}) \wedge c &&\text{De Morgan, doppelte Negation} \end{aligned}$$
 
-Klammern beachten: Aus dem Produkt $ab$ wird die Summe $(\overline{a} + \overline{b})$.
+Klammern beachten: Aus der UND-Verknüpfung $a \wedge b$ wird die ODER-Verknüpfung $(\overline{a} \vee \overline{b})$.
 
 ::: notes
 Die De-Morgan-Regeln gelten für beliebig viele Variablen: Die Negation eines UND aus drei Variablen ist das ODER der drei Negationen, und entsprechend für ODER. Das folgt aus der Regel für zwei Variablen zusammen mit dem Assoziativgesetz.
 
-Bei zusammengesetzten Ausdrücken arbeitet man von außen nach innen. Im Beispiel ist der äußerste Ausdruck unter dem langen Strich ein ODER mit den beiden Teilen $a b$ und $\overline{c}$. Die zweite De-Morgan-Regel macht daraus das UND der beiden negierten Teile: $\overline{a b} \cdot \overline{\overline{c}}$. Im nächsten Schritt wendet man auf $\overline{a b}$ die erste Regel an und erhält $\overline{a} + \overline{b}$; die doppelte Negation über $c$ hebt sich auf.
+Bei zusammengesetzten Ausdrücken arbeitet man von außen nach innen. Im Beispiel ist der äußerste Ausdruck unter dem langen Strich ein ODER mit den beiden Teilen $a \wedge b$ und $\overline{c}$. Die zweite De-Morgan-Regel macht daraus das UND der beiden negierten Teile: $\overline{a \wedge b} \wedge \overline{\overline{c}}$. Im nächsten Schritt wendet man auf $\overline{a \wedge b}$ die erste Regel an und erhält $\overline{a} \vee \overline{b}$; die doppelte Negation über $c$ hebt sich auf.
 
-Besondere Sorgfalt verlangen die Klammern. Wegen des Vorrangs von UND vor ODER steht $a b$ im ursprünglichen Ausdruck ohne Klammern. Nach der Umformung wird daraus eine Summe, die mit $c$ multipliziert wird; sie muss deshalb geklammert werden. Ohne Klammern hieße das Ergebnis $\overline{a} + \overline{b} c$, und das ist ein anderer Ausdruck. Prüfen Sie im Zweifel mit einer Belegung: Für $a = 0$, $b = 1$, $c = 0$ ergibt der Ausgangsausdruck $\overline{0 + 1} = 0$, das richtige Ergebnis $(1 + 0) \cdot 0 = 0$, die falsch geklammerte Form dagegen $1 + 0 = 1$.
+Besondere Sorgfalt verlangen die Klammern. Wegen des Vorrangs von UND vor ODER steht $a \wedge b$ im ursprünglichen Ausdruck ohne Klammern. Nach der Umformung wird daraus eine ODER-Verknüpfung, die mit $c$ UND-verknüpft wird; sie muss deshalb geklammert werden. Ohne Klammern hieße das Ergebnis $\overline{a} \vee \overline{b} \wedge c$, also $\overline{a} \vee (\overline{b} \wedge c)$, und das ist ein anderer Ausdruck. Prüfen Sie im Zweifel mit einer Belegung: Für $a = 0$, $b = 1$, $c = 0$ ergibt der Ausgangsausdruck $\overline{0 \vee 1} = 0$, das richtige Ergebnis $(1 \vee 0) \wedge 0 = 0$, die falsch geklammerte Form dagegen $1 \vee (0 \wedge 0) = 1$.
 :::
 
 ## Beispiel: Zweihandschaltung
 
-Eine Presse darf nur laufen, wenn beide Taster $a$ und $b$ gedrückt sind: $y = a \cdot b$.
+Eine Presse darf nur laufen, wenn beide Taster $a$ und $b$ gedrückt sind: $y = a \wedge b$.
 
 Wann muss sie stehen bleiben?
 
-$$\overline{y} = \overline{a \cdot b} = \overline{a} + \overline{b}$$
+$$\overline{y} = \overline{a \wedge b} = \overline{a} \vee \overline{b}$$
 
 Sobald mindestens ein Taster losgelassen ist.
 
 ::: notes
-Ein Beispiel aus der Praxis zeigt, wofür man die De-Morgan-Regeln braucht. Bei Pressen und Stanzen verhindern Zweihandschaltungen, dass sich die Hand der bedienenden Person im Gefahrenbereich befindet: Die Maschine läuft nur, solange beide Taster gedrückt sind, und die Taster liegen so weit auseinander, dass man dafür beide Hände braucht. Die Bedingung für das Laufen ist $y = a \cdot b$.
+Ein Beispiel aus der Praxis zeigt, wofür man die De-Morgan-Regeln braucht. Bei Pressen und Stanzen verhindern Zweihandschaltungen, dass sich die Hand der bedienenden Person im Gefahrenbereich befindet: Die Maschine läuft nur, solange beide Taster gedrückt sind, und die Taster liegen so weit auseinander, dass man dafür beide Hände braucht. Die Bedingung für das Laufen ist $y = a \wedge b$.
 
-Die Steuerung muss aber auch die Gegenbedingung kennen: Wann muss die Maschine anhalten? Formal ist das die Negation $\overline{y} = \overline{a \cdot b}$. Nach De Morgan ist das $\overline{a} + \overline{b}$, in Worten: sobald mindestens einer der Taster nicht mehr gedrückt ist. Eine typische falsche Formulierung lautet „wenn beide Taster losgelassen sind“, also $\overline{a} \cdot \overline{b}$. Mit dieser Bedingung würde die Maschine weiterlaufen, solange auch nur eine Hand auf einem Taster liegt, während die andere im Gefahrenbereich ist.
+Die Steuerung muss aber auch die Gegenbedingung kennen: Wann muss die Maschine anhalten? Formal ist das die Negation $\overline{y} = \overline{a \wedge b}$. Nach De Morgan ist das $\overline{a} \vee \overline{b}$, in Worten: sobald mindestens einer der Taster nicht mehr gedrückt ist. Eine typische falsche Formulierung lautet „wenn beide Taster losgelassen sind“, also $\overline{a} \wedge \overline{b}$. Mit dieser Bedingung würde die Maschine weiterlaufen, solange auch nur eine Hand auf einem Taster liegt, während die andere im Gefahrenbereich ist.
 
 Das Beispiel ist didaktisch vereinfacht. Reale Zweihandschaltungen müssen je nach Bauart weitere Anforderungen erfüllen, etwa dass beide Taster innerhalb einer kurzen Zeit gemeinsam betätigt werden; geregelt ist das in der Sicherheitsnorm EN ISO 13851 (Normtext für diesen Kurs nicht im Volltext eingesehen). Für die Logik genügt hier das UND mit seiner Negation. Halten Sie fest: Die Negation einer Bedingung sauber zu formulieren ist keine Formalität, sondern kann sicherheitsrelevant sein.
 :::
 
 ## Kurzcheck: De Morgan
 
-Ist $\overline{a + b} = \overline{a} + \overline{b}$?
+Ist $\overline{a \vee b} = \overline{a} \vee \overline{b}$?
 
 Prüfen Sie mit der Belegung $a = 1$, $b = 0$.
 
 ::: notes
-Der Kurzcheck dauert etwa zwei Minuten und zielt auf den häufigsten Fehler beim Anwenden der De-Morgan-Regeln. Mit $a = 1$ und $b = 0$ ergibt die linke Seite $\overline{1 + 0} = \overline{1} = 0$. Die rechte Seite ergibt $\overline{1} + \overline{0} = 0 + 1 = 1$. Die beiden Seiten sind verschieden, die Gleichung ist also falsch. Richtig ist $\overline{a + b} = \overline{a} \cdot \overline{b}$: Hier wurde der Strich geteilt, aber das Zeichen nicht getauscht.
+Der Kurzcheck dauert etwa zwei Minuten und zielt auf den häufigsten Fehler beim Anwenden der De-Morgan-Regeln. Mit $a = 1$ und $b = 0$ ergibt die linke Seite $\overline{1 \vee 0} = \overline{1} = 0$. Die rechte Seite ergibt $\overline{1} \vee \overline{0} = 0 \vee 1 = 1$. Die beiden Seiten sind verschieden, die Gleichung ist also falsch. Richtig ist $\overline{a \vee b} = \overline{a} \wedge \overline{b}$: Hier wurde der Strich geteilt, aber das Zeichen nicht getauscht.
 
 Die Methode ist wichtiger als das Ergebnis. Um eine vermutete Gleichung zu widerlegen, genügt eine einzige Belegung, für die beide Seiten verschieden sind. Um sie zu beweisen, muss man dagegen alle Belegungen prüfen oder eine Herleitung aus den Regeln angeben. Beim Prüfen eigener Umformungen ist eine Stichprobe mit einer oder zwei Belegungen eine schnelle Kontrolle; sie findet viele Fehler, beweist aber nichts.
 
-Wer hier falsch lag, sollte sich die Merkhilfe noch einmal vor Augen führen: Strich teilen und Zeichen tauschen gehören immer zusammen.
+Wer hier falsch lag, sollte sich die Merkhilfe noch einmal vor Augen führen: Strich teilen und Zeichen tauschen gehören immer zusammen, *break the line, switch the sign*.
 :::
 
 ## Übung C: Schaltalgebra
 
 **Übungsblatt 3, Aufgabe 3** · Bearbeitung 14 min · Besprechung 6 min
 
-a) Zeigen Sie mit einer Wahrheitstabelle: $a + \overline{a} b = a + b$.
+a) Zeigen Sie mit einer Wahrheitstabelle: $a \vee (\overline{a} \wedge b) = a \vee b$.
 b) Zeigen Sie dasselbe algebraisch mit den Regeln.
-c) Vereinfachen Sie $(a + b)(a + \overline{b})$.
-d) Formen Sie mit De Morgan um, bis Negationen nur noch über einzelnen Variablen stehen: $\overline{\overline{a} \cdot b}$ und $\overline{(a + b) \cdot \overline{c}}$.
+c) Vereinfachen Sie $(a \vee b) \wedge (a \vee \overline{b})$.
+d) Formen Sie mit De Morgan um, bis Negationen nur noch über einzelnen Variablen stehen: $\overline{\overline{a} \wedge b}$ und $\overline{(a \vee b) \wedge \overline{c}}$.
 
 ::: notes
 *Ablauf:* Einzeln bearbeiten, dann mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 6. Teil a) übt den Nachweis mit der Wahrheitstabelle; b) verlangt denselben Nachweis algebraisch und damit die Auswahl einer passenden Regel; c) überträgt das Vereinfachungsmuster der Folie über das Dualitätsprinzip; d) übt De Morgan an zusammengesetzten Ausdrücken.
 
-*Musterlösung:* a) Für $a = 0$ ist die linke Seite $0 + 1 \cdot b = b$, die rechte $0 + b = b$. Für $a = 1$ sind beide Seiten 1. Die vier Zeilen (00, 01, 10, 11) ergeben links 0, 1, 1, 1 und rechts 0, 1, 1, 1. b) Mit dem Distributivgesetz in der ODER-Form: $a + \overline{a} b = (a + \overline{a})(a + b) = 1 \cdot (a + b) = a + b$ (Komplement, neutrales Element). c) Dual zum Folienbeispiel oder mit dem Distributivgesetz in der ODER-Form rückwärts: $(a + b)(a + \overline{b}) = a + b \overline{b} = a + 0 = a$. d) $\overline{\overline{a} \cdot b} = \overline{\overline{a}} + \overline{b} = a + \overline{b}$. $\overline{(a + b) \cdot \overline{c}} = \overline{a + b} + \overline{\overline{c}} = \overline{a} \cdot \overline{b} + c$.
+*Musterlösung:* a) Für $a = 0$ ist die linke Seite $0 \vee (1 \wedge b) = b$, die rechte $0 \vee b = b$. Für $a = 1$ sind beide Seiten 1. Die vier Zeilen (00, 01, 10, 11) ergeben links 0, 1, 1, 1 und rechts 0, 1, 1, 1. b) Mit dem Distributivgesetz in der ODER-Form: $a \vee (\overline{a} \wedge b) = (a \vee \overline{a}) \wedge (a \vee b) = 1 \wedge (a \vee b) = a \vee b$ (Komplement, neutrales Element). c) Dual zum Folienbeispiel oder mit dem Distributivgesetz in der ODER-Form rückwärts: $(a \vee b) \wedge (a \vee \overline{b}) = a \vee (b \wedge \overline{b}) = a \vee 0 = a$. d) $\overline{\overline{a} \wedge b} = \overline{\overline{a}} \vee \overline{b} = a \vee \overline{b}$. $\overline{(a \vee b) \wedge \overline{c}} = \overline{a \vee b} \vee \overline{\overline{c}} = (\overline{a} \wedge \overline{b}) \vee c$.
 
-*Typische Fehler:* in b) mit dem Distributivgesetz in der UND-Form ansetzen und steckenbleiben; in c) ausmultiplizieren und $a + a \overline{b} + a b + b \overline{b}$ nicht weiter vereinfachen; in d) die Strichteilung ohne Zeichentausch oder die doppelte Negation über $c$ vergessen.
+*Typische Fehler:* in b) mit dem Distributivgesetz in der UND-Form ansetzen und steckenbleiben; in c) ausmultiplizieren und $a \vee (a \wedge \overline{b}) \vee (a \wedge b) \vee (b \wedge \overline{b})$ nicht weiter vereinfachen; in d) die Strichteilung ohne Zeichentausch oder die doppelte Negation über $c$ vergessen.
 :::
 
 ## Zurück zur Einstiegsfrage (2/2)
@@ -844,7 +844,7 @@ Für die Fehlererkennung gilt das Gegenteil: Dort sollen sich Codewörter mögli
 - Paritätsbit: erkennt jede ungerade Anzahl von Bitfehlern, korrigiert nicht
 - Hamming-Distanz: Anzahl verschiedener Stellen; erkennen: $d_{\min} \ge e + 1$, korrigieren: $d_{\min} \ge 2t + 1$
 - Hamming-Code (7,4): Prüfbits an 1, 2, 4; Syndrom zeigt die Fehlerposition
-- Schaltalgebra: Axiome, Dualität, Absorption; De Morgan: Strich teilen, Zeichen tauschen
+- Schaltalgebra mit $\wedge$, $\vee$: Axiome, Dualität, Absorption; De Morgan: Strich teilen, Zeichen tauschen
 
 ::: notes
 Fassen wir zusammen. Der Gray-Code ist ein einschrittiger Code: Benachbarte Codewörter unterscheiden sich in genau einem Bit. Deshalb erzeugt nicht gleichzeitiges Umschalten bei Positionsgebern keine fremden Werte. Man bildet ihn durch Spiegeln und rechnet mit dem Exklusiv-Oder zwischen Dualzahl und Gray-Code um.

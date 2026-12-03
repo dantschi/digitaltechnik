@@ -19,7 +19,7 @@ Hilfsmittel wie in der Klausur: kein Taschenrechner. Es gelten folgende Festlegu
 - Folgen aus 0 und 1 sind Bitmuster bzw. Codewörter; Zahlen ohne Kennzeichnung sind dezimal. Bei Dualzahlen und Gray-Codewörtern steht das MSB links.
 - Gray-Code bedeutet den reflektierten Gray-Code: $g_{n-1} = b_{n-1}$ und $g_i = b_i \oplus b_{i+1}$.
 - Hamming-Code (7,4): Positionen 1 bis 7 von links nach rechts; Prüfbits $p_1$, $p_2$, $p_4$ an den Positionen 1, 2 und 4; Datenbits $d_1$ bis $d_4$ an den Positionen 3, 5, 6 und 7; gerade Parität in jeder Prüfgruppe. Das Prüfbit an Position $2^j$ überwacht alle Positionen, deren Nummer das Bit $j$ enthält.
-- Schaltalgebra: $\overline{a}$ (NICHT), $a \cdot b$ oder $ab$ (UND), $a + b$ (ODER); Vorrang NICHT vor UND vor ODER.
+- Schaltalgebra: $\overline{a}$ (NICHT), $a \wedge b$ (UND), $a \vee b$ (ODER); Vorrang NICHT vor UND vor ODER. Die Zeichen $\cdot$ und $+$ stehen nur für Multiplikation und Addition von Zahlen.
 
 ## Aufgabe 1: Gray-Code (Übung A)
 
@@ -87,17 +87,17 @@ d) Paarweise Distanzen: $d(00000, 01110) = 3$, $d(00000, 10101) = 3$, $d(00000, 
 
 ## Aufgabe 3: Schaltalgebra (Übung C)
 
-a) Zeigen Sie mit einer Wahrheitstabelle: $a + \overline{a} b = a + b$.
+a) Zeigen Sie mit einer Wahrheitstabelle: $a \vee (\overline{a} \wedge b) = a \vee b$.
 b) Zeigen Sie dieselbe Gleichung algebraisch und nennen Sie zu jedem Schritt die verwendete Regel.
-c) Vereinfachen Sie $(a + b)(a + \overline{b})$.
-d) Formen Sie mit den De-Morgan-Regeln um, bis Negationen nur noch über einzelnen Variablen stehen: $\overline{\overline{a} \cdot b}$ und $\overline{(a + b) \cdot \overline{c}}$.
+c) Vereinfachen Sie $(a \vee b) \wedge (a \vee \overline{b})$.
+d) Formen Sie mit den De-Morgan-Regeln um, bis Negationen nur noch über einzelnen Variablen stehen: $\overline{\overline{a} \wedge b}$ und $\overline{(a \vee b) \wedge \overline{c}}$.
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
 
 a)
 
-| $a$ | $b$ | $\overline{a}$ | $\overline{a} b$ | $a + \overline{a} b$ | $a + b$ |
+| $a$ | $b$ | $\overline{a}$ | $\overline{a} \wedge b$ | $a \vee (\overline{a} \wedge b)$ | $a \vee b$ |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 0 | 1 | 1 | 1 | 1 | 1 |
@@ -106,14 +106,14 @@ a)
 
 Die beiden letzten Spalten stimmen in allen Zeilen überein.
 
-b) $a + \overline{a} b = (a + \overline{a})(a + b)$ (Distributivgesetz, ODER-Form) $= 1 \cdot (a + b)$ (Komplement) $= a + b$ (neutrales Element).
+b) $a \vee (\overline{a} \wedge b) = (a \vee \overline{a}) \wedge (a \vee b)$ (Distributivgesetz, ODER-Form) $= 1 \wedge (a \vee b)$ (Komplement) $= a \vee b$ (neutrales Element).
 
-c) Mit dem Distributivgesetz in der ODER-Form rückwärts: $(a + b)(a + \overline{b}) = a + b \overline{b}$ $= a + 0$ (Komplement) $= a$ (neutrales Element). Alternativ: Die Gleichung ist dual zu $a b + a \overline{b} = a$ von den Folien.
+c) Mit dem Distributivgesetz in der ODER-Form rückwärts: $(a \vee b) \wedge (a \vee \overline{b}) = a \vee (b \wedge \overline{b})$ $= a \vee 0$ (Komplement) $= a$ (neutrales Element). Alternativ: Die Gleichung ist dual zu $(a \wedge b) \vee (a \wedge \overline{b}) = a$ von den Folien.
 
-d) $\overline{\overline{a} \cdot b} = \overline{\overline{a}} + \overline{b} = a + \overline{b}$ (De Morgan, doppelte Negation).
-$\overline{(a + b) \cdot \overline{c}} = \overline{a + b} + \overline{\overline{c}} = \overline{a} \cdot \overline{b} + c$ (De Morgan zweimal, doppelte Negation).
+d) $\overline{\overline{a} \wedge b} = \overline{\overline{a}} \vee \overline{b} = a \vee \overline{b}$ (De Morgan, doppelte Negation).
+$\overline{(a \vee b) \wedge \overline{c}} = \overline{a \vee b} \vee \overline{\overline{c}} = (\overline{a} \wedge \overline{b}) \vee c$ (De Morgan zweimal, doppelte Negation).
 
-*Typische Fehler:* in b) mit dem Distributivgesetz in der UND-Form ansetzen und steckenbleiben; in c) ausmultiplizieren und $a + a \overline{b} + a b + b \overline{b}$ nicht weiter vereinfachen (richtig wäre dann: Idempotenz, Absorption, Komplement); in d) den Strich teilen, ohne das Zeichen zu tauschen.
+*Typische Fehler:* in b) mit dem Distributivgesetz in der UND-Form ansetzen und steckenbleiben; in c) ausmultiplizieren und $a \vee (a \wedge \overline{b}) \vee (a \wedge b) \vee (b \wedge \overline{b})$ nicht weiter vereinfachen (richtig wäre dann: Idempotenz, Absorption, Komplement); in d) den Strich teilen, ohne das Zeichen zu tauschen.
 :::
 
 ## Aufgabe 4: Prüfungsnah: Hamming-Code decodieren
@@ -147,7 +147,7 @@ In jeder der folgenden Lösungen steckt genau ein Fehler. Finden Sie ihn, erklä
 
 a) „Gray-Code 0111 in eine Dualzahl umwandeln: MSB übernehmen, dann benachbarte Gray-Bits vergleichen: 0, 1, 0, 0. Ergebnis 0100 = 4.“
 b) „Das Byte 1011 0110 soll mit ungerader Parität gesichert werden. Die Anzahl der Einsen ist ungerade, also ist das Paritätsbit 1.“
-c) „$\overline{a b + c} = (\overline{a} + \overline{b}) + \overline{c}$“
+c) „$\overline{(a \wedge b) \vee c} = (\overline{a} \vee \overline{b}) \vee \overline{c}$“
 d) „Ein Code mit $d_{\min} = 3$ erkennt sicher bis zu drei Bitfehler.“
 
 ::: {.content-visible when-profile="solution"}
@@ -157,7 +157,7 @@ a) Es wurde die Regel der Hinrichtung (Dual → Gray) verwendet. Für Gray → D
 
 b) Die Anzahl der Einsen ist richtig bestimmt (fünf), aber es wurde die Regel der geraden Parität angewandt. Bei ungerader Parität muss die Gesamtzahl der Einsen ungerade sein; das ist schon der Fall, also ist das Paritätsbit 0.
 
-c) Die äußere De-Morgan-Regel wurde nur halb angewandt: Aus dem ODER zwischen $ab$ und $c$ muss ein UND werden. Richtig: $\overline{a b + c} = \overline{a b} \cdot \overline{c} = (\overline{a} + \overline{b}) \cdot \overline{c}$. Gegenbeispiel zur falschen Form: $a = b = 0$, $c = 1$ ergibt links 0, in der falschen Form 1.
+c) Die äußere De-Morgan-Regel wurde nur halb angewandt: Der Strich wurde geteilt, das Zeichen aber nicht getauscht (Merksatz: Strich teilen, Zeichen tauschen; engl. *break the line, switch the sign*). Aus dem ODER zwischen $a \wedge b$ und $c$ muss ein UND werden. Richtig: $\overline{(a \wedge b) \vee c} = \overline{a \wedge b} \wedge \overline{c} = (\overline{a} \vee \overline{b}) \wedge \overline{c}$. Gegenbeispiel zur falschen Form: $a = b = 0$, $c = 1$ ergibt links 0, in der falschen Form 1.
 
 d) Sicher erkannt werden bis zu $d_{\min} - 1 = 2$ Fehler. Drei Fehler können ein Codewort in ein anderes Codewort mit der Distanz 3 verwandeln und bleiben dann unerkannt.
 
@@ -168,25 +168,25 @@ d) Sicher erkannt werden bis zu $d_{\min} - 1 = 2$ Fehler. Drei Fehler können e
 
 Vereinfachen Sie algebraisch und nennen Sie die verwendeten Regeln. Prüfen Sie jedes Ergebnis mit mindestens zwei Belegungen.
 
-a) $a \overline{b} + a b + \overline{a} b$
-b) $(a + \overline{b})(a + b)(\overline{a} + b)$
-c) $\overline{a}\,\overline{b} c + \overline{a} b c + a c$
-d) $a + \overline{a + b}$
+a) $(a \wedge \overline{b}) \vee (a \wedge b) \vee (\overline{a} \wedge b)$
+b) $(a \vee \overline{b}) \wedge (a \vee b) \wedge (\overline{a} \vee b)$
+c) $(\overline{a} \wedge \overline{b} \wedge c) \vee (\overline{a} \wedge b \wedge c) \vee (a \wedge c)$
+d) $a \vee \overline{a \vee b}$
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 6**
 
-a) $a \overline{b} + a b = a(\overline{b} + b) = a$ (Distributivgesetz, Komplement, neutrales Element). Dann $a + \overline{a} b = a + b$ (Ergebnis von Aufgabe 3). Ergebnis: $a + b$.
+a) $(a \wedge \overline{b}) \vee (a \wedge b) = a \wedge (\overline{b} \vee b) = a$ (Distributivgesetz, Komplement, neutrales Element). Dann $a \vee (\overline{a} \wedge b) = a \vee b$ (Ergebnis von Aufgabe 3). Ergebnis: $a \vee b$.
 
-b) $(a + \overline{b})(a + b) = a + \overline{b} b = a$ (Distributivgesetz in ODER-Form, Komplement, neutrales Element). Dann $a(\overline{a} + b) = a \overline{a} + a b = 0 + a b = a b$ (Distributivgesetz, Komplement, neutrales Element). Ergebnis: $a b$.
+b) $(a \vee \overline{b}) \wedge (a \vee b) = a \vee (\overline{b} \wedge b) = a$ (Distributivgesetz in ODER-Form, Komplement, neutrales Element). Dann $a \wedge (\overline{a} \vee b) = (a \wedge \overline{a}) \vee (a \wedge b) = 0 \vee (a \wedge b) = a \wedge b$ (Distributivgesetz, Komplement, neutrales Element). Ergebnis: $a \wedge b$.
 
-c) $\overline{a}\,\overline{b} c + \overline{a} b c = \overline{a} c (\overline{b} + b) = \overline{a} c$. Dann $\overline{a} c + a c = c (\overline{a} + a) = c$. Ergebnis: $c$.
+c) $(\overline{a} \wedge \overline{b} \wedge c) \vee (\overline{a} \wedge b \wedge c) = (\overline{a} \wedge c) \wedge (\overline{b} \vee b) = \overline{a} \wedge c$. Dann $(\overline{a} \wedge c) \vee (a \wedge c) = c \wedge (\overline{a} \vee a) = c$. Ergebnis: $c$.
 
-d) $a + \overline{a + b} = a + \overline{a}\,\overline{b}$ (De Morgan) $= (a + \overline{a})(a + \overline{b})$ (Distributivgesetz, ODER-Form) $= a + \overline{b}$ (Komplement, neutrales Element).
+d) $a \vee \overline{a \vee b} = a \vee (\overline{a} \wedge \overline{b})$ (De Morgan) $= (a \vee \overline{a}) \wedge (a \vee \overline{b})$ (Distributivgesetz, ODER-Form) $= a \vee \overline{b}$ (Komplement, neutrales Element).
 
 Alle Ergebnisse wurden zusätzlich über sämtliche Belegungen geprüft.
 
-*Typische Fehler:* in b) nach dem ersten Schritt $a$ und $\overline{a} + b$ addieren statt multiplizieren; in d) De Morgan ohne Zeichentausch.
+*Typische Fehler:* in b) nach dem ersten Schritt $a$ und $\overline{a} \vee b$ ODER- statt UND-verknüpfen; in d) De Morgan ohne Zeichentausch.
 :::
 
 ::: {.content-visible when-profile="solution"}

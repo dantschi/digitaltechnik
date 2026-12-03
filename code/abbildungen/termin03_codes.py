@@ -199,7 +199,7 @@ def schalter() -> str:
     body = ['<style>.w { stroke: #1D1D1F; stroke-width: 2.5; fill: none; }</style>']
     # Reihenschaltung: +U — a — b — Lampe — 0 V
     y = 140
-    body.append(text(30, 40, "Reihenschaltung: y = a · b", 22, "start", "600"))
+    body.append(text(30, 40, "Reihenschaltung: y = a ∧ b", 22, "start", "600"))
     body.append(text(30, y + 6, "+U", 20, "start"))
     body.append(f'<line x1="66" y1="{y}" x2="90" y2="{y}" class="w"/>')
     body += schliesser(90, y, "a")
@@ -211,7 +211,7 @@ def schalter() -> str:
     body.append(text(408, y + 6, "0 V", 20, "start"))
     # Parallelschaltung
     x0 = 520
-    body.append(text(x0, 40, "Parallelschaltung: y = a + b", 22, "start", "600"))
+    body.append(text(x0, 40, "Parallelschaltung: y = a ∨ b", 22, "start", "600"))
     y1, y2 = 120, 220
     body.append(text(x0, (y1 + y2) / 2 + 6, "+U", 20, "start"))
     xs = x0 + 40
@@ -229,11 +229,11 @@ def schalter() -> str:
     body += lampe(xs + 200, ym)
     body.append(f'<line x1="{xs + 218}" y1="{ym}" x2="{xs + 260}" y2="{ym}" class="w"/>')
     body.append(text(xs + 268, ym + 6, "0 V", 20, "start"))
-    body.append(text(30, H - 20, "Schalter betätigt: 1, nicht betätigt: 0 · Lampe leuchtet: y = 1", 19, "start"))
+    body.append(text(30, H - 20, "Schalter betätigt: 1, nicht betätigt: 0; Lampe leuchtet: y = 1", 19, "start"))
     title = "Reihen- und Parallelschaltung zweier Schließer"
     desc = ("Links liegen die Schließer a und b in Reihe zwischen +U und der Lampe; die Lampe leuchtet nur, wenn "
-            "beide betätigt sind (y = a · b). Rechts liegen a und b parallel; die Lampe leuchtet, wenn mindestens "
-            "einer betätigt ist (y = a + b). Die Schalter sind in Ruhelage offen gezeichnet.")
+            "beide betätigt sind (y = a ∧ b). Rechts liegen a und b parallel; die Lampe leuchtet, wenn mindestens "
+            "einer betätigt ist (y = a ∨ b). Die Schalter sind in Ruhelage offen gezeichnet.")
     return svg(W, H, body, title, desc)
 
 
