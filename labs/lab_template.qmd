@@ -20,10 +20,6 @@ subtitle: "Digitaltechnik (T4EIT1010)"
 
 [Aufgabenstellung]
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
@@ -33,10 +29,6 @@ subtitle: "Digitaltechnik (T4EIT1010)"
 ## Aufgabe 2: [Aufgabentitel]
 
 [Aufgabenstellung]
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 2**

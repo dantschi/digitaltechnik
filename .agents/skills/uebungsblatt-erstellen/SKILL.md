@@ -48,6 +48,8 @@ Bereits beauftragte Änderungen direkt ausarbeiten; das Blatt nicht an einer Zwi
 3. **Aufgaben formulieren.** Voraussetzungen, benötigte Hilfsmittel, Eingaben und erwartete Arbeitsergebnisse angeben.
    Relevante Randbedingungen, Darstellungen und Bewertungskriterien verständlich beschreiben.
    Aufgaben müssen mit den bereitgestellten Informationen lösbar sein.
+   Keinen Platz für Lösungen der Studierenden vorsehen (keine Abschnitte wie „Ihre Lösung“, Leerzeilen oder Freiflächen); die Studierenden lösen auf eigenen Blättern.
+   Tabellen, Diagramme oder Vorlagen, die als Teil der Aufgabe ergänzt werden sollen, bleiben zulässig.
    Für Transfer bekanntes Wissen auf eine neue Situation, einen Ablauf, eine Fehlerdiagnose, eine Begründung oder veränderte Annahmen anwenden lassen;
    bloße Folienparaphrasen und Zahlenwechsel als Wiederholung einordnen.
    Zur Prüfungsvorbereitung tatsächliche Prüfungsform und Anforderungen abgleichen, Hilfen schrittweise reduzieren und je nach Lernziel offene Rechen-, Begründungs- oder Codeaufgaben ergänzend zu Multiple Choice vorsehen.
