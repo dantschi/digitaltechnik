@@ -28,10 +28,6 @@ c) Geben Sie den Wertebereich des Zweierkomplements mit 6 Bit und mit 12 Bit an.
 d) Erweitern Sie $-13$ auf 16 Bit. Geben Sie das Ergebnis hexadezimal an.
 e) Ein 12-Bit-Sensor liefert den Wert `0xF9C` im Zweierkomplement. Welche Zahl ist das?
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
@@ -57,10 +53,6 @@ b) $1110\,0100 + 1101\,1000$, Fragen wie in a)
 c) $37 - 52$ im Zweierkomplement
 d) $(-90) - 45$ im Zweierkomplement
 e) Nach einer Addition meldet das Rechenwerk das Ergebnis `0x05` mit $C = 1$ und $V = 0$. Nennen Sie zwei mögliche Summandenpaare. Für welche Interpretation ist das Ergebnis gültig? Begründen Sie, warum genau einer der Summanden im Zweierkomplement negativ sein muss.
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 2**
@@ -101,10 +93,6 @@ c) Decodieren Sie die ASCII-Folge `0x44` `0x48` `0x42` `0x57`.
 d) Über eine Tastatur wird die Zeichenfolge „73“ als ASCII eingelesen. Beschreiben Sie, wie ein Programm daraus die Dualzahl berechnet, und geben Sie das Ergebnis an.
 e) Ein Programm soll den Kleinbuchstaben „g“ in einen Großbuchstaben umwandeln. Welches Bit muss es ändern? Geben Sie die Codes vorher und nachher an.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
 
@@ -133,10 +121,6 @@ a) Ergänzen Sie die Tabelle.
 
 b) Ganze Zahlen von $-300$ bis $+300$ sollen im Zweierkomplement gespeichert werden. Welche Wortbreite ist mindestens nötig?
 c) Ein Temperaturregler speichert die Regelabweichung, also die Differenz zwischen Soll- und Isttemperatur, in Schritten von $0{,}5\,\mathrm{K}$ als ganze Zahl im Zweierkomplement. Abweichungen von $-60\,\mathrm{K}$ bis $+60\,\mathrm{K}$ sollen darstellbar sein. Wie viele Bit werden benötigt, und welches Bitmuster gehört zu $-12{,}5\,\mathrm{K}$?
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 4**
@@ -168,10 +152,6 @@ c) 16 Bit: `0xFFFE` + `0x0003`
 d) 8 Bit: `0x45` − `0x6A`
 e) 12 Bit: `0x800` − `0x001`
 f) 16 Bit: Wiederholen Sie Aufgabe 2d), $(-90) - 45$, nachdem Sie beide Operanden auf 16 Bit erweitert haben.
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**
@@ -211,10 +191,6 @@ b) Ein gewöhnliches 4-Bit-Addierwerk addiert jeweils die Muster für $+5$ und $
 c) Formulieren Sie eine Regel, mit der man eine Zahl in Vorzeichen-Betrag-Darstellung von 4 auf 8 Bit erweitert, und wenden Sie sie auf $-5$ an. Vergleichen Sie mit der Vorzeichenerweiterung im Zweierkomplement.
 d) Jemand schlägt vor, Messwerte in Vorzeichen-Betrag-Darstellung zu speichern, weil man den Betrag direkt ablesen kann. Nennen Sie zwei Gründe, aus denen Rechenwerke das Zweierkomplement verwenden.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 6**
 
@@ -237,10 +213,6 @@ a) „$-20$ im 8-Bit-Zweierkomplement: $20 = 0001\,0100_2$, invertiert ergibt si
 b) „`0x80` + `0x80` im 8-Bit-Zweierkomplement ergibt `0x00` mit Übertrag. Da der Übertrag im Zweierkomplement keinen Fehler anzeigt, ist das Ergebnis richtig; es liegt kein Überlauf vor.“
 c) „Der 4-Bit-Wert $1010$ im Zweierkomplement wird auf 8 Bit erweitert: $0000\,1010$. Der Wert $-6$ bleibt erhalten.“
 d) „8 Bit: `0x20` − `0x30` ergibt `0xF0` mit $C = 0$. Weil kein Übertrag entstanden ist, ist das vorzeichenlose Ergebnis 240 gültig.“
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 7**
@@ -265,10 +237,6 @@ b) Welchen Registerinhalt (hexadezimal) erwarten Sie bei $-0{,}50\,^\circ\mathrm
 c) Welche Temperaturen sind mit diesem Format höchstens bzw. mindestens darstellbar?
 d) Ein Programm bildet den Mittelwert aus vier aufeinanderfolgenden Registerwerten, indem es zuerst die vier Werte addiert. Wie viele Bit muss die Summenvariable im Zweierkomplement mindestens haben, damit bei keiner Kombination darstellbarer Registerwerte ein Überlauf entsteht? Begründen Sie.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 8**
 
@@ -292,10 +260,6 @@ b) Ein Programm soll aus einem ASCII-Zeichen „0“ bis „9“ oder „A“ bi
 c) Eine Uhr liefert die Minuten als gepackten BCD-Wert in einem Byte (didaktisches Modell). Das Byte lautet `0x59`. Welche Minutenzahl ist gemeint, und welche beiden ASCII-Codes gibt ein Programm aus, das sie als Text anzeigt?
 d) Nach einer Störung liefert die Uhr das Byte `0x5C`. Woran erkennt das Programm den Fehler? Welches Zeichen würde ein Programm ausgeben, das die Regel aus c) ohne Prüfung anwendet?
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 9**
 
@@ -317,10 +281,6 @@ Addiert man zwei BCD-Ziffern mit einem gewöhnlichen 4-Bit-Addierwerk, ist das E
 a) Berechnen Sie $45 + 38$ in BCD Tetrade für Tetrade.
 b) Berechnen Sie $59 + 59$ in BCD. An welcher Stelle versagt die Prüfung „Pseudotetrade?“ allein?
 c) Begründen Sie, warum gerade $6$ addiert wird.
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 10**

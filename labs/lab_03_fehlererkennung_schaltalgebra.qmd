@@ -30,10 +30,6 @@ d) Welche Dualzahl gehört zum Gray-Code 1101?
 
 ![Leere Codescheibe mit vier Spuren und den Positionen 0 bis 15 (Position 0 oben, im Uhrzeigersinn).](../assets/images/t03_codescheibe_4bit_vorlage.svg){width=60% fig-alt="Kreisscheibe mit vier leeren Spuren und sechzehn Positionen 0 bis 15 im Uhrzeigersinn, Position 0 oben; innen das MSB, außen das LSB."}
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
@@ -62,10 +58,6 @@ a) Codieren Sie die Datenbits $d_1 d_2 d_3 d_4 = 0110$ mit dem Hamming-Code (7,4
 b) Empfangen wird das Wort 0011101. Bestimmen Sie das Syndrom, korrigieren Sie das Wort und geben Sie die Datenbits an.
 c) Das 7-Bit-ASCII-Zeichen „S“ (101 0011) wird mit einem Paritätsbit übertragen. Wie lautet das Paritätsbit bei gerader und bei ungerader Parität?
 d) Ein Code besteht aus den Codewörtern 00000, 01110, 10101 und 11011. Bestimmen Sie $d_{\min}$. Wie viele Bitfehler erkennt der Code sicher, wie viele kann er korrigieren?
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 2**
@@ -100,10 +92,6 @@ b) Zeigen Sie dieselbe Gleichung algebraisch und nennen Sie zu jedem Schritt die
 c) Vereinfachen Sie $(a + b)(a + \overline{b})$.
 d) Formen Sie mit den De-Morgan-Regeln um, bis Negationen nur noch über einzelnen Variablen stehen: $\overline{\overline{a} \cdot b}$ und $\overline{(a + b) \cdot \overline{c}}$.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
 
@@ -137,10 +125,6 @@ b) Ein älteres Modell lieferte stattdessen die Dualzahl. Welche Werte konnte es
 c) Welche Werte kann der Gray-Code-Geber beim selben Übergang liefern?
 d) Bei langsamer Bewegung ändert sich die Stellung zwischen zwei Abfragen um höchstens eine Position. Die Auswertung liest nacheinander die Werte 0110, 0111, 0101, 1101, 1100. Welcher gelesene Wert ist unplausibel? Warum genügt es nicht zu prüfen, ob sich zwei aufeinanderfolgende Werte in genau einem Bit unterscheiden?
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 4**
 
@@ -161,10 +145,6 @@ a) Der BCD-Code hat $d_{\min} = 1$. Geben Sie ein Beispiel für einen Einzelfehl
 b) Der 2-aus-5-Code codiert Dezimalziffern mit 5 Bit, von denen genau zwei den Wert 1 haben. Wie viele Codewörter gibt es? Bestimmen Sie $d_{\min}$ und begründen Sie, welche Fehler sicher erkannt werden.
 c) Der Wiederholungscode sendet jedes Bit dreimal (0 → 000, 1 → 111). Welche minimale Distanz hat er, und was kann er leisten? Wie decodiert der Empfänger das Wort 101?
 d) Welche minimale Distanz hat der 4-Bit-Gray-Code, wenn man ihn als Code mit 16 Codewörtern betrachtet? Was folgt daraus für die Fehlererkennung?
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**
@@ -188,10 +168,6 @@ a) 1011010
 b) 0100100
 c) 0101101
 d) Gesendet wurde 1001100, empfangen 1001111. Welches Ergebnis liefert die Decodierung? Begründen Sie mit $d_{\min}$, warum das passiert.
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 6**
@@ -218,10 +194,6 @@ b) „Das Byte 1011 0110 soll mit ungerader Parität gesichert werden. Die Anzah
 c) „$\overline{a b + c} = (\overline{a} + \overline{b}) + \overline{c}$“
 d) „Ein Code mit $d_{\min} = 3$ erkennt sicher bis zu drei Bitfehler.“
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 7**
 
@@ -245,10 +217,6 @@ b) $(a + \overline{b})(a + b)(\overline{a} + b)$
 c) $\overline{a}\,\overline{b} c + \overline{a} b c + a c$
 d) $a + \overline{a + b}$
 e) Bilden Sie die duale Gleichung zu $a + \overline{a} b = a + b$ und prüfen Sie sie mit einer Wahrheitstabelle.
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 8**
@@ -276,10 +244,6 @@ a) Formen Sie die Bedingung $\overline{s}$ für „darf nicht starten“ so um, 
 b) Formulieren Sie das Ergebnis in Worten.
 c) Ein Kollege schreibt $\overline{s} = \overline{t} \cdot n \cdot \overline{p} + \overline{k}$. Nennen Sie eine Belegung, an der man sieht, dass das falsch ist, und erklären Sie den Fehler.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 9**
 
@@ -299,10 +263,6 @@ Bei der zyklischen Redundanzprüfung werden die Daten als Bitfolge durch ein Gen
 a) Berechnen Sie für die Daten 1001 und das Generatorpolynom $x^3 + x + 1$ (Bitfolge 1011) den Prüfwert und die gesendete Bitfolge.
 b) Zeigen Sie, dass der Empfänger beim fehlerfreien Empfang den Rest 000 erhält.
 c) Durch einen Bitfehler kommt 1011110 an. Welchen Rest erhält der Empfänger?
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 10**

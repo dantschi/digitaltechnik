@@ -26,10 +26,6 @@ c) Wie viele Bit sind nötig, wenn in Schritten von $1\,\mathrm{mm}$ gemessen we
 d) Der Umsetzer schneidet ab, statt zu runden. Wie klein muss $\Delta$ sein, damit der Fehlerbetrag nicht größer wird als in b)? Wie viele Bit braucht man dann?
 e) Welcher Messbereich ab $0\,\mathrm{m}$ wäre mit 8 Bit und $1\,\mathrm{cm}$ Schrittweite maximal möglich?
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
@@ -52,10 +48,6 @@ e) 8 Bit liefern 256 Codes, also $k = 0 \ldots 255$. Mit $\Delta = 1\,\mathrm{cm
 a) Wandeln Sie $181$ mit dem Divisionsrestverfahren in eine Dualzahl um.
 b) Welchen Dezimalwert hat $1010\,0111_2$? Prüfen Sie mit dem Horner-Schema.
 c) Wie viele Dualstellen hat die Zahl $256$, und wie viele Bit braucht man, um $256$ Stufen zu codieren? Begründen Sie den Unterschied.
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 2**
@@ -89,10 +81,6 @@ b) Wandeln Sie $10\,1101\,1101_2$ in eine Hexadezimal- und eine Oktalzahl um.
 c) Ein 8-Bit-Statusregister (Bit 7 … Bit 0) enthält `0xC4`. Welche Bits sind gesetzt?
 d) Wandeln Sie `0xB7` in eine Dezimalzahl und $250$ in eine Hexadezimalzahl um.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
 
@@ -113,10 +101,6 @@ a) Wie viele Bit braucht man mindestens, um (i) die 26 Großbuchstaben A bis Z, 
 b) Wie viele verschiedene Codes liefert ein 12-Bit-A/D-Umsetzer?
 c) Ein Speicher hat eine Größe von $64\,\mathrm{KiB}$. Jede Adresse bezeichnet genau ein Byte, und die Adressen beginnen bei 0. Wie viele Adressbits sind nötig? Geben Sie die kleinste und die größte Adresse hexadezimal an.
 d) Um wie viele Byte ist $1\,\mathrm{MiB}$ größer als $1\,\mathrm{MB}$? Wie viel Prozent sind das ungefähr? Verwenden Sie $2^{20} = 1\,048\,576$.
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 4**
@@ -144,10 +128,6 @@ b) Wandeln Sie $73$ in eine Zahl zur Basis 3 um und machen Sie die Probe.
 c) Für welche Basis $B$ gilt $13_B = 10$?
 d) Welche der Ziffernfolgen $1234_5$, $4021_5$, $3501_5$ ist keine gültige Zahl zur Basis 5? Begründen Sie.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**
 
@@ -167,10 +147,6 @@ d) $3501_5$ ist ungültig, weil die Ziffer 5 nicht kleiner als die Basis ist; zu
 a) Wandeln Sie $5{,}375$ in eine Dualzahl um.
 b) Welche der Zahlen $0{,}75$, $0{,}3$ und $0{,}8125$ lassen sich mit endlich vielen Dualstellen nach dem Komma darstellen? Rechnen Sie mit dem Multiplikationsverfahren und begründen Sie, woran man das schon am Bruch erkennen kann.
 c) Ein System speichert von $0{,}1$ nur die ersten 8 Nachkommastellen und schneidet den Rest ab. Welchen Wert hat die gespeicherte Zahl als Bruch? Wie groß sind der Quantisierungsfehler $e = x_\mathrm{q} - x$ und sein Betrag?
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 6**
@@ -194,10 +170,6 @@ b) Ein Ton mit $7\,\mathrm{kHz}$ wird mit $f_\mathrm{s} = 10\,\mathrm{kHz}$ abge
 c) Nennen Sie zwei Möglichkeiten, den Fehler aus b) zu vermeiden, und jeweils eine Folge.
 d) Ein Kollege sagt: „Ich taste mit $10\,\mathrm{kHz}$ ab und sehe in den Abtastwerten ein Signal mit $3\,\mathrm{kHz}$. Also lag am Eingang ein 3-kHz-Signal an.“ Beurteilen Sie diese Aussage.
 
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
-
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 7**
 
@@ -218,10 +190,6 @@ a) Umrechnung von $156$: Die Reste der Divisionen durch 2 lauten der Reihe nach 
 b) $1\,0110\,1011_2$ wird in Vierergruppen von links geteilt: $1011 \mid 0101 \mid 1$; die letzte Gruppe wird zu $0001$ aufgefüllt. Ergebnis: `0xB51`.
 c) `0x2B0` $= 2 \cdot 256 + 12 \cdot 16 + 0 = 704$
 d) „Ein Sensor misst $0$ bis $25{,}6\,\mathrm{V}$ in Schritten von $0{,}1\,\mathrm{V}$. Das sind $25{,}6\,\mathrm{V} / 0{,}1\,\mathrm{V} = 256$ Stufen, also genügen 8 Bit.“
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 8**
@@ -245,10 +213,6 @@ a) Welcher Code (dual und hexadezimal) gehört zu $-7{,}5\,^\circ\mathrm{C}$?
 b) Welche Temperatur gehört zum Code `0x3C`?
 c) Ein Programm soll ungültige Codes erkennen. Für welche Codes genügt schon die höherwertige Hexadezimalziffer, um sie als ungültig zu erkennen? Für welche Codes muss es auch die niederwertige Ziffer prüfen?
 d) Ein neues Thermometer soll $-40\,^\circ\mathrm{C}$ bis $+85\,^\circ\mathrm{C}$ mit einem 8-Bit-Code anzeigen. Welche der Stufenbreiten $0{,}25\,\mathrm{K}$, $0{,}5\,\mathrm{K}$ und $1\,\mathrm{K}$ ist die feinste mögliche? Wie groß ist dann der maximale Quantisierungsfehler?
-
-### Ihre Lösung {.unnumbered}
-
-*(Notieren Sie Ihre Lösung hier.)*
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 9**
