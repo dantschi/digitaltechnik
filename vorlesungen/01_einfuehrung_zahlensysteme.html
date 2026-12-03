@@ -186,10 +186,165 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li>Sie ist die Grundlage für Mikrocomputertechnik, Informatik und Echtzeitsysteme in Ihrem Studium.</li>
 </ul>
 <aside class="notes">
-<p>Nach der Denkphase zur Einstiegsfrage folgen ein kurzer Blick in die Geschichte der Rechentechnik und ein organisatorischer Block, bevor wir die Frage im Abschnitt Quantisierung fachlich auflösen. Zuerst geht es darum, womit sich das Fach überhaupt beschäftigt.</p>
+<p>Nach der Denkphase zur Einstiegsfrage folgen ein organisatorischer Block und ein kurzer Blick in die Geschichte der Rechentechnik, bevor wir die Frage im Abschnitt Quantisierung fachlich auflösen. Zuerst geht es darum, womit sich das Fach überhaupt beschäftigt.</p>
 <p>Digitaltechnik ist die Lehre von Schaltungen, die mit endlich vielen, klar unterscheidbaren Zuständen arbeiten. In fast allen technischen Systemen sind es genau zwei Zustände, die wir mit 0 und 1 bezeichnen. Warum gerade zwei, werden wir heute begründen: Zwei Zustände lassen sich elektrisch besonders robust voneinander unterscheiden.</p>
 <p>Der Reiz des Fachs liegt darin, dass aus sehr wenigen Grundbausteinen sehr komplexe Systeme entstehen. Aus einfachen logischen Verknüpfungen werden Addierer und Vergleicher, aus Speicherelementen werden Register und Zähler, aus Zustandsautomaten werden Steuerungen, und alles zusammen bildet schließlich einen Prozessor. Diese Vorlesung geht diesen Weg von unten nach oben, bis zu programmierbarer Logik und den elektrischen Eigenschaften realer Bausteine.</p>
 <p>Für Ihr weiteres Studium ist Digitaltechnik ein Fundament. In der Mikrocomputertechnik lesen Sie Registerinhalte in hexadezimaler Schreibweise und setzen einzelne Bits, in der Informatik rechnen Sie mit begrenzter Wortbreite, und in Echtzeitsystemen spielt das zeitliche Verhalten digitaler Schaltungen eine Rolle. Begriffe wie Bit, Byte, Wortbreite oder Abtastfrequenz, die wir heute einführen, werden Ihnen deshalb in vielen Modulen wieder begegnen. Auch in der Praxisphase begegnet Ihnen das Fach ständig, etwa wenn Sie ein Datenblatt lesen, einen Registerinhalt in hexadezimaler Schreibweise interpretieren oder die Auflösung eines Sensors beurteilen. Bringen Sie Fragen aus Ihrem Ausbildungsbetrieb gern in die Vorlesung mit; konkrete Beispiele machen die abstrakten Konzepte oft greifbarer.</p>
+<p>Wie die Vorlesung diesen Weg von einfachen Grundschaltungen bis zu realen Bausteinen gliedert und wie die Termine ablaufen, zeigen die folgenden Folien zur Organisation des Kurses.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-rote-faden-drei-kapitel-in-15-terminen" class="slide level2">
+<h2>Der rote Faden: drei Kapitel in 15 Terminen</h2>
+<ul>
+<li>Kapitel 1 (Termine 1–7): Zahlen und Codes, Schaltalgebra, Minimierung, Addierer, Multiplexer</li>
+<li>Kapitel 2 (Termine 8–12): Flip-Flops, Zeitverhalten, Register, Zähler, Zustandsautomaten</li>
+<li>Kapitel 3 (Termine 13–15): programmierbare Logik, Pegel und Logikfamilien, Bussysteme</li>
+</ul>
+<p>Heute: Termin 1, Einführung &amp; Zahlensysteme</p>
+<aside class="notes">
+<p>Die Vorlesung besteht aus 15 Terminen zu je vier Unterrichtseinheiten von 45 Minuten und ist in drei Kapitel gegliedert. Das erste Kapitel legt die Grundlagen: Wie stellt man Zahlen und Zeichen mit Bits dar, wie rechnet man damit, und wie beschreibt und vereinfacht man logische Funktionen? Daraus entstehen kombinatorische Schaltungen, auch Schaltnetze genannt, deren Ausgänge nur von den aktuellen Eingängen abhängen – etwa Addierer oder Multiplexer.</p>
+<p>Das zweite Kapitel ergänzt das Gedächtnis: Mit Flip-Flops lassen sich Zustände speichern. Daraus entstehen Register, Zähler und Zustandsautomaten, also Schaltwerke, deren Verhalten auch von der Vorgeschichte abhängt. Das dritte Kapitel verlässt die ideale Welt der Nullen und Einsen und fragt, wie programmierbare Logikbausteine aufgebaut sind und welche elektrischen Eigenschaften reale Logikbausteine haben, etwa Spannungspegel, Verlustleistung und Verhalten auf Busleitungen.</p>
+<p>Jeder Termin baut auf den vorherigen auf. Deshalb lohnt es sich, Lücken früh zu schließen: Wer die Zahlendarstellung aus den ersten beiden Terminen sicher beherrscht, hat es bei Addierern, Zählern und Automaten deutlich leichter. Die Begriffe Schaltnetz und Schaltwerk werden in den jeweiligen Terminen genau eingeführt; heute genügt die grobe Vorstellung.</p>
+<p><em>Moderation:</em> Für den Organisationsblock von dieser Folie bis „Literatur und Werkzeuge“ stehen etwa 10 Minuten zur Verfügung; Einzelheiten zu Arbeitsaufwand und Literatur können die Studierenden im Handout nachlesen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="so-läuft-ein-termin-ab" class="slide level2">
+<h2>So läuft ein Termin ab</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 31%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th style="text-align: right;">Dauer</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wiederholungsquiz</td>
+<td style="text-align: right;">15 min</td>
+<td>Fragen zum vorherigen Termin in QuizAcademy</td>
+</tr>
+<tr class="even">
+<td>Einstiegsfrage</td>
+<td style="text-align: right;">10 min</td>
+<td>Vermutung zum neuen Thema</td>
+</tr>
+<tr class="odd">
+<td>Theorie und Übungen</td>
+<td style="text-align: right;">140 min</td>
+<td>Theorieblöcke, jeweils gefolgt von einer Übung</td>
+</tr>
+<tr class="even">
+<td>Abschluss</td>
+<td style="text-align: right;">15 min</td>
+<td>Auflösung, Zusammenfassung, Selbststudium</td>
+</tr>
+</tbody>
+</table>
+<p>Heute: Kursorganisation und Rückblick statt Quiz.</p>
+<aside class="notes">
+<p>Alle Termine folgen demselben Ablauf, damit Sie sich auf die Inhalte statt auf die Organisation konzentrieren können. Zu Beginn steht ein kurzes Quiz in QuizAcademy, das die Inhalte des vorherigen Termins wiederholt. Das Quiz dient der Wiederholung; es zeigt Ihnen und mir, was sitzt und was noch einmal erklärt werden sollte. Häufige Fehler besprechen wir direkt im Anschluss.</p>
+<p>Danach folgt eine Einstiegsfrage zum neuen Thema, so wie heute die Frage zum Thermometer. Sie sollen dabei eine begründete Vermutung entwickeln, bevor die Theorie kommt; das macht sichtbar, welche Vorstellungen Sie bereits mitbringen, und schafft einen Anknüpfungspunkt für das Neue. Im Hauptteil wechseln sich Theorie und Übungen ab. Nach jedem Theorieblock bearbeiten Sie eine Aufgabe des aktuellen Übungsblatts; die Folien zeigen jeweils, welche Aufgabe gerade dran ist. Am Ende beantworten wir die Einstiegsfrage, fassen zusammen und klären, was Sie bis zum nächsten Termin im Selbststudium bearbeiten.</p>
+<p>Im ersten Termin gibt es noch nichts zu wiederholen. Die Zeit des Quiz nutzen wir deshalb für Organisatorisches und für einen Rückblick auf die Geschichte der Rechentechnik.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="prüfung-und-hilfsmittel" class="slide level2">
+<h2>Prüfung und Hilfsmittel</h2>
+<ul>
+<li>Klausur, 120 Minuten, benotet</li>
+<li>Erlaubt: eine zweiseitige Formelsammlung</li>
+<li>Nicht erlaubt: Taschenrechner und weitere Unterlagen</li>
+<li>Aufgabentypen: rechnen, entwerfen, analysieren und begründen – wie in den Übungen</li>
+</ul>
+<aside class="notes">
+<p>Das Modul wird mit einer Klausur von 120 Minuten abgeschlossen. Als Hilfsmittel ist eine zweiseitige Formelsammlung erlaubt, ein Taschenrechner dagegen nicht. Das hat Folgen für die Art, wie wir üben: Alle Rechnungen in dieser Vorlesung sind so angelegt, dass sie von Hand lösbar sind. Sie sollten deshalb früh ein sicheres Gefühl für Zweierpotenzen und für Umrechnungen zwischen Zahlensystemen entwickeln; heute legen wir dafür die Grundlage.</p>
+<p>Die Übungen sind darauf ausgerichtet, dass Sie Verfahren selbstständig anwenden können: Zahlen umrechnen und mit begrenzter Wortbreite rechnen, logische Funktionen aufstellen und minimieren, Zeitablaufdiagramme vervollständigen, Zähler und Automaten entwerfen sowie Eigenschaften realer Bausteine berechnen und begründen. Entsprechende Aufgabentypen sind auch für die Klausur vorgesehen. Das Quiz ergänzt diese Aufgaben, ersetzt sie aber nicht, denn in der Klausur müssen Sie Lösungswege selbst aufschreiben.</p>
+<p>Ein Tipp zur Formelsammlung: Legen Sie sie nicht erst kurz vor der Klausur an, sondern ergänzen Sie sie nach jedem Termin um das, was Sie nachschlagen möchten. Am Ende jedes Termins weise ich auf geeignete Inhalte hin.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="arbeitsaufwand-und-selbststudium" class="slide level2">
+<h2>Arbeitsaufwand und Selbststudium</h2>
+<ul>
+<li>Workload 150 h (5 ECTS-Leistungspunkte)</li>
+<li>Präsenz: 15 Termine × 4 Unterrichtseinheiten (UE) à 45 min, im Modulhandbuch als 60 h gezählt</li>
+<li>Selbststudium: 90 h – Nachbereitung, Übungsblätter, Simulation, Klausurvorbereitung</li>
+<li>Faustregel: etwa 4 h je Termin, dazu rund 30 h für Simulation und Klausurvorbereitung</li>
+</ul>
+<aside class="notes">
+<p>Das Modul umfasst laut Modulhandbuch einen Arbeitsaufwand von 150 Stunden, was 5 ECTS-Leistungspunkten entspricht. Davon weist das Modulhandbuch 60 Stunden als Präsenz aus; das sind die 60 Unterrichtseinheiten dieser Vorlesung, die dort jeweils als eine Stunde gezählt werden. Die übrigen 90 Stunden sind Selbststudium. Eine Unterrichtseinheit, abgekürzt UE, dauert 45 Minuten; ein Termin mit vier UE dauert also drei Stunden reine Lehrzeit.</p>
+<p>Das Selbststudium ist kein optionaler Zusatz, sondern ein fester Teil des Lernwegs. Als Faustregel sollten Sie nach jedem Termin etwa vier Stunden einplanen: für das Nacharbeiten der Folien und des Handouts, für die zusätzlichen Aufgaben auf dem Übungsblatt und für das Nachlesen in der Literatur. Ab Termin 6 kommen Simulationsaufgaben mit dem Werkzeug Digital hinzu, und vor der Klausur bearbeiten Sie eine Probeklausur. Über 15 Termine ergeben die vier Stunden je Termin 60 Stunden; die übrigen rund 30 Stunden sind für diese Simulationsaufgaben und die Klausurvorbereitung vorgesehen.</p>
+<p>Die Handouts enthalten neben den Folien ausführliche Lernnotizen. Sie sind so geschrieben, dass Sie den Stoff auch ohne die mündliche Erklärung nacharbeiten können, etwa wenn Sie einen Termin verpasst haben. Die Musterlösungen zu den Übungsblättern stehen auf der Kurswebsite; versuchen Sie die Aufgaben aber zuerst selbst, denn nur dann merken Sie, wo Ihre Schwierigkeiten liegen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="literatur-und-werkzeuge" class="slide level2">
+<h2>Literatur und Werkzeuge</h2>
+<ul>
+<li>Fricke: <em>Digitaltechnik</em>, 11. Auflage, Springer Vieweg 2026</li>
+<li>Gehrke, Winzker: <em>Digitaltechnik</em>, 8. Auflage, Springer Vieweg 2022</li>
+<li>Kurswebsite mit Folien, Handouts und Übungsblättern</li>
+<li>Simulationswerkzeug Digital (ab Termin 6, Java ab Version 8)</li>
+<li>QuizAcademy für das Wiederholungsquiz</li>
+</ul>
+<aside class="notes">
+<p>Die Vorlesung orientiert sich an zwei Lehrbüchern. Das Buch von Fricke ist ein Lehr- und Übungsbuch mit vielen Aufgaben und Lösungen und eignet sich besonders zum Üben. Das Buch von Gehrke und Winzker geht in einigen Bereichen weiter, etwa bei programmierbarer Logik und Halbleitertechnik. Für den heutigen Termin passen bei Fricke das Kapitel „Codierung und Zahlensysteme“ und bei Gehrke/Winzker die Kapitel „Einführung“ und „Digitale Codierung von Informationen“; die Zuordnung aller Termine steht im Kursplan. Beide Bücher sind über die Hochschulbibliothek erhältlich; prüfen Sie dort auch, ob ein elektronischer Zugang besteht.</p>
+<p>Folien, Handouts, Übungsblätter und Musterlösungen finden Sie auf der Kurswebsite. Die Materialien sind als Open Educational Resource unter der Lizenz CC BY 4.0 veröffentlicht; Sie dürfen sie also weitergeben und bearbeiten, solange Sie die Urheberschaft nennen.</p>
+<p>Ab Termin 6 arbeiten wir mit Digital, einem freien Simulationsprogramm für digitale Schaltungen. Es benötigt eine Java-Laufzeitumgebung ab Version 8 und läuft unter Windows, macOS und Linux. Installieren Sie es bitte rechtzeitig auf Ihrem Laptop. Das Wiederholungsquiz zu Beginn der Termine findet in QuizAcademy statt; den Zugang erhalten Sie über die Lehrveranstaltung.</p>
+<p>Damit ist die Organisation geklärt. Bevor wir mit den Inhalten von Termin 1 beginnen, werfen wir einen kurzen Blick zurück und fragen, wie die Technik entstanden ist, mit der Maschinen heute rechnen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -204,10 +359,10 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </section>
 <section id="ein-blick-zurück-wie-rechnen-digital-wurde" class="slide level2">
 <h2>Ein Blick zurück: Wie Rechnen digital wurde</h2>
-<p>Bisher: Was Digitaltechnik ist und wofür Sie sie brauchen.</p>
+<p>Bisher: Was Digitaltechnik ist und wie der Kurs organisiert ist.</p>
 <p>Frage dieses Teils: Wie hat sich die Technik entwickelt, mit der Maschinen rechnen – und was ist dabei gleich geblieben?</p>
 <aside class="notes">
-<p>Bevor wir in die Organisation und die Inhalte des Kurses einsteigen, werfen wir einen kurzen Blick zurück. Die Geschichte der Rechentechnik ist kein Prüfungsstoff in dem Sinne, dass Sie Jahreszahlen auswendig lernen müssten. Sie lohnt sich aber, weil sie zeigt, dass die Ideen, mit denen wir in diesem Kurs arbeiten, älter und beständiger sind als jede einzelne Technik. Zahnräder, Relais, Elektronenröhren und Transistoren haben einander abgelöst; das Dualsystem, die Logik mit zwei Werten und der Übertrag beim Addieren sind geblieben.</p>
+<p>Sie wissen jetzt, womit sich das Fach beschäftigt und wie der Kurs organisiert ist. Bevor wir in die Inhalte einsteigen, werfen wir einen kurzen Blick zurück. Die Geschichte der Rechentechnik ist kein Prüfungsstoff in dem Sinne, dass Sie Jahreszahlen auswendig lernen müssten. Sie lohnt sich aber, weil sie zeigt, dass die Ideen, mit denen wir in diesem Kurs arbeiten, älter und beständiger sind als jede einzelne Technik. Zahnräder, Relais, Elektronenröhren und Transistoren haben einander abgelöst; das Dualsystem, die Logik mit zwei Werten und der Übertrag beim Addieren sind geblieben.</p>
 <p>Wir gehen den Weg in sechs Stufen: von mechanischen Rechenmaschinen über Relais und Elektronenröhren bis zu Transistoren, integrierten Schaltungen und dem Mikroprozessor. Parallel dazu verfolgen wir einige Ideen, ohne die es die heutige Digitaltechnik nicht gäbe: das Dualsystem, die Algebra der Logik und ihre Anwendung auf Schaltungen. Achten Sie beim Zuhören darauf, an welchen Stellen Ihnen Begriffe begegnen, die in diesem Kurs wieder auftauchen werden.</p>
 <p><em>Moderation (ca. 10 min für den gesamten Rückblick):</em> Erzählend vortragen; die Jahreszahlen dienen der Orientierung und werden nicht abgefragt.</p>
 <style type="text/css">
@@ -409,160 +564,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Fassen wir den Rückblick zusammen. Die Technik, mit der Maschinen rechnen, hat sich in wenigen Jahrzehnten mehrfach grundlegend geändert, und jeder Schritt brachte höhere Geschwindigkeit, geringere Größe und geringeren Energiebedarf. Die logischen Grundideen sind dagegen erstaunlich stabil geblieben. Zwei Zustände, die Boolesche Algebra, der Übertrag beim Addieren, Speicher für Zwischenergebnisse und ein Takt, der die Abläufe ordnet, finden sich in jedem heutigen Prozessor wieder. Diese Grundideen lernen Sie in diesem Kurs kennen, und zwar so, dass sie unabhängig von einer bestimmten Technik gelten.</p>
 <p>Die Frage auf der Folie können Sie zunächst mit Ihrem Wissen aus der Geschichte vorläufig beantworten: Zweiwertige Bauelemente wie Relais und Transistoren lassen sich besonders einfach und robust bauen, und für zwei Werte gibt es mit der Booleschen Algebra eine fertige Theorie für den Entwurf. Die technische Begründung, warum zwei klar getrennte Zustände unempfindlich gegen Störungen sind, folgt im ersten Abschnitt auf der Folie „Warum dann digital?“ und in Termin 14 bei den Logikpegeln.</p>
-<p>Damit verlassen wir die Geschichte und kommen zur Organisation des Kurses.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="der-rote-faden-drei-kapitel-in-15-terminen" class="slide level2">
-<h2>Der rote Faden: drei Kapitel in 15 Terminen</h2>
-<ul>
-<li>Kapitel 1 (Termine 1–7): Zahlen und Codes, Schaltalgebra, Minimierung, Addierer, Multiplexer</li>
-<li>Kapitel 2 (Termine 8–12): Flip-Flops, Zeitverhalten, Register, Zähler, Zustandsautomaten</li>
-<li>Kapitel 3 (Termine 13–15): programmierbare Logik, Pegel und Logikfamilien, Bussysteme</li>
-</ul>
-<p>Heute: Termin 1, Einführung &amp; Zahlensysteme</p>
-<aside class="notes">
-<p>Die Vorlesung besteht aus 15 Terminen zu je vier Unterrichtseinheiten von 45 Minuten und ist in drei Kapitel gegliedert. Das erste Kapitel legt die Grundlagen: Wie stellt man Zahlen und Zeichen mit Bits dar, wie rechnet man damit, und wie beschreibt und vereinfacht man logische Funktionen? Daraus entstehen kombinatorische Schaltungen, auch Schaltnetze genannt, deren Ausgänge nur von den aktuellen Eingängen abhängen – etwa Addierer oder Multiplexer.</p>
-<p>Das zweite Kapitel ergänzt das Gedächtnis: Mit Flip-Flops lassen sich Zustände speichern. Daraus entstehen Register, Zähler und Zustandsautomaten, also Schaltwerke, deren Verhalten auch von der Vorgeschichte abhängt. Das dritte Kapitel verlässt die ideale Welt der Nullen und Einsen und fragt, wie programmierbare Logikbausteine aufgebaut sind und welche elektrischen Eigenschaften reale Logikbausteine haben, etwa Spannungspegel, Verlustleistung und Verhalten auf Busleitungen.</p>
-<p>Jeder Termin baut auf den vorherigen auf. Deshalb lohnt es sich, Lücken früh zu schließen: Wer die Zahlendarstellung aus den ersten beiden Terminen sicher beherrscht, hat es bei Addierern, Zählern und Automaten deutlich leichter. Die Begriffe Schaltnetz und Schaltwerk werden in den jeweiligen Terminen genau eingeführt; heute genügt die grobe Vorstellung.</p>
-<p><em>Moderation:</em> Für den Organisationsblock von dieser Folie bis „Literatur und Werkzeuge“ stehen etwa 10 Minuten zur Verfügung; Einzelheiten zu Arbeitsaufwand und Literatur können die Studierenden im Handout nachlesen.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="so-läuft-ein-termin-ab" class="slide level2">
-<h2>So läuft ein Termin ab</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 31%">
-<col style="width: 31%">
-<col style="width: 36%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Phase</th>
-<th style="text-align: right;">Dauer</th>
-<th>Inhalt</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Wiederholungsquiz</td>
-<td style="text-align: right;">15 min</td>
-<td>Fragen zum vorherigen Termin in QuizAcademy</td>
-</tr>
-<tr class="even">
-<td>Einstiegsfrage</td>
-<td style="text-align: right;">10 min</td>
-<td>Vermutung zum neuen Thema</td>
-</tr>
-<tr class="odd">
-<td>Theorie und Übungen</td>
-<td style="text-align: right;">140 min</td>
-<td>Theorieblöcke, jeweils gefolgt von einer Übung</td>
-</tr>
-<tr class="even">
-<td>Abschluss</td>
-<td style="text-align: right;">15 min</td>
-<td>Auflösung, Zusammenfassung, Selbststudium</td>
-</tr>
-</tbody>
-</table>
-<p>Heute: Rückblick und Kursorganisation statt Quiz.</p>
-<aside class="notes">
-<p>Alle Termine folgen demselben Ablauf, damit Sie sich auf die Inhalte statt auf die Organisation konzentrieren können. Zu Beginn steht ein kurzes Quiz in QuizAcademy, das die Inhalte des vorherigen Termins wiederholt. Das Quiz dient der Wiederholung; es zeigt Ihnen und mir, was sitzt und was noch einmal erklärt werden sollte. Häufige Fehler besprechen wir direkt im Anschluss.</p>
-<p>Danach folgt eine Einstiegsfrage zum neuen Thema, so wie heute die Frage zum Thermometer. Sie sollen dabei eine begründete Vermutung entwickeln, bevor die Theorie kommt; das macht sichtbar, welche Vorstellungen Sie bereits mitbringen, und schafft einen Anknüpfungspunkt für das Neue. Im Hauptteil wechseln sich Theorie und Übungen ab. Nach jedem Theorieblock bearbeiten Sie eine Aufgabe des aktuellen Übungsblatts; die Folien zeigen jeweils, welche Aufgabe gerade dran ist. Am Ende beantworten wir die Einstiegsfrage, fassen zusammen und klären, was Sie bis zum nächsten Termin im Selbststudium bearbeiten.</p>
-<p>Im ersten Termin gibt es noch nichts zu wiederholen. Die Zeit des Quiz nutzen wir deshalb für den Rückblick auf die Geschichte und für Organisatorisches.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="prüfung-und-hilfsmittel" class="slide level2">
-<h2>Prüfung und Hilfsmittel</h2>
-<ul>
-<li>Klausur, 120 Minuten, benotet</li>
-<li>Erlaubt: eine zweiseitige Formelsammlung</li>
-<li>Nicht erlaubt: Taschenrechner und weitere Unterlagen</li>
-<li>Aufgabentypen: rechnen, entwerfen, analysieren und begründen – wie in den Übungen</li>
-</ul>
-<aside class="notes">
-<p>Das Modul wird mit einer Klausur von 120 Minuten abgeschlossen. Als Hilfsmittel ist eine zweiseitige Formelsammlung erlaubt, ein Taschenrechner dagegen nicht. Das hat Folgen für die Art, wie wir üben: Alle Rechnungen in dieser Vorlesung sind so angelegt, dass sie von Hand lösbar sind. Sie sollten deshalb früh ein sicheres Gefühl für Zweierpotenzen und für Umrechnungen zwischen Zahlensystemen entwickeln; heute legen wir dafür die Grundlage.</p>
-<p>Die Übungen sind darauf ausgerichtet, dass Sie Verfahren selbstständig anwenden können: Zahlen umrechnen und mit begrenzter Wortbreite rechnen, logische Funktionen aufstellen und minimieren, Zeitablaufdiagramme vervollständigen, Zähler und Automaten entwerfen sowie Eigenschaften realer Bausteine berechnen und begründen. Entsprechende Aufgabentypen sind auch für die Klausur vorgesehen. Das Quiz ergänzt diese Aufgaben, ersetzt sie aber nicht, denn in der Klausur müssen Sie Lösungswege selbst aufschreiben.</p>
-<p>Ein Tipp zur Formelsammlung: Legen Sie sie nicht erst kurz vor der Klausur an, sondern ergänzen Sie sie nach jedem Termin um das, was Sie nachschlagen möchten. Am Ende jedes Termins weise ich auf geeignete Inhalte hin.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="arbeitsaufwand-und-selbststudium" class="slide level2">
-<h2>Arbeitsaufwand und Selbststudium</h2>
-<ul>
-<li>Workload 150 h (5 ECTS-Leistungspunkte)</li>
-<li>Präsenz: 15 Termine × 4 Unterrichtseinheiten (UE) à 45 min, im Modulhandbuch als 60 h gezählt</li>
-<li>Selbststudium: 90 h – Nachbereitung, Übungsblätter, Simulation, Klausurvorbereitung</li>
-<li>Faustregel: etwa 4 h je Termin, dazu rund 30 h für Simulation und Klausurvorbereitung</li>
-</ul>
-<aside class="notes">
-<p>Das Modul umfasst laut Modulhandbuch einen Arbeitsaufwand von 150 Stunden, was 5 ECTS-Leistungspunkten entspricht. Davon weist das Modulhandbuch 60 Stunden als Präsenz aus; das sind die 60 Unterrichtseinheiten dieser Vorlesung, die dort jeweils als eine Stunde gezählt werden. Die übrigen 90 Stunden sind Selbststudium. Eine Unterrichtseinheit, abgekürzt UE, dauert 45 Minuten; ein Termin mit vier UE dauert also drei Stunden reine Lehrzeit.</p>
-<p>Das Selbststudium ist kein optionaler Zusatz, sondern ein fester Teil des Lernwegs. Als Faustregel sollten Sie nach jedem Termin etwa vier Stunden einplanen: für das Nacharbeiten der Folien und des Handouts, für die zusätzlichen Aufgaben auf dem Übungsblatt und für das Nachlesen in der Literatur. Ab Termin 6 kommen Simulationsaufgaben mit dem Werkzeug Digital hinzu, und vor der Klausur bearbeiten Sie eine Probeklausur. Über 15 Termine ergeben die vier Stunden je Termin 60 Stunden; die übrigen rund 30 Stunden sind für diese Simulationsaufgaben und die Klausurvorbereitung vorgesehen.</p>
-<p>Die Handouts enthalten neben den Folien ausführliche Lernnotizen. Sie sind so geschrieben, dass Sie den Stoff auch ohne die mündliche Erklärung nacharbeiten können, etwa wenn Sie einen Termin verpasst haben. Die Musterlösungen zu den Übungsblättern stehen auf der Kurswebsite; versuchen Sie die Aufgaben aber zuerst selbst, denn nur dann merken Sie, wo Ihre Schwierigkeiten liegen.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="literatur-und-werkzeuge" class="slide level2">
-<h2>Literatur und Werkzeuge</h2>
-<ul>
-<li>Fricke: <em>Digitaltechnik</em>, 11. Auflage, Springer Vieweg 2026</li>
-<li>Gehrke, Winzker: <em>Digitaltechnik</em>, 8. Auflage, Springer Vieweg 2022</li>
-<li>Kurswebsite mit Folien, Handouts und Übungsblättern</li>
-<li>Simulationswerkzeug Digital (ab Termin 6, Java ab Version 8)</li>
-<li>QuizAcademy für das Wiederholungsquiz</li>
-</ul>
-<aside class="notes">
-<p>Die Vorlesung orientiert sich an zwei Lehrbüchern. Das Buch von Fricke ist ein Lehr- und Übungsbuch mit vielen Aufgaben und Lösungen und eignet sich besonders zum Üben. Das Buch von Gehrke und Winzker geht in einigen Bereichen weiter, etwa bei programmierbarer Logik und Halbleitertechnik. Für den heutigen Termin passen bei Fricke das Kapitel „Codierung und Zahlensysteme“ und bei Gehrke/Winzker die Kapitel „Einführung“ und „Digitale Codierung von Informationen“; die Zuordnung aller Termine steht im Kursplan. Beide Bücher sind über die Hochschulbibliothek erhältlich; prüfen Sie dort auch, ob ein elektronischer Zugang besteht.</p>
-<p>Folien, Handouts, Übungsblätter und Musterlösungen finden Sie auf der Kurswebsite. Die Materialien sind als Open Educational Resource unter der Lizenz CC BY 4.0 veröffentlicht; Sie dürfen sie also weitergeben und bearbeiten, solange Sie die Urheberschaft nennen.</p>
-<p>Ab Termin 6 arbeiten wir mit Digital, einem freien Simulationsprogramm für digitale Schaltungen. Es benötigt eine Java-Laufzeitumgebung ab Version 8 und läuft unter Windows, macOS und Linux. Installieren Sie es bitte rechtzeitig auf Ihrem Laptop. Das Wiederholungsquiz zu Beginn der Termine findet in QuizAcademy statt; den Zugang erhalten Sie über die Lehrveranstaltung.</p>
+<p>Damit verlassen wir die Geschichte und kommen zu den Inhalten des heutigen Termins.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -586,7 +588,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li>Abschluss und Selbststudium</li>
 </ol>
 <aside class="notes">
-<p>Nach dem Rückblick und der Organisation beginnt der fachliche Teil. Der heutige Termin hat zwei Teile, die eng zusammenhängen. Im ersten Teil klären wir, was ein digitales Signal überhaupt ist und wie aus einer analogen Messgröße eine Folge von Zahlen wird. Dazu betrachten wir die beiden Schritte Abtastung und Quantisierung. Im zweiten Teil geht es darum, wie diese Zahlen mit nur zwei Zuständen dargestellt werden: im Dualsystem und in den kompakteren Schreibweisen oktal und hexadezimal.</p>
+<p>Nach der Organisation und dem Rückblick beginnt der fachliche Teil. Der heutige Termin hat zwei Teile, die eng zusammenhängen. Im ersten Teil klären wir, was ein digitales Signal überhaupt ist und wie aus einer analogen Messgröße eine Folge von Zahlen wird. Dazu betrachten wir die beiden Schritte Abtastung und Quantisierung. Im zweiten Teil geht es darum, wie diese Zahlen mit nur zwei Zuständen dargestellt werden: im Dualsystem und in den kompakteren Schreibweisen oktal und hexadezimal.</p>
 <p>Die Pfeile in der Gliederung zeigen, wann Sie selbst rechnen: Nach dem Abschnitt Quantisierung bearbeiten Sie Übung A, das ist Aufgabe 1 des Übungsblatts 1. Nach den Stellenwertsystemen folgt Übung B mit Aufgabe 2, nach dem Abschnitt zur oktalen und hexadezimalen Darstellung Übung C mit Aufgabe 3. Die Aufgaben 4 bis 9 sind für das Selbststudium gedacht.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
