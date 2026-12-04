@@ -886,7 +886,8 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Was passiert, wenn das Ergebnis mehr Stellen benötigt, als die Wortbreite hergibt? Im Beispiel addieren wir die vorzeichenlosen Zahlen 200 und 100 mit 8 Bit. Das richtige Ergebnis 300 liegt über dem Maximum 255. Die schriftliche Addition liefert ein Ergebnis mit neun Stellen, <span class="math inline">\(1\,0010\,1100_2\)</span>. Die neunte Stelle, fett gesetzt, ist der Übertrag aus der höchsten Stelle. Ein 8-Bit-Register kann sie nicht aufnehmen; gespeichert werden nur die unteren acht Bit, <span class="math inline">\(0010\,1100_2 = 44\)</span>.</p>
 <p>Das passt zum Zahlenkreis: Das Rechenwerk rechnet modulo <span class="math inline">\(2^8 = 256\)</span>, und <span class="math inline">\(300 - 256 = 44\)</span>. Das gespeicherte Ergebnis ist also nicht zufällig falsch, sondern genau um <span class="math inline">\(2^n\)</span> zu klein. Für vorzeichenlose Zahlen ist der Übertrag aus der höchsten Stelle deshalb das Kennzeichen eines ungültigen Ergebnisses: Ist er 1, hat die Summe den Wertebereich von 0 bis 255 verlassen.</p>
-<p>Im Kursmodell hat das Addierwerk dafür einen eigenen Ausgang <span class="math inline">\(C\)</span> für carry; viele Prozessoren speichern dieses Bit nach einer Addition in einem eigenen Statusbit, dem Übertragsflag. Ein Programm kann dieses Bit abfragen und reagieren, etwa eine Fehlermeldung ausgeben oder mit größerer Wortbreite weiterrechnen. Mit dem Übertrag als zusätzlicher Stelle lassen sich auch Zahlen addieren, die breiter als ein Register sind: Man addiert zuerst die unteren Bytes und nimmt den Übertrag in die Addition der oberen Bytes mit.</p>
+<p>Im Kursmodell hat das Addierwerk dafür einen eigenen Ausgang <span class="math inline">\(C\)</span>, nach englisch carry; viele Prozessoren legen dieses Bit nach einer Addition als Übertragsflag ab. Ein Programm kann es abfragen und reagieren, etwa mit größerer Wortbreite weiterrechnen. Halten Sie fest: Für vorzeichenlose Zahlen bedeutet <span class="math inline">\(C = 1\)</span> nach einer Addition ein ungültiges Ergebnis. Welche Rolle <span class="math inline">\(C\)</span> im Zweierkomplement und bei der Subtraktion spielt, klären die nächsten Folien.</p>
+<p><em>Vertiefung:</em> Mit dem Übertrag als zusätzlicher Stelle lassen sich auch Zahlen addieren, die breiter als ein Register sind. Man addiert zuerst die unteren Bytes und nimmt den Übertrag in die Addition der oberen Bytes mit.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -925,10 +926,10 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Beispiel <span class="math inline">\(45 - 28\)</span> mit 8 Bit:</p>
 <p><span class="math display">\[\begin{array}{rrl} &amp; 0010\,1101 &amp; (45)\\ + &amp; 1110\,0100 &amp; (-28 = \overline{0001\,1100} + 1)\\ \hline 1 &amp; 0001\,0001 &amp; (17) \end{array}\]</span></p>
 <aside class="notes">
-<p>Ein Rechenwerk benötigt keine eigene Subtraktionsschaltung. Statt <span class="math inline">\(b\)</span> abzuziehen, addiert man die negierte Zahl <span class="math inline">\(-b\)</span>, und die erhält man im Zweierkomplement durch Invertieren und Addieren von 1. Die Subtraktion wird also auf eine Addition zurückgeführt: <span class="math inline">\(a - b = a + \overline{b} + 1\)</span>.</p>
-<p>Im Beispiel soll <span class="math inline">\(45 - 28\)</span> mit 8 Bit berechnet werden. <span class="math inline">\(28 = 0001\,1100_2\)</span>; invertiert ergibt sich <span class="math inline">\(1110\,0011\)</span>, plus 1 ergibt <span class="math inline">\(1110\,0100\)</span>, das Muster von <span class="math inline">\(-28\)</span>. Die Addition <span class="math inline">\(0010\,1101 + 1110\,0100\)</span> liefert <span class="math inline">\(1\,0001\,0001\)</span>. Die unteren acht Bit sind <span class="math inline">\(0001\,0001_2 = 17\)</span>, das richtige Ergebnis. Der Übertrag aus der höchsten Stelle ist für das Ergebnis im Zweierkomplement wieder ohne Bedeutung.</p>
-<p>In der Hardware wird die „+1“ nicht in einem eigenen Schritt addiert. Ein Addierwerk hat in der niederwertigsten Stelle einen Übertragseingang, der bei der Addition normalerweise 0 ist. Für die Subtraktion setzt man ihn auf 1 und invertiert gleichzeitig alle Bits von <span class="math inline">\(b\)</span>. So erledigt ein und dasselbe Addierwerk mit wenigen zusätzlichen Gattern Addition und Subtraktion. Das Addierwerk selbst bauen Sie in Termin 6 in Digital auf.</p>
-<p>Für Rechnungen von Hand empfiehlt sich dasselbe Vorgehen: zuerst <span class="math inline">\(\overline{b} + 1\)</span> bilden und notieren, dann addieren. Das ist weniger fehleranfällig als das Subtrahieren mit Borgen. Für das Ergebnis ist es gleich, ob man <span class="math inline">\(\overline{b}\)</span> und den Übertragseingang 1 getrennt addiert oder vorab <span class="math inline">\(\overline{b} + 1\)</span> bildet. Für die Flags gibt es zwei Randfälle: Bei <span class="math inline">\(b = 0\)</span> entsteht der Übertrag <span class="math inline">\(C = 1\)</span> erst in der Addition <span class="math inline">\(a + \overline{b} + 1\)</span>, nicht schon beim Bilden von <span class="math inline">\(\overline{b} + 1\)</span>, und bei <span class="math inline">\(b = -2^{n-1}\)</span> ist <span class="math inline">\(-b\)</span> gar nicht darstellbar. Maßgeblich für <span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span> ist deshalb immer die vollständige Addition <span class="math inline">\(a + \overline{b} + 1\)</span>, wie sie das Addierwerk ausführt.</p>
+<p>Ein Rechenwerk benötigt keine eigene Subtraktionsschaltung. Statt <span class="math inline">\(b\)</span> abzuziehen, addiert man <span class="math inline">\(-b\)</span>, und das Muster von <span class="math inline">\(-b\)</span> erhält man im Zweierkomplement durch Invertieren und Addieren von 1. Die Subtraktion wird also auf eine Addition zurückgeführt: <span class="math inline">\(a - b = a + \overline{b} + 1\)</span>.</p>
+<p>Im Beispiel <span class="math inline">\(45 - 28\)</span> mit 8 Bit ist <span class="math inline">\(28 = 0001\,1100_2\)</span>; invertiert ergibt sich <span class="math inline">\(1110\,0011\)</span>, plus 1 ergibt <span class="math inline">\(1110\,0100\)</span>, das Muster von <span class="math inline">\(-28\)</span>. Die Addition <span class="math inline">\(0010\,1101 + 1110\,0100\)</span> liefert <span class="math inline">\(1\,0001\,0001\)</span>. Gespeichert werden die unteren acht Bit, <span class="math inline">\(0001\,0001_2 = 17\)</span>, das richtige Ergebnis. Für das Ergebnis im Zweierkomplement ist der Übertrag aus der höchsten Stelle wieder ohne Bedeutung; was er bei vorzeichenlosen Zahlen aussagt, zeigt die nächste Folie.</p>
+<p>In der Hardware wird die „+1“ nicht in einem eigenen Schritt addiert. Man invertiert alle Bits von <span class="math inline">\(b\)</span> und setzt den Übertragseingang der niederwertigsten Stelle, der bei der Addition 0 ist, auf 1. So erledigt dasselbe Addierwerk Addition und Subtraktion; Sie bauen es in Termin 6 in Digital auf. Von Hand bilden Sie zuerst <span class="math inline">\(\overline{b} + 1\)</span>, notieren das Ergebnis und addieren dann. Das ist weniger fehleranfällig als das Subtrahieren mit Borgen.</p>
+<p><em>Randfälle (Vertiefung):</em> <span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span> gehören immer zur vollständigen Addition <span class="math inline">\(a + \overline{b} + 1\)</span>, wie sie das Addierwerk ausführt. Wer <span class="math inline">\(-b\)</span> vorab bildet und dann addiert, erhält in zwei Fällen andere Flags. Bei <span class="math inline">\(b = 0\)</span> entsteht der Übertrag <span class="math inline">\(C = 1\)</span> erst in der vollständigen Addition, nicht schon beim Bilden von <span class="math inline">\(\overline{b} + 1\)</span>. Bei <span class="math inline">\(b = -2^{n-1}\)</span> ist <span class="math inline">\(-b\)</span> nicht darstellbar, denn <span class="math inline">\(\overline{b} + 1\)</span> ergibt wieder das Muster von <span class="math inline">\(b\)</span>; die Folie „Überlauf erkennen“ greift diesen Fall auf.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -947,13 +948,20 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p><span class="math display">\[\begin{array}{rrl} &amp; 0101 &amp; (5)\\ + &amp; 1001 &amp; (\overline{0111} + 1)\\ \hline 0 &amp; 1110 &amp; \end{array}\]</span></p>
 <ul>
 <li>Zweierkomplement: <span class="math inline">\(1110 = -2\)</span>, richtig</li>
-<li>Vorzeichenlos nicht darstellbar: <span class="math inline">\(C = 0\)</span> zeigt das Borgen an.</li>
-<li>Ablage dieses Bits je nach Prozessor verschieden</li>
+<li>Vorzeichenlos: <span class="math inline">\(-2\)</span> nicht darstellbar, <span class="math inline">\(C = 0\)</span> zeigt das Borgen an</li>
+<li>Vorzeichenlos gültig ist eine Subtraktion also nur mit <span class="math inline">\(C = 1\)</span></li>
 </ul>
 <aside class="notes">
-<p>Bei der Subtraktion vorzeichenloser Zahlen kehrt sich die Bedeutung des Übertrags um. Im Beispiel wird <span class="math inline">\(5 - 7\)</span> mit 4 Bit berechnet, wieder als <span class="math inline">\(a + \overline{b} + 1\)</span>. <span class="math inline">\(7 = 0111\)</span>, invertiert <span class="math inline">\(1000\)</span>, plus 1 ergibt <span class="math inline">\(1001\)</span>. Die Addition <span class="math inline">\(0101 + 1001\)</span> liefert <span class="math inline">\(1110\)</span> ohne Übertrag aus der höchsten Stelle.</p>
-<p>Im Zweierkomplement ist das Ergebnis <span class="math inline">\(1110 = -2\)</span> richtig. Vorzeichenlos dagegen gibt es kein richtiges Ergebnis, denn <span class="math inline">\(-2\)</span> liegt nicht im Bereich 0 bis 15. Vorzeichenlos gelesen steht dort 14, also <span class="math inline">\(-2 + 16\)</span>: Das Rechenwerk hat sich, wie beim Kilometerzähler, eine 16 „geborgt“. Bei dieser Form der Subtraktion gilt deshalb: Ist <span class="math inline">\(b \le a\)</span>, entsteht ein Übertrag <span class="math inline">\(C = 1\)</span> und das vorzeichenlose Ergebnis ist gültig; ist <span class="math inline">\(b &gt; a\)</span>, bleibt <span class="math inline">\(C = 0\)</span> und es wurde geborgt. Prüfen Sie das am Beispiel <span class="math inline">\(45 - 28\)</span> der vorigen Folie: Dort war <span class="math inline">\(C = 1\)</span>, und 17 ist auch vorzeichenlos richtig.</p>
-<p>Die Regel ist leicht zu verwechseln. Bei der Addition bedeutet <span class="math inline">\(C = 1\)</span> ein ungültiges vorzeichenloses Ergebnis, bei der Subtraktion nach dem Verfahren <span class="math inline">\(a + \overline{b} + 1\)</span> bedeutet <span class="math inline">\(C = 0\)</span> ein ungültiges Ergebnis. Hinzu kommt, dass Prozessoren dieses Bit nach einer Subtraktion unterschiedlich ablegen: Manche speichern den Übertrag wie berechnet, andere sein Gegenteil als Borgebit (englisch borrow). Welche Konvention gilt, steht in der Befehlssatzbeschreibung des jeweiligen Prozessors. In diesem Kurs geben wir bei Aufgaben immer an, welche Konvention gemeint ist.</p>
+<p>Bei der Subtraktion vorzeichenloser Zahlen kehrt sich die Bedeutung des Übertrags um. Im Beispiel wird <span class="math inline">\(5 - 7\)</span> mit 4 Bit als <span class="math inline">\(a + \overline{b} + 1\)</span> berechnet: <span class="math inline">\(7 = 0111\)</span>, invertiert <span class="math inline">\(1000\)</span>, plus 1 ergibt <span class="math inline">\(1001\)</span>. Die Addition <span class="math inline">\(0101 + 1001\)</span> liefert <span class="math inline">\(1110\)</span> ohne Übertrag aus der höchsten Stelle, also <span class="math inline">\(C = 0\)</span>.</p>
+<p>Im Zweierkomplement ist <span class="math inline">\(1110 = -2\)</span> richtig. Vorzeichenlos liegt <span class="math inline">\(-2\)</span> nicht im Bereich 0 bis 15; gelesen wird <span class="math inline">\(14 = -2 + 16\)</span>. Wie beim Kilometerzähler hat sich das Rechenwerk eine 16 „geborgt“. Allgemein rechnet das Addierwerk vorzeichenlos <span class="math inline">\(a + (2^n - 1 - b) + 1 = a - b + 2^n\)</span>. Diese Summe erreicht <span class="math inline">\(2^n\)</span>, erzeugt also <span class="math inline">\(C = 1\)</span>, genau dann, wenn <span class="math inline">\(b \le a\)</span> ist, und das ist genau der Fall, in dem das vorzeichenlose Ergebnis gültig ist. Zur Probe: Bei <span class="math inline">\(45 - 28\)</span> auf der vorigen Folie war <span class="math inline">\(C = 1\)</span>, und 17 ist auch vorzeichenlos richtig.</p>
+<p>Damit kennen Sie alle Rollen des Übertrags <span class="math inline">\(C\)</span>:</p>
+<ul>
+<li>vorzeichenlos addieren: <span class="math inline">\(C = 1\)</span> heißt ungültig,</li>
+<li>vorzeichenlos subtrahieren über <span class="math inline">\(a + \overline{b} + 1\)</span>: <span class="math inline">\(C = 0\)</span> heißt ungültig,</li>
+<li>Zweierkomplement: <span class="math inline">\(C\)</span> sagt nichts über die Gültigkeit.</li>
+</ul>
+<p>Für das Zweierkomplement brauchen wir deshalb ein eigenes Kennzeichen, den Überlauf.</p>
+<p><em>Vertiefung:</em> Prozessoren legen dieses Bit nach einer Subtraktion unterschiedlich ab, manche als berechneten Übertrag, andere invertiert als Borgebit (englisch borrow). Welche Konvention gilt, steht in der Befehlssatzbeschreibung des jeweiligen Prozessors. In diesem Kurs ist <span class="math inline">\(C\)</span> immer der Übertrag der Addition <span class="math inline">\(a + \overline{b} + 1\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -994,151 +1002,16 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <h2>Überlauf erkennen</h2>
 <ul>
 <li>Addition: Summanden mit gleichem Vorzeichen, Summe mit anderem <span class="math inline">\(\Rightarrow\)</span> Überlauf</li>
-<li>Subtraktion <span class="math inline">\(a - b\)</span>: <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> mit verschiedenem Vorzeichen, Ergebnis mit anderem als <span class="math inline">\(a\)</span> <span class="math inline">\(\Rightarrow\)</span> Überlauf</li>
+<li>Subtraktion <span class="math inline">\(a - b\)</span>: <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> verschiedene Vorzeichen, Ergebnis anders als <span class="math inline">\(a\)</span> <span class="math inline">\(\Rightarrow\)</span> Überlauf</li>
 <li>Im Rechenwerk: Überträge der beiden höchsten Stellen vergleichen</li>
 </ul>
 <p><span class="math display">\[V = 1 \quad\Leftrightarrow\quad c_n \ne c_{n-1}\]</span></p>
 <p><span class="math inline">\(c_{n-1}\)</span>: Übertrag ins MSB, <span class="math inline">\(c_n = C\)</span>: Übertrag aus dem MSB</p>
 <aside class="notes">
-<p>Für das Erkennen eines Überlaufs gibt es zwei gleichwertige Regeln. Die erste eignet sich für Rechnungen von Hand: Ein Überlauf liegt genau dann vor, wenn beide Summanden dasselbe Vorzeichen haben und die Summe ein anderes. Haben die Summanden verschiedene Vorzeichen, kann kein Überlauf entstehen. Der Grund ist anschaulich: Die Summe liegt dann zwischen den beiden Summanden, und beide waren darstellbar. Für die Subtraktion <span class="math inline">\(a - b\)</span> lautet die entsprechende Regel: Ein Überlauf liegt genau dann vor, wenn <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> verschiedene Vorzeichen haben und das Ergebnis ein anderes Vorzeichen als <span class="math inline">\(a\)</span> hat. Formulieren Sie die Regel für die Subtraktion mit <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> selbst, nicht mit <span class="math inline">\(-b\)</span>: Für <span class="math inline">\(b = -2^{n-1}\)</span> ist <span class="math inline">\(-b\)</span> nicht darstellbar, und <span class="math inline">\(0 - (-128)\)</span> mit 8 Bit wäre sonst fälschlich ohne Überlauf.</p>
-<p>Die zweite Regel eignet sich für die Hardware, weil sie die Vorzeichen nicht interpretieren muss. Sie vergleicht zwei Überträge: <span class="math inline">\(c_{n-1}\)</span> ist der Übertrag, der in die höchste Stelle hineingeht, <span class="math inline">\(c_n\)</span> der Übertrag, der aus ihr herauskommt. <span class="math inline">\(c_n\)</span> ist also genau das Übertragsflag <span class="math inline">\(C\)</span>. Ein Überlauf liegt genau dann vor, wenn sich die beiden unterscheiden. Im Beispiel <span class="math inline">\(100 + 50\)</span> geht ein Übertrag in das MSB hinein, <span class="math inline">\(c_7 = 1\)</span>, aber keiner heraus, <span class="math inline">\(c_8 = 0\)</span>; also <span class="math inline">\(V = 1\)</span>.</p>
-<p>Die Funktion „genau dann 1, wenn zwei Bits verschieden sind“ heißt Exklusiv-Oder, kurz XOR. Sie lernen sie in den kommenden Terminen als Verknüpfung der Schaltalgebra kennen; dann lässt sich die Regel als <span class="math inline">\(V = c_n \oplus c_{n-1}\)</span> schreiben. Die nächste Folie zeigt, warum die Regel stimmt.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="warum-der-vergleich-der-überträge-funktioniert" class="slide level2">
-<h2>Warum der Vergleich der Überträge funktioniert</h2>
-<p>Höchste Stelle mit den MSB <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> der Summanden, Summenbit <span class="math inline">\(s\)</span>:</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th style="text-align: center;"><span class="math inline">\(a\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(b\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(c_{n-1}\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(s\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(c_n\)</span></th>
-<th>Fall</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td>positiv + positiv = positiv</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td>positiv + positiv = negativ: Überlauf</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td>negativ + negativ = positiv: Überlauf</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td>negativ + negativ = negativ</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">verschieden</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><span class="math inline">\(x\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\overline{x}\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(x\)</span></td>
-<td>kein Überlauf möglich</td>
-</tr>
-</tbody>
-</table>
-<aside class="notes">
-<p>Die Tabelle betrachtet nur die höchste Stelle, denn dort entscheidet sich das Vorzeichen der Summe. <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> sind die MSB der beiden Summanden, also ihre Vorzeichen, <span class="math inline">\(c_{n-1}\)</span> ist der hereinkommende Übertrag, <span class="math inline">\(s\)</span> das Summenbit, also das Vorzeichen des Ergebnisses, und <span class="math inline">\(c_n\)</span> der herausgehende Übertrag.</p>
-<p>Sind beide Summanden positiv, <span class="math inline">\(a = b = 0\)</span>, dann hängt alles am hereinkommenden Übertrag. Ohne ihn ist die Summe positiv, das ist richtig. Mit ihm wird <span class="math inline">\(s = 1\)</span>, die Summe erscheint negativ: Überlauf. In diesem Fall ist <span class="math inline">\(c_{n-1} = 1\)</span> und <span class="math inline">\(c_n = 0\)</span>, die beiden Überträge sind verschieden. Sind beide Summanden negativ, <span class="math inline">\(a = b = 1\)</span>, entsteht in jedem Fall ein herausgehender Übertrag, <span class="math inline">\(c_n = 1\)</span>. Fehlt der hereinkommende Übertrag, ist <span class="math inline">\(s = 0\)</span>, die Summe erscheint positiv: Überlauf, und wieder sind die Überträge verschieden. Mit hereinkommendem Übertrag ist die Summe richtig negativ, und beide Überträge sind 1.</p>
-<p>Bleibt der Fall verschiedener Vorzeichen in der letzten Zeile. Dann ist <span class="math inline">\(a + b = 1\)</span>; mit dem hereinkommenden Übertrag <span class="math inline">\(x\)</span> ergibt sich <span class="math inline">\(s = \overline{x}\)</span> und <span class="math inline">\(c_n = x\)</span>. Die Überträge sind immer gleich, ein Überlauf ist nicht möglich. Damit ist die Regel für alle Fälle gezeigt: Ein Überlauf liegt genau dann vor, wenn <span class="math inline">\(c_n \ne c_{n-1}\)</span>.</p>
-<p><em>Moderation:</em> Diese Folie ist für das Selbststudium vorgesehen und wird im Termin nur kurz gezeigt; für Übung B genügt die Regel der vorigen Folie.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="übertrag-und-überlauf-vier-fälle" class="slide level2">
-<h2>Übertrag und Überlauf: vier Fälle</h2>
-<p>8-Bit-Additionen:</p>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Rechnung</th>
-<th style="text-align: center;"><span class="math inline">\(C\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(V\)</span></th>
-<th>vorzeichenlos</th>
-<th>Zweierkomplement</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>0x30 + 0x40 = 0x70</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td>112, richtig</td>
-<td>112, richtig</td>
-</tr>
-<tr class="even">
-<td>0xF0 + 0x20 = 0x10</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td>16 statt 272</td>
-<td>16, richtig</td>
-</tr>
-<tr class="odd">
-<td>0x50 + 0x40 = 0x90</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td>144, richtig</td>
-<td><span class="math inline">\(-112\)</span> statt 144</td>
-</tr>
-<tr class="even">
-<td>0x90 + 0xA0 = 0x30</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td>48 statt 304</td>
-<td>48 statt <span class="math inline">\(-208\)</span></td>
-</tr>
-</tbody>
-</table>
-<p><span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span> sind unabhängig: Alle vier Kombinationen kommen vor.</p>
-<aside class="notes">
-<p>Die Tabelle fasst den Abschnitt zusammen. Jede Zeile ist eine 8-Bit-Addition in hexadezimaler Schreibweise, und für jede ist angegeben, welche Flags entstehen und für welche Interpretation das Ergebnis gültig ist.</p>
-<p>Hexadezimal addiert man stellenweise wie im Dezimalsystem, nur entsteht ein Übertrag erst ab 16: Bei 0xF0 + 0x20 ergibt die obere Stelle <span class="math inline">\(15 + 2 = 17 = 16 + 1\)</span>, also die Ziffer 1 und einen Übertrag; das Ergebnis ist 0x110, gespeichert 0x10. Wer unsicher ist, rechnet über das Dualsystem.</p>
-<p>In der ersten Zeile liegen beide Summanden und die Summe in der Hälfte mit MSB = 0, also zwischen 0x00 und 0x7F; keine der beiden Grenzen wird überschritten, weder <span class="math inline">\(C\)</span> noch <span class="math inline">\(V\)</span> werden gesetzt, und beide Interpretationen sind richtig. In der zweiten Zeile ist 0xF0 vorzeichenlos 240, im Zweierkomplement <span class="math inline">\(-16\)</span>. Die Summe überschreitet die Grenze zwischen 0xFF und 0x00, also entsteht ein Übertrag: Vorzeichenlos ist das Ergebnis falsch, im Zweierkomplement mit <span class="math inline">\(-16 + 32 = 16\)</span> richtig. In der dritten Zeile ist es umgekehrt: Die Summe überschreitet die Grenze zwischen 0x7F und 0x80, also ein Überlauf ohne Übertrag. In der vierten Zeile werden zwei im Zweierkomplement negative Zahlen addiert, deren Summe <span class="math inline">\(-208\)</span> unter <span class="math inline">\(-128\)</span> liegt; zugleich überschreitet die vorzeichenlose Summe 304 den Wert 255. Beide Flags sind gesetzt, und beide Interpretationen sind falsch.</p>
-<p>Die Kernaussage: Übertrag und Überlauf sind zwei unabhängige Informationen. Ein Addierwerk mit Ausgängen für <span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span>, wie im Kursmodell, liefert immer beide, weil es nicht weiß, welche Interpretation das Programm meint. Für vorzeichenlose Zahlen ist <span class="math inline">\(C\)</span> maßgeblich, für Zahlen im Zweierkomplement <span class="math inline">\(V\)</span>. Viele Prozessoren speichern diese Informationen in einem Statusregister, oft zusammen mit Bits dafür, ob das Ergebnis null ist und ob sein MSB gesetzt ist; es gibt aber auch Befehlssätze ohne solche Statusbits. Namen und Details unterscheiden sich je nach Prozessor; das gehört zur Mikrocomputertechnik.</p>
+<p>Für das Erkennen eines Überlaufs gibt es zwei gleichwertige Regeln. Die erste ist für Rechnungen von Hand gedacht: Ein Überlauf liegt genau dann vor, wenn beide Summanden dasselbe Vorzeichen haben und die Summe ein anderes. Bei verschiedenen Vorzeichen ist kein Überlauf möglich, denn die Summe liegt dann zwischen den beiden Summanden, und beide waren darstellbar. Für die Subtraktion <span class="math inline">\(a - b\)</span> formuliert man die Regel mit <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> selbst: Ein Überlauf liegt genau dann vor, wenn <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> verschiedene Vorzeichen haben und das Ergebnis ein anderes Vorzeichen als <span class="math inline">\(a\)</span> hat.</p>
+<p>Die zweite Regel ist für die Hardware gedacht, weil sie keine Vorzeichen deuten muss. Sie vergleicht den Übertrag <span class="math inline">\(c_{n-1}\)</span> in die höchste Stelle mit dem Übertrag <span class="math inline">\(c_n\)</span> aus ihr heraus; <span class="math inline">\(c_n\)</span> ist genau das Übertragsflag <span class="math inline">\(C\)</span>. Sind beide verschieden, liegt ein Überlauf vor. Im Beispiel <span class="math inline">\(100 + 50\)</span> geht ein Übertrag in das MSB hinein, <span class="math inline">\(c_7 = 1\)</span>, aber keiner heraus, <span class="math inline">\(c_8 = 0\)</span>; also <span class="math inline">\(V = 1\)</span>. Die Funktion „genau dann 1, wenn zwei Bits verschieden sind“ heißt Exklusiv-Oder, kurz XOR. In Termin 3 lernen Sie dafür das Zeichen <span class="math inline">\(\oplus\)</span> kennen; damit lautet die Regel <span class="math inline">\(V = c_n \oplus c_{n-1}\)</span>.</p>
+<p><em>Vertiefung zum Nachlesen, warum der Vergleich der Überträge funktioniert:</em> Über das Vorzeichen der Summe entscheidet die höchste Stelle. Dort werden die Vorzeichenbits <span class="math inline">\(a_{n-1}\)</span> und <span class="math inline">\(b_{n-1}\)</span> der Summanden und der hereinkommende Übertrag <span class="math inline">\(c_{n-1}\)</span> addiert; es entstehen das Vorzeichenbit <span class="math inline">\(s_{n-1}\)</span> der Summe und der herausgehende Übertrag <span class="math inline">\(c_n\)</span>. Sind beide Summanden positiv, <span class="math inline">\(a_{n-1} = b_{n-1} = 0\)</span>, dann ist <span class="math inline">\(c_n = 0\)</span> und <span class="math inline">\(s_{n-1} = c_{n-1}\)</span>: Ein hereinkommender Übertrag macht die Summe scheinbar negativ, und genau dann sind die Überträge verschieden. Sind beide negativ, <span class="math inline">\(a_{n-1} = b_{n-1} = 1\)</span>, dann ist <span class="math inline">\(c_n = 1\)</span> und <span class="math inline">\(s_{n-1} = c_{n-1}\)</span>: Fehlt der hereinkommende Übertrag, erscheint die Summe positiv, und wieder sind die Überträge verschieden. Bei verschiedenen Vorzeichen ist <span class="math inline">\(a_{n-1} + b_{n-1} = 1\)</span>; mit <span class="math inline">\(c_{n-1} = x\)</span> folgt <span class="math inline">\(s_{n-1} = \overline{x}\)</span> und <span class="math inline">\(c_n = x\)</span>, die Überträge sind immer gleich. In allen Fällen gilt also: Überlauf genau dann, wenn <span class="math inline">\(c_n \ne c_{n-1}\)</span>.</p>
+<p><em>Randfall (Vertiefung):</em> Formulieren Sie die Subtraktionsregel nicht mit <span class="math inline">\(-b\)</span>. Für <span class="math inline">\(b = -2^{n-1}\)</span> ist <span class="math inline">\(-b\)</span> nicht darstellbar, und <span class="math inline">\(0 - (-128)\)</span> mit 8 Bit erschiene sonst fälschlich ohne Überlauf. Die Regel mit <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> erkennt diesen Überlauf, denn <span class="math inline">\(\overline{b}\)</span> hat stets das entgegengesetzte Vorzeichen von <span class="math inline">\(b\)</span>; sie wertet also wie die Hardware-Regel die tatsächlich ausgeführte Addition <span class="math inline">\(a + \overline{b} + 1\)</span> aus.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1198,17 +1071,87 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           display:block!important;
       }</style></aside>
 </section>
+<section id="übertrag-und-überlauf-vier-fälle" class="slide level2">
+<h2>Übertrag und Überlauf: vier Fälle</h2>
+<p>8-Bit-Additionen:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Rechnung</th>
+<th style="text-align: center;"><span class="math inline">\(C\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(V\)</span></th>
+<th>vorzeichenlos</th>
+<th>Zweierkomplement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0x30 + 0x40 = 0x70</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td>112, richtig</td>
+<td>112, richtig</td>
+</tr>
+<tr class="even">
+<td>0xF0 + 0x20 = 0x10</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td>16 statt 272</td>
+<td>16, richtig</td>
+</tr>
+<tr class="odd">
+<td>0x50 + 0x40 = 0x90</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td>144, richtig</td>
+<td><span class="math inline">\(-112\)</span> statt 144</td>
+</tr>
+<tr class="even">
+<td>0x90 + 0xA0 = 0x30</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td>48 statt 304</td>
+<td>48 statt <span class="math inline">\(-208\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span> sind unabhängig: Alle vier Kombinationen kommen vor.</p>
+<aside class="notes">
+<p>Die Tabelle fasst den Abschnitt zusammen. Jede Zeile ist eine 8-Bit-Addition in hexadezimaler Schreibweise mit den entstehenden Flags und der Deutung in beiden Interpretationen. Hexadezimal addiert man stellenweise wie im Dezimalsystem, nur entsteht ein Übertrag erst ab 16: Bei 0xF0 + 0x20 ergibt die obere Stelle <span class="math inline">\(15 + 2 = 17 = 16 + 1\)</span>, also die Ziffer 1 und einen Übertrag; gespeichert wird 0x10. Wer unsicher ist, rechnet über das Dualsystem.</p>
+<p>Ordnen Sie die Zeilen am Zahlenkreis ein. In der ersten Zeile bleiben Summanden und Summe zwischen 0x00 und 0x7F; keine Grenze wird überschritten, beide Interpretationen sind richtig. In der zweiten Zeile überschreitet die Summe die Grenze zwischen 0xFF und 0x00: Es entsteht ein Übertrag, vorzeichenlos ist das Ergebnis falsch, im Zweierkomplement mit <span class="math inline">\(-16 + 32 = 16\)</span> richtig. In der dritten Zeile überschreitet die Summe die Grenze zwischen 0x7F und 0x80: ein Überlauf ohne Übertrag. In der vierten Zeile werden zwei im Zweierkomplement negative Zahlen addiert, deren Summe <span class="math inline">\(-208\)</span> unter <span class="math inline">\(-128\)</span> liegt; zugleich übersteigt die vorzeichenlose Summe 304 den Wert 255. Beide Flags sind gesetzt, beide Interpretationen sind falsch.</p>
+<p>Die Kernaussage: Übertrag und Überlauf sind zwei unabhängige Informationen. Das Addierwerk liefert immer beide, weil es nicht weiß, welche Interpretation das Programm meint. Für vorzeichenlose Zahlen ist <span class="math inline">\(C\)</span> maßgeblich, für das Zweierkomplement <span class="math inline">\(V\)</span>. Der folgende Kurzcheck prüft genau diese Zuordnung.</p>
+<p><em>Vertiefung:</em> Viele Prozessoren legen <span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span> in einem Statusregister ab, oft zusammen mit Bits für ein Ergebnis null und ein gesetztes MSB; es gibt aber auch Befehlssätze ohne solche Statusbits. Namen und Details gehören zur Mikrocomputertechnik.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="kurzcheck-flags-deuten" class="slide level2">
 <h2>Kurzcheck: Flags deuten</h2>
 <p>4 Bit: <span class="math inline">\(1100 + 0110\)</span></p>
 <ul>
 <li>Wie lauten Ergebnis, <span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span>?</li>
 <li>Für welche Interpretation ist das Ergebnis richtig?</li>
+<li>Welcher Zeile der Tabelle mit den vier Fällen entspricht das?</li>
 </ul>
 <aside class="notes">
 <p>Der Kurzcheck dauert etwa zwei Minuten. Die Addition <span class="math inline">\(1100 + 0110\)</span> liefert <span class="math inline">\(1\,0010\)</span>; mit 4 Bit bleibt <span class="math inline">\(0010\)</span>, und es entsteht ein Übertrag, also <span class="math inline">\(C = 1\)</span>. Für den Überlauf prüfen wir die Vorzeichen: <span class="math inline">\(1100\)</span> ist im Zweierkomplement negativ, <span class="math inline">\(0110\)</span> positiv. Bei verschiedenen Vorzeichen ist kein Überlauf möglich, also <span class="math inline">\(V = 0\)</span>. Zur Kontrolle mit der Hardware-Regel: In die höchste Stelle geht ein Übertrag hinein, und einer kommt heraus; beide sind 1, also gleich.</p>
-<p>Die Deutung folgt aus den Flags. Im Zweierkomplement ist <span class="math inline">\(V\)</span> maßgeblich, und <span class="math inline">\(V = 0\)</span> bedeutet ein gültiges Ergebnis: <span class="math inline">\(-4 + 6 = 2\)</span>, richtig. Vorzeichenlos ist <span class="math inline">\(C\)</span> maßgeblich, und <span class="math inline">\(C = 1\)</span> bedeutet ein ungültiges Ergebnis: <span class="math inline">\(12 + 6 = 18\)</span> passt nicht in 4 Bit, gespeichert wurde <span class="math inline">\(18 - 16 = 2\)</span>.</p>
-<p>Wer hier unsicher war, sollte die Tabelle mit den vier Fällen noch einmal durchgehen. In Übung B wenden Sie genau dieses Vorgehen auf mehrere Rechnungen an: zuerst stellenweise rechnen und die Überträge mitschreiben, dann <span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span> bestimmen, zuletzt beurteilen, für welche Interpretation das Ergebnis gültig ist.</p>
+<p>Die Deutung folgt aus den Flags. Im Zweierkomplement ist <span class="math inline">\(V\)</span> maßgeblich, und <span class="math inline">\(V = 0\)</span> bedeutet ein gültiges Ergebnis: <span class="math inline">\(-4 + 6 = 2\)</span>, richtig. Vorzeichenlos ist <span class="math inline">\(C\)</span> maßgeblich, und <span class="math inline">\(C = 1\)</span> bedeutet ein ungültiges Ergebnis: <span class="math inline">\(12 + 6 = 18\)</span> passt nicht in 4 Bit, gespeichert wurde <span class="math inline">\(18 - 16 = 2\)</span>. Das entspricht der zweiten Zeile der Tabelle, wie bei 0xF0 + 0x20: Übertrag ohne Überlauf.</p>
+<p>Für Übung B lohnt ein Blick auf die typischen Stolpersteine:</p>
+<ul>
+<li><span class="math inline">\(C = 1\)</span> bei einem gültigen Ergebnis im Zweierkomplement, wie hier. Wer „<span class="math inline">\(C = 1\)</span>, also falsch“ schließt, verwechselt Übertrag und Überlauf.</li>
+<li>Beim Negieren die <span class="math inline">\(+1\)</span> vergessen, also nur <span class="math inline">\(\overline{b}\)</span> statt <span class="math inline">\(\overline{b} + 1\)</span> addieren.</li>
+<li>Bei der Subtraktion <span class="math inline">\(C\)</span> wie bei der Addition deuten. Vorzeichenlos zeigt dort <span class="math inline">\(C = 0\)</span> das Borgen an.</li>
+<li>Überträge nicht mitschreiben. Dann fehlen die Überträge in die und aus der höchsten Stelle zur Kontrolle von <span class="math inline">\(V\)</span>.</li>
+</ul>
+<p>Gehen Sie in Übung B deshalb immer gleich vor: zuerst stellenweise rechnen und die Überträge mitschreiben, dann <span class="math inline">\(C\)</span> und <span class="math inline">\(V\)</span> bestimmen, zuletzt beurteilen, für welche Interpretation das Ergebnis gültig ist.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
