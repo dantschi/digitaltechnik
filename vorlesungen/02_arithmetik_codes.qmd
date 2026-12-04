@@ -430,7 +430,9 @@ Was passiert, wenn das Ergebnis mehr Stellen benötigt, als die Wortbreite hergi
 
 Das passt zum Zahlenkreis: Das Rechenwerk rechnet modulo $2^8 = 256$, und $300 - 256 = 44$. Das gespeicherte Ergebnis ist also nicht zufällig falsch, sondern genau um $2^n$ zu klein. Für vorzeichenlose Zahlen ist der Übertrag aus der höchsten Stelle deshalb das Kennzeichen eines ungültigen Ergebnisses: Ist er 1, hat die Summe den Wertebereich von 0 bis 255 verlassen.
 
-Im Kursmodell hat das Addierwerk dafür einen eigenen Ausgang $C$ für carry; viele Prozessoren speichern dieses Bit nach einer Addition in einem eigenen Statusbit, dem Übertragsflag. Ein Programm kann dieses Bit abfragen und reagieren, etwa eine Fehlermeldung ausgeben oder mit größerer Wortbreite weiterrechnen. Mit dem Übertrag als zusätzlicher Stelle lassen sich auch Zahlen addieren, die breiter als ein Register sind: Man addiert zuerst die unteren Bytes und nimmt den Übertrag in die Addition der oberen Bytes mit.
+Im Kursmodell hat das Addierwerk dafür einen eigenen Ausgang $C$, nach englisch carry; viele Prozessoren legen dieses Bit nach einer Addition als Übertragsflag ab. Ein Programm kann es abfragen und reagieren, etwa mit größerer Wortbreite weiterrechnen. Halten Sie fest: Für vorzeichenlose Zahlen bedeutet $C = 1$ nach einer Addition ein ungültiges Ergebnis. Welche Rolle $C$ im Zweierkomplement und bei der Subtraktion spielt, klären die nächsten Folien.
+
+*Vertiefung:* Mit dem Übertrag als zusätzlicher Stelle lassen sich auch Zahlen addieren, die breiter als ein Register sind. Man addiert zuerst die unteren Bytes und nimmt den Übertrag in die Addition der oberen Bytes mit.
 :::
 
 ## Addierwerk im Zweierkomplement
@@ -456,13 +458,13 @@ Beispiel $45 - 28$ mit 8 Bit:
 $$\begin{array}{rrl} & 0010\,1101 & (45)\\ + & 1110\,0100 & (-28 = \overline{0001\,1100} + 1)\\ \hline 1 & 0001\,0001 & (17) \end{array}$$
 
 ::: notes
-Ein Rechenwerk benötigt keine eigene Subtraktionsschaltung. Statt $b$ abzuziehen, addiert man die negierte Zahl $-b$, und die erhält man im Zweierkomplement durch Invertieren und Addieren von 1. Die Subtraktion wird also auf eine Addition zurückgeführt: $a - b = a + \overline{b} + 1$.
+Ein Rechenwerk benötigt keine eigene Subtraktionsschaltung. Statt $b$ abzuziehen, addiert man $-b$, und das Muster von $-b$ erhält man im Zweierkomplement durch Invertieren und Addieren von 1. Die Subtraktion wird also auf eine Addition zurückgeführt: $a - b = a + \overline{b} + 1$.
 
-Im Beispiel soll $45 - 28$ mit 8 Bit berechnet werden. $28 = 0001\,1100_2$; invertiert ergibt sich $1110\,0011$, plus 1 ergibt $1110\,0100$, das Muster von $-28$. Die Addition $0010\,1101 + 1110\,0100$ liefert $1\,0001\,0001$. Die unteren acht Bit sind $0001\,0001_2 = 17$, das richtige Ergebnis. Der Übertrag aus der höchsten Stelle ist für das Ergebnis im Zweierkomplement wieder ohne Bedeutung.
+Im Beispiel $45 - 28$ mit 8 Bit ist $28 = 0001\,1100_2$; invertiert ergibt sich $1110\,0011$, plus 1 ergibt $1110\,0100$, das Muster von $-28$. Die Addition $0010\,1101 + 1110\,0100$ liefert $1\,0001\,0001$. Gespeichert werden die unteren acht Bit, $0001\,0001_2 = 17$, das richtige Ergebnis. Für das Ergebnis im Zweierkomplement ist der Übertrag aus der höchsten Stelle wieder ohne Bedeutung; was er bei vorzeichenlosen Zahlen aussagt, zeigt die nächste Folie.
 
-In der Hardware wird die „+1“ nicht in einem eigenen Schritt addiert. Ein Addierwerk hat in der niederwertigsten Stelle einen Übertragseingang, der bei der Addition normalerweise 0 ist. Für die Subtraktion setzt man ihn auf 1 und invertiert gleichzeitig alle Bits von $b$. So erledigt ein und dasselbe Addierwerk mit wenigen zusätzlichen Gattern Addition und Subtraktion. Das Addierwerk selbst bauen Sie in Termin 6 in Digital auf.
+In der Hardware wird die „+1“ nicht in einem eigenen Schritt addiert. Man invertiert alle Bits von $b$ und setzt den Übertragseingang der niederwertigsten Stelle, der bei der Addition 0 ist, auf 1. So erledigt dasselbe Addierwerk Addition und Subtraktion; Sie bauen es in Termin 6 in Digital auf. Von Hand bilden Sie zuerst $\overline{b} + 1$, notieren das Ergebnis und addieren dann. Das ist weniger fehleranfällig als das Subtrahieren mit Borgen.
 
-Für Rechnungen von Hand empfiehlt sich dasselbe Vorgehen: zuerst $\overline{b} + 1$ bilden und notieren, dann addieren. Das ist weniger fehleranfällig als das Subtrahieren mit Borgen. Für das Ergebnis ist es gleich, ob man $\overline{b}$ und den Übertragseingang 1 getrennt addiert oder vorab $\overline{b} + 1$ bildet. Für die Flags gibt es zwei Randfälle: Bei $b = 0$ entsteht der Übertrag $C = 1$ erst in der Addition $a + \overline{b} + 1$, nicht schon beim Bilden von $\overline{b} + 1$, und bei $b = -2^{n-1}$ ist $-b$ gar nicht darstellbar. Maßgeblich für $C$ und $V$ ist deshalb immer die vollständige Addition $a + \overline{b} + 1$, wie sie das Addierwerk ausführt.
+*Randfälle (Vertiefung):* $C$ und $V$ gehören immer zur vollständigen Addition $a + \overline{b} + 1$, wie sie das Addierwerk ausführt. Wer $-b$ vorab bildet und dann addiert, erhält in zwei Fällen andere Flags. Bei $b = 0$ entsteht der Übertrag $C = 1$ erst in der vollständigen Addition, nicht schon beim Bilden von $\overline{b} + 1$. Bei $b = -2^{n-1}$ ist $-b$ nicht darstellbar, denn $\overline{b} + 1$ ergibt wieder das Muster von $b$; die Folie „Überlauf erkennen“ greift diesen Fall auf.
 :::
 
 ## Übertrag beim Subtrahieren
@@ -472,15 +474,23 @@ Für Rechnungen von Hand empfiehlt sich dasselbe Vorgehen: zuerst $\overline{b} 
 $$\begin{array}{rrl} & 0101 & (5)\\ + & 1001 & (\overline{0111} + 1)\\ \hline 0 & 1110 & \end{array}$$
 
 - Zweierkomplement: $1110 = -2$, richtig
-- Vorzeichenlos nicht darstellbar: $C = 0$ zeigt das Borgen an.
-- Ablage dieses Bits je nach Prozessor verschieden
+- Vorzeichenlos: $-2$ nicht darstellbar, $C = 0$ zeigt das Borgen an
+- Vorzeichenlos gültig ist eine Subtraktion also nur mit $C = 1$
 
 ::: notes
-Bei der Subtraktion vorzeichenloser Zahlen kehrt sich die Bedeutung des Übertrags um. Im Beispiel wird $5 - 7$ mit 4 Bit berechnet, wieder als $a + \overline{b} + 1$. $7 = 0111$, invertiert $1000$, plus 1 ergibt $1001$. Die Addition $0101 + 1001$ liefert $1110$ ohne Übertrag aus der höchsten Stelle.
+Bei der Subtraktion vorzeichenloser Zahlen kehrt sich die Bedeutung des Übertrags um. Im Beispiel wird $5 - 7$ mit 4 Bit als $a + \overline{b} + 1$ berechnet: $7 = 0111$, invertiert $1000$, plus 1 ergibt $1001$. Die Addition $0101 + 1001$ liefert $1110$ ohne Übertrag aus der höchsten Stelle, also $C = 0$.
 
-Im Zweierkomplement ist das Ergebnis $1110 = -2$ richtig. Vorzeichenlos dagegen gibt es kein richtiges Ergebnis, denn $-2$ liegt nicht im Bereich 0 bis 15. Vorzeichenlos gelesen steht dort 14, also $-2 + 16$: Das Rechenwerk hat sich, wie beim Kilometerzähler, eine 16 „geborgt“. Bei dieser Form der Subtraktion gilt deshalb: Ist $b \le a$, entsteht ein Übertrag $C = 1$ und das vorzeichenlose Ergebnis ist gültig; ist $b > a$, bleibt $C = 0$ und es wurde geborgt. Prüfen Sie das am Beispiel $45 - 28$ der vorigen Folie: Dort war $C = 1$, und 17 ist auch vorzeichenlos richtig.
+Im Zweierkomplement ist $1110 = -2$ richtig. Vorzeichenlos liegt $-2$ nicht im Bereich 0 bis 15; gelesen wird $14 = -2 + 16$. Wie beim Kilometerzähler hat sich das Rechenwerk eine 16 „geborgt“. Allgemein rechnet das Addierwerk vorzeichenlos $a + (2^n - 1 - b) + 1 = a - b + 2^n$. Diese Summe erreicht $2^n$, erzeugt also $C = 1$, genau dann, wenn $b \le a$ ist, und das ist genau der Fall, in dem das vorzeichenlose Ergebnis gültig ist. Zur Probe: Bei $45 - 28$ auf der vorigen Folie war $C = 1$, und 17 ist auch vorzeichenlos richtig.
 
-Die Regel ist leicht zu verwechseln. Bei der Addition bedeutet $C = 1$ ein ungültiges vorzeichenloses Ergebnis, bei der Subtraktion nach dem Verfahren $a + \overline{b} + 1$ bedeutet $C = 0$ ein ungültiges Ergebnis. Hinzu kommt, dass Prozessoren dieses Bit nach einer Subtraktion unterschiedlich ablegen: Manche speichern den Übertrag wie berechnet, andere sein Gegenteil als Borgebit (englisch borrow). Welche Konvention gilt, steht in der Befehlssatzbeschreibung des jeweiligen Prozessors. In diesem Kurs geben wir bei Aufgaben immer an, welche Konvention gemeint ist.
+Damit kennen Sie alle Rollen des Übertrags $C$:
+
+- vorzeichenlos addieren: $C = 1$ heißt ungültig,
+- vorzeichenlos subtrahieren über $a + \overline{b} + 1$: $C = 0$ heißt ungültig,
+- Zweierkomplement: $C$ sagt nichts über die Gültigkeit.
+
+Für das Zweierkomplement brauchen wir deshalb ein eigenes Kennzeichen, den Überlauf.
+
+*Vertiefung:* Prozessoren legen dieses Bit nach einer Subtraktion unterschiedlich ab, manche als berechneten Übertrag, andere invertiert als Borgebit (englisch borrow). Welche Konvention gilt, steht in der Befehlssatzbeschreibung des jeweiligen Prozessors. In diesem Kurs ist $C$ immer der Übertrag der Addition $a + \overline{b} + 1$.
 :::
 
 ## Überlauf im Zweierkomplement
@@ -503,7 +513,7 @@ Merken Sie sich das typische Erscheinungsbild eines Überlaufs: Zwei positive Za
 ## Überlauf erkennen
 
 - Addition: Summanden mit gleichem Vorzeichen, Summe mit anderem $\Rightarrow$ Überlauf
-- Subtraktion $a - b$: $a$, $b$ mit verschiedenem Vorzeichen, Ergebnis mit anderem als $a$ $\Rightarrow$ Überlauf
+- Subtraktion $a - b$: $a$, $b$ verschiedene Vorzeichen, Ergebnis anders als $a$ $\Rightarrow$ Überlauf
 - Im Rechenwerk: Überträge der beiden höchsten Stellen vergleichen
 
 $$V = 1 \quad\Leftrightarrow\quad c_n \ne c_{n-1}$$
@@ -511,56 +521,13 @@ $$V = 1 \quad\Leftrightarrow\quad c_n \ne c_{n-1}$$
 $c_{n-1}$: Übertrag ins MSB, $c_n = C$: Übertrag aus dem MSB
 
 ::: notes
-Für das Erkennen eines Überlaufs gibt es zwei gleichwertige Regeln. Die erste eignet sich für Rechnungen von Hand: Ein Überlauf liegt genau dann vor, wenn beide Summanden dasselbe Vorzeichen haben und die Summe ein anderes. Haben die Summanden verschiedene Vorzeichen, kann kein Überlauf entstehen. Der Grund ist anschaulich: Die Summe liegt dann zwischen den beiden Summanden, und beide waren darstellbar. Für die Subtraktion $a - b$ lautet die entsprechende Regel: Ein Überlauf liegt genau dann vor, wenn $a$ und $b$ verschiedene Vorzeichen haben und das Ergebnis ein anderes Vorzeichen als $a$ hat. Formulieren Sie die Regel für die Subtraktion mit $a$ und $b$ selbst, nicht mit $-b$: Für $b = -2^{n-1}$ ist $-b$ nicht darstellbar, und $0 - (-128)$ mit 8 Bit wäre sonst fälschlich ohne Überlauf.
+Für das Erkennen eines Überlaufs gibt es zwei gleichwertige Regeln. Die erste ist für Rechnungen von Hand gedacht: Ein Überlauf liegt genau dann vor, wenn beide Summanden dasselbe Vorzeichen haben und die Summe ein anderes. Bei verschiedenen Vorzeichen ist kein Überlauf möglich, denn die Summe liegt dann zwischen den beiden Summanden, und beide waren darstellbar. Für die Subtraktion $a - b$ formuliert man die Regel mit $a$ und $b$ selbst: Ein Überlauf liegt genau dann vor, wenn $a$ und $b$ verschiedene Vorzeichen haben und das Ergebnis ein anderes Vorzeichen als $a$ hat.
 
-Die zweite Regel eignet sich für die Hardware, weil sie die Vorzeichen nicht interpretieren muss. Sie vergleicht zwei Überträge: $c_{n-1}$ ist der Übertrag, der in die höchste Stelle hineingeht, $c_n$ der Übertrag, der aus ihr herauskommt. $c_n$ ist also genau das Übertragsflag $C$. Ein Überlauf liegt genau dann vor, wenn sich die beiden unterscheiden. Im Beispiel $100 + 50$ geht ein Übertrag in das MSB hinein, $c_7 = 1$, aber keiner heraus, $c_8 = 0$; also $V = 1$.
+Die zweite Regel ist für die Hardware gedacht, weil sie keine Vorzeichen deuten muss. Sie vergleicht den Übertrag $c_{n-1}$ in die höchste Stelle mit dem Übertrag $c_n$ aus ihr heraus; $c_n$ ist genau das Übertragsflag $C$. Sind beide verschieden, liegt ein Überlauf vor. Im Beispiel $100 + 50$ geht ein Übertrag in das MSB hinein, $c_7 = 1$, aber keiner heraus, $c_8 = 0$; also $V = 1$. Die Funktion „genau dann 1, wenn zwei Bits verschieden sind“ heißt Exklusiv-Oder, kurz XOR. In Termin 3 lernen Sie dafür das Zeichen $\oplus$ kennen; damit lautet die Regel $V = c_n \oplus c_{n-1}$.
 
-Die Funktion „genau dann 1, wenn zwei Bits verschieden sind“ heißt Exklusiv-Oder, kurz XOR. Sie lernen sie in den kommenden Terminen als Verknüpfung der Schaltalgebra kennen; dann lässt sich die Regel als $V = c_n \oplus c_{n-1}$ schreiben. Die nächste Folie zeigt, warum die Regel stimmt.
-:::
+*Vertiefung zum Nachlesen, warum der Vergleich der Überträge funktioniert:* Über das Vorzeichen der Summe entscheidet die höchste Stelle. Dort werden die Vorzeichenbits $a_{n-1}$ und $b_{n-1}$ der Summanden und der hereinkommende Übertrag $c_{n-1}$ addiert; es entstehen das Vorzeichenbit $s_{n-1}$ der Summe und der herausgehende Übertrag $c_n$. Sind beide Summanden positiv, $a_{n-1} = b_{n-1} = 0$, dann ist $c_n = 0$ und $s_{n-1} = c_{n-1}$: Ein hereinkommender Übertrag macht die Summe scheinbar negativ, und genau dann sind die Überträge verschieden. Sind beide negativ, $a_{n-1} = b_{n-1} = 1$, dann ist $c_n = 1$ und $s_{n-1} = c_{n-1}$: Fehlt der hereinkommende Übertrag, erscheint die Summe positiv, und wieder sind die Überträge verschieden. Bei verschiedenen Vorzeichen ist $a_{n-1} + b_{n-1} = 1$; mit $c_{n-1} = x$ folgt $s_{n-1} = \overline{x}$ und $c_n = x$, die Überträge sind immer gleich. In allen Fällen gilt also: Überlauf genau dann, wenn $c_n \ne c_{n-1}$.
 
-## Warum der Vergleich der Überträge funktioniert
-
-Höchste Stelle mit den MSB $a$, $b$ der Summanden, Summenbit $s$:
-
-| $a$ | $b$ | $c_{n-1}$ | $s$ | $c_n$ | Fall |
-|:-:|:-:|:-:|:-:|:-:|---|
-| 0 | 0 | 0 | 0 | 0 | positiv + positiv = positiv |
-| 0 | 0 | 1 | 1 | 0 | positiv + positiv = negativ: Überlauf |
-| 1 | 1 | 0 | 0 | 1 | negativ + negativ = positiv: Überlauf |
-| 1 | 1 | 1 | 1 | 1 | negativ + negativ = negativ |
-| verschieden | | $x$ | $\overline{x}$ | $x$ | kein Überlauf möglich |
-
-::: notes
-Die Tabelle betrachtet nur die höchste Stelle, denn dort entscheidet sich das Vorzeichen der Summe. $a$ und $b$ sind die MSB der beiden Summanden, also ihre Vorzeichen, $c_{n-1}$ ist der hereinkommende Übertrag, $s$ das Summenbit, also das Vorzeichen des Ergebnisses, und $c_n$ der herausgehende Übertrag.
-
-Sind beide Summanden positiv, $a = b = 0$, dann hängt alles am hereinkommenden Übertrag. Ohne ihn ist die Summe positiv, das ist richtig. Mit ihm wird $s = 1$, die Summe erscheint negativ: Überlauf. In diesem Fall ist $c_{n-1} = 1$ und $c_n = 0$, die beiden Überträge sind verschieden. Sind beide Summanden negativ, $a = b = 1$, entsteht in jedem Fall ein herausgehender Übertrag, $c_n = 1$. Fehlt der hereinkommende Übertrag, ist $s = 0$, die Summe erscheint positiv: Überlauf, und wieder sind die Überträge verschieden. Mit hereinkommendem Übertrag ist die Summe richtig negativ, und beide Überträge sind 1.
-
-Bleibt der Fall verschiedener Vorzeichen in der letzten Zeile. Dann ist $a + b = 1$; mit dem hereinkommenden Übertrag $x$ ergibt sich $s = \overline{x}$ und $c_n = x$. Die Überträge sind immer gleich, ein Überlauf ist nicht möglich. Damit ist die Regel für alle Fälle gezeigt: Ein Überlauf liegt genau dann vor, wenn $c_n \ne c_{n-1}$.
-
-*Moderation:* Diese Folie ist für das Selbststudium vorgesehen und wird im Termin nur kurz gezeigt; für Übung B genügt die Regel der vorigen Folie.
-:::
-
-## Übertrag und Überlauf: vier Fälle
-
-8-Bit-Additionen:
-
-| Rechnung | $C$ | $V$ | vorzeichenlos | Zweierkomplement |
-|---|:-:|:-:|---|---|
-| 0x30 + 0x40 = 0x70 | 0 | 0 | 112, richtig | 112, richtig |
-| 0xF0 + 0x20 = 0x10 | 1 | 0 | 16 statt 272 | 16, richtig |
-| 0x50 + 0x40 = 0x90 | 0 | 1 | 144, richtig | $-112$ statt 144 |
-| 0x90 + 0xA0 = 0x30 | 1 | 1 | 48 statt 304 | 48 statt $-208$ |
-
-$C$ und $V$ sind unabhängig: Alle vier Kombinationen kommen vor.
-
-::: notes
-Die Tabelle fasst den Abschnitt zusammen. Jede Zeile ist eine 8-Bit-Addition in hexadezimaler Schreibweise, und für jede ist angegeben, welche Flags entstehen und für welche Interpretation das Ergebnis gültig ist.
-
-Hexadezimal addiert man stellenweise wie im Dezimalsystem, nur entsteht ein Übertrag erst ab 16: Bei 0xF0 + 0x20 ergibt die obere Stelle $15 + 2 = 17 = 16 + 1$, also die Ziffer 1 und einen Übertrag; das Ergebnis ist 0x110, gespeichert 0x10. Wer unsicher ist, rechnet über das Dualsystem.
-
-In der ersten Zeile liegen beide Summanden und die Summe in der Hälfte mit MSB = 0, also zwischen 0x00 und 0x7F; keine der beiden Grenzen wird überschritten, weder $C$ noch $V$ werden gesetzt, und beide Interpretationen sind richtig. In der zweiten Zeile ist 0xF0 vorzeichenlos 240, im Zweierkomplement $-16$. Die Summe überschreitet die Grenze zwischen 0xFF und 0x00, also entsteht ein Übertrag: Vorzeichenlos ist das Ergebnis falsch, im Zweierkomplement mit $-16 + 32 = 16$ richtig. In der dritten Zeile ist es umgekehrt: Die Summe überschreitet die Grenze zwischen 0x7F und 0x80, also ein Überlauf ohne Übertrag. In der vierten Zeile werden zwei im Zweierkomplement negative Zahlen addiert, deren Summe $-208$ unter $-128$ liegt; zugleich überschreitet die vorzeichenlose Summe 304 den Wert 255. Beide Flags sind gesetzt, und beide Interpretationen sind falsch.
-
-Die Kernaussage: Übertrag und Überlauf sind zwei unabhängige Informationen. Ein Addierwerk mit Ausgängen für $C$ und $V$, wie im Kursmodell, liefert immer beide, weil es nicht weiß, welche Interpretation das Programm meint. Für vorzeichenlose Zahlen ist $C$ maßgeblich, für Zahlen im Zweierkomplement $V$. Viele Prozessoren speichern diese Informationen in einem Statusregister, oft zusammen mit Bits dafür, ob das Ergebnis null ist und ob sein MSB gesetzt ist; es gibt aber auch Befehlssätze ohne solche Statusbits. Namen und Details unterscheiden sich je nach Prozessor; das gehört zur Mikrocomputertechnik.
+*Randfall (Vertiefung):* Formulieren Sie die Subtraktionsregel nicht mit $-b$. Für $b = -2^{n-1}$ ist $-b$ nicht darstellbar, und $0 - (-128)$ mit 8 Bit erschiene sonst fälschlich ohne Überlauf. Die Regel mit $a$ und $b$ erkennt diesen Überlauf, denn $\overline{b}$ hat stets das entgegengesetzte Vorzeichen von $b$; sie wertet also wie die Hardware-Regel die tatsächlich ausgeführte Addition $a + \overline{b} + 1$ aus.
 :::
 
 ## Überlauf vermeiden: breiter rechnen
@@ -585,19 +552,50 @@ Wie viel breiter muss man rechnen? Bei einer einzelnen Addition genügt ein zus�
 *Moderation:* Die Rechnung mit negativen Zahlen kann bei Zeitmangel entfallen; Aufgabe 4f des Selbststudiums übt sie an einem anderen Beispiel.
 :::
 
+## Übertrag und Überlauf: vier Fälle
+
+8-Bit-Additionen:
+
+| Rechnung | $C$ | $V$ | vorzeichenlos | Zweierkomplement |
+|---|:-:|:-:|---|---|
+| 0x30 + 0x40 = 0x70 | 0 | 0 | 112, richtig | 112, richtig |
+| 0xF0 + 0x20 = 0x10 | 1 | 0 | 16 statt 272 | 16, richtig |
+| 0x50 + 0x40 = 0x90 | 0 | 1 | 144, richtig | $-112$ statt 144 |
+| 0x90 + 0xA0 = 0x30 | 1 | 1 | 48 statt 304 | 48 statt $-208$ |
+
+$C$ und $V$ sind unabhängig: Alle vier Kombinationen kommen vor.
+
+::: notes
+Die Tabelle fasst den Abschnitt zusammen. Jede Zeile ist eine 8-Bit-Addition in hexadezimaler Schreibweise mit den entstehenden Flags und der Deutung in beiden Interpretationen. Hexadezimal addiert man stellenweise wie im Dezimalsystem, nur entsteht ein Übertrag erst ab 16: Bei 0xF0 + 0x20 ergibt die obere Stelle $15 + 2 = 17 = 16 + 1$, also die Ziffer 1 und einen Übertrag; gespeichert wird 0x10. Wer unsicher ist, rechnet über das Dualsystem.
+
+Ordnen Sie die Zeilen am Zahlenkreis ein. In der ersten Zeile bleiben Summanden und Summe zwischen 0x00 und 0x7F; keine Grenze wird überschritten, beide Interpretationen sind richtig. In der zweiten Zeile überschreitet die Summe die Grenze zwischen 0xFF und 0x00: Es entsteht ein Übertrag, vorzeichenlos ist das Ergebnis falsch, im Zweierkomplement mit $-16 + 32 = 16$ richtig. In der dritten Zeile überschreitet die Summe die Grenze zwischen 0x7F und 0x80: ein Überlauf ohne Übertrag. In der vierten Zeile werden zwei im Zweierkomplement negative Zahlen addiert, deren Summe $-208$ unter $-128$ liegt; zugleich übersteigt die vorzeichenlose Summe 304 den Wert 255. Beide Flags sind gesetzt, beide Interpretationen sind falsch.
+
+Die Kernaussage: Übertrag und Überlauf sind zwei unabhängige Informationen. Das Addierwerk liefert immer beide, weil es nicht weiß, welche Interpretation das Programm meint. Für vorzeichenlose Zahlen ist $C$ maßgeblich, für das Zweierkomplement $V$. Der folgende Kurzcheck prüft genau diese Zuordnung.
+
+*Vertiefung:* Viele Prozessoren legen $C$ und $V$ in einem Statusregister ab, oft zusammen mit Bits für ein Ergebnis null und ein gesetztes MSB; es gibt aber auch Befehlssätze ohne solche Statusbits. Namen und Details gehören zur Mikrocomputertechnik.
+:::
+
 ## Kurzcheck: Flags deuten
 
 4 Bit: $1100 + 0110$
 
 - Wie lauten Ergebnis, $C$ und $V$?
 - Für welche Interpretation ist das Ergebnis richtig?
+- Welcher Zeile der Tabelle mit den vier Fällen entspricht das?
 
 ::: notes
 Der Kurzcheck dauert etwa zwei Minuten. Die Addition $1100 + 0110$ liefert $1\,0010$; mit 4 Bit bleibt $0010$, und es entsteht ein Übertrag, also $C = 1$. Für den Überlauf prüfen wir die Vorzeichen: $1100$ ist im Zweierkomplement negativ, $0110$ positiv. Bei verschiedenen Vorzeichen ist kein Überlauf möglich, also $V = 0$. Zur Kontrolle mit der Hardware-Regel: In die höchste Stelle geht ein Übertrag hinein, und einer kommt heraus; beide sind 1, also gleich.
 
-Die Deutung folgt aus den Flags. Im Zweierkomplement ist $V$ maßgeblich, und $V = 0$ bedeutet ein gültiges Ergebnis: $-4 + 6 = 2$, richtig. Vorzeichenlos ist $C$ maßgeblich, und $C = 1$ bedeutet ein ungültiges Ergebnis: $12 + 6 = 18$ passt nicht in 4 Bit, gespeichert wurde $18 - 16 = 2$.
+Die Deutung folgt aus den Flags. Im Zweierkomplement ist $V$ maßgeblich, und $V = 0$ bedeutet ein gültiges Ergebnis: $-4 + 6 = 2$, richtig. Vorzeichenlos ist $C$ maßgeblich, und $C = 1$ bedeutet ein ungültiges Ergebnis: $12 + 6 = 18$ passt nicht in 4 Bit, gespeichert wurde $18 - 16 = 2$. Das entspricht der zweiten Zeile der Tabelle, wie bei 0xF0 + 0x20: Übertrag ohne Überlauf.
 
-Wer hier unsicher war, sollte die Tabelle mit den vier Fällen noch einmal durchgehen. In Übung B wenden Sie genau dieses Vorgehen auf mehrere Rechnungen an: zuerst stellenweise rechnen und die Überträge mitschreiben, dann $C$ und $V$ bestimmen, zuletzt beurteilen, für welche Interpretation das Ergebnis gültig ist.
+Für Übung B lohnt ein Blick auf die typischen Stolpersteine:
+
+- $C = 1$ bei einem gültigen Ergebnis im Zweierkomplement, wie hier. Wer „$C = 1$, also falsch“ schließt, verwechselt Übertrag und Überlauf.
+- Beim Negieren die $+1$ vergessen, also nur $\overline{b}$ statt $\overline{b} + 1$ addieren.
+- Bei der Subtraktion $C$ wie bei der Addition deuten. Vorzeichenlos zeigt dort $C = 0$ das Borgen an.
+- Überträge nicht mitschreiben. Dann fehlen die Überträge in die und aus der höchsten Stelle zur Kontrolle von $V$.
+
+Gehen Sie in Übung B deshalb immer gleich vor: zuerst stellenweise rechnen und die Überträge mitschreiben, dann $C$ und $V$ bestimmen, zuletzt beurteilen, für welche Interpretation das Ergebnis gültig ist.
 :::
 
 ## Übung B: Übertrag und Überlauf
