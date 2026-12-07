@@ -399,18 +399,18 @@ def panel_gates(kinds, title, desc, width) -> Figure:
         fig.gates.append(g)
         for i, s in enumerate(["a", "b"][:nin]):
             px, py = g.in_pin(i)
-            tx = px - 70
+            tx = px - 50
             t = Terminal(f"{s}{k}", tx, py)
             fig.terminals.append(t)
             fig.wire((tx, py), (px, py))
             fig.labels += var(tx - 10, py + 8, s, anchor="end")
         ox, oy = g.out_pin
-        t = Terminal(f"y{k}", ox + 60, oy, is_input=False)
+        t = Terminal(f"y{k}", ox + 45, oy, is_input=False)
         fig.terminals.append(t)
-        fig.wire((ox, oy), (ox + 60, oy))
-        fig.labels += var(ox + 70, oy + 8, "y", anchor="start")
-        fig.labels.append(text(cx, 170, name, 22, weight="600"))
-        fig.labels.append(text(cx, 200, eng, 19))
+        fig.wire((ox, oy), (ox + 45, oy))
+        fig.labels += var(ox + 55, oy + 8, "y", anchor="start")
+        fig.labels.append(text(cx, 172, name, 25, weight="600"))
+        fig.labels.append(text(cx, 204, eng, 21))
         fig.expect[f"y{k}"] = (lambda fn, k: lambda e: fn(e[f"a{k}"], e.get(f"b{k}", False)))(fn, k)
     # Terminalbeschriftungen werden über labels gesetzt (Namen tragen den Index)
     for t in fig.terminals:
@@ -426,7 +426,7 @@ def grundgatter() -> Figure:
         "Grundgatter nach IEC 60617",
         "Drei Schaltzeichen nebeneinander: NICHT als Rechteck mit 1 und Negationskreis am Ausgang, "
         "UND als Rechteck mit dem Zeichen &amp;, ODER als Rechteck mit ≥1. Eingänge links (a, b), Ausgang rechts (y).",
-        900)
+        760)
 
 
 def erweiterte_gatter() -> Figure:
@@ -438,7 +438,7 @@ def erweiterte_gatter() -> Figure:
         "Erweiterte Gatter nach IEC 60617",
         "Vier Schaltzeichen nebeneinander: NAND (&amp; mit Negationskreis am Ausgang), NOR (≥1 mit Negationskreis), "
         "XOR (=1) und XNOR (=1 mit Negationskreis). Eingänge a und b links, Ausgang y rechts.",
-        1160)
+        1000)
 
 
 def beispiel() -> Figure:

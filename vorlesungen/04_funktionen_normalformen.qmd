@@ -114,7 +114,7 @@ Eine Schaltung, deren Ausgänge nur von den aktuellen Werten der Eingänge abhä
 | 1 | 0 | 1 | 0 | 1 |
 
 - $2^n$ Zeilen, in jeder Zeile 0 oder 1: $2^{2^n}$ verschiedene Schaltfunktionen
-- $n = 1$: 4 · $n = 2$: 16 · $n = 3$: 256
+- $n = 1$: 4 Funktionen, $n = 2$: 16, $n = 3$: 256
 
 Nur wenige sind so wichtig, dass sie ein eigenes Gatter haben.
 
@@ -130,7 +130,11 @@ Mit zwei Variablen gibt es bereits 16 Funktionen. Darunter sind wieder die beide
 
 ![Schaltzeichen der Grundgatter nach IEC 60617.](../assets/images/t04_grundgatter.svg){fig-alt="Drei Schaltzeichen nebeneinander: NICHT als Rechteck mit der Ziffer 1 und einem kleinen Kreis am Ausgang, UND als Rechteck mit dem Zeichen &, ODER als Rechteck mit dem Zeichen größer gleich 1. Die Eingänge a und b liegen links, der Ausgang y rechts."}
 
-Das Kennzeichen sagt, wann der Ausgang 1 ist: & alle Eingänge 1 · ≥1 mindestens ein Eingang 1 · 1 der Eingang ist 1. Ein Kreis am Anschluss negiert.
+Das Kennzeichen sagt, wann der Ausgang 1 ist:
+
+- & alle Eingänge 1
+- ≥1 mindestens ein Eingang 1
+- 1 der Eingang ist 1 (Puffer); ein Kreis am Anschluss negiert
 
 ::: notes
 Ein Gatter, engl. gate, ist eine elektronische Schaltung, die eine logische Verknüpfung realisiert: Liegen an den Eingängen die Pegel für bestimmte Werte, stellt sich am Ausgang der Pegel für den Funktionswert ein. Im Schaltplan stellt man Gatter durch Schaltzeichen dar. Wir verwenden die Schaltzeichen nach der internationalen Norm IEC 60617, die auch in Deutschland gilt (Normtext für diesen Kurs nicht im Volltext eingesehen; die Darstellung folgt der üblichen Lehrbuchform). Jedes Gatter ist ein Rechteck; die Eingänge liegen links, der Ausgang rechts, das Signal läuft also von links nach rechts.
@@ -146,7 +150,7 @@ In Datenblättern und englischsprachiger Literatur finden Sie häufig andere Sch
 
 ![Schaltzeichen der erweiterten Gatter nach IEC 60617.](../assets/images/t04_erweiterte_gatter.svg){fig-alt="Vier Schaltzeichen nebeneinander: NAND als Rechteck mit & und Kreis am Ausgang, NOR als Rechteck mit größer gleich 1 und Kreis am Ausgang, XOR als Rechteck mit =1, XNOR als Rechteck mit =1 und Kreis am Ausgang. Eingänge a und b links, Ausgang y rechts."}
 
-$y = \overline{a \wedge b}$ · $y = \overline{a \vee b}$ · $y = a \oplus b$ · $y = \overline{a \oplus b}$
+$$\text{NAND: } \overline{a \wedge b} \qquad \text{NOR: } \overline{a \vee b} \qquad \text{XOR: } a \oplus b \qquad \text{XNOR: } \overline{a \oplus b}$$
 
 ::: notes
 Neben den Grundgattern gibt es vier weitere Gatter, die technisch so wichtig sind, dass sie eigene Schaltzeichen und eigene Bausteine haben. Das NAND-Gatter, von engl. *not and*, ist ein UND mit negiertem Ausgang: $y = \overline{a \wedge b}$. Im Schaltzeichen ist das ein UND-Rechteck mit Kreis am Ausgang. Ebenso ist das NOR-Gatter, von *not or*, ein ODER mit negiertem Ausgang: $y = \overline{a \vee b}$. Achten Sie auf die Schreibweise: Der Strich steht über dem ganzen Ausdruck. $\overline{a \wedge b}$ ist etwas anderes als $\overline{a} \wedge \overline{b}$, wie die De-Morgan-Regeln zeigen.
@@ -165,7 +169,7 @@ Warum NAND und NOR so wichtig sind, dass sie zu den Grundbausteinen der Digitalt
 | 1 | 0 | 1 | 0 | 1 | 0 |
 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-NAND: 0 nur, wenn alle Eingänge 1 sind · NOR: 1 nur, wenn alle Eingänge 0 sind
+NAND ist 0 nur, wenn alle Eingänge 1 sind; NOR ist 1 nur, wenn alle Eingänge 0 sind.
 
 ::: notes
 Die Tabelle stellt die vier erweiterten Gatter zusammen. Jede Spalte ist die Negation einer Spalte, die Sie kennen: NAND ist die negierte UND-Spalte, NOR die negierte ODER-Spalte, XNOR die negierte XOR-Spalte.
@@ -193,7 +197,7 @@ Beim XOR-Gatter mit mehr als zwei Eingängen ist Vorsicht nötig. Das Kennzeiche
 
 ![Schaltung zu $y = (a \wedge \overline{b}) \vee (b \wedge c)$.](../assets/images/t04_beispiel.svg){fig-alt="Eingang a führt auf das obere UND-Gatter. Eingang b verzweigt an einem Punkt: ein Zweig führt über ein NICHT-Gatter als NICHT b auf das obere UND-Gatter, der andere auf das untere UND-Gatter. Eingang c führt auf das untere UND-Gatter. Beide UND-Ausgänge führen auf ein ODER-Gatter mit dem Ausgang y."}
 
-Punkt: Leitungen verbunden · Kreuzung ohne Punkt: nicht verbunden
+Punkt: Leitungen verbunden; Kreuzung ohne Punkt: nicht verbunden
 
 ::: notes
 Ein Ausdruck lässt sich unmittelbar in eine Schaltung übersetzen: Jede Verknüpfung wird ein Gatter, jede Variable eine Eingangsleitung. Man beginnt bei den innersten Teilausdrücken. Im Beispiel $y = (a \wedge \overline{b}) \vee (b \wedge c)$ braucht man zuerst $\overline{b}$, also ein NICHT-Gatter. Dann folgen die beiden UND-Verknüpfungen $a \wedge \overline{b}$ und $b \wedge c$, zuletzt das ODER, das beide zusammenfasst. Die Klammern sind wegen des Vorrangs von UND vor ODER nicht nötig, machen die Struktur aber sichtbar.
@@ -591,7 +595,7 @@ Auch beim Aufbau aus einzelnen Logikbausteinen hat die Universalität einen prak
 
 ![NICHT, UND und ODER aus NAND-Gattern.](../assets/images/t04_nand_grund.svg){fig-alt="Links: ein NAND-Gatter mit verbundenen Eingängen wirkt als NICHT. Mitte: ein NAND-Gatter, dahinter ein NAND-Gatter mit verbundenen Eingängen, ergibt UND. Rechts: a und b werden je mit einem NAND-Gatter mit verbundenen Eingängen negiert und mit einem dritten NAND-Gatter verknüpft; das ergibt ODER."}
 
-$\overline{a} = \overline{a \wedge a}$ · $a \wedge b = \overline{\overline{a \wedge b}}$ · $a \vee b = \overline{\overline{a} \wedge \overline{b}}$
+$$\overline{a} = \overline{a \wedge a} \qquad a \wedge b = \overline{\overline{a \wedge b}} \qquad a \vee b = \overline{\overline{a} \wedge \overline{b}}$$
 
 ::: notes
 Die Abbildung zeigt die drei Grundverknüpfungen aus NAND-Gattern. Links: Verbindet man beide Eingänge eines NAND-Gatters und legt das Signal $a$ an, liefert es $\overline{a \wedge a}$. Wegen der Idempotenz ist $a \wedge a = a$, also liefert das Gatter $\overline{a}$. Ein NAND mit verbundenen Eingängen ist ein Inverter. Man kann statt des Verbindens auch einen Eingang fest auf 1 legen, denn $\overline{a \wedge 1} = \overline{a}$; in Schaltplänen wird meist das Verbinden gezeichnet.
@@ -667,7 +671,7 @@ Die Abbildung zeigt eine Besonderheit des Mehrheitsentscheids. Die NOR-Schaltung
 
 ![XOR aus vier NAND-Gattern.](../assets/images/t04_xor_4nand.svg){fig-alt="Gatter G1 verknüpft a und b zu x. G2 verknüpft a und x zu u, G3 verknüpft x und b zu v. G4 verknüpft u und v zum Ausgang y. Alle Gatter sind NAND-Gatter mit zwei Eingängen; a, b und x verzweigen an Punkten."}
 
-$x = \overline{a \wedge b}$ · $u = \overline{a \wedge x}$ · $v = \overline{b \wedge x}$ · $y = \overline{u \wedge v}$
+$$x = \overline{a \wedge b} \qquad u = \overline{a \wedge x} \qquad v = \overline{b \wedge x} \qquad y = \overline{u \wedge v}$$
 
 ::: notes
 Das Exklusiv-Oder hat die DNF $y = (a \wedge \overline{b}) \vee (\overline{a} \wedge b)$; die beiden Minterme lassen sich nicht zusammenfassen, weil sie sich in beiden Variablen unterscheiden. Nach der Regel der vorigen Folien wird daraus eine NAND-NAND-Schaltung mit drei Gattern, dazu kommen zwei Inverter für $\overline{a}$ und $\overline{b}$. Das sind fünf NAND-Gatter, eines mehr als ein 74HC00 enthält.

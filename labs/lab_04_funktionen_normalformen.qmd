@@ -34,22 +34,35 @@ c) Bestimmen Sie die Wahrheitstabelle der abgebildeten Schaltung. Legen Sie Hilf
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
-a) und b):
+a) Spaltenreihenfolge $d$, $m$, $s$:
 
-| Zeile | $d$ | $m$ | $s$ | $y$ (Tresor) | | $l$ | $h$ | $f$ | $y$ (Lüfter) |
-|:-:|:-:|:-:|:-:|:-:|---|:-:|:-:|:-:|:-:|
-| 0 | 0 | 0 | 0 | 0 | | 0 | 0 | 0 | 0 |
-| 1 | 0 | 0 | 1 | 0 | | 0 | 0 | 1 | 0 |
-| 2 | 0 | 1 | 0 | 0 | | 0 | 1 | 0 | 1 |
-| 3 | 0 | 1 | 1 | 1 | | 0 | 1 | 1 | 0 |
-| 4 | 1 | 0 | 0 | 1 | | 1 | 0 | 0 | 1 |
-| 5 | 1 | 0 | 1 | 1 | | 1 | 0 | 1 | 0 |
-| 6 | 1 | 1 | 0 | 1 | | 1 | 1 | 0 | 1 |
-| 7 | 1 | 1 | 1 | 1 | | 1 | 1 | 1 | 0 |
+| Zeile | $d$ | $m$ | $s$ | $y$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 0 |
+| 2 | 0 | 1 | 0 | 0 |
+| 3 | 0 | 1 | 1 | 1 |
+| 4 | 1 | 0 | 0 | 1 |
+| 5 | 1 | 0 | 1 | 1 |
+| 6 | 1 | 1 | 0 | 1 |
+| 7 | 1 | 1 | 1 | 1 |
 
-Tresor: In den Zeilen 4 bis 7 ist die Direktion beteiligt, der Tresor öffnet. Zeile 3 ist der Fall „Management mit Sicherheitsdienst“. In Zeile 1 ist der Sicherheitsdienst allein, in Zeile 2 das Management ohne Sicherheitsdienst. In Zeile 5 ist der Sicherheitsdienst nicht allein; die Regel der Direktion entscheidet.
+In den Zeilen 4 bis 7 ist die Direktion beteiligt, der Tresor öffnet. Zeile 3 ist der Fall „Management mit Sicherheitsdienst“. In Zeile 1 ist der Sicherheitsdienst allein, in Zeile 2 das Management ohne Sicherheitsdienst. In Zeile 5 ist der Sicherheitsdienst nicht allein; die Regel der Direktion entscheidet.
 
-Lüfter: Ist das Fenster offen (ungerade Zeilen), läuft er nie. Sonst läuft er, wenn Licht oder Feuchte oder beides vorliegt (Zeilen 2, 4 und 6). Zu entscheiden ist, ob „oder“ den Fall „beides“ einschließt. In der Umgangssprache ist das mehrdeutig; technisch sinnvoll und im Kurs Standard ist das einschließende ODER, also läuft der Lüfter in Zeile 6. Der Ausdruck lautet $y = (l \vee h) \wedge \overline{f}$.
+b) Spaltenreihenfolge $l$, $h$, $f$:
+
+| Zeile | $l$ | $h$ | $f$ | $y$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 0 |
+| 2 | 0 | 1 | 0 | 1 |
+| 3 | 0 | 1 | 1 | 0 |
+| 4 | 1 | 0 | 0 | 1 |
+| 5 | 1 | 0 | 1 | 0 |
+| 6 | 1 | 1 | 0 | 1 |
+| 7 | 1 | 1 | 1 | 0 |
+
+Ist das Fenster offen (ungerade Zeilen), läuft der Lüfter nie. Sonst läuft er, wenn Licht oder Feuchte oder beides vorliegt (Zeilen 2, 4 und 6). Zu entscheiden ist, ob „oder“ den Fall „beides“ einschließt. In der Umgangssprache ist das mehrdeutig; technisch sinnvoll und im Kurs Standard ist das einschließende ODER, also läuft der Lüfter in Zeile 6. Der Ausdruck lautet $y = (l \vee h) \wedge \overline{f}$.
 
 c) Mit $p = \overline{a \wedge b}$ und $q = b \oplus c$ ist $y = \overline{p \wedge q}$:
 
@@ -90,9 +103,11 @@ $$y = (d \vee m \vee s) \wedge (d \vee m \vee \overline{s}) \wedge (d \vee \over
 
 Die KNF hat weniger Terme, weil die Tabelle weniger Nullen als Einsen hat.
 
-b) $M_0$ wird zweimal gebraucht; nach der Idempotenz ist $M_0 = M_0 \wedge M_0$:
+b) $M_0$ wird zweimal gebraucht. Nach der Idempotenz ist $M_0 = M_0 \wedge M_0$, also nach Umordnen $y = (M_0 \wedge M_1) \wedge (M_0 \wedge M_2)$. Mit dem Distributivgesetz in der ODER-Form, dem Komplementgesetz und dem neutralen Element ergibt sich
 
-$$\begin{aligned} y &= (M_0 \wedge M_1) \wedge (M_0 \wedge M_2) &&\text{Idempotenz, umordnen}\\ M_0 \wedge M_1 &= (d \vee m \vee s) \wedge (d \vee m \vee \overline{s}) = (d \vee m) \vee (s \wedge \overline{s}) = d \vee m &&\text{Distributivgesetz (ODER-Form), Komplement}\\ M_0 \wedge M_2 &= (d \vee m \vee s) \wedge (d \vee \overline{m} \vee s) = (d \vee s) \vee (m \wedge \overline{m}) = d \vee s &&\text{ebenso}\\ y &= (d \vee m) \wedge (d \vee s) = d \vee (m \wedge s) &&\text{Distributivgesetz (ODER-Form)} \end{aligned}$$
+$$\begin{aligned} M_0 \wedge M_1 &= (d \vee m \vee s) \wedge (d \vee m \vee \overline{s}) = (d \vee m) \vee (s \wedge \overline{s}) = d \vee m,\\ M_0 \wedge M_2 &= (d \vee m \vee s) \wedge (d \vee \overline{m} \vee s) = (d \vee s) \vee (m \wedge \overline{m}) = d \vee s. \end{aligned}$$
+
+Noch einmal mit dem Distributivgesetz in der ODER-Form folgt $y = (d \vee m) \wedge (d \vee s) = d \vee (m \wedge s)$.
 
 In Worten: Der Tresor öffnet mit dem Schlüssel der Direktion oder mit den Schlüsseln von Management und Sicherheitsdienst gemeinsam. Das ist eine kürzere Fassung des Texts; die Regel „Sicherheitsdienst allein nie“ ist darin bereits enthalten.
 
