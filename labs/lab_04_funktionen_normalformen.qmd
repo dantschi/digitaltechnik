@@ -1,0 +1,293 @@
+---
+title: "Übungsblatt 4: Logische Funktionen und Normalformen"
+subtitle: "Digitaltechnik (T4EIT1010)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 4 „Logische Funktionen & Normalformen“. Sie üben, aus einer Beschreibung in Worten eine Wahrheitstabelle aufzustellen und daraus die disjunktive und die konjunktive Normalform abzuleiten, Gatterschaltungen mit Schaltzeichen nach IEC 60617 zu lesen und zu zeichnen sowie Schaltungen ausschließlich mit NAND- bzw. NOR-Gattern zu realisieren.
+
+- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4–6** sind für das Selbststudium bis Termin 5 vorgesehen (zusammen etwa 1 Stunde).
+
+Hilfsmittel wie in der Klausur: kein Taschenrechner. Es gelten folgende Festlegungen:
+
+- Schaltalgebra: $\overline{a}$ (NICHT), $a \wedge b$ (UND), $a \vee b$ (ODER), $a \oplus b$ (Exklusiv-Oder); Vorrang NICHT vor UND vor ODER. Die Zeichen $\cdot$ und $+$ stehen nur für Multiplikation und Addition von Zahlen.
+- Wahrheitstabellen: Spalten in der angegebenen Reihenfolge, die erste Variable ist das MSB; die Zeilennummer ist die Belegung, als Dualzahl gelesen.
+- Minterm $m_i$ und Maxterm $M_i$ gehören zur Zeile $i$. DNF bedeutet die ODER-Verknüpfung der Minterme aller Zeilen mit $y = 1$, KNF die UND-Verknüpfung der Maxterme aller Zeilen mit $y = 0$.
+- Schaltzeichen nach IEC 60617 in Rechteckform. XOR-Gatter (Kennzeichen =1) werden nur mit zwei Eingängen verwendet. Wenn nicht anders angegeben, haben Gatter zwei Eingänge.
+
+## Aufgabe 1: Wahrheitstabellen aus Textaufgaben (Übung A)
+
+a) Ein Tresor hat drei Schlüsselschalter: $d$ (Direktion), $m$ (Management) und $s$ (Sicherheitsdienst); 1 bedeutet „Schlüssel gedreht“. Der Tresor öffnet sich ($y = 1$) nach folgenden Regeln: Mit dem Schlüssel der Direktion lässt er sich immer öffnen. Der Schlüssel des Managements öffnet ihn nur zusammen mit dem des Sicherheitsdienstes. Der Schlüssel des Sicherheitsdienstes allein öffnet ihn nie. Stellen Sie die Wahrheitstabelle mit der Spaltenreihenfolge $d$, $m$, $s$ auf.
+
+b) Ein Badlüfter soll laufen ($y = 1$), wenn das Licht eingeschaltet ist ($l = 1$) oder die Luftfeuchte zu hoch ist ($h = 1$). Ist das Fenster geöffnet ($f = 1$), bleibt er aus. Stellen Sie die Wahrheitstabelle mit der Spaltenreihenfolge $l$, $h$, $f$ auf. Welche Stelle des Texts verlangt eine Entscheidung?
+
+c) Bestimmen Sie die Wahrheitstabelle der abgebildeten Schaltung. Legen Sie Hilfsspalten für die Signale $p$ und $q$ an.
+
+![Gatternetz aus zwei NAND-Gattern und einem XOR-Gatter.](../assets/images/t04_lab_netz.svg){width=70% fig-alt="Eingang a und Eingang b führen auf ein NAND-Gatter mit dem Ausgang p. Eingang b verzweigt an einem Punkt und führt zusammen mit Eingang c auf ein XOR-Gatter mit dem Kennzeichen =1 und dem Ausgang q. p und q führen auf ein NAND-Gatter mit dem Ausgang y."}
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a) und b):
+
+| Zeile | $d$ | $m$ | $s$ | $y$ (Tresor) | | $l$ | $h$ | $f$ | $y$ (Lüfter) |
+|:-:|:-:|:-:|:-:|:-:|---|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 | | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 0 | | 0 | 0 | 1 | 0 |
+| 2 | 0 | 1 | 0 | 0 | | 0 | 1 | 0 | 1 |
+| 3 | 0 | 1 | 1 | 1 | | 0 | 1 | 1 | 0 |
+| 4 | 1 | 0 | 0 | 1 | | 1 | 0 | 0 | 1 |
+| 5 | 1 | 0 | 1 | 1 | | 1 | 0 | 1 | 0 |
+| 6 | 1 | 1 | 0 | 1 | | 1 | 1 | 0 | 1 |
+| 7 | 1 | 1 | 1 | 1 | | 1 | 1 | 1 | 0 |
+
+Tresor: In den Zeilen 4 bis 7 ist die Direktion beteiligt, der Tresor öffnet. Zeile 3 ist der Fall „Management mit Sicherheitsdienst“. In Zeile 1 ist der Sicherheitsdienst allein, in Zeile 2 das Management ohne Sicherheitsdienst. In Zeile 5 ist der Sicherheitsdienst nicht allein; die Regel der Direktion entscheidet.
+
+Lüfter: Ist das Fenster offen (ungerade Zeilen), läuft er nie. Sonst läuft er, wenn Licht oder Feuchte oder beides vorliegt (Zeilen 2, 4 und 6). Zu entscheiden ist, ob „oder“ den Fall „beides“ einschließt. In der Umgangssprache ist das mehrdeutig; technisch sinnvoll und im Kurs Standard ist das einschließende ODER, also läuft der Lüfter in Zeile 6. Der Ausdruck lautet $y = (l \vee h) \wedge \overline{f}$.
+
+c) Mit $p = \overline{a \wedge b}$ und $q = b \oplus c$ ist $y = \overline{p \wedge q}$:
+
+| Zeile | $a$ | $b$ | $c$ | $p$ | $q$ | $y$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 1 | 0 |
+| 2 | 0 | 1 | 0 | 1 | 1 | 0 |
+| 3 | 0 | 1 | 1 | 1 | 0 | 1 |
+| 4 | 1 | 0 | 0 | 1 | 0 | 1 |
+| 5 | 1 | 0 | 1 | 1 | 1 | 0 |
+| 6 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 7 | 1 | 1 | 1 | 0 | 0 | 1 |
+
+$y = 1$ in den Zeilen 0, 3, 4, 6 und 7. Nach De Morgan ist $y = \overline{p} \vee \overline{q} = (a \wedge b) \vee \overline{b \oplus c}$: Der Ausgang ist 1, wenn $a$ und $b$ beide 1 sind oder wenn $b$ und $c$ gleich sind.
+
+*Typische Fehler:* in a) Zeile 5 mit 0 belegen, weil der Sicherheitsdienst „nie“ öffnen darf; in b) das „oder“ ausschließend lesen und Zeile 6 mit 0 belegen; in c) die NAND-Gatter wie UND-Gatter auswerten oder das XOR-Gatter als ODER lesen.
+:::
+
+## Aufgabe 2: DNF und KNF (Übung B)
+
+a) Stellen Sie für die Tresorsteuerung aus Aufgabe 1 a) die DNF und die KNF auf. Welche der beiden Formen hat weniger Terme?
+
+b) Vereinfachen Sie die KNF aus a) mit den Regeln der Schaltalgebra. Zeigen Sie, dass $y = d \vee (m \wedge s)$ ist, und vergleichen Sie das Ergebnis mit dem Text.
+
+c) Eine Funktion $y(a, b, c)$ hat die KNF $y = (a \vee b \vee c) \wedge (\overline{a} \vee b \vee \overline{c})$. Geben Sie ihre Wahrheitstabelle (Spaltenreihenfolge $a$, $b$, $c$) und ihre DNF an.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) Einsen in den Zeilen 3 bis 7, Nullen in den Zeilen 0 bis 2.
+
+DNF mit fünf Mintermen:
+$$y = (\overline{d} \wedge m \wedge s) \vee (d \wedge \overline{m} \wedge \overline{s}) \vee (d \wedge \overline{m} \wedge s) \vee (d \wedge m \wedge \overline{s}) \vee (d \wedge m \wedge s)$$
+
+KNF mit drei Maxtermen ($M_0$, $M_1$, $M_2$):
+$$y = (d \vee m \vee s) \wedge (d \vee m \vee \overline{s}) \wedge (d \vee \overline{m} \vee s)$$
+
+Die KNF hat weniger Terme, weil die Tabelle weniger Nullen als Einsen hat.
+
+b) $M_0$ wird zweimal gebraucht; nach der Idempotenz ist $M_0 = M_0 \wedge M_0$:
+
+$$\begin{aligned} y &= (M_0 \wedge M_1) \wedge (M_0 \wedge M_2) &&\text{Idempotenz, umordnen}\\ M_0 \wedge M_1 &= (d \vee m \vee s) \wedge (d \vee m \vee \overline{s}) = (d \vee m) \vee (s \wedge \overline{s}) = d \vee m &&\text{Distributivgesetz (ODER-Form), Komplement}\\ M_0 \wedge M_2 &= (d \vee m \vee s) \wedge (d \vee \overline{m} \vee s) = (d \vee s) \vee (m \wedge \overline{m}) = d \vee s &&\text{ebenso}\\ y &= (d \vee m) \wedge (d \vee s) = d \vee (m \wedge s) &&\text{Distributivgesetz (ODER-Form)} \end{aligned}$$
+
+In Worten: Der Tresor öffnet mit dem Schlüssel der Direktion oder mit den Schlüsseln von Management und Sicherheitsdienst gemeinsam. Das ist eine kürzere Fassung des Texts; die Regel „Sicherheitsdienst allein nie“ ist darin bereits enthalten.
+
+c) $(a \vee b \vee c)$ ist der Maxterm $M_0$, $(\overline{a} \vee b \vee \overline{c})$ ist $M_5$ (negiert sind die Variablen, die in der Zeile 1 sind: $a = 1$, $b = 0$, $c = 1$). Also ist $y = 0$ in den Zeilen 0 und 5 und $y = 1$ in den Zeilen 1, 2, 3, 4, 6 und 7.
+
+$$y = (\overline{a} \wedge \overline{b} \wedge c) \vee (\overline{a} \wedge b \wedge \overline{c}) \vee (\overline{a} \wedge b \wedge c) \vee (a \wedge \overline{b} \wedge \overline{c}) \vee (a \wedge b \wedge \overline{c}) \vee (a \wedge b \wedge c)$$
+
+Die DNF hat sechs Minterme; die KNF ist hier mit zwei Maxtermen die deutlich kürzere Darstellung.
+
+*Typische Fehler:* Maxterme mit der Negationsregel der Minterme bilden; in b) $M_0$ nur einmal verwenden und deshalb nur $d \vee m$ erhalten; in c) aus den Maxtermen die Zeilen 7 und 2 ablesen, weil die Negationsregel vertauscht wurde.
+:::
+
+## Aufgabe 3: Umbau auf NAND- und NOR-Logik (Übung C)
+
+a) Realisieren Sie NICHT, ODER und UND jeweils ausschließlich mit NOR-Gattern. Zeichnen Sie die Schaltungen und begründen Sie sie mit einer Gleichung.
+
+b) Die Abbildung zeigt die Tresorsteuerung $y = d \vee (m \wedge s)$ aus Aufgabe 2. Bauen Sie die Schaltung so um, dass sie ausschließlich NAND-Gatter enthält, und verwenden Sie dabei möglichst wenige Gatter. Prüfen Sie Ihre Schaltung über alle Eingangsbelegungen.
+
+c) Realisieren Sie dieselbe Funktion ausschließlich mit NOR-Gattern. Gehen Sie dazu von der konjunktiven Form $y = (d \vee m) \wedge (d \vee s)$ aus.
+
+![Tresorsteuerung mit einem UND- und einem ODER-Gatter.](../assets/images/t04_lab_tresor.svg){width=60% fig-alt="Eingang d führt direkt auf ein ODER-Gatter. Die Eingänge m und s führen auf ein UND-Gatter, dessen Ausgang ebenfalls auf das ODER-Gatter führt. Der Ausgang des ODER-Gatters ist y."}
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Dual zur Konstruktion mit NAND-Gattern:
+
+- NICHT: NOR mit verbundenen Eingängen, $\overline{a \vee a} = \overline{a}$ (Idempotenz); ein Gatter.
+- ODER: NOR mit nachgeschaltetem NOR als Inverter, $a \vee b = \overline{\overline{a \vee b}}$; zwei Gatter.
+- UND: $a$ und $b$ mit je einem NOR als Inverter negieren und mit einem dritten NOR verknüpfen, $a \wedge b = \overline{\overline{a} \vee \overline{b}}$ (De Morgan); drei Gatter.
+
+![NICHT, ODER und UND aus NOR-Gattern.](../assets/images/t04_lab_nor_grund.svg){fig-alt="Links: ein NOR-Gatter mit verbundenen Eingängen wirkt als NICHT. Mitte: ein NOR-Gatter mit nachgeschaltetem NOR-Gatter mit verbundenen Eingängen ergibt ODER. Rechts: a und b werden je mit einem NOR-Gatter negiert und mit einem dritten NOR-Gatter verknüpft; das ergibt UND."}
+
+b) Die Schaltung ist eine UND-ODER-Struktur, deren ODER-Gatter aber einen Eingang direkt von $d$ erhält. Doppelte Negation und De Morgan ergeben
+$$y = \overline{\overline{d \vee (m \wedge s)}} = \overline{\overline{d} \wedge \overline{m \wedge s}}.$$
+G1 ist ein NAND mit verbundenen Eingängen und liefert $\overline{d}$, G2 liefert $\overline{m \wedge s}$, G3 verknüpft beide. Grafisch: Das ODER mit zwei Negationskreisen an den Eingängen ist ein NAND; der Kreis auf der Leitung von $m \wedge s$ macht das UND zum NAND, der Kreis auf der Leitung von $d$ muss als Inverter realisiert werden. Drei NAND-Gatter genügen.
+
+![Tresorsteuerung aus drei NAND-Gattern.](../assets/images/t04_lab_tresor_nand.svg){width=60% fig-alt="G1 ist ein NAND-Gatter mit verbundenen Eingängen an d. G2 verknüpft m und s. G3 verknüpft die Ausgänge von G1 und G2 zum Ausgang y."}
+
+| $d$ | $m$ | $s$ | G1 $= \overline{d}$ | G2 $= \overline{m \wedge s}$ | $y$ = G3 |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 1 | 1 | 0 |
+| 0 | 0 | 1 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 0 | 0 | 1 |
+
+Die Spalte $y$ stimmt mit der Tabelle aus Aufgabe 1 a) überein.
+
+c) $y = (d \vee m) \wedge (d \vee s) = \overline{\overline{d \vee m} \vee \overline{d \vee s}}$ (doppelte Negation, De Morgan). G1 bildet $\overline{m \vee d}$, G2 bildet $\overline{d \vee s}$, G3 ist das NOR beider Ergebnisse; drei NOR-Gatter. Prüfung: G1 und G2 sind nur in den Zeilen 0 bis 2 nicht beide 0 (Zeile 0: 1 und 1, Zeile 1: 1 und 0, Zeile 2: 0 und 1); dort ist $y = 0$, in den Zeilen 3 bis 7 sind beide 0 und $y = 1$.
+
+![Tresorsteuerung aus drei NOR-Gattern.](../assets/images/t04_lab_tresor_nor.svg){width=60% fig-alt="G1 ist ein NOR-Gatter mit den Eingängen m und d, G2 ein NOR-Gatter mit den Eingängen d und s; d verzweigt an einem Punkt. G3 verknüpft die Ausgänge von G1 und G2 mit NOR zum Ausgang y."}
+
+*Typische Fehler:* in a) das UND aus NOR mit zwei Gattern bauen, das ergibt ODER; in b) das ODER-Gatter einfach durch ein NAND ersetzen, ohne $d$ zu negieren; die Umbauregel „jedes Gatter durch NAND ersetzen“ gilt nur, wenn jeder Eingang der ODER-Stufe aus einem UND-Gatter kommt. In c) von der disjunktiven statt von der konjunktiven Form ausgehen.
+:::
+
+## Aufgabe 4: Prüfungsnah: vom Text zur NAND-Schaltung
+
+Eine Warnleuchte im Fahrzeug hat drei Eingänge: $v = 1$ bedeutet, das Fahrzeug fährt; $t = 1$ bedeutet, die Fahrertür ist offen; $g = 1$ bedeutet, der Fahrergurt ist angelegt. Während der Fahrt soll die Leuchte leuchten ($y = 1$), sobald die Fahrertür offen ist oder der Gurt nicht angelegt ist. Im Stand bleibt sie aus.
+
+a) Stellen Sie die Wahrheitstabelle mit der Spaltenreihenfolge $v$, $t$, $g$ auf.
+b) Wie viele Terme haben DNF und KNF? Stellen Sie die kürzere Normalform auf.
+c) Vereinfachen Sie diese Form algebraisch.
+d) Realisieren Sie die Funktion ausschließlich mit NAND-Gattern mit zwei Eingängen. Wie viele Bausteine mit je vier solchen Gattern benötigen Sie?
+e) Prüfen Sie Ihre Schaltung über alle Eingangsbelegungen.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a)
+
+| Zeile | $v$ | $t$ | $g$ | $y$ | Begründung |
+|:-:|:-:|:-:|:-:|:-:|---|
+| 0 | 0 | 0 | 0 | 0 | Stand |
+| 1 | 0 | 0 | 1 | 0 | Stand |
+| 2 | 0 | 1 | 0 | 0 | Stand |
+| 3 | 0 | 1 | 1 | 0 | Stand |
+| 4 | 1 | 0 | 0 | 1 | Gurt nicht angelegt |
+| 5 | 1 | 0 | 1 | 0 | Tür zu, Gurt angelegt |
+| 6 | 1 | 1 | 0 | 1 | Tür offen, Gurt nicht angelegt |
+| 7 | 1 | 1 | 1 | 1 | Tür offen |
+
+b) Drei Einsen und fünf Nullen: Die DNF hat drei Minterme, die KNF fünf Maxterme. Die DNF ist kürzer:
+$$y = (v \wedge \overline{t} \wedge \overline{g}) \vee (v \wedge t \wedge \overline{g}) \vee (v \wedge t \wedge g)$$
+
+c) Der Minterm $m_6 = v \wedge t \wedge \overline{g}$ wird zweimal verwendet (Idempotenz):
+$$\begin{aligned} m_4 \vee m_6 &= v \wedge \overline{g} \wedge (\overline{t} \vee t) = v \wedge \overline{g}\\ m_6 \vee m_7 &= v \wedge t \wedge (\overline{g} \vee g) = v \wedge t\\ y &= (v \wedge t) \vee (v \wedge \overline{g}) = v \wedge (t \vee \overline{g}) \end{aligned}$$
+
+d) Von der disjunktiven Form $y = (v \wedge t) \vee (v \wedge \overline{g})$ ausgehen und jedes Gatter durch ein NAND ersetzen; $\overline{g}$ liefert ein NAND mit verbundenen Eingängen:
+$$y = \overline{\overline{v \wedge t} \wedge \overline{v \wedge \overline{g}}}$$
+Vier NAND-Gatter mit zwei Eingängen, also ein Baustein (etwa ein 74HC00).
+
+![Warnleuchte aus vier NAND-Gattern.](../assets/images/t04_lab_warnleuchte_nand.svg){width=65% fig-alt="G1 ist ein NAND-Gatter mit verbundenen Eingängen an g und liefert NICHT g. G2 verknüpft t und v. G3 verknüpft v und NICHT g; v verzweigt an einem Punkt. G4 verknüpft die Ausgänge von G2 und G3 zum Ausgang y."}
+
+e)
+
+| $v$ | $t$ | $g$ | G1 $= \overline{g}$ | G2 $= \overline{t \wedge v}$ | G3 $= \overline{v \wedge \overline{g}}$ | $y$ = G4 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 1 | 1 | 1 | 0 |
+| 0 | 0 | 1 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 0 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 0 | 0 | 1 | 1 |
+
+Die Spalte $y$ stimmt mit a) überein.
+
+*Typische Fehler:* in a) die Zeilen mit $v = 0$ vergessen oder $g$ als „Gurt nicht angelegt“ lesen; in b) die KNF wählen, obwohl sie mehr Terme hat; in c) $m_6$ nur einmal verwenden; in d) von $v \wedge (t \vee \overline{g})$ ausgehen und das UND am Ausgang durch ein einzelnes NAND ersetzen, das ergäbe $\overline{y}$.
+:::
+
+## Aufgabe 5: Fehlersuche
+
+Die folgenden Aussagen enthalten jeweils einen Fehler. Finden Sie ihn, begründen Sie, warum die Aussage falsch ist, und geben Sie eine richtige Lösung an.
+
+a) „Der Maxterm der Zeile 5 einer Tabelle mit den Spalten $a$, $b$, $c$ lautet $a \vee \overline{b} \vee c$.“
+b) „Eine Funktion $y(a, b)$ ist in den Zeilen 1 und 2 gleich 1, sonst 0. Ihre DNF lautet $y = (\overline{a} \wedge b) \wedge (a \wedge \overline{b})$.“
+c) „Ein NAND-Gatter mit drei Eingängen lässt sich aus zwei NAND-Gattern mit zwei Eingängen bauen: $y = \overline{\overline{a \wedge b} \wedge c}$.“
+d) „Ein ODER aus NAND-Gattern erhält man, indem man hinter ein NAND-Gatter ein zweites NAND-Gatter mit verbundenen Eingängen schaltet.“
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) Zeile 5 hat die Belegung $a = 1$, $b = 0$, $c = 1$. Im Maxterm werden die Variablen negiert, die in der Zeile 1 sind: $M_5 = \overline{a} \vee b \vee \overline{c}$. Die angegebene Form folgt der Regel für Minterme; sie ist der Maxterm $M_2$. Probe: In Zeile 5 ergibt $a \vee \overline{b} \vee c$ den Wert 1, ein Maxterm muss in seiner Zeile aber 0 sein.
+
+b) Die Minterme sind richtig, aber sie müssen mit ODER verknüpft werden: $y = (\overline{a} \wedge b) \vee (a \wedge \overline{b}) = a \oplus b$. Die angegebene UND-Verknüpfung ist immer 0, denn sie enthält $a$ und $\overline{a}$ zugleich.
+
+c) Nach De Morgan ist $\overline{\overline{a \wedge b} \wedge c} = (a \wedge b) \vee \overline{c}$, nicht $\overline{a \wedge b \wedge c}$. Gegenbeispiel: $a = b = 0$, $c = 1$; das NAND mit drei Eingängen liefert 1, die Kette $\overline{1 \wedge 1} = 0$. Das NAND ist nicht assoziativ. Richtig: Zuerst $a \wedge b = \overline{\overline{a \wedge b}}$ mit zwei NAND-Gattern bilden (NAND und NAND als Inverter) und das Ergebnis zusammen mit $c$ an ein drittes NAND legen: $y = \overline{(a \wedge b) \wedge c}$. Man braucht drei NAND-Gatter mit zwei Eingängen.
+
+d) Die beschriebene Schaltung liefert $\overline{\overline{a \wedge b}} = a \wedge b$, also ein UND. Für ODER müssen die Eingänge negiert werden: $a \vee b = \overline{\overline{a} \wedge \overline{b}}$, also $a$ und $b$ mit je einem NAND als Inverter negieren und mit einem dritten NAND verknüpfen.
+
+*Hinweis zum Denkschritt:* Gefragt ist die Diagnose. In a) und d) wurde eine richtige Konstruktion am falschen Ort angewandt (Minterm statt Maxterm, UND statt ODER), in b) die Verknüpfung der Terme vertauscht, in c) eine Regel (Assoziativität) auf eine Verknüpfung übertragen, für die sie nicht gilt.
+:::
+
+## Aufgabe 6: Neue Schaltungen untersuchen und entwerfen
+
+a) Die Abbildung zeigt eine Schaltung aus vier NOR-Gattern. Sie entsteht aus der XOR-Schaltung mit vier NAND-Gattern von den Folien, indem man jedes NAND durch ein NOR ersetzt. Bestimmen Sie ihre Wahrheitstabelle mit Hilfsspalten für $p$, $q$ und $r$. Welche Funktion realisiert sie?
+
+b) Begründen Sie das Ergebnis von a) algebraisch, indem Sie $q$ und $r$ als Ausdrücke in $a$ und $b$ darstellen.
+
+c) Ein langer Flur hat drei Schalter $a$, $b$, $c$ für dieselbe Lampe. Jedes Umlegen eines beliebigen Schalters soll den Zustand der Lampe ändern. Stehen alle Schalter in Stellung 0, ist die Lampe aus. Stellen Sie die Wahrheitstabelle auf (Spaltenreihenfolge $a$, $b$, $c$) und geben Sie die DNF an. Lässt sich die DNF mit dem Muster $(x \wedge z) \vee (x \wedge \overline{z}) = x$ vereinfachen? Realisieren Sie die Funktion mit XOR-Gattern mit zwei Eingängen. Warum wäre ein einzelnes Gatter mit dem Kennzeichen =1 und drei Eingängen falsch?
+
+![Schaltung aus vier NOR-Gattern.](../assets/images/t04_lab_xnor_4nor.svg){width=70% fig-alt="Gatter G1 verknüpft a und b mit NOR zu p. G2 verknüpft a und p zu q, G3 verknüpft p und b zu r. G4 verknüpft q und r zum Ausgang y. Alle vier Gatter sind NOR-Gatter mit zwei Eingängen."}
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+a) Ein NOR liefert 0, sobald ein Eingang 1 ist, und 1 nur, wenn beide Eingänge 0 sind.
+
+| $a$ | $b$ | $p = \overline{a \vee b}$ | $q = \overline{a \vee p}$ | $r = \overline{p \vee b}$ | $y = \overline{q \vee r}$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 1 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 1 |
+
+$y = 1$ genau dann, wenn $a$ und $b$ gleich sind: Die Schaltung realisiert die Äquivalenz (XNOR), $y = \overline{a \oplus b}$, nicht das XOR.
+
+b) $q = \overline{a \vee p} = \overline{a} \wedge \overline{p} = \overline{a} \wedge (a \vee b) = (\overline{a} \wedge a) \vee (\overline{a} \wedge b) = \overline{a} \wedge b$ (De Morgan, doppelte Negation, Distributivgesetz, Komplement). Ebenso $r = a \wedge \overline{b}$. Dann ist $y = \overline{q \vee r} = \overline{(\overline{a} \wedge b) \vee (a \wedge \overline{b})} = \overline{a \oplus b}$.
+
+*Vertiefung:* Ersetzt man jedes NAND durch ein NOR, entsteht die Schaltung der dualen Form: UND und ODER sind vertauscht, die Negationen bleiben. Die duale Form von $a \oplus b = (\overline{a} \wedge b) \vee (a \wedge \overline{b})$ ist $(\overline{a} \vee b) \wedge (a \vee \overline{b})$; dieser Ausdruck ist genau dann 1, wenn $a$ und $b$ gleich sind, also $\overline{a \oplus b}$. Nur bei selbstdualen Funktionen wie dem Mehrheitsentscheid realisieren beide Schaltungen dieselbe Funktion.
+
+c) Jedes Umlegen ändert die Anzahl der Schalter in Stellung 1 um eins und damit zwischen gerade und ungerade. Bei 000 (Anzahl 0, gerade) ist die Lampe aus; also leuchtet sie genau dann, wenn eine ungerade Anzahl von Schaltern in Stellung 1 steht.
+
+| Zeile | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $a\,b\,c$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+| $y$ | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 1 |
+
+$$y = (\overline{a} \wedge \overline{b} \wedge c) \vee (\overline{a} \wedge b \wedge \overline{c}) \vee (a \wedge \overline{b} \wedge \overline{c}) \vee (a \wedge b \wedge c)$$
+
+Das Muster lässt sich nicht anwenden: Je zwei dieser Minterme unterscheiden sich in zwei Variablen, denn wechselt nur eine Variable, wechselt auch $y$. Die DNF ist bereits die kürzeste disjunktive Form. Mit XOR-Gattern: $y = (a \oplus b) \oplus c$, zwei Gatter in Kette (Paritätsfunktion).
+
+![Zwei XOR-Gatter in Kette.](../assets/images/t04_lab_treppe3.svg){width=55% fig-alt="Die Eingänge a und b führen auf ein XOR-Gatter. Dessen Ausgang führt zusammen mit c auf ein zweites XOR-Gatter mit dem Ausgang y."}
+
+Ein Gatter mit dem Kennzeichen =1 und drei Eingängen liefert 1, wenn genau ein Eingang 1 ist. Für die Belegung 111 liefert es 0, die Lampe muss dort aber leuchten (dreimal umgelegt). Für drei Eingänge unterscheiden sich Genau-eins-Funktion und Paritätsfunktion.
+
+*Typische Fehler:* in a) das Ergebnis XOR ungeprüft von der NAND-Schaltung übernehmen; in c) die Tabelle über Vorgänge statt über Zustände aufstellen oder ein =1-Gatter mit drei Eingängen verwenden.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
+|---|---|---|---|
+| 1 | Wahrheitstabelle aus Text und Schaltung | a), b) Text Zeile für Zeile entscheiden, Mehrdeutigkeit („allein“, einschließendes „oder“) erkennen und festlegen; c) Gatternetz mit NAND und XOR in Signalrichtung auswerten | Einstieg bis Anwendung, 18 min + 7 min Besprechung |
+| 2 | DNF und KNF ableiten | a) beide Normalformen und Entscheidung nach Anzahl der Terme; b) Zusammenfassen mit mehrfach verwendetem Maxterm; c) Rückrichtung vom Maxterm zur Zeile | Anwendung, 14 min + 6 min |
+| 3 | Schaltung nur mit NAND bzw. NOR | a) Konstruktion mit Dualität übertragen; b) Umbauregel an einer Schaltung anwenden, deren ODER-Eingang nicht aus einem UND kommt; c) passende Ausgangsform wählen | Anwendung, 18 min + 7 min |
+| 4 | Gesamter Entwurfsablauf | Ohne Zwischenhilfen: Tabelle, Wahl der Normalform, Vereinfachung, NAND-Schaltung mit Bausteinzahl, Prüfung | prüfungsnah (Annahme), ca. 25 min |
+| 5 | Lösungen prüfen | Ursache typischer Fehler erkennen: Negationsregel, Verknüpfung der Terme, fehlende Assoziativität von NAND, UND und ODER verwechselt | Anwendung (Diagnose), ca. 15 min |
+| 6 | Schaltungen lesen; Entwurf | a), b) unbekannte Schaltung analysieren und begründen (Transfer der XOR-Schaltung auf NOR); c) neue Spezifikation, Grenzen der Vereinfachung, Parität gegen Genau-eins | Transfer, ca. 20 min |
+
+Summe Selbststudium (Aufgaben 4–6): etwa 60 min; der Selbststudiumsanteil ist laut Kursplan auf etwa 1 h je Übungsblatt begrenzt. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 4 als prüfungsnah ist eine Annahme. Alle Tabellen, Normalformen, Vereinfachungen und Schaltungen werden mit dem Skript `code/pruefung/termin04_rechenpruefung.py` über sämtliche Eingangsbelegungen nachgerechnet; die abgebildeten Schaltungen prüft `code/abbildungen/termin04_gatter.py` zusätzlich aus ihrer Geometrie. Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
+:::

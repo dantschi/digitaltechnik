@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="240" viewBox="0 0 620 240" role="img">
+<title>Drei Schalter: zwei XOR-Gatter in Kette</title>
+<desc>Die Eingänge a und b führen auf ein XOR-Gatter (=1). Dessen Ausgang führt zusammen mit c auf ein zweites XOR-Gatter mit dem Ausgang y.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="620" height="240" fill="#FFFFFF"/>
+<polyline class="wire" points="60.0,60.0 200.0,60.0"/>
+<polyline class="wire" points="60.0,100.0 200.0,100.0"/>
+<polyline class="wire" points="60.0,160.0 380.0,160.0"/>
+<polyline class="wire" points="260.0,80.0 320.0,80.0 320.0,120.0 380.0,120.0"/>
+<polyline class="wire" points="440.0,140.0 540.0,140.0"/>
+<rect class="gate" x="200.0" y="40.0" width="60" height="80.0"/>
+<text x="230.0" y="88.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<rect class="gate" x="380.0" y="100.0" width="60" height="80.0"/>
+<text x="410.0" y="148.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<text x="50.0" y="68.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="50.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="50.0" y="168.0" font-size="22" text-anchor="end" font-weight="600">c</text>
+<text x="550.0" y="148.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+</svg>

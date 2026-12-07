@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" role="img">
+<title>Warnleuchte aus vier NAND-Gattern</title>
+<desc>Ein NAND-Gatter mit verbundenen Eingängen negiert g. Ein NAND-Gatter verknüpft t und v, ein weiteres v und NICHT g; v verzweigt dazu an einem Verbindungspunkt. Ein viertes NAND-Gatter verknüpft beide Ergebnisse zum Ausgang y.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="700" height="300" fill="#FFFFFF"/>
+<polyline class="wire" points="60.0,50.0 340.0,50.0"/>
+<polyline class="wire" points="60.0,90.0 340.0,90.0"/>
+<polyline class="wire" points="280.0,90.0 280.0,180.0 340.0,180.0"/>
+<polyline class="wire" points="60.0,220.0 130.0,220.0"/>
+<polyline class="wire" points="130.0,220.0 130.0,200.0 170.0,200.0"/>
+<polyline class="wire" points="130.0,220.0 130.0,240.0 170.0,240.0"/>
+<polyline class="wire" points="242.0,220.0 340.0,220.0"/>
+<polyline class="wire" points="412.0,70.0 470.0,70.0 470.0,115.0 520.0,115.0"/>
+<polyline class="wire" points="412.0,200.0 470.0,200.0 470.0,155.0 520.0,155.0"/>
+<polyline class="wire" points="592.0,135.0 660.0,135.0"/>
+<rect class="gate" x="170.0" y="180.0" width="60" height="80.0"/>
+<text x="200.0" y="229.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="236.0" cy="220.0" r="6"/>
+<rect class="gate" x="340.0" y="30.0" width="60" height="80.0"/>
+<text x="370.0" y="79.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="406.0" cy="70.0" r="6"/>
+<rect class="gate" x="340.0" y="160.0" width="60" height="80.0"/>
+<text x="370.0" y="209.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="406.0" cy="200.0" r="6"/>
+<rect class="gate" x="520.0" y="95.0" width="60" height="80.0"/>
+<text x="550.0" y="144.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="586.0" cy="135.0" r="6"/>
+<circle class="dot" cx="280.0" cy="90.0" r="5"/>
+<circle class="dot" cx="130.0" cy="220.0" r="5"/>
+<text x="50.0" y="58.0" font-size="22" text-anchor="end" font-weight="600">t</text>
+<text x="50.0" y="98.0" font-size="22" text-anchor="end" font-weight="600">v</text>
+<text x="50.0" y="228.0" font-size="22" text-anchor="end" font-weight="600">g</text>
+<text x="670.0" y="143.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text x="200.0" y="172.0" font-size="18" text-anchor="middle" font-weight="normal">G1</text>
+<text x="370.0" y="22.0" font-size="18" text-anchor="middle" font-weight="normal">G2</text>
+<text x="370.0" y="152.0" font-size="18" text-anchor="middle" font-weight="normal">G3</text>
+<text x="550.0" y="87.0" font-size="18" text-anchor="middle" font-weight="normal">G4</text>
+</svg>
