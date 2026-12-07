@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="300" viewBox="0 0 1140 300" role="img">
+<title>NICHT, ODER und UND aus NOR-Gattern</title>
+<desc>Links: ein NOR-Gatter mit verbundenen Eingängen wirkt als NICHT. Mitte: ein NOR-Gatter mit nachgeschaltetem NOR-Gatter als NICHT ergibt ODER (2 Gatter). Rechts: a und b werden je mit einem NOR-Gatter negiert und dann mit einem dritten NOR-Gatter verknüpft; das ergibt UND (3 Gatter).</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="1140" height="300" fill="#FFFFFF"/>
+<polyline class="wire" points="40.0,120.0 100.0,120.0"/>
+<polyline class="wire" points="100.0,120.0 100.0,100.0 130.0,100.0"/>
+<polyline class="wire" points="100.0,120.0 100.0,140.0 130.0,140.0"/>
+<polyline class="wire" points="202.0,120.0 250.0,120.0"/>
+<polyline class="wire" points="340.0,100.0 400.0,100.0"/>
+<polyline class="wire" points="340.0,140.0 400.0,140.0"/>
+<polyline class="wire" points="472.0,120.0 520.0,120.0"/>
+<polyline class="wire" points="520.0,120.0 520.0,100.0 560.0,100.0"/>
+<polyline class="wire" points="520.0,120.0 520.0,140.0 560.0,140.0"/>
+<polyline class="wire" points="632.0,120.0 680.0,120.0"/>
+<polyline class="wire" points="770.0,60.0 800.0,60.0"/>
+<polyline class="wire" points="800.0,60.0 800.0,40.0 830.0,40.0"/>
+<polyline class="wire" points="800.0,60.0 800.0,80.0 830.0,80.0"/>
+<polyline class="wire" points="770.0,180.0 800.0,180.0"/>
+<polyline class="wire" points="800.0,180.0 800.0,160.0 830.0,160.0"/>
+<polyline class="wire" points="800.0,180.0 800.0,200.0 830.0,200.0"/>
+<polyline class="wire" points="902.0,60.0 935.0,60.0 935.0,100.0 970.0,100.0"/>
+<polyline class="wire" points="902.0,180.0 935.0,180.0 935.0,140.0 970.0,140.0"/>
+<polyline class="wire" points="1042.0,120.0 1090.0,120.0"/>
+<rect class="gate" x="130.0" y="80.0" width="60" height="80.0"/>
+<text x="160.0" y="128.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="neg" cx="196.0" cy="120.0" r="6"/>
+<rect class="gate" x="400.0" y="80.0" width="60" height="80.0"/>
+<text x="430.0" y="128.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="neg" cx="466.0" cy="120.0" r="6"/>
+<rect class="gate" x="560.0" y="80.0" width="60" height="80.0"/>
+<text x="590.0" y="128.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="neg" cx="626.0" cy="120.0" r="6"/>
+<rect class="gate" x="830.0" y="20.0" width="60" height="80.0"/>
+<text x="860.0" y="68.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="neg" cx="896.0" cy="60.0" r="6"/>
+<rect class="gate" x="830.0" y="140.0" width="60" height="80.0"/>
+<text x="860.0" y="188.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="neg" cx="896.0" cy="180.0" r="6"/>
+<rect class="gate" x="970.0" y="80.0" width="60" height="80.0"/>
+<text x="1000.0" y="128.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="neg" cx="1036.0" cy="120.0" r="6"/>
+<circle class="dot" cx="100.0" cy="120.0" r="5"/>
+<circle class="dot" cx="520.0" cy="120.0" r="5"/>
+<circle class="dot" cx="800.0" cy="60.0" r="5"/>
+<circle class="dot" cx="800.0" cy="180.0" r="5"/>
+<text x="30.0" y="128.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="260.0" y="128.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text x="330.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="330.0" y="148.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="690.0" y="128.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text x="760.0" y="68.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="760.0" y="188.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="1100.0" y="128.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text x="150.0" y="270.0" font-size="21" text-anchor="middle" font-weight="600">NICHT: 1 NOR</text>
+<text x="505.0" y="270.0" font-size="21" text-anchor="middle" font-weight="600">ODER: 2 NOR</text>
+<text x="925.0" y="270.0" font-size="21" text-anchor="middle" font-weight="600">UND: 3 NOR</text>
+</svg>

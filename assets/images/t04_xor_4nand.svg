@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="360" viewBox="0 0 780 360" role="img">
+<title>XOR aus vier NAND-Gattern</title>
+<desc>Gatter G1 bildet x = NAND(a, b). G2 verknüpft a mit x zu u, G3 verknüpft x mit b zu v. G4 verknüpft u und v zum Ausgang y. Alle vier Gatter sind NAND-Gatter mit zwei Eingängen.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="780" height="360" fill="#FFFFFF"/>
+<polyline class="wire" points="60.0,80.0 420.0,80.0"/>
+<polyline class="wire" points="140.0,80.0 140.0,160.0 240.0,160.0"/>
+<polyline class="wire" points="60.0,300.0 420.0,300.0"/>
+<polyline class="wire" points="170.0,300.0 170.0,200.0 240.0,200.0"/>
+<polyline class="wire" points="312.0,180.0 360.0,180.0"/>
+<polyline class="wire" points="360.0,180.0 360.0,120.0 420.0,120.0"/>
+<polyline class="wire" points="360.0,180.0 360.0,260.0 420.0,260.0"/>
+<polyline class="wire" points="492.0,100.0 550.0,100.0 550.0,170.0 600.0,170.0"/>
+<polyline class="wire" points="492.0,280.0 550.0,280.0 550.0,210.0 600.0,210.0"/>
+<polyline class="wire" points="672.0,190.0 740.0,190.0"/>
+<rect class="gate" x="240.0" y="140.0" width="60" height="80.0"/>
+<text x="270.0" y="189.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="306.0" cy="180.0" r="6"/>
+<rect class="gate" x="420.0" y="60.0" width="60" height="80.0"/>
+<text x="450.0" y="109.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="486.0" cy="100.0" r="6"/>
+<rect class="gate" x="420.0" y="240.0" width="60" height="80.0"/>
+<text x="450.0" y="289.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="486.0" cy="280.0" r="6"/>
+<rect class="gate" x="600.0" y="150.0" width="60" height="80.0"/>
+<text x="630.0" y="199.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="666.0" cy="190.0" r="6"/>
+<circle class="dot" cx="140.0" cy="80.0" r="5"/>
+<circle class="dot" cx="170.0" cy="300.0" r="5"/>
+<circle class="dot" cx="360.0" cy="180.0" r="5"/>
+<text x="50.0" y="88.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="50.0" y="308.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="750.0" y="198.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text x="330.0" y="170.0" font-size="20" text-anchor="middle" font-weight="600">x</text>
+<text x="520.0" y="90.0" font-size="20" text-anchor="middle" font-weight="600">u</text>
+<text x="520.0" y="270.0" font-size="20" text-anchor="middle" font-weight="600">v</text>
+<text x="270.0" y="130.0" font-size="18" text-anchor="middle" font-weight="normal">G1</text>
+<text x="450.0" y="50.0" font-size="18" text-anchor="middle" font-weight="normal">G2</text>
+<text x="450.0" y="230.0" font-size="18" text-anchor="middle" font-weight="normal">G3</text>
+<text x="630.0" y="140.0" font-size="18" text-anchor="middle" font-weight="normal">G4</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="240" viewBox="0 0 620 240" role="img">
+<title>Tresorsteuerung mit UND und ODER</title>
+<desc>Eingang d führt direkt auf ein ODER-Gatter. Die Eingänge k und s führen auf ein UND-Gatter, dessen Ausgang ebenfalls auf das ODER-Gatter führt. Der Ausgang des ODER-Gatters ist y.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="620" height="240" fill="#FFFFFF"/>
+<polyline class="wire" points="60.0,80.0 400.0,80.0"/>
+<polyline class="wire" points="60.0,140.0 220.0,140.0"/>
+<polyline class="wire" points="60.0,180.0 220.0,180.0"/>
+<polyline class="wire" points="280.0,160.0 340.0,160.0 340.0,120.0 400.0,120.0"/>
+<polyline class="wire" points="460.0,100.0 540.0,100.0"/>
+<rect class="gate" x="220.0" y="120.0" width="60" height="80.0"/>
+<text x="250.0" y="169.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="400.0" y="60.0" width="60" height="80.0"/>
+<text x="430.0" y="108.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<text x="50.0" y="88.0" font-size="22" text-anchor="end" font-weight="600">d</text>
+<text x="50.0" y="148.0" font-size="22" text-anchor="end" font-weight="600">k</text>
+<text x="50.0" y="188.0" font-size="22" text-anchor="end" font-weight="600">s</text>
+<text x="550.0" y="108.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+</svg>

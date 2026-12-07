@@ -1,0 +1,806 @@
+---
+title: "Termin 4 · Logische Funktionen & Normalformen"
+subtitle: "Digitaltechnik · DHBW Stuttgart"
+author: "Prof. Dr.-Ing. Daniel Klünder"
+# Vortrag:  quarto preview vorlesungen/04_funktionen_normalformen.qmd
+#           (Notizen nur mit Taste S)
+# Handout:  quarto render vorlesungen/04_funktionen_normalformen.qmd --profile handout --to pdf
+# Abbildungen: python3 code/abbildungen/termin04_gatter.py
+# Rechenprüfung: python3 code/pruefung/termin04_rechenpruefung.py
+# Vor den Folien: Wiederholungsquiz zu Termin 3 in QuizAcademy (quizacademy/termin_03.csv)
+format: revealjs
+---
+
+## Wann leuchtet die Treppenhauslampe?
+
+Eine Treppenhauslampe lässt sich unten und oben schalten. Jeder der beiden Schalter hat zwei Stellungen.
+
+Beschreiben Sie vollständig, wann die Lampe leuchtet.
+
+Prüfen Sie Ihre Beschreibung: Kann jemand damit für jede Situation vorhersagen, ob die Lampe leuchtet?
+
+::: notes
+Zu Beginn des Termins haben Sie im Wiederholungsquiz die Inhalte von Termin 3 aufgefrischt: Gray-Code, Fehlererkennung und die Regeln der Schaltalgebra. Heute wenden wir die Schaltalgebra auf Schaltungen an. Die Einstiegsfrage stammt aus dem Alltag: Fast jedes Treppenhaus und viele Flure haben eine Lampe, die sich an zwei Stellen schalten lässt. Die Elektroinstallation nennt das eine Wechselschaltung. Sie haben sie oft bedient; die Frage ist, ob Sie ihr Verhalten so beschreiben können, dass jemand anderes daraus eine Steuerung bauen könnte.
+
+*Moderation (ca. 8 min, danach 2 min für Rückblick und Lernweg):* Zwei Minuten allein schriftlich beschreiben, dann zu zweit die Beschreibungen gegenseitig prüfen: Lässt sich mit der Beschreibung der Nachbarin oder des Nachbarn für jede denkbare Situation entscheiden, ob die Lampe leuchtet? Sammeln Sie einige Formulierungen, ohne sie zu bewerten. Die Auflösung folgt am Ende des ersten Abschnitts; am Ende des Termins greifen wir die Frage noch einmal auf.
+
+Erwartbar sind drei Arten von Antworten. Viele beschreiben einen Vorgang: „Wenn man einen Schalter umlegt, geht das Licht an oder aus.“ Das stimmt, sagt aber nicht, ob die Lampe in einer bestimmten Situation leuchtet; dazu müsste man wissen, wie sie vorher war. Manche übertragen die Vorstellung von Ein- und Ausschaltern: „Die Lampe leuchtet, wenn ein Schalter an ist.“ Ein Wechselschalter hat aber keine Stellung „an“, sondern nur zwei gleichwertige Stellungen. Und einige beschreiben Stellungen: „Die Lampe leuchtet, wenn die Schalter verschieden stehen.“ Nur diese Art von Beschreibung ist vollständig: Sie hängt allein von den aktuellen Stellungen ab.
+
+Halten Sie Ihre Beschreibung fest. Im ersten Abschnitt lernen Sie mit der Wahrheitstabelle ein Werkzeug kennen, mit dem sich solche Beschreibungen vollständig und eindeutig machen lassen.
+:::
+
+## Rückblick: Was wir aus Termin 3 brauchen
+
+- Schaltvariablen haben die Werte 0 und 1; Grundverknüpfungen $\overline{a}$, $a \wedge b$, $a \vee b$
+- Vorrang: NICHT vor UND vor ODER
+- Wahrheitstabelle: $2^n$ Zeilen in der Reihenfolge der Dualzahlen
+- De Morgan: $\overline{a \wedge b} = \overline{a} \vee \overline{b}$ und $\overline{a \vee b} = \overline{a} \wedge \overline{b}$
+- Zusammenfassen: $(a \wedge b) \vee (a \wedge \overline{b}) = a$
+
+::: notes
+Vor dem neuen Stoff ordnen wir kurz ein, was aus Termin 3 heute gebraucht wird.
+
+Erstens rechnen wir mit Schaltvariablen, die nur die Werte 0 und 1 annehmen, und mit den drei Grundverknüpfungen NICHT, UND und ODER. Wir schreiben sie wie in Termin 3 als Überstrich, $\wedge$ und $\vee$; die Zeichen $\cdot$ und $+$ bleiben Zahlen vorbehalten. Zweitens gilt der Vorrang NICHT vor UND vor ODER. Drittens listet eine Wahrheitstabelle für jede der $2^n$ Belegungen von $n$ Variablen den Wert eines Ausdrucks; die Zeilen stehen in der Reihenfolge der Dualzahlen. Heute wird die Wahrheitstabelle vom Prüfwerkzeug zum Ausgangspunkt jedes Entwurfs.
+
+Viertens brauchen wir die De-Morgan-Regeln: Strich teilen, Zeichen tauschen. Sie erklären im dritten Abschnitt, warum man jede Schaltung allein aus NAND- oder allein aus NOR-Gattern bauen kann. Fünftens nutzen wir das Vereinfachungsmuster aus Termin 3: Zwei UND-Terme, die sich nur in einer einmal negiert und einmal unnegiert auftretenden Variablen unterscheiden, lassen sich zusammenfassen, und diese Variable fällt heraus. Damit werden wir die Normalformen des zweiten Abschnitts verkürzen.
+
+*Moderation:* Falls im Wiederholungsquiz eine Frage häufig falsch beantwortet wurde, ist jetzt Gelegenheit, sie aufzugreifen; besonders die De-Morgan-Frage ist für heute wichtig.
+:::
+
+## Termin 4: Lernweg
+
+1. Wahrheitstabelle und Gatter → Übung A
+2. Disjunktive und konjunktive Normalform → Übung B
+3. NAND und NOR als Universalgatter → Übung C
+4. Abschluss
+
+::: notes
+Der Termin folgt dem Weg, den jede Entwurfsaufgabe der Digitaltechnik nimmt: von einer Beschreibung in Worten über eine Tabelle und eine Gleichung zur Schaltung. Im ersten Abschnitt geht es um die Wahrheitstabelle als vollständige Beschreibung einer Schaltfunktion und um die Gatter, die logische Verknüpfungen als Schaltung umsetzen. Sie lernen die Schaltzeichen nach der Norm IEC 60617 kennen und üben, eine Wahrheitstabelle aus einer Textbeschreibung oder aus einer Schaltung aufzustellen.
+
+Im zweiten Abschnitt lernen Sie zwei Verfahren, mit denen sich aus jeder Wahrheitstabelle ohne Probieren eine Gleichung gewinnen lässt: die disjunktive und die konjunktive Normalform. Beide führen direkt zu einer zweistufigen Schaltung. Im dritten Abschnitt zeigen wir, dass man für jede Schaltung mit einer einzigen Gatterart auskommt, NAND oder NOR, und wie man eine Schaltung systematisch darauf umbaut.
+
+Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 4, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.
+:::
+
+## Termin 4: Lernziele
+
+Am Ende dieses Termins können Sie
+
+- aus einer verbalen Spezifikation eine Wahrheitstabelle aufstellen und daraus die disjunktive und die konjunktive Normalform ableiten,
+- Gatterschaltungen mit Schaltzeichen nach IEC 60617 lesen und zeichnen,
+- eine gegebene Schaltung ausschließlich mit NAND- bzw. NOR-Gattern realisieren.
+
+::: notes
+Die drei Lernziele beschreiben, was Sie am Ende des Termins tun können sollen. Das erste Lernziel verbindet zwei Schritte: Eine Beschreibung in Worten wird zur Wahrheitstabelle, und aus der Tabelle entstehen die beiden Normalformen. Der erste Schritt ist der anspruchsvollere, weil Texte unvollständig oder mehrdeutig sein können; Sie lernen, Unklarheiten zu erkennen und durch eine ausdrückliche Festlegung zu beseitigen. In der Klausur ist dieser Schritt der Anfang jeder Entwurfsaufgabe.
+
+Beim zweiten Lernziel geht es um die Sprache der Schaltpläne. Sie sollen eine Gatterschaltung lesen, also ihre Funktion als Gleichung oder Tabelle angeben, und umgekehrt eine Gleichung als Schaltung zeichnen. Beim dritten Lernziel bauen Sie eine Schaltung so um, dass sie nur noch eine Gatterart enthält, und prüfen das Ergebnis über alle Eingangsbelegungen.
+
+Die Minimierung von Schaltfunktionen ist noch nicht Gegenstand dieses Termins. Wir sehen heute an einem Beispiel, dass Normalformen nicht die kürzeste Darstellung liefern; das systematische Verfahren dafür, das KV-Diagramm, folgt in Termin 5.
+:::
+
+## Abschnitt 1: Wahrheitstabelle und Gatter
+
+Bisher: Rechenregeln für Ausdrücke mit NICHT, UND und ODER.
+
+Frage dieses Abschnitts: Wie beschreibt man eine logische Funktion vollständig, und wie sieht sie als Schaltung aus?
+
+::: notes
+In Termin 3 haben wir mit Ausdrücken gerechnet, die bereits gegeben waren. In der Praxis beginnt ein Entwurf aber nicht mit einem Ausdruck, sondern mit einer Anforderung: Eine Jalousie soll bei Sonne herunterfahren, ein Tresor soll sich nur unter bestimmten Bedingungen öffnen, eine Warnleuchte soll in bestimmten Situationen leuchten. Bevor man rechnen kann, muss man diese Anforderung so beschreiben, dass keine Frage offenbleibt.
+
+Das Werkzeug dafür ist die Wahrheitstabelle, die Sie aus Termin 3 als Nachweisverfahren kennen. Wir sehen sie jetzt als Definition einer Schaltfunktion. Danach lernen Sie die Gatter kennen, also die Bausteine, die solche Funktionen in Hardware umsetzen, und ihre Schaltzeichen. Mit beiden Werkzeugen üben Sie drei Übersetzungen: vom Ausdruck zur Schaltung, von der Schaltung zur Tabelle und vom Text zur Tabelle. Am Ende des Abschnitts lösen wir die Einstiegsfrage auf.
+
+Am Ende des Abschnitts bearbeiten Sie Übung A: Wahrheitstabellen aus Textbeschreibungen und aus einer Gatterschaltung.
+:::
+
+## Schaltfunktion und Schaltnetz
+
+Eine Schaltfunktion ordnet jeder Belegung ihrer Eingangsvariablen einen Ausgangswert zu: $y = f(a, b, c, \ldots)$ mit Werten aus $\{0, 1\}$.
+
+- Wahrheitstabelle: für jede der $2^n$ Belegungen der Wert $y$, vollständig und eindeutig
+- Zeilennummer: Belegung als Dualzahl gelesen, erste Variable als MSB (Zeile 5 bei $a, b, c$: 101)
+- Schaltnetz: Schaltung, deren Ausgänge nur von den aktuellen Eingängen abhängen
+
+::: notes
+Eine Schaltfunktion, auch Binärfunktion oder logische Funktion genannt, hat $n$ Eingangsvariablen und einen Ausgang. Jede Variable und der Ausgang nehmen nur die Werte 0 und 1 an. Weil es nur endlich viele Belegungen gibt, nämlich $2^n$, lässt sich eine Schaltfunktion vollständig durch eine Tabelle angeben: die Wahrheitstabelle. Sie ist die eindeutigste Beschreibung, die es gibt. Zwei Schaltfunktionen sind genau dann gleich, wenn ihre Wahrheitstabellen übereinstimmen, auch wenn ihre Ausdrücke ganz verschieden aussehen.
+
+Wir nummerieren die Zeilen. Liest man die Belegung einer Zeile als Dualzahl, erhält man ihre Nummer; die erste Variable der Tabelle ist dabei das MSB. In einer Tabelle mit den Spalten $a$, $b$, $c$ ist Zeile 5 also die Belegung $a = 1$, $b = 0$, $c = 1$. Die Reihenfolge der Spalten ist eine Festlegung; vertauscht man sie, ändern sich die Zeilennummern, nicht aber die Funktion. Geben Sie deshalb bei jeder Tabelle die Spaltenreihenfolge an.
+
+Eine Schaltung, deren Ausgänge nur von den aktuellen Werten der Eingänge abhängen, heißt Schaltnetz, in der Literatur auch kombinatorische Schaltung (engl. combinational logic). Ein Schaltnetz hat kein Gedächtnis: Gleiche Eingänge ergeben immer gleiche Ausgänge, unabhängig davon, was vorher war. Genau deshalb lässt es sich durch eine Wahrheitstabelle beschreiben. Schaltungen mit Gedächtnis heißen Schaltwerke; sie folgen ab Termin 8. Wir betrachten dabei die ideale Logik: Dass ein realer Ausgang einen Moment braucht, bis er auf eine Änderung der Eingänge reagiert, spielt erst später eine Rolle.
+:::
+
+## Wie viele Schaltfunktionen gibt es?
+
+| $a$ | $y = 0$ | $y = a$ | $y = \overline{a}$ | $y = 1$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 |
+
+- $2^n$ Zeilen, in jeder Zeile 0 oder 1: $2^{2^n}$ verschiedene Schaltfunktionen
+- $n = 1$: 4 Funktionen, $n = 2$: 16, $n = 3$: 256
+
+Nur wenige sind so wichtig, dass sie ein eigenes Gatter haben.
+
+::: notes
+Wie viele verschiedene Schaltfunktionen gibt es mit $n$ Eingängen? Eine Funktion ist durch ihre Ausgangsspalte festgelegt. Diese Spalte hat $2^n$ Einträge, und jeder Eintrag kann unabhängig von den anderen 0 oder 1 sein. Also gibt es $2^{2^n}$ verschiedene Ausgangsspalten und ebenso viele Funktionen.
+
+Für eine Variable sind das vier, die die Tabelle vollständig zeigt. Zwei davon sind Konstanten, die vom Eingang gar nicht abhängen. Die Funktion $y = a$ reicht den Eingang unverändert durch; in Schaltungen heißt ein solches Element Puffer oder Treiber und dient dazu, ein Signal elektrisch zu verstärken. Die einzige echte Verknüpfung mit einer Variablen ist die Negation.
+
+Mit zwei Variablen gibt es bereits 16 Funktionen. Darunter sind wieder die beiden Konstanten, die vier Funktionen $a$, $b$, $\overline{a}$ und $\overline{b}$, die nur von einer Variablen abhängen, die bekannten Verknüpfungen UND und ODER, das Exklusiv-Oder aus Termin 2 und 3 sowie einige weitere. Mit drei Variablen sind es schon 256 und mit vier Variablen 65 536. Niemand baut für jede dieser Funktionen ein eigenes Bauteil. Stattdessen gibt es Gatter für wenige, technisch wichtige Verknüpfungen, und alle anderen Funktionen werden daraus zusammengesetzt. Welche Gatter das sind, zeigen die nächsten beiden Folien; wie man aus ihnen jede beliebige Funktion zusammensetzt, zeigt der zweite Abschnitt.
+:::
+
+## Grundgatter
+
+![Schaltzeichen der Grundgatter nach IEC 60617.](../assets/images/t04_grundgatter.svg){fig-alt="Drei Schaltzeichen nebeneinander: NICHT als Rechteck mit der Ziffer 1 und einem kleinen Kreis am Ausgang, UND als Rechteck mit dem Zeichen &, ODER als Rechteck mit dem Zeichen größer gleich 1. Die Eingänge a und b liegen links, der Ausgang y rechts."}
+
+Das Kennzeichen sagt, wann der Ausgang 1 ist:
+
+- & alle Eingänge 1
+- ≥1 mindestens ein Eingang 1
+- 1 der Eingang ist 1 (Puffer); ein Kreis am Anschluss negiert
+
+::: notes
+Ein Gatter, engl. gate, ist eine elektronische Schaltung, die eine logische Verknüpfung realisiert: Liegen an den Eingängen die Pegel für bestimmte Werte, stellt sich am Ausgang der Pegel für den Funktionswert ein. Im Schaltplan stellt man Gatter durch Schaltzeichen dar. Wir verwenden die Schaltzeichen nach der internationalen Norm IEC 60617, die auch in Deutschland gilt (Normtext für diesen Kurs nicht im Volltext eingesehen; die Darstellung folgt der üblichen Lehrbuchform). Jedes Gatter ist ein Rechteck; die Eingänge liegen links, der Ausgang rechts, das Signal läuft also von links nach rechts.
+
+Im Rechteck steht ein Kennzeichen, das die Funktion angibt. Es lässt sich als Bedingung für eine 1 am Ausgang lesen. Das Zeichen & bedeutet: Alle Eingänge müssen 1 sein, das ist das UND-Gatter. Das Zeichen ≥1 bedeutet: Die Anzahl der Eingänge mit dem Wert 1 muss mindestens eins sein, das ist das ODER-Gatter. Die Ziffer 1 bei einem Gatter mit einem Eingang bedeutet: Der Eingang muss 1 sein; das Gatter reicht das Signal also durch und heißt Puffer.
+
+Ein kleiner Kreis an einem Anschluss bedeutet Negation. Der Puffer mit Kreis am Ausgang ist deshalb das NICHT-Gatter, auch Inverter genannt. Er gehört so eng zu den Gattern, dass man ihn oft gar nicht als eigenes Gatter zählt.
+
+In Datenblättern und englischsprachiger Literatur finden Sie häufig andere Schaltzeichen mit abgerundeten, unterschiedlich geformten Umrissen, die sogenannten amerikanischen Symbole. Sie bedeuten dasselbe. Im Kurs, in den Übungen und in der Klausur verwenden wir ausschließlich die Rechteckform nach IEC 60617.
+:::
+
+## NAND, NOR, XOR und XNOR
+
+![Schaltzeichen der erweiterten Gatter nach IEC 60617.](../assets/images/t04_erweiterte_gatter.svg){fig-alt="Vier Schaltzeichen nebeneinander: NAND als Rechteck mit & und Kreis am Ausgang, NOR als Rechteck mit größer gleich 1 und Kreis am Ausgang, XOR als Rechteck mit =1, XNOR als Rechteck mit =1 und Kreis am Ausgang. Eingänge a und b links, Ausgang y rechts."}
+
+$$\text{NAND: } \overline{a \wedge b} \qquad \text{NOR: } \overline{a \vee b} \qquad \text{XOR: } a \oplus b \qquad \text{XNOR: } \overline{a \oplus b}$$
+
+::: notes
+Neben den Grundgattern gibt es vier weitere Gatter, die technisch so wichtig sind, dass sie eigene Schaltzeichen und eigene Bausteine haben. Das NAND-Gatter, von engl. *not and*, ist ein UND mit negiertem Ausgang: $y = \overline{a \wedge b}$. Im Schaltzeichen ist das ein UND-Rechteck mit Kreis am Ausgang. Ebenso ist das NOR-Gatter, von *not or*, ein ODER mit negiertem Ausgang: $y = \overline{a \vee b}$. Achten Sie auf die Schreibweise: Der Strich steht über dem ganzen Ausdruck. $\overline{a \wedge b}$ ist etwas anderes als $\overline{a} \wedge \overline{b}$, wie die De-Morgan-Regeln zeigen.
+
+Das XOR-Gatter realisiert das Exklusiv-Oder aus Termin 2 und 3, die Antivalenz: Der Ausgang ist 1, wenn die Eingänge verschieden sind. Das Kennzeichen =1 bedeutet: Genau ein Eingang muss 1 sein. Bei zwei Eingängen ist das dasselbe wie „verschieden“. Das XNOR-Gatter ist das negierte XOR. Sein Ausgang ist 1, wenn beide Eingänge gleich sind; deshalb heißt die Verknüpfung auch Äquivalenz. Statt des XOR-Zeichens mit Kreis findet man für die Äquivalenz auch ein Rechteck mit dem Kennzeichen =, das „alle Eingänge gleich“ bedeutet; bei zwei Eingängen beschreiben beide Zeichen dieselbe Funktion.
+
+Warum NAND und NOR so wichtig sind, dass sie zu den Grundbausteinen der Digitaltechnik gehören, ist die Frage des dritten Abschnitts. Das XOR-Gatter brauchen Sie in Termin 6 für den Addierer und haben es in Termin 3 schon für Paritätsbits und Gray-Code verwendet.
+:::
+
+## Wahrheitstabelle der erweiterten Gatter
+
+| $a$ | $b$ | NAND $\overline{a \wedge b}$ | NOR $\overline{a \vee b}$ | XOR $a \oplus b$ | XNOR $\overline{a \oplus b}$ |
+|:-:|:-:|:----:|:----:|:----:|:----:|
+| 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 1 |
+
+NAND ist 0 nur, wenn alle Eingänge 1 sind; NOR ist 1 nur, wenn alle Eingänge 0 sind.
+
+::: notes
+Die Tabelle stellt die vier erweiterten Gatter zusammen. Jede Spalte ist die Negation einer Spalte, die Sie kennen: NAND ist die negierte UND-Spalte, NOR die negierte ODER-Spalte, XNOR die negierte XOR-Spalte.
+
+Für das Lesen von Schaltungen sind zwei Merksätze nützlich. Ein NAND-Gatter liefert fast immer 1; nur wenn alle Eingänge 1 sind, liefert es 0. Ein NOR-Gatter liefert fast immer 0; nur wenn alle Eingänge 0 sind, liefert es 1. Damit lässt sich der Ausgang eines Gatters oft mit einem Blick bestimmen: Liegt an einem NAND irgendwo eine 0, ist der Ausgang 1; liegt an einem NOR irgendwo eine 1, ist der Ausgang 0. Man nennt den Wert, der den Ausgang allein festlegt, den dominierenden Wert des Gatters (engl. *controlling value*): 0 bei UND und NAND, 1 bei ODER und NOR. Das ist die Dominanzregel aus Termin 3, $a \wedge 0 = 0$ und $a \vee 1 = 1$, angewandt auf Gatter.
+
+Für XOR und XNOR gibt es keinen dominierenden Wert. Jeder Eingang beeinflusst den Ausgang immer: Ändert sich ein Eingang, ändert sich der Ausgang. Diese Eigenschaft macht XOR für Paritätsprüfungen und, wie sich gleich zeigt, für die Treppenhausschaltung so nützlich.
+:::
+
+## Gatter mit mehr als zwei Eingängen
+
+- UND, ODER, NAND und NOR gibt es mit beliebig vielen Eingängen: NAND mit drei Eingängen ist $\overline{a \wedge b \wedge c}$.
+- Eine Kette zweier NAND mit zwei Eingängen ist kein NAND mit drei Eingängen: $\overline{\overline{a \wedge b} \wedge c} \ne \overline{a \wedge b \wedge c}$; ebenso bei NOR
+- XOR im Kurs nur mit zwei Eingängen; für mehr Eingänge eine Kette: $(a \oplus b) \oplus c$
+
+::: notes
+UND- und ODER-Gatter gibt es mit mehr als zwei Eingängen, im Schaltzeichen einfach als höheres Rechteck mit mehr Eingangsleitungen. Wegen des Assoziativgesetzes aus Termin 3 ist ein UND mit drei Eingängen dasselbe wie zwei hintereinandergeschaltete UND-Gatter mit je zwei Eingängen: $a \wedge b \wedge c = (a \wedge b) \wedge c$. Für ODER gilt das ebenso.
+
+NAND- und NOR-Gatter gibt es ebenfalls mit mehr Eingängen. Ein NAND mit drei Eingängen liefert $\overline{a \wedge b \wedge c}$, also 0 nur dann, wenn alle drei Eingänge 1 sind. Hier steckt ein häufiger Fehler: Man kann ein NAND mit drei Eingängen nicht durch zwei hintereinandergeschaltete NAND mit zwei Eingängen ersetzen. Das Assoziativgesetz gilt für NAND nicht, weil die Negation dazwischenliegt. Prüfen Sie es mit $a = b = 0$ und $c = 1$: Das NAND mit drei Eingängen liefert 1, denn nicht alle Eingänge sind 1. Die Kette liefert $\overline{\overline{0 \wedge 0} \wedge 1} = \overline{1 \wedge 1} = 0$. Richtig wäre es, zuerst ein UND aus $a$ und $b$ zu bilden und das Ergebnis mit $c$ an ein NAND zu legen.
+
+Beim XOR-Gatter mit mehr als zwei Eingängen ist Vorsicht nötig. Das Kennzeichen =1 bedeutet wörtlich „genau ein Eingang ist 1“. Bei drei Eingängen ist das nicht dasselbe wie die Paritätsfunktion aus Termin 3, die bei einer ungeraden Anzahl von Einsen 1 liefert: Für die Belegung 111 liefert die Paritätsfunktion 1, die Genau-eins-Funktion 0. Im Kurs verwenden wir XOR-Gatter deshalb nur mit zwei Eingängen und bilden die Parität als Kette, etwa $(a \oplus b) \oplus c$. Aufgabe 5 c) des Übungsblatts greift die NAND-Kette wieder auf, Aufgabe 6 c) die Parität mit drei Eingängen.
+
+*Moderation:* Bei Zeitmangel kann diese Folie kurz gehalten werden.
+:::
+
+## Vom Ausdruck zur Schaltung
+
+![Schaltung zu $y = (a \wedge \overline{b}) \vee (b \wedge c)$.](../assets/images/t04_beispiel.svg){fig-alt="Eingang a führt auf das obere UND-Gatter. Eingang b verzweigt an einem Punkt: ein Zweig führt über ein NICHT-Gatter als NICHT b auf das obere UND-Gatter, der andere auf das untere UND-Gatter. Eingang c führt auf das untere UND-Gatter. Beide UND-Ausgänge führen auf ein ODER-Gatter mit dem Ausgang y."}
+
+Punkt: Leitungen verbunden; Kreuzung ohne Punkt: nicht verbunden
+
+::: notes
+Ein Ausdruck lässt sich unmittelbar in eine Schaltung übersetzen: Jede Verknüpfung wird ein Gatter, jede Variable eine Eingangsleitung. Man beginnt bei den innersten Teilausdrücken. Im Beispiel $y = (a \wedge \overline{b}) \vee (b \wedge c)$ braucht man zuerst $\overline{b}$, also ein NICHT-Gatter. Dann folgen die beiden UND-Verknüpfungen $a \wedge \overline{b}$ und $b \wedge c$, zuletzt das ODER, das beide zusammenfasst. Die Klammern sind wegen des Vorrangs von UND vor ODER nicht nötig, machen die Struktur aber sichtbar.
+
+Der Eingang $b$ wird zweimal gebraucht: einmal negiert für das obere UND-Gatter und einmal unnegiert für das untere. Die Leitung verzweigt deshalb. Eine Verzweigung kennzeichnet man im Schaltplan mit einem Punkt. Kreuzen sich zwei Leitungen ohne Punkt, sind sie nicht verbunden. Diese Vereinbarung ist wichtig, weil sich Kreuzungen in größeren Schaltungen nicht immer vermeiden lassen; Sie sehen das im zweiten Abschnitt bei den Normalformen. Leitungen zeichnet man waagerecht und senkrecht, damit Verbindungen eindeutig erkennbar bleiben.
+
+Die Schaltung hat zwei Stufen von Verknüpfungen nach dem NICHT-Gatter: eine UND-Stufe und eine ODER-Stufe. Diese Struktur werden Sie im zweiten Abschnitt bei der disjunktiven Normalform wiedersehen. Die umgekehrte Übersetzung, von der Schaltung zum Ausdruck, funktioniert genauso, nur in der anderen Richtung: Man benennt die Ausgänge der Gatter von links nach rechts und setzt die Teilausdrücke ineinander ein.
+:::
+
+## Von der Schaltung zur Wahrheitstabelle
+
+| Zeile | $a$ | $b$ | $c$ | $a \wedge \overline{b}$ | $b \wedge c$ | $y$ |
+|:-:|:-:|:-:|:-:|:----:|:----:|:-:|
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 2 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 1 | 1 | 0 | 1 | 1 |
+| 4 | 1 | 0 | 0 | 1 | 0 | 1 |
+| 5 | 1 | 0 | 1 | 1 | 0 | 1 |
+| 6 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 7 | 1 | 1 | 1 | 0 | 1 | 1 |
+
+::: notes
+Um die Funktion einer Schaltung zu bestimmen, stellt man ihre Wahrheitstabelle auf. Bewährt hat sich ein festes Vorgehen: Man benennt die Ausgänge der Gatter, legt für jeden eine Hilfsspalte an und berechnet die Spalten von links nach rechts, also in Signalrichtung. Die Zeilen schreibt man in der Reihenfolge der Dualzahlen, damit keine Belegung fehlt.
+
+Im Beispiel gibt es drei Eingänge und damit acht Zeilen. Die Hilfsspalte $a \wedge \overline{b}$ ist 1, wenn $a = 1$ und $b = 0$ ist, also in den Zeilen 4 und 5. Die Hilfsspalte $b \wedge c$ ist in den Zeilen 3 und 7 gleich 1. Das ODER-Gatter liefert 1, wenn mindestens eine der beiden Hilfsspalten 1 ist: in den Zeilen 3, 4, 5 und 7. In Zeile 6 sind $a$ und $b$ gleich 1; der obere Term ist 0, weil $b = 1$ ist, der untere, weil $c = 0$ ist.
+
+Die Hilfsspalten haben zwei Vorteile. Sie machen die Rechnung nachprüfbar, und sie zeigen, welcher Teil der Schaltung für welche Einsen verantwortlich ist: Der obere Term liefert die Einsen in den Zeilen 4 und 5, der untere die in den Zeilen 3 und 7. In der Klausur und in Übung A gehören die Hilfsspalten zum Lösungsweg.
+:::
+
+## Vom Text zur Wahrheitstabelle
+
+Eine Jalousie soll herunterfahren ($y = 1$), wenn die Sonne scheint. Bei Sturm muss sie oben bleiben. Ist die Sperre eingeschaltet, bleibt sie ebenfalls oben.
+
+1. Eingänge und Ausgang benennen, Bedeutung von 0 und 1 festlegen
+2. Alle $2^n$ Belegungen in der Reihenfolge der Dualzahlen aufschreiben
+3. Für jede Zeile den Wert von $y$ aus dem Text entscheiden
+4. Unklare Fälle klären oder die Annahme notieren
+
+::: notes
+Die meisten Entwurfsaufgaben beginnen mit einem Text. Texte sind aber selten vollständig, und Formulierungen wie „aber nur“, „es sei denn“ oder „ebenfalls“ lassen Raum für Deutungen. Die Wahrheitstabelle zwingt dazu, jede einzelne Situation zu entscheiden. Dafür hat sich ein Vorgehen in vier Schritten bewährt.
+
+Erstens legt man die Signale fest. Für die Jalousie sind das drei Eingänge: $s = 1$ bedeutet, die Sonne scheint; $w = 1$ bedeutet, es herrscht Sturm; $m = 1$ bedeutet, die Sperre ist eingeschaltet, etwa für Reinigungsarbeiten. Der Ausgang $y = 1$ bedeutet, die Jalousie fährt herunter, $y = 0$, sie bleibt oben oder fährt hoch. Diese Festlegung ist nicht selbstverständlich: Man hätte $w = 1$ auch als „kein Sturm“ festlegen können. Jede Festlegung ist zulässig, sie muss aber aufgeschrieben werden.
+
+Zweitens schreibt man alle Belegungen auf, hier $2^3 = 8$. Drittens entscheidet man jede Zeile einzeln anhand des Texts. Viertens bleiben manchmal Zeilen, zu denen der Text nichts sagt oder sich widerspricht. Dann fragt man nach oder trifft eine begründete Annahme und notiert sie. Eine Anforderung an eine reale Anlage wäre an dieser Stelle mit der Auftraggeberin oder dem Auftraggeber zu klären.
+
+Beachten Sie, dass die Sensoren hier als Zustände beschrieben sind: Die Sonne scheint oder nicht, die Sperre ist eingeschaltet oder nicht. Nur dann beschreibt eine Wahrheitstabelle das Verhalten vollständig.
+:::
+
+## Jalousie: Wahrheitstabelle
+
+| Zeile | $s$ | $w$ | $m$ | $y$ | Begründung |
+|:-:|:-:|:-:|:-:|:-:|---|
+| 0 | 0 | 0 | 0 | 0 | keine Sonne |
+| 1 | 0 | 0 | 1 | 0 | keine Sonne, Sperre |
+| 2 | 0 | 1 | 0 | 0 | keine Sonne, Sturm |
+| 3 | 0 | 1 | 1 | 0 | keine Sonne, Sturm, Sperre |
+| 4 | 1 | 0 | 0 | 1 | Sonne, kein Sturm, keine Sperre |
+| 5 | 1 | 0 | 1 | 0 | Sperre |
+| 6 | 1 | 1 | 0 | 0 | Sturm |
+| 7 | 1 | 1 | 1 | 0 | Sturm und Sperre |
+
+Abgelesen: $y = s \wedge \overline{w} \wedge \overline{m}$
+
+::: notes
+Die Tabelle setzt den Text Zeile für Zeile um. Ohne Sonne gibt es keinen Grund, herunterzufahren; die Zeilen 0 bis 3 sind deshalb 0. Bei Sonne fährt die Jalousie nur dann herunter, wenn weder Sturm herrscht noch die Sperre eingeschaltet ist; das ist nur Zeile 4. Die Spalte „Begründung“ ist kein Teil der Wahrheitstabelle, aber beim Aufstellen hilfreich, weil sie den Bezug zum Text festhält.
+
+Interessant sind die Zeilen, an die man beim Lesen des Texts nicht sofort denkt. In Zeile 7 herrschen Sturm und Sperre gleichzeitig. Der Text sagt zu dieser Kombination nichts ausdrücklich, aber beide Bedingungen verlangen dasselbe, nämlich oben zu bleiben; es gibt also keinen Konflikt. Anders wäre es, wenn eine Bedingung „herunter“ und die andere „hoch“ verlangte. Dann muss die Spezifikation festlegen, welche Bedingung Vorrang hat, und die Tabelle macht diesen Konflikt sichtbar.
+
+Weil nur eine Zeile den Wert 1 hat, lässt sich die Gleichung direkt ablesen: $y = 1$ genau dann, wenn $s = 1$ und $w = 0$ und $m = 0$ ist, also $y = s \wedge \overline{w} \wedge \overline{m}$. Bei Funktionen mit mehreren Einsen gelingt das Ablesen nicht mehr so einfach. Dafür braucht man ein Verfahren, das für jede Tabelle funktioniert; das ist der Gegenstand des zweiten Abschnitts.
+:::
+
+## Zurück zur Einstiegsfrage (1/2)
+
+Festlegung: Schalterstellung oben = 1, unten = 0; stehen beide Schalter unten, ist die Lampe aus.
+
+| $a$ (Erdgeschoss) | $b$ (Obergeschoss) | $y$ |
+|:-:|:-:|:-:|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+Die Lampe leuchtet, wenn die Schalter verschieden stehen: $y = a \oplus b$.
+
+::: notes
+Mit der Wahrheitstabelle lässt sich die Einstiegsfrage beantworten. Zuerst müssen die Signale festgelegt werden. Ein Wechselschalter hat zwei gleichwertige Stellungen, die wir oben und unten nennen; oben bedeutet 1, unten 0. Der Schalter im Erdgeschoss heißt $a$, der im Obergeschoss $b$. Außerdem brauchen wir eine Festlegung, die von der Verdrahtung abhängt: Wir nehmen an, dass die Lampe aus ist, wenn beide Schalter unten stehen.
+
+Ausgehend von dieser Zeile folgt der Rest aus der Grundeigenschaft der Wechselschaltung: Jedes Umlegen eines Schalters ändert den Zustand der Lampe. Legt man aus der Stellung 00 einen der beiden Schalter um, leuchtet die Lampe; das sind die Zeilen 01 und 10. Legt man dann auch den anderen um, ist sie wieder aus; das ist Zeile 11. Die Lampe leuchtet also genau dann, wenn die Schalter verschieden stehen. Das ist die Exklusiv-Oder-Funktion: $y = a \oplus b$.
+
+Wäre die Schaltung anders verdrahtet, sodass die Lampe bei zwei unten stehenden Schaltern leuchtet, ergäbe sich das negierte Exklusiv-Oder, die Äquivalenz $y = \overline{a \oplus b}$. Welche der beiden Funktionen vorliegt, hängt also von einer Festlegung ab; die Struktur der Beschreibung bleibt dieselbe.
+
+Vergleichen Sie mit Ihrer Beschreibung vom Beginn. Die Beschreibung über einen Vorgang, „Umlegen ändert das Licht“, ist richtig, aber unvollständig: Man kann daraus für eine gegebene Stellung beider Schalter nicht ablesen, ob die Lampe leuchtet, ohne die Vorgeschichte zu kennen. Die Tabelle beschreibt dagegen Zustände. Die Antwort „die Lampe leuchtet, wenn ein Schalter an ist“ wäre das gewöhnliche ODER; sie versagt in Zeile 11.
+:::
+
+## Kurzcheck: Gatter lesen
+
+An den Eingängen liegen $a = 1$ und $b = 0$.
+
+- Welchen Wert liefern NAND, NOR, XOR und XNOR?
+- Für welche Belegungen liefert ein NOR-Gatter mit drei Eingängen eine 1?
+
+::: notes
+Der Kurzcheck dauert etwa zwei Minuten und prüft, ob Sie die Gatter ohne Nachschlagen lesen können. Bei $a = 1$ und $b = 0$ ist $a \wedge b = 0$, also liefert NAND 1. $a \vee b$ ist 1, also liefert NOR 0. Die Eingänge sind verschieden, also liefert XOR 1 und XNOR 0. Am schnellsten geht es mit den dominierenden Werten: An NAND liegt eine 0, also ist der Ausgang 1; an NOR liegt eine 1, also ist der Ausgang 0.
+
+Ein NOR-Gatter mit drei Eingängen liefert $\overline{a \vee b \vee c}$. Das ist 1 nur dann, wenn keiner der Eingänge 1 ist, also nur für die Belegung $a = b = c = 0$. Von den acht Belegungen liefert genau eine eine 1.
+
+Ein typischer Fehler ist, bei NOR „1, wenn nicht alle Eingänge 1 sind“ zu denken; das ist die Regel des NAND-Gatters. Wer hier unsicher war, sollte sich die beiden Merksätze von der Tabelle der erweiterten Gatter einprägen: NAND ist 0 nur bei lauter Einsen, NOR ist 1 nur bei lauter Nullen.
+:::
+
+## Übung A: Wahrheitstabellen aus Textaufgaben
+
+**Übungsblatt 4, Aufgabe 1** · Bearbeitung 18 min · Besprechung 7 min
+
+a) Tresor mit drei Schlüsselschaltern: Wahrheitstabelle aus dem Text
+b) Badlüfter: Wahrheitstabelle aus dem Text
+c) Gatternetz aus NAND und XOR: Wahrheitstabelle mit Hilfsspalten
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, dann mit der Nachbarin oder dem Nachbarn vergleichen, insbesondere die Festlegungen und die Zeilen, bei denen der Text mehrdeutig sein könnte. Wer früh fertig ist, beginnt mit Aufgabe 4. In a) und b) üben Sie die Übersetzung vom Text zur Tabelle, in c) die von der Schaltung zur Tabelle.
+
+*Musterlösung:* a) Tresor mit den Schlüsselschaltern $d$ (Direktion), $k$ (Kassenleitung) und $s$ (Sicherheitsdienst), Spaltenreihenfolge $d$, $k$, $s$: $y = 1$ in den Zeilen 3 (nur Kassenleitung und Sicherheitsdienst) und 4 bis 7 (Direktion beteiligt), sonst 0. In Zeile 5 ist der Sicherheitsdienst nicht allein, weil die Direktion dabei ist; in Zeile 6 fehlt zwar der Sicherheitsdienst, aber die Direktion öffnet „immer“. Der Tresor öffnet in beiden Fällen. b) Badlüfter mit $l$ (Licht), $h$ (Luftfeuchte zu hoch), $f$ (Fenster offen), Reihenfolge $l$, $h$, $f$: $y = 1$ in den Zeilen 2, 4 und 6, sonst 0. Das „oder“ schließt den Fall ein, dass Licht an und Feuchte hoch ist (Zeile 6). c) Mit $p = \overline{a \wedge b}$ und $q = b \oplus c$ ist $y = \overline{p \wedge q}$; $y = 1$ in den Zeilen 0, 3, 4, 6 und 7.
+
+*Typische Fehler:* in a) Zeile 5 mit 0 belegen, weil „der Sicherheitsdienst nie öffnen darf“; in b) das „oder“ exklusiv lesen und Zeile 6 mit 0 belegen; in c) das NAND wie ein UND auswerten oder das XOR-Gatter als ODER lesen.
+:::
+
+## Abschnitt 2: Disjunktive und konjunktive Normalform
+
+Bisher: Wahrheitstabellen aus Text und Schaltung; einfache Gleichungen durch Ablesen.
+
+Frage dieses Abschnitts: Wie gewinnt man aus jeder Wahrheitstabelle systematisch eine Gleichung und eine Schaltung?
+
+::: notes
+Im ersten Abschnitt haben Sie Wahrheitstabellen aus Texten und Schaltungen aufgestellt. Für die Jalousie ließ sich die Gleichung direkt ablesen, weil nur eine Zeile den Wert 1 hatte. Bei der Tresoraufgabe aus Übung A mit fünf Einsen gelingt das schon nicht mehr auf einen Blick. Man braucht ein Verfahren, das für jede Wahrheitstabelle ohne Probieren eine Gleichung liefert.
+
+Es gibt zwei solche Verfahren, und sie sind dual zueinander. Das erste baut die Gleichung aus den Zeilen mit dem Wert 1 auf und liefert die disjunktive Normalform. Das zweite baut sie aus den Zeilen mit dem Wert 0 auf und liefert die konjunktive Normalform. Beide Formen führen unmittelbar zu einer zweistufigen Schaltung. Die Namen kommen von den Fachbegriffen aus Termin 3: Disjunktion heißt ODER, Konjunktion heißt UND.
+
+Wir entwickeln beide Verfahren an einem durchgängigen Beispiel, einer Abstimmungsanlage. Danach vergleichen wir die beiden Formen, sehen, dass sie im Allgemeinen nicht die kürzeste Gleichung liefern, und fassen den gesamten Entwurfsablauf zusammen. In Übung B stellen Sie beide Normalformen für die Tresorsteuerung auf.
+:::
+
+## Beispiel: Mehrheitsentscheid
+
+Drei Personen $a$, $b$, $c$ stimmen ab (Ja = 1). Der Antrag ist angenommen ($y = 1$), wenn mindestens zwei mit Ja stimmen.
+
+| Zeile | $a$ | $b$ | $c$ | $y$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 0 |
+| 2 | 0 | 1 | 0 | 0 |
+| 3 | 0 | 1 | 1 | 1 |
+| 4 | 1 | 0 | 0 | 0 |
+| 5 | 1 | 0 | 1 | 1 |
+| 6 | 1 | 1 | 0 | 1 |
+| 7 | 1 | 1 | 1 | 1 |
+
+::: notes
+Ein Gremium aus drei Personen stimmt über Anträge ab. Jede Person hat einen Schalter; $a = 1$ bedeutet, Person $a$ stimmt mit Ja, $a = 0$ mit Nein, für $b$ und $c$ entsprechend. Eine Anzeige soll leuchten, wenn der Antrag angenommen ist, und das ist bei einer Mehrheit der Fall, also bei mindestens zwei Ja-Stimmen. Enthaltungen sind in diesem Modell nicht vorgesehen. Solche Mehrheitsschaltungen, engl. majority voter, gibt es auch in der Technik: In sicherheitskritischen Systemen werten drei unabhängige Sensoren oder Rechner dieselbe Größe aus, und das Ergebnis der Mehrheit gilt. Fällt einer aus, stimmen die beiden anderen ihn nieder.
+
+Die Wahrheitstabelle ergibt sich durch Zählen der Einsen in jeder Zeile. In den Zeilen 3, 5 und 6 stimmen genau zwei Personen mit Ja, in Zeile 7 alle drei. In diesen vier Zeilen ist $y = 1$. In den Zeilen 0, 1, 2 und 4 gibt es höchstens eine Ja-Stimme; dort ist $y = 0$.
+
+Diese Tabelle ist der Ausgangspunkt für beide Normalformen. Sie hat gleich viele Einsen wie Nullen, sodass sich beide Verfahren gut vergleichen lassen. Merken Sie sich die Zeilennummern: Die Einsen stehen in den Zeilen 3, 5, 6 und 7, die Nullen in den Zeilen 0, 1, 2 und 4.
+:::
+
+## Minterme
+
+Ein Minterm ist eine UND-Verknüpfung aller Variablen, die in genau einer Zeile den Wert 1 hat.
+
+Regel: Ist die Variable in dieser Zeile 0, wird sie negiert; ist sie 1, bleibt sie unnegiert.
+
+| Zeile | Belegung $a\,b\,c$ | Minterm |
+|:-:|:-:|:-:|
+| 3 | 0 1 1 | $m_3 = \overline{a} \wedge b \wedge c$ |
+| 5 | 1 0 1 | $m_5 = a \wedge \overline{b} \wedge c$ |
+| 6 | 1 1 0 | $m_6 = a \wedge b \wedge \overline{c}$ |
+| 7 | 1 1 1 | $m_7 = a \wedge b \wedge c$ |
+
+::: notes
+Die Idee des ersten Verfahrens: Wir bauen für jede Zeile, in der $y = 1$ sein soll, einen Ausdruck, der genau in dieser Zeile 1 ist und in allen anderen 0. Ein solcher Ausdruck ist eine UND-Verknüpfung, in der jede Variable genau einmal vorkommt, und zwar so, dass sie in der gewünschten Zeile den Wert 1 liefert.
+
+Nehmen wir Zeile 3 mit der Belegung $a = 0$, $b = 1$, $c = 1$. Damit ein UND 1 ergibt, müssen alle Operanden 1 sein. $b$ und $c$ sind 1 und können unverändert eingehen. $a$ ist 0; damit dieser Operand 1 liefert, muss $a$ negiert werden. Der Ausdruck $\overline{a} \wedge b \wedge c$ ist also in Zeile 3 gleich 1. In jeder anderen Zeile unterscheidet sich mindestens eine Variable von dieser Belegung, und dann ist der zugehörige Operand 0 und damit das ganze UND. Der Ausdruck ist also genau in Zeile 3 gleich 1.
+
+Einen solchen Ausdruck nennt man Minterm, weil er von allen Funktionen, die nicht konstant 0 sind, die wenigsten Einsen hat, nämlich genau eine; in der Literatur heißt er auch Vollkonjunktion, weil er alle Variablen enthält. Wir bezeichnen den Minterm der Zeile $i$ mit $m_i$; der Index ist die Zeilennummer. Die Regel zum Aufstellen lautet: Eine 0 in der Belegung wird zur negierten Variablen, eine 1 zur unnegierten. Prüfen Sie jeden Minterm, indem Sie die Belegung seiner Zeile einsetzen: Es muss 1 herauskommen.
+:::
+
+## Disjunktive Normalform (DNF)
+
+$$y = (\overline{a} \wedge b \wedge c) \vee (a \wedge \overline{b} \wedge c) \vee (a \wedge b \wedge \overline{c}) \vee (a \wedge b \wedge c)$$
+
+- ODER-Verknüpfung der Minterme aller Zeilen mit $y = 1$
+- In jeder Zeile ist höchstens ein Minterm 1; $y = 1$ genau in den gewünschten Zeilen
+- Kurz: $y = m_3 \vee m_5 \vee m_6 \vee m_7$
+
+::: notes
+Hat man die Minterme aller Zeilen mit $y = 1$, verknüpft man sie mit ODER. Das Ergebnis ist 1, wenn irgendeiner der Minterme 1 ist. Weil jeder Minterm genau in seiner Zeile 1 ist, ist die ODER-Verknüpfung genau in den gewünschten Zeilen 1 und in allen anderen 0. Damit stellt der Ausdruck die Funktion dar, und zwar für jede Wahrheitstabelle mit mindestens einer Eins. Nur die Konstante 0 hat keine DNF, weil ihre Tabelle keine Einsen hat; sie lässt sich aber als $a \wedge \overline{a}$ schreiben. Daraus folgt eine wichtige Aussage: Jede Schaltfunktion lässt sich mit NICHT, UND und ODER darstellen.
+
+Diese Form heißt disjunktive Normalform, kurz DNF. Disjunktiv heißt sie, weil die Terme durch ODER, also Disjunktion, verbunden sind; Normalform, weil sie nach einer festen Regel entsteht und für jede Funktion eindeutig ist, bis auf die Reihenfolge der Terme und der Variablen. Im Kurs bezeichnet DNF immer diese Form aus Mintermen. In der Literatur heißt sie auch kanonische oder vollständige DNF, abgekürzt KDNF, und im Englischen *canonical sum of products*. Manche Bücher nennen jede ODER-Verknüpfung von UND-Termen eine disjunktive Normalform, auch wenn nicht alle Variablen in jedem Term vorkommen; wir nennen solche Ausdrücke disjunktive Form. Die Kurzschreibweise mit den Indizes ist praktisch; in der Literatur finden Sie dafür auch $\sum m(3, 5, 6, 7)$, wobei das Summenzeichen dort nicht die Addition, sondern die ODER-Verknüpfung bedeutet. Wir verwenden diese Schreibweise nicht.
+
+Prüfen Sie die Gleichung an einer Zeile: In Zeile 6 mit $a = 1$, $b = 1$, $c = 0$ ist $m_6 = 1 \wedge 1 \wedge 1 = 1$, also $y = 1$. In Zeile 4 mit $a = 1$, $b = 0$, $c = 0$ enthält jeder Minterm einen Operanden mit dem Wert 0, also ist $y = 0$.
+:::
+
+## DNF als Schaltung
+
+![Mehrheitsentscheid als DNF: UND-Stufe und ODER-Stufe.](../assets/images/t04_mehrheit_dnf.svg){.fig-tall fig-alt="Links laufen sechs senkrechte Signalschienen a, NICHT a, b, NICHT b, c und NICHT c; die negierten Schienen entstehen über je ein NICHT-Gatter. Vier UND-Gatter mit je drei Eingängen greifen an den Schienen ab, Punkte markieren die Abgriffe, Kreuzungen ohne Punkt sind nicht verbunden. Von oben nach unten bilden sie die Minterme m3, m5, m6 und m7. Ein ODER-Gatter mit vier Eingängen liefert y."}
+
+::: notes
+Die DNF lässt sich direkt als Schaltung zeichnen. Die Abbildung zeigt den üblichen Aufbau. Links stehen die Eingänge $a$, $b$ und $c$ als senkrechte Leitungen, die Signalschienen. Weil Minterme auch negierte Variablen enthalten, erzeugt je ein NICHT-Gatter die negierten Signale, die auf eigenen Schienen nach unten laufen. So steht jede Variable in beiden Formen zur Verfügung.
+
+Rechts davon folgt die erste Stufe: für jeden Minterm ein UND-Gatter mit drei Eingängen. Seine Eingänge greifen an den passenden Schienen ab. Das oberste Gatter bildet $m_3 = \overline{a} \wedge b \wedge c$ und ist deshalb mit den Schienen $\overline{a}$, $b$ und $c$ verbunden; die Punkte markieren diese Abgriffe. Die waagerechten Leitungen kreuzen dabei andere Schienen; an diesen Kreuzungen ohne Punkt besteht keine Verbindung. Die zweite Stufe ist ein ODER-Gatter mit vier Eingängen, das die Minterme zusammenfasst.
+
+Diese Struktur heißt zweistufige UND-ODER-Schaltung; die NICHT-Gatter an den Eingängen zählt man dabei nicht als eigene Stufe. Ihr Vorteil: Jedes Eingangssignal durchläuft höchstens drei Gatter, nämlich NICHT, UND und ODER, gleichgültig wie groß die Funktion ist. Das ist für die Geschwindigkeit günstig, solange Gatter mit beliebig vielen Eingängen zur Verfügung stehen; reale Gatter haben nur wenige Eingänge, und ihre Verzögerungszeiten behandeln wir erst später. Ihr Nachteil zeigt sich bei vielen Einsen: Für jede Eins braucht man ein UND-Gatter mit $n$ Eingängen, und das ODER-Gatter braucht so viele Eingänge, wie es Einsen gibt. Einfache programmierbare Logikbausteine wie PAL (Programmable Array Logic) und GAL (Generic Array Logic), die Sie in Termin 13 kennenlernen, sind nach genau diesem Prinzip aufgebaut.
+:::
+
+## Maxterme
+
+Ein Maxterm ist eine ODER-Verknüpfung aller Variablen, die in genau einer Zeile den Wert 0 hat.
+
+Regel: Ist die Variable in dieser Zeile 1, wird sie negiert; ist sie 0, bleibt sie unnegiert.
+
+| Zeile | Belegung $a\,b\,c$ | Maxterm |
+|:-:|:-:|:-:|
+| 0 | 0 0 0 | $M_0 = a \vee b \vee c$ |
+| 1 | 0 0 1 | $M_1 = a \vee b \vee \overline{c}$ |
+| 2 | 0 1 0 | $M_2 = a \vee \overline{b} \vee c$ |
+| 4 | 1 0 0 | $M_4 = \overline{a} \vee b \vee c$ |
+
+::: notes
+Stellen Sie sich eine Funktion mit vier Eingängen vor, die in 15 der 16 Zeilen den Wert 1 hat und nur in Zeile 0 den Wert 0. Die DNF hätte 15 Minterme mit je vier Variablen. Viel einfacher ist die Beschreibung über die eine Null: Der Ausgang ist 1, außer wenn alle Eingänge 0 sind. Das zweite Verfahren nutzt genau diesen Perspektivwechsel und baut die Gleichung aus den Nullen auf.
+
+Dafür braucht man zu jeder Zeile mit $y = 0$ einen Ausdruck, der genau in dieser Zeile 0 ist und sonst 1. Das leistet eine ODER-Verknüpfung, in der jede Variable einmal vorkommt: Ein ODER ist nur dann 0, wenn alle Operanden 0 sind. Für Zeile 4 mit $a = 1$, $b = 0$, $c = 0$ müssen alle Operanden in dieser Zeile 0 liefern. $b$ und $c$ sind 0 und gehen unverändert ein; $a$ ist 1 und muss negiert werden. Der Ausdruck $\overline{a} \vee b \vee c$ ist also genau in Zeile 4 gleich 0.
+
+Einen solchen Ausdruck nennt man Maxterm, weil er von allen Funktionen, die nicht konstant 1 sind, die meisten Einsen hat: in allen Zeilen außer einer. In der Literatur heißt er auch Volldisjunktion. Wir bezeichnen ihn mit $M_i$, mit großem M und der Zeilennummer als Index. Achtung: Die Regel ist genau umgekehrt wie beim Minterm. Eine 1 in der Belegung wird zur negierten Variablen. Der Grund ist, dass der Maxterm in seiner Zeile 0 und nicht 1 werden soll. Nach De Morgan ist der Maxterm einer Zeile die Negation ihres Minterms: $M_4 = \overline{m_4} = \overline{a \wedge \overline{b} \wedge \overline{c}} = \overline{a} \vee b \vee c$.
+:::
+
+## Konjunktive Normalform (KNF)
+
+$$y = (a \vee b \vee c) \wedge (a \vee b \vee \overline{c}) \wedge (a \vee \overline{b} \vee c) \wedge (\overline{a} \vee b \vee c)$$
+
+- UND-Verknüpfung der Maxterme aller Zeilen mit $y = 0$
+- $y = 0$ genau dann, wenn einer der Maxterme 0 ist
+- Kurz: $y = M_0 \wedge M_1 \wedge M_2 \wedge M_4$
+
+::: notes
+Die Maxterme aller Zeilen mit $y = 0$ werden mit UND verknüpft. Ein UND ist 0, sobald einer seiner Operanden 0 ist. Jeder Maxterm ist genau in seiner Zeile 0, also ist die UND-Verknüpfung genau in den Zeilen mit $y = 0$ gleich 0 und in allen anderen Zeilen 1. Auch dieses Verfahren funktioniert für jede Wahrheitstabelle mit mindestens einer Null; nur die Konstante 1 hat keine KNF, sie lässt sich aber als $a \vee \overline{a}$ schreiben.
+
+Diese Form heißt konjunktive Normalform, kurz KNF, weil die Terme durch UND, also Konjunktion, verbunden sind. Wie bei der DNF bezeichnet KNF im Kurs immer die Form aus Maxtermen. In der Literatur heißt sie auch kanonische oder vollständige KNF, abgekürzt KKNF, im Englischen *canonical product of sums*; die Kurzschreibweise $\prod M(0, 1, 2, 4)$ verwenden wir nicht, weil das Produktzeichen hier UND bedeuten würde. Ausdrücke, die eine UND-Verknüpfung von ODER-Termen sind, ohne dass jeder Term alle Variablen enthält, nennen wir konjunktive Form.
+
+Prüfen Sie die Gleichung an zwei Zeilen. In Zeile 4 ist $M_4 = \overline{1} \vee 0 \vee 0 = 0$, also $y = 0$. In Zeile 5 mit $a = 1$, $b = 0$, $c = 1$ ist $M_0 = 1$, $M_1 = 1 \vee 0 \vee 0 = 1$, $M_2 = 1$ und $M_4 = 0 \vee 0 \vee 1 = 1$; alle Maxterme sind 1, also $y = 1$. Die KNF beschreibt damit dieselbe Funktion wie die DNF von der vorigen Folie, nur von der anderen Seite her: Die DNF zählt auf, wann der Antrag angenommen ist, die KNF schließt aus, wann er abgelehnt ist.
+:::
+
+## KNF als Schaltung
+
+![Mehrheitsentscheid als KNF: ODER-Stufe und UND-Stufe.](../assets/images/t04_mehrheit_knf.svg){.fig-tall fig-alt="Dieselben sechs Signalschienen wie bei der DNF. Vier ODER-Gatter mit je drei Eingängen bilden von oben nach unten die Maxterme M0, M1, M2 und M4. Ein UND-Gatter mit vier Eingängen verknüpft sie zum Ausgang y."}
+
+::: notes
+Die KNF führt ebenfalls zu einer zweistufigen Schaltung, nur mit vertauschten Rollen. Die Signalschienen und die NICHT-Gatter an den Eingängen sind dieselben wie bei der DNF. In der ersten Stufe steht für jeden Maxterm ein ODER-Gatter mit drei Eingängen. Das oberste Gatter bildet $M_0 = a \vee b \vee c$ und greift deshalb an den unnegierten Schienen ab; das unterste bildet $M_4 = \overline{a} \vee b \vee c$ und nutzt die Schiene $\overline{a}$. Die zweite Stufe ist ein UND-Gatter mit vier Eingängen.
+
+Vergleichen Sie die beiden Abbildungen. Bis auf die Kennzeichen der Gatter und die Abgriffe an den Schienen sind sie gleich aufgebaut. Das ist eine Folge des Dualitätsprinzips aus Termin 3: Vertauscht man UND und ODER sowie 0 und 1, geht das eine Verfahren in das andere über. Diese Struktur heißt zweistufige ODER-UND-Schaltung.
+
+Für den Mehrheitsentscheid sind beide Schaltungen gleich groß, weil die Tabelle gleich viele Einsen und Nullen hat: je vier Gatter in der ersten Stufe, ein Gatter mit vier Eingängen in der zweiten und drei NICHT-Gatter. Bei anderen Funktionen ist der Unterschied erheblich, wie die nächste Folie zeigt.
+:::
+
+## DNF oder KNF?
+
+|  | DNF | KNF |
+|---|:-:|:-:|
+| baut auf Zeilen mit | $y = 1$ | $y = 0$ |
+| Terme | Minterme (UND) | Maxterme (ODER) |
+| Terme verknüpft mit | ODER | UND |
+| Schaltung | UND → ODER | ODER → UND |
+| Anzahl der Terme | Anzahl der Einsen | Anzahl der Nullen |
+
+Beide stellen dieselbe Funktion dar. Weniger Terme ergeben eine kleinere Schaltung.
+
+::: notes
+Die Tabelle stellt die beiden Normalformen gegenüber. Die DNF entsteht aus den Einsen der Tabelle, ihre Terme sind UND-Verknüpfungen, die durch ODER verbunden werden. Die KNF entsteht aus den Nullen, ihre Terme sind ODER-Verknüpfungen, die durch UND verbunden werden. Zu jeder Zeile der Tabelle gehört entweder ein Minterm in der DNF oder ein Maxterm in der KNF, nie beides. Hat eine Funktion von $n$ Variablen $k$ Einsen, hat ihre DNF $k$ Minterme und ihre KNF $2^n - k$ Maxterme.
+
+Daraus folgt eine einfache Entscheidungsregel: Hat die Tabelle wenige Einsen, ist die DNF kürzer; hat sie wenige Nullen, ist die KNF kürzer. Im Beispiel mit 15 Einsen und einer Null hat die DNF 15 Minterme, die KNF nur einen einzigen Maxterm, $y = a \vee b \vee c \vee d$, also ein einziges ODER-Gatter. Bei der Jalousie mit einer Eins und sieben Nullen ist es umgekehrt.
+
+Welche Form technisch günstiger ist, hängt aber nicht nur von der Anzahl der Terme ab, sondern auch von den verfügbaren Gattern. Im dritten Abschnitt sehen Sie, dass sich die DNF besonders leicht in eine Schaltung aus NAND-Gattern und die KNF in eine aus NOR-Gattern umbauen lässt. Für beide Formen gilt: Sie sind ein sicherer Startpunkt, aber selten das Ende des Entwurfs.
+:::
+
+## Normalformen sind nicht minimal
+
+$$\begin{aligned} y &= m_3 \vee m_5 \vee m_6 \vee m_7 \vee m_7 \vee m_7 &&\text{Idempotenz}\\ &= (m_3 \vee m_7) \vee (m_5 \vee m_7) \vee (m_6 \vee m_7) &&\text{umordnen}\\ &= (b \wedge c) \vee (a \wedge c) \vee (a \wedge b) &&\text{Zusammenfassen} \end{aligned}$$
+
+Ebenso aus der KNF: $y = (a \vee b) \wedge (a \vee c) \wedge (b \vee c)$
+
+Systematisch mit dem KV-Diagramm: Termin 5
+
+::: notes
+Normalformen sind leicht aufzustellen, aber selten die kürzeste Darstellung einer Funktion. Beim Mehrheitsentscheid lässt sich die DNF erheblich vereinfachen. Wir nutzen dafür das Muster aus Termin 3: Zwei Terme, die sich nur in einer Variablen unterscheiden, lassen sich zusammenfassen. So unterscheiden sich $m_3 = \overline{a} \wedge b \wedge c$ und $m_7 = a \wedge b \wedge c$ nur in $a$, und es gilt $m_3 \vee m_7 = (\overline{a} \vee a) \wedge b \wedge c = b \wedge c$.
+
+Das Problem: $m_7$ ist der Partner von gleich drei Mintermen, $m_3$, $m_5$ und $m_6$, aber nur einmal vorhanden. Hier hilft die Idempotenz $x = x \vee x$: Man darf einen Term beliebig oft hinzufügen, ohne die Funktion zu ändern. Wir schreiben $m_7$ also dreimal, bilden drei Paare und fassen jedes zusammen. Es bleiben drei UND-Terme mit je zwei Variablen: $y = (a \wedge b) \vee (a \wedge c) \vee (b \wedge c)$. Diese Gleichung liest sich wie die Spezifikation: Der Antrag ist angenommen, wenn zwei beliebige Personen mit Ja stimmen. Statt vier UND-Gattern mit drei Eingängen, eines ODER-Gatters mit vier Eingängen und dreier NICHT-Gatter braucht man nur noch drei UND-Gatter mit zwei Eingängen und ein ODER-Gatter mit drei Eingängen.
+
+Dasselbe gelingt mit der KNF. Dort dupliziert man $M_0$ und fasst mit dem Distributivgesetz in der ODER-Form zusammen, etwa $M_0 \wedge M_1 = (a \vee b \vee c) \wedge (a \vee b \vee \overline{c}) = a \vee b$. Man erhält $y = (a \vee b) \wedge (a \vee c) \wedge (b \vee c)$. Dass diese beiden Ausdrücke gleich sind, prüft man mit der Tabelle oder durch Ausmultiplizieren. Beachten Sie: Der zweite Ausdruck ist zugleich der duale Ausdruck des ersten. Dass beide dieselbe Funktion beschreiben, ist eine Besonderheit des Mehrheitsentscheids und kein Ergebnis des Dualitätsprinzips; nach Termin 3 haben ein Ausdruck und sein dualer Ausdruck im Allgemeinen verschiedene Werte. Wir kommen im dritten Abschnitt darauf zurück.
+
+Ob man alle möglichen Zusammenfassungen gefunden hat, ist beim algebraischen Vorgehen nie sicher. Termin 5 bringt mit dem KV-Diagramm ein Verfahren, das die passenden Paare und größere Gruppen systematisch sichtbar macht. Heute genügt es, die Idee zu kennen.
+:::
+
+## Der Entwurfsablauf
+
+1. Text: Ein- und Ausgänge benennen, Bedeutung von 0 und 1 festlegen
+2. Wahrheitstabelle aufstellen, unklare Fälle klären
+3. DNF (wenige Einsen) oder KNF (wenige Nullen) aufstellen
+4. Vereinfachen: Regeln der Schaltalgebra, ab Termin 5 KV-Diagramm
+5. Schaltung mit den verfügbaren Gattern zeichnen
+6. Prüfen: Schaltung über alle Eingangsbelegungen mit der Tabelle vergleichen
+
+::: notes
+Damit kennen Sie alle Schritte eines vollständigen Entwurfs für ein Schaltnetz. Diese Folie fasst sie zusammen; sie ist zugleich die Gliederung für die meisten Entwurfsaufgaben in Übungen und Klausur.
+
+Die ersten beiden Schritte übersetzen die Anforderung in eine eindeutige Beschreibung. Sie sind die fehleranfälligsten, denn ein Fehler hier pflanzt sich durch den ganzen Entwurf fort, und keine noch so sorgfältige Umformung bemerkt ihn. Der dritte Schritt ist rein mechanisch: Aus der Tabelle entsteht eine Normalform. Im vierten Schritt wird vereinfacht; heute algebraisch, ab Termin 5 mit dem KV-Diagramm. Im fünften Schritt entsteht die Schaltung, und zwar mit den Gattern, die zur Verfügung stehen. Das können UND, ODER und NICHT sein, aber auch nur NAND oder nur NOR, wie der dritte Abschnitt zeigt.
+
+Der sechste Schritt wird oft vergessen. Jede Umformung und jeder Umbau ist eine Gelegenheit für Fehler. Bei Schaltnetzen mit wenigen Eingängen kann man die fertige Schaltung vollständig prüfen, indem man ihre Wahrheitstabelle mit Hilfsspalten aufstellt und mit der Tabelle aus Schritt 2 vergleicht. Ab Termin 6 übernimmt das Simulationswerkzeug Digital diesen Vergleich mit Testfällen. Bedenken Sie dabei: Die Prüfung zeigt, dass die Schaltung logisch richtig ist; über das elektrische und zeitliche Verhalten eines realen Aufbaus sagt sie nichts.
+:::
+
+## Kurzcheck: Minterm oder Maxterm?
+
+Zeile 6 einer Tabelle mit den Spalten $a$, $b$, $c$; in dieser Zeile ist $y = 0$.
+
+- Wie lauten der Minterm $m_6$ und der Maxterm $M_6$?
+- Welcher der beiden kommt in einer Normalform von $y$ vor, und in welcher?
+
+::: notes
+Der Kurzcheck dauert etwa zwei Minuten und zielt auf die häufigste Verwechslung bei Normalformen. Zeile 6 hat die Belegung $a = 1$, $b = 1$, $c = 0$. Der Minterm negiert die Variablen, die 0 sind: $m_6 = a \wedge b \wedge \overline{c}$. Der Maxterm negiert die Variablen, die 1 sind: $M_6 = \overline{a} \vee \overline{b} \vee c$. Probe: $m_6$ ergibt mit der Belegung 110 den Wert $1 \wedge 1 \wedge 1 = 1$, $M_6$ ergibt $0 \vee 0 \vee 0 = 0$. Beide Terme gehören zur selben Zeile, sind aber Negationen voneinander.
+
+Weil $y$ in Zeile 6 den Wert 0 hat, gehört der Maxterm $M_6$ in die KNF. Der Minterm $m_6$ kommt in der DNF nicht vor, denn die DNF enthält nur die Minterme der Zeilen mit $y = 1$.
+
+Der typische Fehler ist, beim Maxterm dieselbe Negationsregel wie beim Minterm anzuwenden, also $a \vee b \vee \overline{c}$ zu schreiben. Dieser Ausdruck ist $M_1$ und wird in Zeile 1 zu 0, nicht in Zeile 6. Mit der Probe durch Einsetzen fällt der Fehler sofort auf: In Zeile 6 ergäbe er $1 \vee 1 \vee 1 = 1$.
+:::
+
+## Übung B: DNF und KNF
+
+**Übungsblatt 4, Aufgabe 2** · Bearbeitung 14 min · Besprechung 6 min
+
+a) Tresor aus Übung A: DNF und KNF aufstellen; welche ist kürzer?
+b) KNF vereinfachen und mit dem Text vergleichen
+c) Aus einer gegebenen KNF Wahrheitstabelle und DNF bestimmen
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, nach etwa 8 Minuten die Ergebnisse von a) mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 5. Teil a) übt das Aufstellen beider Normalformen, b) das Vereinfachen mit den Regeln aus Termin 3, c) die umgekehrte Richtung vom Ausdruck zur Tabelle.
+
+*Musterlösung:* a) Einsen in den Zeilen 3 bis 7, Nullen in den Zeilen 0 bis 2 (Reihenfolge $d$, $k$, $s$). DNF: $y = (\overline{d} \wedge k \wedge s) \vee (d \wedge \overline{k} \wedge \overline{s}) \vee (d \wedge \overline{k} \wedge s) \vee (d \wedge k \wedge \overline{s}) \vee (d \wedge k \wedge s)$ mit fünf Mintermen. KNF: $y = (d \vee k \vee s) \wedge (d \vee k \vee \overline{s}) \wedge (d \vee \overline{k} \vee s)$ mit drei Maxtermen; die KNF ist kürzer. b) $M_0$ verdoppeln; $M_0 \wedge M_1 = d \vee k$ und $M_0 \wedge M_2 = d \vee s$, also $y = (d \vee k) \wedge (d \vee s) = d \vee (k \wedge s)$ nach dem Distributivgesetz in der ODER-Form. In Worten: Direktion, oder Kassenleitung und Sicherheitsdienst gemeinsam. c) $y = (a \vee b \vee c) \wedge (\overline{a} \vee b \vee \overline{c})$ hat die Maxterme $M_0$ und $M_5$; $y = 0$ in den Zeilen 0 und 5, sonst 1. DNF: $y = m_1 \vee m_2 \vee m_3 \vee m_4 \vee m_6 \vee m_7$, ausgeschrieben mit sechs Mintermen.
+
+*Typische Fehler:* Maxterme mit der Negationsregel der Minterme bilden; in b) $M_0$ nur einmal verwenden und deshalb nur $d \vee k$ erhalten; in c) aus den Maxtermen die Zeilen 7 und 2 ablesen, weil die Negationsregel vertauscht wurde.
+:::
+
+## Abschnitt 3: NAND und NOR als Universalgatter
+
+Bisher: Jede Funktion als zweistufige Schaltung aus UND, ODER und NICHT.
+
+Frage dieses Abschnitts: Kommt man mit einer einzigen Gatterart aus?
+
+::: notes
+Aus dem zweiten Abschnitt wissen wir: Jede Schaltfunktion außer der Konstanten 0 lässt sich als DNF schreiben, die Konstante 0 als $a \wedge \overline{a}$; also lässt sich jede Funktion aus NICHT-, UND- und ODER-Gattern aufbauen. Für eine Schaltung braucht man also höchstens drei Gatterarten. Geht es mit weniger?
+
+Diese Frage ist nicht nur theoretisch. Wer eine Schaltung aus Logikbausteinen aufbaut, möchte möglichst wenige verschiedene Bausteintypen vorrätig halten. Und in integrierten Schaltungen sind manche Gatter deutlich einfacher herzustellen als andere. Wir werden sehen, dass eine einzige Gatterart genügt, wenn man die richtige wählt: NAND oder NOR.
+
+Der Abschnitt hat drei Teile. Zuerst klären wir, was „genügt“ genau bedeutet, und begründen, warum NAND und NOR genügen. Dann lernen Sie eine grafische Technik kennen, mit der sich Schaltungen schnell umbauen lassen: das Verschieben von Negationskreisen. Schließlich bauen wir die Mehrheitsschaltung und die XOR-Funktion aus NAND- bzw. NOR-Gattern auf. In Übung C wenden Sie das auf die Tresorsteuerung an und prüfen das Ergebnis über alle Eingangsbelegungen.
+:::
+
+## Funktional vollständig
+
+Eine Menge von Verknüpfungen heißt funktional vollständig, wenn sich damit jede Schaltfunktion darstellen lässt.
+
+- {NICHT, UND, ODER}: vollständig, denn jede Funktion außer 0 hat eine DNF, und $0 = a \wedge \overline{a}$
+- {NICHT, UND}: vollständig, denn $a \vee b = \overline{\overline{a} \wedge \overline{b}}$ (De Morgan); ebenso {NICHT, ODER}
+- {UND, ODER}: nicht vollständig, denn Schaltungen daraus sind monoton, die Negation nicht
+
+::: notes
+Eine Menge von Verknüpfungen heißt funktional vollständig, wenn sich jede Schaltfunktion als Ausdruck schreiben lässt, der nur diese Verknüpfungen enthält. Für Schaltungen bedeutet das: Mit Gattern dieser Arten lässt sich jedes Schaltnetz aufbauen.
+
+Die Menge aus NICHT, UND und ODER ist funktional vollständig; das haben wir mit der DNF bewiesen, ergänzt um $0 = a \wedge \overline{a}$ für die einzige Funktion ohne DNF. Sie ist aber nicht die kleinste. Nach De Morgan gilt $a \vee b = \overline{\overline{a} \wedge \overline{b}}$: Jedes ODER lässt sich durch NICHT und UND ersetzen. Also genügen schon NICHT und UND. Dual dazu lässt sich jedes UND durch NICHT und ODER ersetzen, $a \wedge b = \overline{\overline{a} \vee \overline{b}}$, also genügen auch NICHT und ODER.
+
+Kann man auch auf NICHT verzichten? Nein. Eine Schaltung aus UND- und ODER-Gattern hat eine Eigenschaft, die man monoton nennt: Ändert man einen Eingang von 0 auf 1, kann der Ausgang nur von 0 auf 1 wechseln oder gleich bleiben, nie von 1 auf 0. Das gilt für jedes einzelne UND- und ODER-Gatter und damit für jede Verschaltung. Die Negation verlangt aber genau das Gegenteil: Wechselt $a$ von 0 auf 1, muss $\overline{a}$ von 1 auf 0 wechseln. Also lässt sich NICHT nicht aus UND und ODER bauen, selbst wenn man die Konstanten 0 und 1 hinzunimmt.
+
+Das NICHT ist also unverzichtbar. Die überraschende Antwort der nächsten Folie: Man braucht trotzdem nur eine einzige Gatterart, wenn diese Gatterart die Negation bereits enthält.
+:::
+
+## NAND und NOR sind Universalgatter
+
+- NAND allein ist funktional vollständig, ebenso NOR allein.
+- Schaltungstechnik: In statischer CMOS-Technik sind NAND und NOR die einfachen Grundstrukturen; ein UND entsteht als NAND mit nachgeschaltetem Inverter.
+- Praxis: ein einziger Bausteintyp, etwa der 74HC00 mit vier NAND-Gattern
+
+::: notes
+Ein Gatter, das allein funktional vollständig ist, heißt Universalgatter. NAND und NOR sind die beiden Universalgatter unter den Gattern mit zwei Eingängen. Der Beweis ist einfach: Man zeigt, dass sich NICHT und UND aus NAND bauen lassen. Weil NICHT und UND zusammen vollständig sind, ist es dann auch NAND allein. Die nächste Folie führt das vor. Für NOR geht man dual vor und baut NICHT und ODER.
+
+Warum ist das technisch interessant? In der heute vorherrschenden CMOS-Technik (Complementary Metal-Oxide-Semiconductor), die Sie in Termin 14 genauer kennenlernen, invertiert die einfachste Gatterstufe ihr Signal grundsätzlich. Ein NAND- oder NOR-Gatter mit zwei Eingängen besteht in statischer CMOS-Technik aus vier Transistoren. Ein UND-Gatter dagegen entsteht als NAND mit nachgeschaltetem Inverter und braucht sechs Transistoren; es ist größer und langsamer als das NAND. Entwurfswerkzeuge für integrierte Schaltungen setzen Funktionen deshalb bevorzugt aus invertierenden Gattern zusammen.
+
+Auch beim Aufbau aus einzelnen Logikbausteinen hat die Universalität einen praktischen Nutzen. Ein Baustein vom Typ 74HC00 aus der Logikfamilie 74HC enthält vier NAND-Gatter mit je zwei Eingängen in einem Gehäuse (Datenblatt im Detail in Termin 14). Wer nur diesen einen Typ vorrätig hat, kann damit jede Schaltung aufbauen, und Gatter, die auf einem Baustein noch frei sind, lassen sich für andere Funktionen verwenden. Ob die NAND-Lösung tatsächlich weniger Bausteine braucht, hängt von der Schaltung ab; das lässt sich für jede Aufgabe abzählen.
+:::
+
+## NICHT, UND und ODER aus NAND
+
+![NICHT, UND und ODER aus NAND-Gattern.](../assets/images/t04_nand_grund.svg){fig-alt="Links: ein NAND-Gatter mit verbundenen Eingängen wirkt als NICHT. Mitte: ein NAND-Gatter, dahinter ein NAND-Gatter mit verbundenen Eingängen, ergibt UND. Rechts: a und b werden je mit einem NAND-Gatter mit verbundenen Eingängen negiert und mit einem dritten NAND-Gatter verknüpft; das ergibt ODER."}
+
+$$\overline{a} = \overline{a \wedge a} \qquad a \wedge b = \overline{\overline{a \wedge b}} \qquad a \vee b = \overline{\overline{a} \wedge \overline{b}}$$
+
+::: notes
+Die Abbildung zeigt die drei Grundverknüpfungen aus NAND-Gattern. Links: Verbindet man beide Eingänge eines NAND-Gatters und legt das Signal $a$ an, liefert es $\overline{a \wedge a}$. Wegen der Idempotenz ist $a \wedge a = a$, also liefert das Gatter $\overline{a}$. Ein NAND mit verbundenen Eingängen ist ein Inverter. Man kann statt des Verbindens auch einen Eingang fest auf 1 legen, denn $\overline{a \wedge 1} = \overline{a}$; in Schaltplänen wird meist das Verbinden gezeichnet.
+
+Mitte: Ein NAND liefert $\overline{a \wedge b}$, also genau das Negierte des gewünschten UND. Ein zweites NAND als Inverter hebt die Negation wieder auf; nach der Regel der doppelten Negation erhält man $a \wedge b$. Ein UND kostet in NAND-Technik also zwei Gatter.
+
+Rechts: Für das ODER braucht man De Morgan. Es gilt $a \vee b = \overline{\overline{a} \wedge \overline{b}}$. Diese Gleichung liest sich direkt als Schaltung: Man negiert $a$ und $b$ mit je einem NAND als Inverter und verknüpft die Ergebnisse mit einem dritten NAND. Ein ODER kostet drei NAND-Gatter.
+
+Damit ist bewiesen, dass NAND ein Universalgatter ist: Jede DNF lässt sich Gatter für Gatter in NAND-Technik übersetzen. Diese direkte Übersetzung ist allerdings verschwenderisch, denn viele der Inverter heben sich gegenseitig auf. Die nächsten Folien zeigen, wie man solche überflüssigen Inverter vermeidet.
+:::
+
+## Negationskreise verschieben
+
+![NAND und NOR in zwei gleichwertigen Darstellungen.](../assets/images/t04_negationskreise.svg){fig-alt="Obere Zeile: ein NAND-Gatter, ein Gleichheitszeichen und ein ODER-Gatter mit Negationskreisen an beiden Eingängen. Untere Zeile: ein NOR-Gatter, ein Gleichheitszeichen und ein UND-Gatter mit Negationskreisen an beiden Eingängen."}
+
+- De Morgan: $\overline{a \wedge b} = \overline{a} \vee \overline{b}$ und $\overline{a \vee b} = \overline{a} \wedge \overline{b}$
+- Zwei Kreise auf derselben Leitung heben sich auf.
+
+::: notes
+Die De-Morgan-Regeln haben eine anschauliche grafische Form. Die erste Regel, $\overline{a \wedge b} = \overline{a} \vee \overline{b}$, besagt: Ein NAND-Gatter verhält sich genauso wie ein ODER-Gatter, dessen Eingänge negiert sind. Beide Schaltzeichen in der oberen Zeile stellen dieselbe Funktion dar. Die zweite Regel besagt entsprechend: Ein NOR-Gatter ist dasselbe wie ein UND-Gatter mit negierten Eingängen. Negationskreise dürfen nach der Norm auch an Eingängen stehen.
+
+Daraus ergibt sich eine Umformungstechnik, die im Englischen *bubble pushing* heißt, das Verschieben von Negationskreisen: Man darf die Negationskreise vom Ausgang eines Gatters an alle seine Eingänge verschieben oder umgekehrt, wenn man dabei die Art des Gatters zwischen UND und ODER tauscht. Das ist der Merksatz „Strich teilen, Zeichen tauschen“ aus Termin 3, übertragen auf Schaltzeichen. Dazu kommt die doppelte Negation: Zwei Kreise auf derselben Leitung heben sich auf, man darf sie also einfügen oder entfernen.
+
+Mit dieser Technik lassen sich Schaltungen umbauen, ohne zu rechnen. Ein Beispiel ist das ODER aus NAND von der vorigen Folie: Das dritte NAND ist ein ODER mit negierten Eingängen, und die beiden vorgeschalteten Inverter negieren die Eingänge noch einmal. Auf jeder Eingangsleitung stehen zwei Kreise, die sich aufheben; übrig bleibt ein ODER. Die zweite Darstellung eines NAND als ODER mit negierten Eingängen ist auch inhaltlich lesbar: Das Gatter liefert 1, wenn $a$ oder $b$ den Wert 0 hat.
+:::
+
+## Von der DNF zur NAND-NAND-Struktur
+
+$$\begin{aligned} y &= (a \wedge b) \vee (a \wedge c) \vee (b \wedge c) \\ &= \overline{\overline{(a \wedge b) \vee (a \wedge c) \vee (b \wedge c)}} &&\text{doppelte Negation}\\ &= \overline{\overline{a \wedge b} \wedge \overline{a \wedge c} \wedge \overline{b \wedge c}} &&\text{De Morgan} \end{aligned}$$
+
+Regel: Jedes UND der ersten Stufe wird ein NAND, das ODER der zweiten Stufe wird ein NAND.
+
+Voraussetzung: Jeder Eingang der zweiten Stufe kommt aus einem Gatter der ersten Stufe.
+
+::: notes
+Jetzt bauen wir die vereinfachte Mehrheitsschaltung $y = (a \wedge b) \vee (a \wedge c) \vee (b \wedge c)$ auf reine NAND-Logik um. Der algebraische Weg hat zwei Schritte. Zuerst negiert man den gesamten Ausdruck doppelt; das ändert nach der Regel der doppelten Negation nichts. Dann wendet man De Morgan auf die untere der beiden Negationen an: Das ODER der drei Terme wird zum UND der drei negierten Terme. Jeder negierte Term $\overline{a \wedge b}$ ist ein NAND, und die äußere Negation über dem UND ist ebenfalls ein NAND, diesmal mit drei Eingängen.
+
+Dasselbe Ergebnis liefert das Verschieben von Negationskreisen, und dieser Weg ist oft schneller. Man setzt auf jede Leitung zwischen der UND- und der ODER-Stufe zwei Negationskreise; sie heben sich auf, die Funktion bleibt gleich. Den einen Kreis schiebt man an den Ausgang des UND-Gatters, das dadurch zum NAND wird. Den anderen lässt man am Eingang des ODER-Gatters; ein ODER mit negierten Eingängen ist nach der vorigen Folie ein NAND.
+
+Das Ergebnis ist eine allgemeine Regel: Jede zweistufige UND-ODER-Schaltung lässt sich in eine NAND-NAND-Schaltung umbauen, indem man einfach jedes Gatter durch ein NAND mit derselben Anzahl von Eingängen ersetzt. Die Verbindungen bleiben unverändert. Die Regel setzt voraus, dass jeder Eingang des ODER-Gatters aus einem UND-Gatter kommt, denn nur dann steht auf jeder Leitung zwischen den Stufen ein Paar von Negationskreisen. Führt eine einzelne Variable direkt in das ODER-Gatter, etwa $a$ in $a \vee (b \wedge c)$, bleibt dort ein Kreis übrig: Diese Variable muss negiert werden, also über ein NAND mit verbundenen Eingängen laufen. Man kann sie als UND-Term mit nur einem Eingang auffassen. Das gilt auch für die DNF; enthält sie negierte Variablen, braucht man für diese zusätzlich Inverter, die man ebenfalls aus NAND-Gattern bildet oder als negierte Eingangssignale bereitstellt. Diese einfache Regel ist ein Grund dafür, dass die disjunktive Form in der Praxis so verbreitet ist.
+:::
+
+## Mehrheitsentscheid in NAND-Logik
+
+![Mehrheitsentscheid aus vier NAND-Gattern.](../assets/images/t04_mehrheit_nand.svg){fig-alt="Drei senkrechte Eingangsleitungen a, b und c. Drei NAND-Gatter mit zwei Eingängen verknüpfen a mit b, a mit c und b mit c; Punkte markieren die Abgriffe. Ihre Ausgänge führen auf ein NAND-Gatter mit drei Eingängen, dessen Ausgang y ist."}
+
+Vier NAND-Gatter statt drei UND-Gattern und einem ODER-Gatter; kein Inverter nötig
+
+::: notes
+Die Abbildung zeigt das Ergebnis des Umbaus. Die Struktur ist dieselbe wie bei der UND-ODER-Schaltung: drei Gatter in der ersten Stufe, die je zwei Eingänge verknüpfen, und ein Gatter mit drei Eingängen in der zweiten Stufe. Alle vier Gatter sind jetzt NAND-Gatter.
+
+Prüfen wir das Ergebnis an zwei Belegungen. Für $a = 1$, $b = 1$, $c = 0$ liefert das obere Gatter $\overline{1 \wedge 1} = 0$, die beiden anderen liefern 1, weil an ihnen jeweils eine 0 liegt. Am Ausgangsgatter liegt also eine 0, und ein NAND mit einer 0 am Eingang liefert 1: Der Antrag ist angenommen. Für $a = 1$, $b = 0$, $c = 0$ liegt an jedem Gatter der ersten Stufe mindestens eine 0; alle liefern 1. Das Ausgangsgatter erhält drei Einsen und liefert 0: abgelehnt. Die vollständige Prüfung über alle acht Belegungen ergibt die Tabelle des Mehrheitsentscheids.
+
+Weil der vereinfachte Ausdruck keine negierten Variablen enthält, braucht diese Schaltung keine Inverter. Hätten wir die DNF mit ihren vier Mintermen umgebaut, wären vier NAND-Gatter mit drei Eingängen, ein NAND mit vier Eingängen und drei Inverter nötig gewesen. Das zeigt, warum man vor dem Umbau vereinfacht.
+
+Für den Aufbau mit Bausteinen ist noch zu beachten, dass das Ausgangsgatter drei Eingänge hat. Ein 74HC00 enthält nur NAND-Gatter mit zwei Eingängen; man bräuchte zusätzlich einen Baustein mit NAND-Gattern mit drei Eingängen oder müsste das Ausgangsgatter aus mehreren Gattern mit zwei Eingängen zusammensetzen. Wie das richtig geht, ohne in die Falle der nicht assoziativen NAND-Verknüpfung zu tappen, untersuchen Sie in der Fehlersuche des Übungsblatts.
+:::
+
+## Von der KNF zur NOR-NOR-Struktur
+
+$$y = (a \vee b) \wedge (a \vee c) \wedge (b \vee c) = \overline{\overline{a \vee b} \vee \overline{a \vee c} \vee \overline{b \vee c}}$$
+
+![Mehrheitsentscheid aus vier NOR-Gattern.](../assets/images/t04_mehrheit_nor.svg){fig-alt="Dieselbe Anordnung wie bei der NAND-Schaltung, aber alle vier Gatter sind NOR-Gatter: drei NOR-Gatter mit zwei Eingängen für a und b, a und c, b und c, dahinter ein NOR-Gatter mit drei Eingängen mit dem Ausgang y."}
+
+::: notes
+Für die KNF gilt die duale Regel. Wir gehen von der vereinfachten konjunktiven Form $y = (a \vee b) \wedge (a \vee c) \wedge (b \vee c)$ aus, negieren doppelt und wenden De Morgan auf die untere Negation an: Das UND der drei ODER-Terme wird zum ODER der drei negierten ODER-Terme. Jeder negierte Term ist ein NOR, und die äußere Negation über dem ODER ist ebenfalls ein NOR. Grafisch setzt man wieder zwei Negationskreise auf jede Leitung zwischen den Stufen; das ODER mit negiertem Ausgang wird zum NOR, das UND mit negierten Eingängen nach De Morgan ebenfalls.
+
+Die Regel lautet also: Jede zweistufige ODER-UND-Schaltung lässt sich in eine NOR-NOR-Schaltung umbauen, indem man jedes Gatter durch ein NOR ersetzt, wiederum unter der Voraussetzung, dass jeder Eingang der UND-Stufe aus einem ODER-Gatter kommt; eine einzelne Variable wird über ein NOR mit verbundenen Eingängen negiert. Zusammen mit der Regel der vorigen Folie ergibt sich eine einfache Zuordnung: Die disjunktive Form passt zu NAND, die konjunktive Form zu NOR.
+
+Die Abbildung zeigt eine Besonderheit des Mehrheitsentscheids. Die NOR-Schaltung hat exakt dieselbe Struktur wie die NAND-Schaltung, nur mit anderen Gattern, und beide realisieren dieselbe Funktion. Ersetzt man in einer Schaltung jedes NAND durch ein NOR, realisiert sie den dualen Ausdruck: UND und ODER sind vertauscht, die Negationen bleiben. Beim Mehrheitsentscheid beschreibt der duale Ausdruck dieselbe Funktion; eine solche Funktion heißt selbstdual. Das ist die Ausnahme. Beim Tresor aus Übung A etwa ist der duale Ausdruck von $d \vee (k \wedge s)$ der Ausdruck $d \wedge (k \vee s)$, und für $d = 1$, $k = s = 0$ liefert der erste 1, der zweite 0. Aufgabe 6 des Übungsblatts untersucht, was aus der XOR-Schaltung der nächsten Folie wird, wenn man jedes NAND durch ein NOR ersetzt.
+
+*Moderation:* Bei Zeitmangel genügt es, die Regel zu nennen und die Abbildung zu zeigen; die Herleitung übernimmt Übung C c).
+:::
+
+## XOR aus vier NAND-Gattern
+
+![XOR aus vier NAND-Gattern.](../assets/images/t04_xor_4nand.svg){fig-alt="Gatter G1 verknüpft a und b zu x. G2 verknüpft a und x zu u, G3 verknüpft x und b zu v. G4 verknüpft u und v zum Ausgang y. Alle Gatter sind NAND-Gatter mit zwei Eingängen; a, b und x verzweigen an Punkten."}
+
+$$x = \overline{a \wedge b} \qquad u = \overline{a \wedge x} \qquad v = \overline{b \wedge x} \qquad y = \overline{u \wedge v}$$
+
+::: notes
+Das Exklusiv-Oder hat die DNF $y = (a \wedge \overline{b}) \vee (\overline{a} \wedge b)$; die beiden Minterme lassen sich nicht zusammenfassen, weil sie sich in beiden Variablen unterscheiden. Nach der Regel der vorigen Folien wird daraus eine NAND-NAND-Schaltung mit drei Gattern, dazu kommen zwei Inverter für $\overline{a}$ und $\overline{b}$. Das sind fünf NAND-Gatter, eines mehr als ein 74HC00 enthält.
+
+Die Abbildung zeigt eine bekannte Schaltung, die mit vier NAND-Gattern auskommt. Ihr Trick: Statt $a$ und $b$ einzeln zu negieren, bildet das erste Gatter $x = \overline{a \wedge b}$ und verteilt dieses Signal an die Gatter G2 und G3. Dass das funktioniert, zeigt eine Umformung für G2: $u = \overline{a \wedge x} = \overline{a \wedge \overline{a \wedge b}} = \overline{a \wedge (\overline{a} \vee \overline{b})}$ nach De Morgan. Ausmultiplizieren ergibt $a \wedge (\overline{a} \vee \overline{b}) = (a \wedge \overline{a}) \vee (a \wedge \overline{b}) = a \wedge \overline{b}$, also $u = \overline{a \wedge \overline{b}}$. Das Signal $x$ wirkt im Gatter G2 so, als wäre $b$ negiert worden. Ebenso ist $v = \overline{\overline{a} \wedge b}$. Das letzte Gatter liefert dann $y = \overline{u \wedge v} = (a \wedge \overline{b}) \vee (\overline{a} \wedge b)$ nach De Morgan, also das Exklusiv-Oder.
+
+Diese Schaltung zeigt zweierlei. Erstens: Die Umbauregel liefert immer eine korrekte, aber nicht immer die kleinste Schaltung; mit Überlegung lässt sich manchmal ein Gatter sparen. Zweitens: Die Schaltung ist nicht mehr zweistufig, denn G1 verknüpft bereits beide Eingänge. Ihr längster Pfad umfasst aber wie bei der Lösung mit fünf Gattern drei Gatter, G1, G2 bzw. G3 und G4; im idealisierten Modell gleicher Gatterverzögerungen ist sie also nicht langsamer. Allgemein kann das Einsparen von Gattern die Zahl der hintereinanderliegenden Gatter erhöhen; bei zeitkritischen Schaltungen muss man das abwägen. Die Schaltung ist ein bekanntes Beispiel der Digitaltechnik und wird hier nicht hergeleitet, sondern nachgewiesen; die nächste Folie prüft sie über alle Belegungen.
+:::
+
+## XOR aus vier NAND: Nachweis
+
+| $a$ | $b$ | $x = \overline{a \wedge b}$ | $u = \overline{a \wedge x}$ | $v = \overline{b \wedge x}$ | $y = \overline{u \wedge v}$ | $a \oplus b$ |
+|:-:|:-:|:----:|:----:|:----:|:----:|:----:|
+| 0 | 0 | 1 | 1 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 1 | 0 | 1 | 1 | 0 | 0 |
+
+Ein Baustein mit vier NAND-Gattern genügt für die Treppenhausschaltung.
+
+::: notes
+Die Tabelle prüft die Schaltung über alle vier Belegungen, wie es der letzte Schritt des Entwurfsablaufs verlangt. Für jedes Gatter gibt es eine Hilfsspalte, berechnet in Signalrichtung. Nutzen Sie die Regel des dominierenden Werts: Ein NAND liefert 1, sobald ein Eingang 0 ist, und 0 nur, wenn beide Eingänge 1 sind.
+
+Zeile 00: $x = 1$, weil $a = 0$ ist. $u$ und $v$ sind 1, weil an G2 und G3 jeweils eine 0 liegt. G4 erhält zwei Einsen und liefert 0. Zeile 01: $x = 1$; an G2 liegt $a = 0$, also $u = 1$; an G3 liegen $b = 1$ und $x = 1$, also $v = 0$; G4 liefert 1. Zeile 10 ist symmetrisch dazu: $u = 0$, $v = 1$, $y = 1$. Zeile 11: $x = 0$, also sind $u$ und $v$ beide 1, und $y = 0$. Die Spalte $y$ stimmt in allen Zeilen mit $a \oplus b$ überein; die Schaltung ist ein XOR.
+
+Damit lässt sich die Treppenhausschaltung aus der Einstiegsfrage mit einem einzigen Baustein aufbauen, der vier NAND-Gatter enthält. In einer gewöhnlichen Hausinstallation braucht man dafür allerdings keine Elektronik: Die beiden Wechselschalter sind so verdrahtet, dass die Leitungsführung selbst das Exklusiv-Oder bildet. Die Gatterlösung braucht man, wenn die Schalterstellungen als Signale vorliegen, etwa als Eingänge einer Gebäudesteuerung.
+
+*Moderation:* Bei Zeitmangel genügt es, zwei Zeilen vorzurechnen und die Tabelle als Ergebnis zu zeigen.
+:::
+
+## Kurzcheck: Negationskreise
+
+- Welche Verknüpfung realisiert ein ODER-Gatter, das an beiden Eingängen und am Ausgang einen Negationskreis hat?
+- Welche Verknüpfung realisiert ein NOR-Gatter, dessen beide Eingänge verbunden sind?
+
+::: notes
+Der Kurzcheck dauert etwa zwei Minuten. Für die erste Frage verschiebt man die Kreise: Ein ODER mit negierten Eingängen ist nach De Morgan ein NAND, $\overline{a} \vee \overline{b} = \overline{a \wedge b}$. Der zusätzliche Kreis am Ausgang negiert das noch einmal: $\overline{\overline{a \wedge b}} = a \wedge b$. Das Gatter ist also ein UND. Grafisch: Schiebt man die beiden Eingangskreise an den Ausgang, wird aus dem ODER ein UND, und am Ausgang stehen zwei Kreise, die sich aufheben.
+
+Für die zweite Frage setzt man $b = a$ ein: $\overline{a \vee a} = \overline{a}$ nach der Idempotenz. Ein NOR mit verbundenen Eingängen ist also ein Inverter, genau wie ein NAND mit verbundenen Eingängen.
+
+Typische Fehler sind, bei der ersten Frage nur einen der Kreise zu berücksichtigen und deshalb NAND oder NOR zu antworten, oder bei der zweiten Frage anzunehmen, ein NOR mit verbundenen Eingängen liefere konstant 0. Die Probe mit einer Belegung klärt beides: Für $a = 0$ liefert das NOR mit verbundenen Eingängen $\overline{0 \vee 0} = 1$.
+:::
+
+## Übung C: Umbau auf NAND- und NOR-Logik
+
+**Übungsblatt 4, Aufgabe 3** · Bearbeitung 18 min · Besprechung 7 min
+
+a) NICHT, ODER und UND ausschließlich aus NOR-Gattern
+b) Tresorsteuerung $y = d \vee (k \wedge s)$ ausschließlich aus NAND-Gattern; Prüfung über alle Belegungen
+c) Dieselbe Steuerung ausschließlich aus NOR-Gattern
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, nach a) kurz mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 6. Teil a) überträgt die Konstruktionen der Folie „NICHT, UND und ODER aus NAND“ mit dem Dualitätsprinzip auf NOR. Die Teile b) und c) wenden die Umbauregeln auf die Tresorsteuerung aus Übung A und B an; in b) ist die Schaltung mit UND- und ODER-Gatter auf dem Übungsblatt abgebildet.
+
+*Musterlösung:* a) NICHT: NOR mit verbundenen Eingängen, $\overline{a \vee a} = \overline{a}$. ODER: NOR mit nachgeschaltetem NOR-Inverter, $a \vee b = \overline{\overline{a \vee b}}$, zwei Gatter. UND: $a$ und $b$ mit je einem NOR-Inverter negieren und mit einem dritten NOR verknüpfen, $a \wedge b = \overline{\overline{a} \vee \overline{b}}$, drei Gatter. b) $y = \overline{\overline{d} \wedge \overline{k \wedge s}}$: G1 ist ein NAND mit verbundenen Eingängen für $\overline{d}$, G2 bildet $\overline{k \wedge s}$, G3 verknüpft beide; drei NAND-Gatter mit zwei Eingängen. Prüfung: $y = 1$ in den Zeilen 3 bis 7. c) Aus $y = (d \vee k) \wedge (d \vee s)$ folgt $y = \overline{\overline{d \vee k} \vee \overline{d \vee s}}$: drei NOR-Gatter mit zwei Eingängen.
+
+*Typische Fehler:* in a) das UND aus NOR mit zwei Gattern bauen (das ergibt ODER); in b) das ODER-Gatter einfach durch ein NAND ersetzen, ohne $d$ zu negieren, denn $d$ kommt direkt und nicht aus einem UND-Gatter; in c) von der disjunktiven statt von der konjunktiven Form ausgehen.
+:::
+
+## Zurück zur Einstiegsfrage (2/2)
+
+|  | Beschreibung über einen Vorgang | Beschreibung über Zustände |
+|---|---|---|
+| Beispiel | „Umlegen eines Schalters ändert das Licht.“ | „Die Lampe leuchtet, wenn die Schalter verschieden stehen.“ |
+| benötigt | Vorgeschichte | nur die aktuellen Stellungen |
+| Schaltung | Schaltwerk (ab Termin 8) | Schaltnetz: $y = a \oplus b$ |
+
+Aufbau: ein XOR-Gatter oder vier NAND-Gatter
+
+::: notes
+Zum Abschluss kehren wir zur Einstiegsfrage zurück. Am Ende des ersten Abschnitts haben wir die Lampe mit einer Wahrheitstabelle beschrieben und $y = a \oplus b$ erhalten, unter der Festlegung, dass die Lampe bei zwei unten stehenden Schaltern aus ist. Mit dem Wissen aus dem dritten Abschnitt können wir die Funktion auch aufbauen: mit einem XOR-Gatter oder, wenn nur NAND-Gatter zur Verfügung stehen, mit der Schaltung aus vier NAND-Gattern, also einem einzigen Baustein.
+
+Die Tabelle stellt die beiden Arten von Beschreibungen gegenüber, die zu Beginn vorkamen. Die Beschreibung über einen Vorgang ist nicht falsch: Jedes Umlegen eines Schalters ändert tatsächlich das Licht. Sie reicht aber nicht aus, um für eine gegebene Situation den Zustand der Lampe anzugeben, denn dazu muss man wissen, wie die Lampe vorher war. Eine Schaltung, die nach dieser Beschreibung arbeitet, müsste sich den bisherigen Zustand merken. Schaltungen mit Gedächtnis heißen Schaltwerke; sie sind ab Termin 8 Thema.
+
+Die Beschreibung über Zustände kommt ohne Gedächtnis aus: Die aktuellen Stellungen der beiden Schalter legen fest, ob die Lampe leuchtet. Deshalb genügt ein Schaltnetz, und die Wahrheitstabelle beschreibt es vollständig. Vergleichen Sie mit Ihrer Antwort vom Beginn: Wer über Zustände beschrieben hat, hatte bereits eine vollständige Spezifikation. Wer über Vorgänge beschrieben hat, hat eine richtige Beobachtung gemacht, die sich mit einer Festlegung für den Anfangszustand in eine Tabelle übersetzen lässt. Wer „wenn ein Schalter an ist“ geschrieben hat, hat ein ODER beschrieben, das bei zwei oben stehenden Schaltern versagt.
+:::
+
+## Zusammenfassung
+
+- Wahrheitstabelle: vollständige Beschreibung einer Schaltfunktion; Text → Tabelle ist der erste Entwurfsschritt
+- Gatter nach IEC 60617: &, ≥1, =1, 1; ein Kreis negiert
+- DNF: ODER der Minterme der Einsen; KNF: UND der Maxterme der Nullen; beide nicht minimal
+- NAND und NOR sind Universalgatter: UND-ODER → NAND-NAND, ODER-UND → NOR-NOR (einzelne Variablen in der zweiten Stufe negieren)
+
+::: notes
+Fassen wir zusammen. Eine Schaltfunktion ordnet jeder Belegung ihrer Eingänge einen Ausgangswert zu und wird durch ihre Wahrheitstabelle vollständig beschrieben. Schaltungen, deren Ausgänge nur von den aktuellen Eingängen abhängen, heißen Schaltnetze. Der erste und wichtigste Schritt eines Entwurfs ist die Übersetzung einer Beschreibung in Worten in eine Wahrheitstabelle; dabei sind die Bedeutung von 0 und 1 festzulegen und unklare Fälle zu klären.
+
+Gatter realisieren Verknüpfungen in Hardware. Ihre Schaltzeichen nach IEC 60617 sind Rechtecke mit einem Kennzeichen, das die Bedingung für eine 1 am Ausgang angibt; ein Kreis an einem Anschluss bedeutet Negation. Neben NICHT, UND und ODER sind NAND, NOR, XOR und XNOR technisch wichtig.
+
+Aus jeder Wahrheitstabelle lassen sich zwei Gleichungen ablesen. Die DNF verknüpft die Minterme der Zeilen mit $y = 1$ durch ODER, die KNF die Maxterme der Zeilen mit $y = 0$ durch UND. Im Minterm wird eine Variable negiert, wenn sie in dieser Zeile den Wert 0 hat, im Maxterm, wenn sie den Wert 1 hat. Die kürzere Form wählt man nach der Anzahl der Einsen und Nullen. Normalformen sind ein sicherer Ausgangspunkt, aber in der Regel nicht minimal.
+
+NAND und NOR sind Universalgatter: Mit jedem der beiden allein lässt sich jede Funktion aufbauen. Eine zweistufige UND-ODER-Schaltung wird zur NAND-NAND-Schaltung, eine ODER-UND-Schaltung zur NOR-NOR-Schaltung, indem man jedes Gatter ersetzt; eine Variable, die direkt in die zweite Stufe führt, muss dabei negiert werden. Grundlage sind die De-Morgan-Regeln in ihrer grafischen Form, dem Verschieben von Negationskreisen.
+
+Prüfen Sie sich anhand der Lernziele: Können Sie aus einem Text eine Wahrheitstabelle und daraus DNF und KNF aufstellen, Gatterschaltungen lesen und zeichnen und eine Schaltung auf NAND oder NOR umbauen?
+:::
+
+## Selbststudium bis Termin 5
+
+Übungsblatt 4, Aufgaben 4–6 (ca. 1 h, dazu ca. 1 h Nacharbeit):
+
+- 4 Prüfungsnah: Warnleuchte vom Text bis zur NAND-Schaltung
+- 5 Fehlersuche
+- 6 Schaltung aus vier NOR-Gattern; Treppenhaus mit drei Schaltern
+
+Formelsammlung: Schaltzeichen, Regeln für Minterme und Maxterme, NICHT/UND/ODER aus NAND und NOR, Umbauregeln
+
+::: notes
+Für das Selbststudium bis Termin 5 sind die Aufgaben 4 bis 6 des Übungsblatts 4 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Sie durchlaufen den gesamten Entwurfsablauf für eine Warnleuchte im Fahrzeug, vom Text über Tabelle, Normalformen und Vereinfachung bis zur Schaltung aus NAND-Gattern. In Aufgabe 5 suchen Sie Fehler in vorgegebenen Lösungen; die Fehler entsprechen den typischen Fehlern dieses Termins. Aufgabe 6 überträgt das Gelernte auf neue Situationen: Sie analysieren eine Schaltung aus vier NOR-Gattern, die der XOR-Schaltung ähnelt, und entwerfen eine Treppenhausbeleuchtung mit drei Schaltern.
+
+Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie. Zu Beginn von Termin 5 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um die Schaltzeichen, die Regeln zum Aufstellen von Mintermen und Maxtermen, die Bausteine NICHT, UND und ODER aus NAND und aus NOR sowie die Umbauregeln. Zum Nachlesen eignen sich bei Fricke die Kapitel „Schaltalgebra“ und „Schaltnetze“, bei Gehrke/Winzker das Kapitel „Kombinatorische Schaltungen“.
+:::
+
+## Ausblick auf Termin 5
+
+- Zwei Ausdrücke für eine Alarmfunktion: Beschreiben eine DNF mit vier Mintermen und $y = c$ dieselbe Funktion?
+- Wie findet man bei größeren Funktionen sicher die kürzeste Form?
+- Was tun mit Eingangsbelegungen, die nie auftreten?
+
+::: notes
+Termin 5 knüpft an die Folie „Normalformen sind nicht minimal“ an. Die Einstiegsfrage wird zwei Ausdrücke für eine Alarmfunktion vergleichen, eine DNF mit vier Mintermen und den Ausdruck $y = c$. Überlegen Sie bis dahin, wie Sie entscheiden würden, ob beide dieselbe Funktion beschreiben.
+
+Die zweite Frage führt zum Kern von Termin 5. Beim Mehrheitsentscheid haben Sie gesehen, dass das algebraische Vereinfachen Geschick verlangt: Man muss erkennen, welche Terme sich zusammenfassen lassen, und manche Terme mehrfach verwenden. Das KV-Diagramm ordnet die Zeilen der Wahrheitstabelle so an, dass zusammenfassbare Terme nebeneinanderliegen. Dabei kommt der Gray-Code aus Termin 3 wieder zum Einsatz.
+
+Die dritte Frage betrifft Eingangsbelegungen, die in der Anwendung nicht auftreten können oder deren Ausgangswert gleichgültig ist. Solche Belegungen, Don't-Cares genannt, lassen sich beim Vereinfachen nutzen. Festigen Sie bis Termin 5 das Aufstellen von Wahrheitstabellen und Normalformen mit den Aufgaben des Selbststudiums; beides ist Voraussetzung für das KV-Diagramm.
+:::

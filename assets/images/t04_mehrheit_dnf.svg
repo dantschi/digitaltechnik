@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="660" viewBox="0 0 980 660" role="img">
+<title>Mehrheitsentscheid als DNF in UND-ODER-Struktur</title>
+<desc>Links laufen sechs senkrechte Signalschienen a, NICHT a, b, NICHT b, c, NICHT c; die negierten Schienen entstehen über je ein NICHT-Gatter. Vier UND-Gatter mit je drei Eingängen bilden von oben nach unten die Minterme NICHT a UND b UND c, a UND NICHT b UND c, a UND b UND NICHT c sowie a UND b UND c. Punkte markieren die Abgriffe an den Schienen, Kreuzungen ohne Punkt sind nicht verbunden. Ein ODER-Gatter mit vier Eingängen fasst die Minterme zum Ausgang y zusammen.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="980" height="660" fill="#FFFFFF"/>
+<polyline class="wire" points="70.0,40.0 70.0,545.0"/>
+<polyline class="wire" points="70.0,90.0 105.0,90.0"/>
+<polyline class="wire" points="177.0,90.0 202.0,90.0 202.0,170.0"/>
+<polyline class="wire" points="250.0,40.0 250.0,575.0"/>
+<polyline class="wire" points="250.0,90.0 285.0,90.0"/>
+<polyline class="wire" points="357.0,90.0 382.0,90.0 382.0,325.0"/>
+<polyline class="wire" points="430.0,40.0 430.0,605.0"/>
+<polyline class="wire" points="430.0,90.0 465.0,90.0"/>
+<polyline class="wire" points="537.0,90.0 562.0,90.0 562.0,480.0"/>
+<polyline class="wire" points="202.0,170.0 590.0,170.0"/>
+<polyline class="wire" points="250.0,200.0 590.0,200.0"/>
+<polyline class="wire" points="430.0,230.0 590.0,230.0"/>
+<polyline class="wire" points="70.0,295.0 590.0,295.0"/>
+<polyline class="wire" points="382.0,325.0 590.0,325.0"/>
+<polyline class="wire" points="430.0,355.0 590.0,355.0"/>
+<polyline class="wire" points="70.0,420.0 590.0,420.0"/>
+<polyline class="wire" points="250.0,450.0 590.0,450.0"/>
+<polyline class="wire" points="562.0,480.0 590.0,480.0"/>
+<polyline class="wire" points="70.0,545.0 590.0,545.0"/>
+<polyline class="wire" points="250.0,575.0 590.0,575.0"/>
+<polyline class="wire" points="430.0,605.0 590.0,605.0"/>
+<polyline class="wire" points="650.0,200.0 710.0,200.0 710.0,342.5 760.0,342.5"/>
+<polyline class="wire" points="650.0,325.0 685.0,325.0 685.0,372.5 760.0,372.5"/>
+<polyline class="wire" points="650.0,450.0 685.0,450.0 685.0,402.5 760.0,402.5"/>
+<polyline class="wire" points="650.0,575.0 710.0,575.0 710.0,432.5 760.0,432.5"/>
+<polyline class="wire" points="820.0,387.5 890.0,387.5"/>
+<rect class="gate" x="105.0" y="65.0" width="60" height="50.0"/>
+<text x="135.0" y="99.4" font-size="26" text-anchor="middle" font-weight="600">1</text>
+<circle class="neg" cx="171.0" cy="90.0" r="6"/>
+<rect class="gate" x="285.0" y="65.0" width="60" height="50.0"/>
+<text x="315.0" y="99.4" font-size="26" text-anchor="middle" font-weight="600">1</text>
+<circle class="neg" cx="351.0" cy="90.0" r="6"/>
+<rect class="gate" x="465.0" y="65.0" width="60" height="50.0"/>
+<text x="495.0" y="99.4" font-size="26" text-anchor="middle" font-weight="600">1</text>
+<circle class="neg" cx="531.0" cy="90.0" r="6"/>
+<rect class="gate" x="590.0" y="150.0" width="60" height="100.0"/>
+<text x="620.0" y="209.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="590.0" y="275.0" width="60" height="100.0"/>
+<text x="620.0" y="334.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="590.0" y="400.0" width="60" height="100.0"/>
+<text x="620.0" y="459.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="590.0" y="525.0" width="60" height="100.0"/>
+<text x="620.0" y="584.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="760.0" y="322.5" width="60" height="130.0"/>
+<text x="790.0" y="395.8" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="dot" cx="70.0" cy="90.0" r="5"/>
+<circle class="dot" cx="250.0" cy="90.0" r="5"/>
+<circle class="dot" cx="430.0" cy="90.0" r="5"/>
+<circle class="dot" cx="250.0" cy="200.0" r="5"/>
+<circle class="dot" cx="430.0" cy="230.0" r="5"/>
+<circle class="dot" cx="70.0" cy="295.0" r="5"/>
+<circle class="dot" cx="430.0" cy="355.0" r="5"/>
+<circle class="dot" cx="70.0" cy="420.0" r="5"/>
+<circle class="dot" cx="250.0" cy="450.0" r="5"/>
+<text x="70.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">a</text>
+<text x="250.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">b</text>
+<text x="430.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">c</text>
+<text x="900.0" y="395.5" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text x="210.0" y="124.0" font-size="20" text-anchor="start" font-weight="600">a</text>
+<line class="bar" x1="210.0" y1="107.6" x2="222.4" y2="107.6"/>
+<text x="390.0" y="124.0" font-size="20" text-anchor="start" font-weight="600">b</text>
+<line class="bar" x1="390.0" y1="107.6" x2="402.4" y2="107.6"/>
+<text x="570.0" y="124.0" font-size="20" text-anchor="start" font-weight="600">c</text>
+<line class="bar" x1="570.0" y1="107.6" x2="582.4" y2="107.6"/>
+</svg>

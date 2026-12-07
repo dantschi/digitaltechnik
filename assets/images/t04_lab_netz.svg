@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="280" viewBox="0 0 700 280" role="img">
+<title>Gatternetz für Aufgabe 1 c</title>
+<desc>Eingang a und Eingang b führen auf ein NAND-Gatter mit dem Ausgang p. Eingang b verzweigt außerdem zusammen mit Eingang c auf ein XOR-Gatter (=1) mit dem Ausgang q. p und q führen auf ein NAND-Gatter mit dem Ausgang y.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="700" height="280" fill="#FFFFFF"/>
+<polyline class="wire" points="60.0,60.0 260.0,60.0"/>
+<polyline class="wire" points="60.0,140.0 160.0,140.0"/>
+<polyline class="wire" points="160.0,140.0 160.0,100.0 260.0,100.0"/>
+<polyline class="wire" points="160.0,140.0 160.0,180.0 260.0,180.0"/>
+<polyline class="wire" points="60.0,220.0 260.0,220.0"/>
+<polyline class="wire" points="332.0,80.0 400.0,80.0 400.0,120.0 450.0,120.0"/>
+<polyline class="wire" points="320.0,200.0 400.0,200.0 400.0,160.0 450.0,160.0"/>
+<polyline class="wire" points="522.0,140.0 600.0,140.0"/>
+<rect class="gate" x="260.0" y="40.0" width="60" height="80.0"/>
+<text x="290.0" y="89.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="326.0" cy="80.0" r="6"/>
+<rect class="gate" x="260.0" y="160.0" width="60" height="80.0"/>
+<text x="290.0" y="208.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<rect class="gate" x="450.0" y="100.0" width="60" height="80.0"/>
+<text x="480.0" y="149.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="516.0" cy="140.0" r="6"/>
+<circle class="dot" cx="160.0" cy="140.0" r="5"/>
+<text x="50.0" y="68.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="50.0" y="148.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="50.0" y="228.0" font-size="22" text-anchor="end" font-weight="600">c</text>
+<text x="610.0" y="148.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text x="360.0" y="70.0" font-size="20" text-anchor="middle" font-weight="600">p</text>
+<text x="360.0" y="190.0" font-size="20" text-anchor="middle" font-weight="600">q</text>
+</svg>
