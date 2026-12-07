@@ -173,23 +173,26 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 
 #### Termin 4 – Logische Funktionen & Normalformen
 
-- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 70 · Übungen 70 · Abschluss 15 min
+- **Ablauf:** Quiz 15 · Einstiegsfrage 8 und Rückblick mit Lernweg 2 · Theorie 70 (Abschnitte 25/25/20) · Übungen 70 · Abschluss 15 min
+- **Materialien:** [Folien](vorlesungen/04_funktionen_normalformen.qmd), [Übungsblatt 4](labs/lab_04_funktionen_normalformen.qmd), [Quiz zu Termin 4](quizacademy/termin_04.csv) (Einsatz zu Beginn von Termin 5)
 - **Voraussetzungen:** Termin 3 (Schaltalgebra)
-- **Inhalte:** DNF, KNF, Wahrheitstabellen, Gatter (AND, OR, NOT, NAND, NOR, XOR), NAND/NOR-Universalität
+- **Inhalte:** Schaltfunktion und Wahrheitstabelle, Gatter (NICHT, UND, ODER, NAND, NOR, XOR, XNOR) mit Schaltzeichen nach IEC 60617, Minterme und Maxterme, DNF, KNF, funktionale Vollständigkeit, NAND und NOR als Universalgatter, Negationskreise verschieben
 - **Lernziele:** Die Studierenden können
   - aus einer verbalen Spezifikation eine Wahrheitstabelle aufstellen und daraus DNF und KNF ableiten;
   - Gatterschaltungen mit Schaltzeichen nach IEC 60617 lesen und zeichnen;
   - eine gegebene Schaltung ausschließlich mit NAND- bzw. NOR-Gattern realisieren.
 - **Wiederholungsquiz (Termin 3):** sechs Fragen in `quizacademy/termin_03.csv`: nächstes Codewort im Gray-Code, Erkennen und Korrigieren bei gegebener Hamming-Distanz, De-Morgan-Umformung eines zusammengesetzten Ausdrucks, Paritätsbit bei ungerader Parität, Fehlerposition aus dem Syndrom, Begründung für den Gray-Code bei Drehgebern.
-- **Einstiegsfrage:** Eine Treppenhausbeleuchtung lässt sich unten und oben schalten. Beschreiben Sie vollständig, wann die Lampe leuchtet.
-  - Auflösung: Die Lampe leuchtet genau dann, wenn die beiden Schalterstellungen ungleich (bzw. je nach Festlegung der Stellungen gleich) sind; das ist die XOR- bzw. XNOR-Funktion. Die Beschreibung über die Stellungen ist vollständig, ohne die Bedienreihenfolge zu kennen.
-  - Typische Fehlvorstellung: Beschreibung über Vorgänge („wenn man umschaltet“) statt über die aktuellen Eingangszustände. Das bereitet die spätere Unterscheidung von Schaltnetz und Schaltwerk vor.
+- **Einstiegsfrage:** Eine Treppenhauslampe lässt sich unten und oben schalten; jeder der beiden Schalter hat zwei Stellungen. Beschreiben Sie vollständig, wann die Lampe leuchtet.
+  - Auflösung (am Ende von Abschnitt 1 und im Abschluss): Mit der Festlegung „oben = 1, unten = 0, beide unten = Lampe aus“ leuchtet die Lampe genau dann, wenn die Schalter verschieden stehen: $y = a \oplus b$; bei umgekehrter Verdrahtung die Äquivalenz $\overline{a \oplus b}$. Die Beschreibung über die Stellungen ist vollständig, ohne die Bedienreihenfolge zu kennen. Aufbau mit einem XOR-Gatter oder vier NAND-Gattern.
+  - Typische Fehlvorstellungen: Beschreibung über Vorgänge („wenn man umschaltet“) statt über die aktuellen Eingangszustände; „die Lampe leuchtet, wenn ein Schalter an ist“ (ODER, versagt bei 11). Das bereitet die spätere Unterscheidung von Schaltnetz und Schaltwerk vor.
 - **Theorie mit eingestreuten Übungen:**
-  1. Wahrheitstabelle, Grundgatter und Schaltzeichen (25 min) → Übung: Wahrheitstabellen aus Textaufgaben erstellen (25 min)
-  2. DNF und KNF (25 min) → Übung: DNF und KNF aus Wahrheitstabellen aufstellen (20 min)
-  3. NAND/NOR-Universalität (20 min) → Übung: Schaltung auf reine NAND-Logik umbauen und über alle Eingangskombinationen prüfen (25 min)
+  1. Schaltfunktion und Zeilennummern, Anzahl der Schaltfunktionen, Grundgatter und erweiterte Gatter mit Schaltzeichen, dominierender Wert, Gatter mit mehr als zwei Eingängen, Ausdruck ↔ Schaltung ↔ Tabelle, Text → Tabelle, Auflösung der Einstiegsfrage (1/2), Kurzcheck (25 min) → Übung A, Übungsblatt 4 Aufgabe 1: Wahrheitstabellen aus Textaufgaben und aus einem Gatternetz (25 min)
+  2. Mehrheitsentscheid, Minterme, DNF, Maxterme, KNF, jeweils als zweistufige Schaltung, Wahl zwischen DNF und KNF, Normalformen sind nicht minimal, Entwurfsablauf, Kurzcheck (25 min) → Übung B, Aufgabe 2: DNF und KNF aufstellen, KNF vereinfachen, von der KNF zur Tabelle (20 min)
+  3. Funktionale Vollständigkeit (Monotonie-Argument), Universalgatter, NICHT/UND/ODER aus NAND, Negationskreise verschieben, DNF → NAND-NAND, KNF → NOR-NOR, XOR aus vier NAND, Kurzcheck (20 min; Nachweis der XOR-Schaltung bei Zeitmangel nur an zwei Zeilen) → Übung C, Aufgabe 3: Grundgatter aus NOR, Tresorsteuerung auf NAND- und NOR-Logik umbauen und über alle Belegungen prüfen (25 min)
+- **Selbststudium:** Übungsblatt 4, Aufgaben 4–6, etwa 1 h (prüfungsnah Warnleuchte vom Text zur NAND-Schaltung, Fehlersuche, XNOR aus vier NOR und Treppenhaus mit drei Schaltern)
+- **Fachliche Festlegungen:** Zeilennummer = Belegung als Dualzahl, erste Variable als MSB; Spaltenreihenfolge stets angeben. Minterm $m_i$ und Maxterm $M_i$ gehören zu Zeile $i$; DNF bezeichnet im Kurs stets die ODER-Verknüpfung der Minterme (kanonische DNF), KNF die UND-Verknüpfung der Maxterme; allgemeine ODER-Verknüpfungen von UND-Termen heißen disjunktive Form, entsprechend konjunktive Form. Keine Kurzschreibweisen $\sum m$ und $\prod M$. Schaltzeichen ausschließlich in Rechteckform nach IEC 60617; XOR-Gatter (=1) nur mit zwei Eingängen, Parität mehrerer Bits als Kette ([Fachregeln Digitaltechnik](FACHREGELN.md#digitaltechnik)). Gatter als ideale Logik ohne Verzögerung. Alle Tabellen, Normalformen und Schaltungen sind mit `code/pruefung/termin04_rechenpruefung.py`, die abgebildeten Schaltungen zusätzlich mit `code/abbildungen/termin04_gatter.py` über sämtliche Belegungen geprüft.
 - **Literatur:** Fricke, „Schaltalgebra“ (S. 15–30) und „Schaltnetze“ (S. 53–70); Gehrke/Winzker, „Kombinatorische Schaltungen“ (S. 85–114)
-- **Prüfungsbezug:** Text → Wahrheitstabelle als erster Schritt jeder Entwurfsaufgabe.
+- **Prüfungsbezug:** Text → Wahrheitstabelle als erster Schritt jeder Entwurfsaufgabe; Normalformen und Umbau auf NAND- bzw. NOR-Logik als Teil von Entwurfsaufgaben.
 
 #### Termin 5 – Systematische Vereinfachung
 
@@ -200,7 +203,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - Schaltfunktionen bis vier Variablen mit dem KV-Diagramm minimieren und als minimale disjunktive bzw. konjunktive Form angeben;
   - Don't-Care-Zustände begründet nutzen;
   - bei Funktionen mit mehreren Ausgängen gemeinsame Terme erkennen (Bündelminimierung).
-- **Wiederholungsquiz (Termin 4):** DNF zu einer Wahrheitstabelle auswählen, NAND-Realisierung einer Grundfunktion, Wahrheitstabelle eines Gatternetzes.
+- **Wiederholungsquiz (Termin 4):** sechs Fragen in `quizacademy/termin_04.csv`: DNF zu einer Wahrheitstabelle auswählen, Mindestzahl von NAND-Gattern für $a \vee \overline{b}$, Nullstellen eines Gatternetzes aus NOR und NAND, Maxterm einer Zeile, Begründung für die Unvollständigkeit von UND und ODER, Anzahl der Terme in DNF und KNF.
 - **Einstiegsfrage:** Für dieselbe Alarmfunktion liegen zwei Ausdrücke vor: $y_1 = \overline{a} \wedge \overline{b} \wedge c \vee \overline{a} \wedge b \wedge c \vee a \wedge \overline{b} \wedge c \vee a \wedge b \wedge c$ und $y_2 = c$. Beschreiben beide dieselbe Funktion? Wie würden Sie bei einer größeren Funktion sicher die kürzeste Form finden?
   - Auflösung: Ja, durch Ausklammern von $c$ ergibt sich $y_1 = c \wedge (\overline{a} \wedge \overline{b} \vee \overline{a} \wedge b \vee a \wedge \overline{b} \vee a \wedge b) = c$. Die algebraische Vereinfachung hängt von Geschick ab; das KV-Diagramm macht zusammenfassbare Terme systematisch sichtbar.
   - Typische Fehlvorstellung: Die längere Form sei „genauer“.
