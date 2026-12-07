@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" role="img">
 <title>Tresorsteuerung aus drei NOR-Gattern</title>
-<desc>Ein NOR-Gatter verknüpft m und d, ein zweites NOR-Gatter verknüpft d und s; d verzweigt dazu an einem Verbindungspunkt. Ein drittes NOR-Gatter verknüpft beide Ergebnisse zum Ausgang y.</desc>
+<desc>Ein NOR-Gatter verknüpft k und d, ein zweites NOR-Gatter verknüpft d und s; d verzweigt dazu an einem Verbindungspunkt. Ein drittes NOR-Gatter verknüpft beide Ergebnisse zum Ausgang y.</desc>
 <style>
   text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
   .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
@@ -27,7 +27,7 @@
 <text x="450.0" y="133.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
 <circle class="neg" cx="486.0" cy="125.0" r="6"/>
 <circle class="dot" cx="150.0" cy="90.0" r="5"/>
-<text x="50.0" y="58.0" font-size="22" text-anchor="end" font-weight="600">m</text>
+<text x="50.0" y="58.0" font-size="22" text-anchor="end" font-weight="600">k</text>
 <text x="50.0" y="98.0" font-size="22" text-anchor="end" font-weight="600">d</text>
 <text x="50.0" y="208.0" font-size="22" text-anchor="end" font-weight="600">s</text>
 <text x="590.0" y="133.0" font-size="22" text-anchor="start" font-weight="600">y</text>

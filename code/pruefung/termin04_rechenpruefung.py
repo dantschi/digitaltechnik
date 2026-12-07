@@ -102,6 +102,7 @@ gleich("Mehrheit konjunktive Form", lambda a, b, c: (a | b) & (a | c) & (b | c),
 gleich("Mehrheit NAND-NAND", lambda a, b, c: nand(nand(a, b), nand(a, c), nand(b, c)), mehrheit, 3)
 gleich("Mehrheit NOR-NOR", lambda a, b, c: nor(nor(a, b), nor(a, c), nor(b, c)), mehrheit, 3)
 gleich("Mehrheit selbstdual", lambda a, b, c: nicht(mehrheit(nicht(a), nicht(b), nicht(c))), mehrheit, 3)
+gleich("Mehrheit: dualer Ausdruck gleich", lambda a, b, c: (b | c) & (a | c) & (a | b), mehrheit, 3)
 # Folie DNF oder KNF: 15 Einsen, eine Null -> KNF a ∨ b ∨ c ∨ d
 gleich("15 Einsen: KNF", knf([0], 4), lambda a, b, c, d: a | b | c | d, 4)
 
@@ -202,15 +203,15 @@ gleich("NAND-Kette = (a ∧ b) ∨ ¬c", lambda a, b, c: nand(nand(a, b), c), la
 gleich("NAND3 aus drei NAND2", lambda a, b, c: nand(nand(nand(a, b), nand(a, b)), c), nand, 3)
 
 # --- Übungsblatt 4 ------------------------------------------------------------
-tresor = lambda d, m, s: d | (m & s)
+tresor = lambda d, k, s: d | (k & s)
 check("Aufgabe 1a Tresor", einsen(tresor, 3), [3, 4, 5, 6, 7])
 gleich("Aufgabe 2a DNF", dnf([3, 4, 5, 6, 7], 3), tresor, 3)
 gleich("Aufgabe 2a KNF", knf([0, 1, 2], 3), tresor, 3)
 gleich("Aufgabe 2a KNF ausgeschrieben",
-       lambda d, m, s: (d | m | s) & (d | m | nicht(s)) & (d | nicht(m) | s), tresor, 3)
-gleich("Aufgabe 2b M0 ∧ M1", lambda d, m, s: maxterm(0, 3)(d, m, s) & maxterm(1, 3)(d, m, s), lambda d, m, s: d | m, 3)
-gleich("Aufgabe 2b M0 ∧ M2", lambda d, m, s: maxterm(0, 3)(d, m, s) & maxterm(2, 3)(d, m, s), lambda d, m, s: d | s, 3)
-gleich("Aufgabe 2b Ergebnis", lambda d, m, s: (d | m) & (d | s), tresor, 3)
+       lambda d, k, s: (d | k | s) & (d | k | nicht(s)) & (d | nicht(k) | s), tresor, 3)
+gleich("Aufgabe 2b M0 ∧ M1", lambda d, k, s: maxterm(0, 3)(d, k, s) & maxterm(1, 3)(d, k, s), lambda d, k, s: d | k, 3)
+gleich("Aufgabe 2b M0 ∧ M2", lambda d, k, s: maxterm(0, 3)(d, k, s) & maxterm(2, 3)(d, k, s), lambda d, k, s: d | s, 3)
+gleich("Aufgabe 2b Ergebnis", lambda d, k, s: (d | k) & (d | s), tresor, 3)
 
 luefter = lambda l, h, f: (l | h) & nicht(f)
 check("Aufgabe 1b Lüfter", einsen(luefter, 3), [2, 4, 6])
@@ -225,13 +226,13 @@ knf_2c = lambda a, b, c: (a | b | c) & (nicht(a) | b | nicht(c))
 check("Aufgabe 2c Nullen", nullen(knf_2c, 3), [0, 5])
 gleich("Aufgabe 2c DNF", dnf([1, 2, 3, 4, 6, 7], 3), knf_2c, 3)
 
-gleich("Aufgabe 3b NAND", lambda d, m, s: nand(nand(d, d), nand(m, s)), tresor, 3)
+gleich("Aufgabe 3b NAND", lambda d, k, s: nand(nand(d, d), nand(k, s)), tresor, 3)
 check("Aufgabe 3b Spalten G1, G2",
-      [(nand(d, d), nand(m, s)) for d, m, s in product((0, 1), repeat=3)],
+      [(nand(d, d), nand(k, s)) for d, k, s in product((0, 1), repeat=3)],
       [(1, 1), (1, 1), (1, 1), (1, 0), (0, 1), (0, 1), (0, 1), (0, 0)])
-gleich("Aufgabe 3c NOR", lambda d, m, s: nor(nor(m, d), nor(d, s)), tresor, 3)
+gleich("Aufgabe 3c NOR", lambda d, k, s: nor(nor(k, d), nor(d, s)), tresor, 3)
 check("Aufgabe 3c Spalten G1, G2 (Zeilen 0-2)",
-      [(nor(m, d), nor(d, s)) for d, m, s in list(product((0, 1), repeat=3))[:3]],
+      [(nor(k, d), nor(d, s)) for d, k, s in list(product((0, 1), repeat=3))[:3]],
       [(1, 1), (1, 0), (0, 1)])
 
 warn = lambda v, t, g: v & (t | nicht(g))
@@ -284,6 +285,12 @@ check("Aufgabe 6c nur Minterme als Implikanten", all(None not in t for t in impl
 genau_eins = lambda a, b, c: int(a + b + c == 1)
 check("Aufgabe 6c =1 mit drei Eingängen weicht ab bei",
       [i for i in range(8) if genau_eins(*bits(i, 3)) != treppe3(*bits(i, 3))], [7])
+
+# Folie KNF -> NOR-NOR: Tresor ist nicht selbstdual (Gegenbeispiel d=1, k=s=0)
+check("Tresor dual", (tresor(1, 0, 0), 1 & (0 | 0)), (1, 0))
+check("Konstante 0 = a ∧ ¬a", [a & nicht(a) for a in (0, 1)], [0, 0])
+# Längster Pfad XOR: 5-NAND-Lösung (Inverter, NAND, NAND) und 4-NAND-Lösung (G1, G2, G4) je 3 Gatter
+gleich("XOR aus 5 NAND", lambda a, b: nand(nand(a, nand(b, b)), nand(nand(a, a), b)), xor, 2)
 
 # --- Quiz ---------------------------------------------------------------------
 y_q1 = lambda a, b: b

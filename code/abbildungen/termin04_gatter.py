@@ -751,31 +751,31 @@ def lab_netz() -> Figure:
 
 def lab_tresor() -> Figure:
     fig = Figure(620, 240, "Tresorsteuerung mit UND und ODER",
-                 "Eingang d führt direkt auf ein ODER-Gatter. Die Eingänge m und s führen auf ein UND-Gatter, dessen "
+                 "Eingang d führt direkt auf ein ODER-Gatter. Die Eingänge k und s führen auf ein UND-Gatter, dessen "
                  "Ausgang ebenfalls auf das ODER-Gatter führt. Der Ausgang des ODER-Gatters ist y.")
-    g1 = Gate("U", 220, 120, "&", ["m", "s"])
+    g1 = Gate("U", 220, 120, "&", ["k", "s"])
     g2 = Gate("O", 400, 60, "≥1", ["d", "u"])
     fig.gates += [g1, g2]
-    fig.terminals += [Terminal("d", 60, 80), Terminal("m", 60, 140), Terminal("s", 60, 180),
+    fig.terminals += [Terminal("d", 60, 80), Terminal("k", 60, 140), Terminal("s", 60, 180),
                       Terminal("y", 540, g2.out_pin[1], is_input=False, side="right")]
     fig.wire((60, 80), g2.in_pin(0))
     fig.wire((60, 140), g1.in_pin(0))
     fig.wire((60, 180), g1.in_pin(1))
     connect(fig, g1.out_pin, g2.in_pin(1), 340)
     fig.wire(g2.out_pin, (540, g2.out_pin[1]))
-    fig.expect["y"] = lambda e: e["d"] or (e["m"] and e["s"])
+    fig.expect["y"] = lambda e: e["d"] or (e["k"] and e["s"])
     return fig
 
 
 def lab_tresor_nand() -> Figure:
     fig = Figure(640, 280, "Tresorsteuerung aus drei NAND-Gattern",
-                 "Ein NAND-Gatter mit verbundenen Eingängen negiert d. Ein zweites NAND-Gatter verknüpft m und s. "
+                 "Ein NAND-Gatter mit verbundenen Eingängen negiert d. Ein zweites NAND-Gatter verknüpft k und s. "
                  "Ein drittes NAND-Gatter verknüpft beide Ergebnisse zum Ausgang y.")
     i = Gate("G1", 180, 40, "&", ["d", "d"], neg_out=True)
-    g = Gate("G2", 180, 160, "&", ["m", "s"], neg_out=True)
+    g = Gate("G2", 180, 160, "&", ["k", "s"], neg_out=True)
     o = Gate("G3", 400, 100, "&", ["p", "q"], neg_out=True)
     fig.gates += [i, g, o]
-    fig.terminals += [Terminal("d", 60, 80), Terminal("m", 60, 180), Terminal("s", 60, 220),
+    fig.terminals += [Terminal("d", 60, 80), Terminal("k", 60, 180), Terminal("s", 60, 220),
                       Terminal("y", 560, o.out_pin[1], is_input=False, side="right")]
     tie_inputs(fig, i, (60, 80), 140)
     fig.wire((60, 180), g.in_pin(0))
@@ -785,19 +785,19 @@ def lab_tresor_nand() -> Figure:
     fig.wire(o.out_pin, (560, o.out_pin[1]))
     for k, gg in enumerate((i, g, o), start=1):
         fig.labels.append(text(gg.x + GW / 2, gg.top - 8, f"G{k}", 18))
-    fig.expect["y"] = lambda e: e["d"] or (e["m"] and e["s"])
+    fig.expect["y"] = lambda e: e["d"] or (e["k"] and e["s"])
     return fig
 
 
 def lab_tresor_nor() -> Figure:
     fig = Figure(640, 240, "Tresorsteuerung aus drei NOR-Gattern",
-                 "Ein NOR-Gatter verknüpft m und d, ein zweites NOR-Gatter verknüpft d und s; d verzweigt dazu an einem "
+                 "Ein NOR-Gatter verknüpft k und d, ein zweites NOR-Gatter verknüpft d und s; d verzweigt dazu an einem "
                  "Verbindungspunkt. Ein drittes NOR-Gatter verknüpft beide Ergebnisse zum Ausgang y.")
-    g1 = Gate("G1", 220, 30, "≥1", ["m", "d"], neg_out=True)
+    g1 = Gate("G1", 220, 30, "≥1", ["k", "d"], neg_out=True)
     g2 = Gate("G2", 220, 140, "≥1", ["d", "s"], neg_out=True)
     o = Gate("G3", 420, 85, "≥1", ["p", "q"], neg_out=True)
     fig.gates += [g1, g2, o]
-    fig.terminals += [Terminal("m", 60, 50), Terminal("d", 60, 90), Terminal("s", 60, 200),
+    fig.terminals += [Terminal("k", 60, 50), Terminal("d", 60, 90), Terminal("s", 60, 200),
                       Terminal("y", 580, o.out_pin[1], is_input=False, side="right")]
     fig.wire((60, 50), g1.in_pin(0))
     fig.wire((60, 90), g1.in_pin(1))
@@ -809,7 +809,7 @@ def lab_tresor_nor() -> Figure:
     fig.wire(o.out_pin, (580, o.out_pin[1]))
     for k, gg in enumerate((g1, g2, o), start=1):
         fig.labels.append(text(gg.x + GW / 2, gg.top - 8, f"G{k}", 18))
-    fig.expect["y"] = lambda e: e["d"] or (e["m"] and e["s"])
+    fig.expect["y"] = lambda e: e["d"] or (e["k"] and e["s"])
     return fig
 
 

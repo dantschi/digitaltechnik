@@ -23,7 +23,7 @@ Hilfsmittel wie in der Klausur: kein Taschenrechner. Es gelten folgende Festlegu
 
 ## Aufgabe 1: Wahrheitstabellen aus Textaufgaben (Übung A)
 
-a) Ein Tresor hat drei Schlüsselschalter: $d$ (Direktion), $m$ (Management) und $s$ (Sicherheitsdienst); 1 bedeutet „Schlüssel gedreht“. Der Tresor öffnet sich ($y = 1$) nach folgenden Regeln: Mit dem Schlüssel der Direktion lässt er sich immer öffnen. Der Schlüssel des Managements öffnet ihn nur zusammen mit dem des Sicherheitsdienstes. Der Schlüssel des Sicherheitsdienstes allein öffnet ihn nie. Stellen Sie die Wahrheitstabelle mit der Spaltenreihenfolge $d$, $m$, $s$ auf.
+a) Ein Tresor hat drei Schlüsselschalter: $d$ (Direktion), $k$ (Kassenleitung) und $s$ (Sicherheitsdienst); 1 bedeutet „Schlüssel gedreht“. Der Tresor öffnet sich ($y = 1$) nach folgenden Regeln: Mit dem Schlüssel der Direktion lässt er sich immer öffnen. Der Schlüssel der Kassenleitung öffnet ihn nur zusammen mit dem des Sicherheitsdienstes. Der Schlüssel des Sicherheitsdienstes allein öffnet ihn nie. Stellen Sie die Wahrheitstabelle mit der Spaltenreihenfolge $d$, $k$, $s$ auf.
 
 b) Ein Badlüfter soll laufen ($y = 1$), wenn das Licht eingeschaltet ist ($l = 1$) oder die Luftfeuchte zu hoch ist ($h = 1$). Ist das Fenster geöffnet ($f = 1$), bleibt er aus. Stellen Sie die Wahrheitstabelle mit der Spaltenreihenfolge $l$, $h$, $f$ auf. Welche Stelle des Texts verlangt eine Entscheidung?
 
@@ -34,9 +34,9 @@ c) Bestimmen Sie die Wahrheitstabelle der abgebildeten Schaltung. Legen Sie Hilf
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 1**
 
-a) Spaltenreihenfolge $d$, $m$, $s$:
+a) Spaltenreihenfolge $d$, $k$, $s$:
 
-| Zeile | $d$ | $m$ | $s$ | $y$ |
+| Zeile | $d$ | $k$ | $s$ | $y$ |
 |:-:|:-:|:-:|:-:|:-:|
 | 0 | 0 | 0 | 0 | 0 |
 | 1 | 0 | 0 | 1 | 0 |
@@ -47,7 +47,7 @@ a) Spaltenreihenfolge $d$, $m$, $s$:
 | 6 | 1 | 1 | 0 | 1 |
 | 7 | 1 | 1 | 1 | 1 |
 
-In den Zeilen 4 bis 7 ist die Direktion beteiligt, der Tresor öffnet. Zeile 3 ist der Fall „Management mit Sicherheitsdienst“. In Zeile 1 ist der Sicherheitsdienst allein, in Zeile 2 das Management ohne Sicherheitsdienst. In Zeile 5 ist der Sicherheitsdienst nicht allein; die Regel der Direktion entscheidet.
+In den Zeilen 4 bis 7 ist die Direktion beteiligt, der Tresor öffnet. Zeile 3 ist der Fall „Kassenleitung mit Sicherheitsdienst“. In Zeile 1 ist der Sicherheitsdienst allein, in Zeile 2 die Kassenleitung ohne Sicherheitsdienst. Zwei Zeilen verlangen eine Entscheidung: In Zeile 5 ist der Sicherheitsdienst nicht allein, in Zeile 6 dreht die Kassenleitung ohne Sicherheitsdienst. In beiden Fällen ist die Direktion beteiligt, und ihre Regel („immer“) entscheidet.
 
 b) Spaltenreihenfolge $l$, $h$, $f$:
 
@@ -79,14 +79,14 @@ c) Mit $p = \overline{a \wedge b}$ und $q = b \oplus c$ ist $y = \overline{p \we
 
 $y = 1$ in den Zeilen 0, 3, 4, 6 und 7. Nach De Morgan ist $y = \overline{p} \vee \overline{q} = (a \wedge b) \vee \overline{b \oplus c}$: Der Ausgang ist 1, wenn $a$ und $b$ beide 1 sind oder wenn $b$ und $c$ gleich sind.
 
-*Typische Fehler:* in a) Zeile 5 mit 0 belegen, weil der Sicherheitsdienst „nie“ öffnen darf; in b) das „oder“ ausschließend lesen und Zeile 6 mit 0 belegen; in c) die NAND-Gatter wie UND-Gatter auswerten oder das XOR-Gatter als ODER lesen.
+*Typische Fehler:* in a) Zeile 5 mit 0 belegen, weil der Sicherheitsdienst „nie“ öffnen darf, oder Zeile 6, weil die Kassenleitung „nur zusammen mit dem Sicherheitsdienst“ öffnet; in b) das „oder“ ausschließend lesen und Zeile 6 mit 0 belegen; in c) die NAND-Gatter wie UND-Gatter auswerten oder das XOR-Gatter als ODER lesen.
 :::
 
 ## Aufgabe 2: DNF und KNF (Übung B)
 
 a) Stellen Sie für die Tresorsteuerung aus Aufgabe 1 a) die DNF und die KNF auf. Welche der beiden Formen hat weniger Terme?
 
-b) Vereinfachen Sie die KNF aus a) mit den Regeln der Schaltalgebra. Zeigen Sie, dass $y = d \vee (m \wedge s)$ ist, und vergleichen Sie das Ergebnis mit dem Text.
+b) Vereinfachen Sie die KNF aus a) mit den Regeln der Schaltalgebra. Zeigen Sie, dass $y = d \vee (k \wedge s)$ ist, und vergleichen Sie das Ergebnis mit dem Text.
 
 c) Eine Funktion $y(a, b, c)$ hat die KNF $y = (a \vee b \vee c) \wedge (\overline{a} \vee b \vee \overline{c})$. Geben Sie ihre Wahrheitstabelle (Spaltenreihenfolge $a$, $b$, $c$) und ihre DNF an.
 
@@ -96,39 +96,39 @@ c) Eine Funktion $y(a, b, c)$ hat die KNF $y = (a \vee b \vee c) \wedge (\overli
 a) Einsen in den Zeilen 3 bis 7, Nullen in den Zeilen 0 bis 2.
 
 DNF mit fünf Mintermen:
-$$y = (\overline{d} \wedge m \wedge s) \vee (d \wedge \overline{m} \wedge \overline{s}) \vee (d \wedge \overline{m} \wedge s) \vee (d \wedge m \wedge \overline{s}) \vee (d \wedge m \wedge s)$$
+$$y = (\overline{d} \wedge k \wedge s) \vee (d \wedge \overline{k} \wedge \overline{s}) \vee (d \wedge \overline{k} \wedge s) \vee (d \wedge k \wedge \overline{s}) \vee (d \wedge k \wedge s)$$
 
 KNF mit drei Maxtermen ($M_0$, $M_1$, $M_2$):
-$$y = (d \vee m \vee s) \wedge (d \vee m \vee \overline{s}) \wedge (d \vee \overline{m} \vee s)$$
+$$y = (d \vee k \vee s) \wedge (d \vee k \vee \overline{s}) \wedge (d \vee \overline{k} \vee s)$$
 
 Die KNF hat weniger Terme, weil die Tabelle weniger Nullen als Einsen hat.
 
 b) $M_0$ wird zweimal gebraucht. Nach der Idempotenz ist $M_0 = M_0 \wedge M_0$, also nach Umordnen $y = (M_0 \wedge M_1) \wedge (M_0 \wedge M_2)$. Mit dem Distributivgesetz in der ODER-Form, dem Komplementgesetz und dem neutralen Element ergibt sich
 
-$$\begin{aligned} M_0 \wedge M_1 &= (d \vee m \vee s) \wedge (d \vee m \vee \overline{s}) = (d \vee m) \vee (s \wedge \overline{s}) = d \vee m,\\ M_0 \wedge M_2 &= (d \vee m \vee s) \wedge (d \vee \overline{m} \vee s) = (d \vee s) \vee (m \wedge \overline{m}) = d \vee s. \end{aligned}$$
+$$\begin{aligned} M_0 \wedge M_1 &= (d \vee k \vee s) \wedge (d \vee k \vee \overline{s}) = (d \vee k) \vee (s \wedge \overline{s}) = d \vee k,\\ M_0 \wedge M_2 &= (d \vee k \vee s) \wedge (d \vee \overline{k} \vee s) = (d \vee s) \vee (k \wedge \overline{k}) = d \vee s. \end{aligned}$$
 
-Noch einmal mit dem Distributivgesetz in der ODER-Form folgt $y = (d \vee m) \wedge (d \vee s) = d \vee (m \wedge s)$.
+Noch einmal mit dem Distributivgesetz in der ODER-Form folgt $y = (d \vee k) \wedge (d \vee s) = d \vee (k \wedge s)$.
 
-In Worten: Der Tresor öffnet mit dem Schlüssel der Direktion oder mit den Schlüsseln von Management und Sicherheitsdienst gemeinsam. Das ist eine kürzere Fassung des Texts; die Regel „Sicherheitsdienst allein nie“ ist darin bereits enthalten.
+In Worten: Der Tresor öffnet mit dem Schlüssel der Direktion oder mit den Schlüsseln von Kassenleitung und Sicherheitsdienst gemeinsam. Das ist eine kürzere Fassung des Texts; die Regel „Sicherheitsdienst allein nie“ ist darin bereits enthalten.
 
-c) $(a \vee b \vee c)$ ist der Maxterm $M_0$, $(\overline{a} \vee b \vee \overline{c})$ ist $M_5$ (negiert sind die Variablen, die in der Zeile 1 sind: $a = 1$, $b = 0$, $c = 1$). Also ist $y = 0$ in den Zeilen 0 und 5 und $y = 1$ in den Zeilen 1, 2, 3, 4, 6 und 7.
+c) $(a \vee b \vee c)$ ist der Maxterm $M_0$, $(\overline{a} \vee b \vee \overline{c})$ ist $M_5$ (negiert sind die Variablen, die in dieser Zeile den Wert 1 haben: $a = 1$, $b = 0$, $c = 1$). Also ist $y = 0$ in den Zeilen 0 und 5 und $y = 1$ in den Zeilen 1, 2, 3, 4, 6 und 7.
 
 $$y = (\overline{a} \wedge \overline{b} \wedge c) \vee (\overline{a} \wedge b \wedge \overline{c}) \vee (\overline{a} \wedge b \wedge c) \vee (a \wedge \overline{b} \wedge \overline{c}) \vee (a \wedge b \wedge \overline{c}) \vee (a \wedge b \wedge c)$$
 
 Die DNF hat sechs Minterme; die KNF ist hier mit zwei Maxtermen die deutlich kürzere Darstellung.
 
-*Typische Fehler:* Maxterme mit der Negationsregel der Minterme bilden; in b) $M_0$ nur einmal verwenden und deshalb nur $d \vee m$ erhalten; in c) aus den Maxtermen die Zeilen 7 und 2 ablesen, weil die Negationsregel vertauscht wurde.
+*Typische Fehler:* Maxterme mit der Negationsregel der Minterme bilden; in b) $M_0$ nur einmal verwenden und deshalb nur $d \vee k$ erhalten; in c) aus den Maxtermen die Zeilen 7 und 2 ablesen, weil die Negationsregel vertauscht wurde.
 :::
 
 ## Aufgabe 3: Umbau auf NAND- und NOR-Logik (Übung C)
 
 a) Realisieren Sie NICHT, ODER und UND jeweils ausschließlich mit NOR-Gattern. Zeichnen Sie die Schaltungen und begründen Sie sie mit einer Gleichung.
 
-b) Die Abbildung zeigt die Tresorsteuerung $y = d \vee (m \wedge s)$ aus Aufgabe 2. Bauen Sie die Schaltung so um, dass sie ausschließlich NAND-Gatter enthält, und verwenden Sie dabei möglichst wenige Gatter. Prüfen Sie Ihre Schaltung über alle Eingangsbelegungen.
+b) Die Abbildung zeigt die Tresorsteuerung $y = d \vee (k \wedge s)$ aus Aufgabe 2. Bauen Sie die Schaltung so um, dass sie ausschließlich NAND-Gatter enthält, und verwenden Sie dabei möglichst wenige Gatter. Prüfen Sie Ihre Schaltung über alle Eingangsbelegungen.
 
-c) Realisieren Sie dieselbe Funktion ausschließlich mit NOR-Gattern. Gehen Sie dazu von der konjunktiven Form $y = (d \vee m) \wedge (d \vee s)$ aus.
+![Tresorsteuerung mit einem UND- und einem ODER-Gatter.](../assets/images/t04_lab_tresor.svg){width=60% fig-alt="Eingang d führt direkt auf ein ODER-Gatter. Die Eingänge k und s führen auf ein UND-Gatter, dessen Ausgang ebenfalls auf das ODER-Gatter führt. Der Ausgang des ODER-Gatters ist y."}
 
-![Tresorsteuerung mit einem UND- und einem ODER-Gatter.](../assets/images/t04_lab_tresor.svg){width=60% fig-alt="Eingang d führt direkt auf ein ODER-Gatter. Die Eingänge m und s führen auf ein UND-Gatter, dessen Ausgang ebenfalls auf das ODER-Gatter führt. Der Ausgang des ODER-Gatters ist y."}
+c) Realisieren Sie dieselbe Funktion ausschließlich mit NOR-Gattern. Gehen Sie dazu von der konjunktiven Form $y = (d \vee k) \wedge (d \vee s)$ aus.
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 3**
@@ -142,12 +142,12 @@ a) Dual zur Konstruktion mit NAND-Gattern:
 ![NICHT, ODER und UND aus NOR-Gattern.](../assets/images/t04_lab_nor_grund.svg){fig-alt="Links: ein NOR-Gatter mit verbundenen Eingängen wirkt als NICHT. Mitte: ein NOR-Gatter mit nachgeschaltetem NOR-Gatter mit verbundenen Eingängen ergibt ODER. Rechts: a und b werden je mit einem NOR-Gatter negiert und mit einem dritten NOR-Gatter verknüpft; das ergibt UND."}
 
 b) Die Schaltung ist eine UND-ODER-Struktur, deren ODER-Gatter aber einen Eingang direkt von $d$ erhält. Doppelte Negation und De Morgan ergeben
-$$y = \overline{\overline{d \vee (m \wedge s)}} = \overline{\overline{d} \wedge \overline{m \wedge s}}.$$
-G1 ist ein NAND mit verbundenen Eingängen und liefert $\overline{d}$, G2 liefert $\overline{m \wedge s}$, G3 verknüpft beide. Grafisch: Das ODER mit zwei Negationskreisen an den Eingängen ist ein NAND; der Kreis auf der Leitung von $m \wedge s$ macht das UND zum NAND, der Kreis auf der Leitung von $d$ muss als Inverter realisiert werden. Drei NAND-Gatter genügen.
+$$y = \overline{\overline{d \vee (k \wedge s)}} = \overline{\overline{d} \wedge \overline{k \wedge s}}.$$
+G1 ist ein NAND mit verbundenen Eingängen und liefert $\overline{d}$, G2 liefert $\overline{k \wedge s}$, G3 verknüpft beide. Grafisch: Das ODER mit zwei Negationskreisen an den Eingängen ist ein NAND; der Kreis auf der Leitung von $k \wedge s$ macht das UND zum NAND, der Kreis auf der Leitung von $d$ muss als Inverter realisiert werden. Drei NAND-Gatter genügen.
 
-![Tresorsteuerung aus drei NAND-Gattern.](../assets/images/t04_lab_tresor_nand.svg){width=60% fig-alt="G1 ist ein NAND-Gatter mit verbundenen Eingängen an d. G2 verknüpft m und s. G3 verknüpft die Ausgänge von G1 und G2 zum Ausgang y."}
+![Tresorsteuerung aus drei NAND-Gattern.](../assets/images/t04_lab_tresor_nand.svg){width=60% fig-alt="G1 ist ein NAND-Gatter mit verbundenen Eingängen an d. G2 verknüpft k und s. G3 verknüpft die Ausgänge von G1 und G2 zum Ausgang y."}
 
-| $d$ | $m$ | $s$ | G1 $= \overline{d}$ | G2 $= \overline{m \wedge s}$ | $y$ = G3 |
+| $d$ | $k$ | $s$ | G1 $= \overline{d}$ | G2 $= \overline{k \wedge s}$ | $y$ = G3 |
 |:-:|:-:|:-:|:-:|:-:|:-:|
 | 0 | 0 | 0 | 1 | 1 | 0 |
 | 0 | 0 | 1 | 1 | 1 | 0 |
@@ -160,9 +160,9 @@ G1 ist ein NAND mit verbundenen Eingängen und liefert $\overline{d}$, G2 liefer
 
 Die Spalte $y$ stimmt mit der Tabelle aus Aufgabe 1 a) überein.
 
-c) $y = (d \vee m) \wedge (d \vee s) = \overline{\overline{d \vee m} \vee \overline{d \vee s}}$ (doppelte Negation, De Morgan). G1 bildet $\overline{m \vee d}$, G2 bildet $\overline{d \vee s}$, G3 ist das NOR beider Ergebnisse; drei NOR-Gatter. Prüfung: G1 und G2 sind nur in den Zeilen 0 bis 2 nicht beide 0 (Zeile 0: 1 und 1, Zeile 1: 1 und 0, Zeile 2: 0 und 1); dort ist $y = 0$, in den Zeilen 3 bis 7 sind beide 0 und $y = 1$.
+c) $y = (d \vee k) \wedge (d \vee s) = \overline{\overline{d \vee k} \vee \overline{d \vee s}}$ (doppelte Negation, De Morgan). G1 bildet $\overline{k \vee d}$, G2 bildet $\overline{d \vee s}$, G3 ist das NOR beider Ergebnisse; drei NOR-Gatter. Prüfung: G1 und G2 sind nur in den Zeilen 0 bis 2 nicht beide 0 (Zeile 0: 1 und 1, Zeile 1: 1 und 0, Zeile 2: 0 und 1); dort ist $y = 0$, in den Zeilen 3 bis 7 sind beide 0 und $y = 1$.
 
-![Tresorsteuerung aus drei NOR-Gattern.](../assets/images/t04_lab_tresor_nor.svg){width=60% fig-alt="G1 ist ein NOR-Gatter mit den Eingängen m und d, G2 ein NOR-Gatter mit den Eingängen d und s; d verzweigt an einem Punkt. G3 verknüpft die Ausgänge von G1 und G2 mit NOR zum Ausgang y."}
+![Tresorsteuerung aus drei NOR-Gattern.](../assets/images/t04_lab_tresor_nor.svg){width=60% fig-alt="G1 ist ein NOR-Gatter mit den Eingängen k und d, G2 ein NOR-Gatter mit den Eingängen d und s; d verzweigt an einem Punkt. G3 verknüpft die Ausgänge von G1 und G2 mit NOR zum Ausgang y."}
 
 *Typische Fehler:* in a) das UND aus NOR mit zwei Gattern bauen, das ergibt ODER; in b) das ODER-Gatter einfach durch ein NAND ersetzen, ohne $d$ zu negieren; die Umbauregel „jedes Gatter durch NAND ersetzen“ gilt nur, wenn jeder Eingang der ODER-Stufe aus einem UND-Gatter kommt. In c) von der disjunktiven statt von der konjunktiven Form ausgehen.
 :::
@@ -235,7 +235,7 @@ d) „Ein ODER aus NAND-Gattern erhält man, indem man hinter ein NAND-Gatter ei
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**
 
-a) Zeile 5 hat die Belegung $a = 1$, $b = 0$, $c = 1$. Im Maxterm werden die Variablen negiert, die in der Zeile 1 sind: $M_5 = \overline{a} \vee b \vee \overline{c}$. Die angegebene Form folgt der Regel für Minterme; sie ist der Maxterm $M_2$. Probe: In Zeile 5 ergibt $a \vee \overline{b} \vee c$ den Wert 1, ein Maxterm muss in seiner Zeile aber 0 sein.
+a) Zeile 5 hat die Belegung $a = 1$, $b = 0$, $c = 1$. Im Maxterm werden die Variablen negiert, die in dieser Zeile den Wert 1 haben: $M_5 = \overline{a} \vee b \vee \overline{c}$. Die angegebene Form folgt der Regel für Minterme; sie ist der Maxterm $M_2$. Probe: In Zeile 5 ergibt $a \vee \overline{b} \vee c$ den Wert 1, ein Maxterm muss in seiner Zeile aber 0 sein.
 
 b) Die Minterme sind richtig, aber sie müssen mit ODER verknüpft werden: $y = (\overline{a} \wedge b) \vee (a \wedge \overline{b}) = a \oplus b$. Die angegebene UND-Verknüpfung ist immer 0, denn sie enthält $a$ und $\overline{a}$ zugleich.
 

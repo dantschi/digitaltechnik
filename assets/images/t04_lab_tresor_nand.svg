@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" role="img">
 <title>Tresorsteuerung aus drei NAND-Gattern</title>
-<desc>Ein NAND-Gatter mit verbundenen Eingängen negiert d. Ein zweites NAND-Gatter verknüpft m und s. Ein drittes NAND-Gatter verknüpft beide Ergebnisse zum Ausgang y.</desc>
+<desc>Ein NAND-Gatter mit verbundenen Eingängen negiert d. Ein zweites NAND-Gatter verknüpft k und s. Ein drittes NAND-Gatter verknüpft beide Ergebnisse zum Ausgang y.</desc>
 <style>
   text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
   .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
@@ -29,7 +29,7 @@
 <circle class="neg" cx="466.0" cy="140.0" r="6"/>
 <circle class="dot" cx="140.0" cy="80.0" r="5"/>
 <text x="50.0" y="88.0" font-size="22" text-anchor="end" font-weight="600">d</text>
-<text x="50.0" y="188.0" font-size="22" text-anchor="end" font-weight="600">m</text>
+<text x="50.0" y="188.0" font-size="22" text-anchor="end" font-weight="600">k</text>
 <text x="50.0" y="228.0" font-size="22" text-anchor="end" font-weight="600">s</text>
 <text x="570.0" y="148.0" font-size="22" text-anchor="start" font-weight="600">y</text>
 <text x="210.0" y="32.0" font-size="18" text-anchor="middle" font-weight="normal">G1</text>
