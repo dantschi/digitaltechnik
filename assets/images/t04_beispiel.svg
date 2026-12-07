@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img">
+<title>Schaltung zu y = (a UND NICHT b) ODER (b UND c)</title>
+<desc>Eingang a führt auf das obere UND-Gatter. Eingang b verzweigt an einem Verbindungspunkt: ein Zweig geht über ein NICHT-Gatter als NICHT b auf das obere UND-Gatter, der andere auf das untere UND-Gatter. Eingang c führt auf das untere UND-Gatter. Die Ausgänge beider UND-Gatter führen auf ein ODER-Gatter mit dem Ausgang y.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="760" height="300" fill="#FFFFFF"/>
+<polyline class="wire" points="60.0,60.0 380.0,60.0"/>
+<polyline class="wire" points="60.0,190.0 160.0,190.0"/>
+<polyline class="wire" points="160.0,190.0 380.0,190.0"/>
+<polyline class="wire" points="160.0,190.0 160.0,120.0 220.0,120.0"/>
+<polyline class="wire" points="292.0,120.0 330.0,120.0 330.0,100.0 380.0,100.0"/>
+<polyline class="wire" points="60.0,230.0 380.0,230.0"/>
+<polyline class="wire" points="440.0,80.0 500.0,80.0 500.0,125.0 560.0,125.0"/>
+<polyline class="wire" points="440.0,210.0 500.0,210.0 500.0,165.0 560.0,165.0"/>
+<polyline class="wire" points="620.0,145.0 690.0,145.0"/>
+<rect class="gate" x="220.0" y="95.0" width="60" height="50.0"/>
+<text x="250.0" y="129.4" font-size="26" text-anchor="middle" font-weight="600">1</text>
+<circle class="neg" cx="286.0" cy="120.0" r="6"/>
+<rect class="gate" x="380.0" y="40.0" width="60" height="80.0"/>
+<text x="410.0" y="89.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="380.0" y="170.0" width="60" height="80.0"/>
+<text x="410.0" y="219.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="560.0" y="105.0" width="60" height="80.0"/>
+<text x="590.0" y="153.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="dot" cx="160.0" cy="190.0" r="5"/>
+<text x="50.0" y="68.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="50.0" y="198.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="50.0" y="238.0" font-size="22" text-anchor="end" font-weight="600">c</text>
+<text x="700.0" y="153.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text x="300.0" y="108.0" font-size="20" text-anchor="middle" font-weight="600">b</text>
+<line class="bar" x1="293.8" y1="91.6" x2="306.2" y2="91.6"/>
+</svg>
