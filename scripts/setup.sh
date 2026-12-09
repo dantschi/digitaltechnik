@@ -114,7 +114,7 @@ node --version
 lualatex --version | head -1
 rsvg-convert --version
 for package in tcolorbox.sty sectsty.sty needspace.sty adjustbox.sty texgyreheros-regular.otf \
-  luatexbase.sty selnolig.sty hyph-de-1996.pat.txt; do
+  luatexbase.sty selnolig.sty hyph-de-1996.pat.txt ngerman.ldf; do
   kpsewhich "$package" >/dev/null || { echo "Missing package in pinned TeX bundle: $package" >&2; exit 1; }
 done
 echo 'Toolchain ready. Run: source scripts/activate.sh'
