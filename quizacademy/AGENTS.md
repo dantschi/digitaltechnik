@@ -34,6 +34,8 @@ Prüfe fachabhängige Annahmen nach den [einschlägigen Fachregeln](../FACHREGEL
 
 Richtige Antworten dürfen nicht systematisch durch Länge, Detailgrad, Grammatik oder wiederkehrende Zusätze erkennbar sein. Formuliere alle Optionen als vergleichbar präzise, in sich abgeschlossene Aussagen. Nutze keine feste Längenquote und verlängere falsche Optionen nicht künstlich. Verteile die Positionen der richtigen Antworten ohne auffälliges Muster.
 
+Berücksichtige die im Kurskontext dokumentierte Antwortzeit je Frage (siehe `KURSPLAN.md`). Frage und Optionen müssen deutlich schneller lesbar sein, als die Antwortzeit beträgt, damit die Zeit auf die fachliche Denkleistung entfällt: Kontext nur angeben, soweit er die Lösung bestimmt, Notationshinweise knapp halten und Begründungen in Optionen kurz sowie untereinander vergleichbar lang formulieren. Kürzen darf weder nötige Annahmen entfernen noch den Anspruch senken.
+
 ## Qualitätsprüfung
 
 Prüfe vor dem Abschluss die unveränderte Kopfzeile, elf Spalten je Zeile, `Multiple Choice`, vier nichtleere und unterschiedliche Antwortoptionen sowie genau ein `correct` und drei `incorrect`. Prüfe außerdem fachliche Eindeutigkeit, Bezug zu Vorlesung und Lernziel, Rechenergebnisse und unbeabsichtigte Lösungshinweise. Prüfe ausdrücklich die erforderliche Denkleistung und den Abstand zum vorgerechneten bzw. erklärten Folienbeispiel sowie Anspruch und Abdeckung des gesamten Fragensatzes.

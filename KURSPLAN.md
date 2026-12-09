@@ -19,7 +19,7 @@ Jeder Termin umfasst 4 UE = 180 min reine Lehrzeit; Pausen sind nicht eingerechn
 
 | Phase | Dauer | Inhalt |
 |-------|------:|--------|
-| Wiederholungsquiz | 15 min | 4–6 Quizfragen in QuizAcademy zum vorherigen Termin, anschließend kurze Besprechung der häufigsten Fehler. In Termin 1 stattdessen Kursorganisation. |
+| Wiederholungsquiz | 15 min | 4–6 Quizfragen in QuizAcademy zum vorherigen Termin mit 30 s Antwortzeit je Frage, anschließend kurze Besprechung der häufigsten Fehler. In Termin 1 stattdessen Kursorganisation. |
 | Einstiegsfrage | 10 min | Aktivierende Frage zum neuen Thema; Antworten mit Begründung sammeln, Auflösung im Verlauf oder im Abschluss |
 | Theorie mit eingestreuten Übungen | 140 min | Zwei bis drei Blöcke aus Theorie und unmittelbar folgender Übungsaufgabe mit Besprechung |
 | Abschluss | 15 min | Rückgriff auf die Einstiegsfrage, Zusammenfassung, Fragen, Hinweis auf Übungsblatt und Inhalte für die Formelsammlung |
