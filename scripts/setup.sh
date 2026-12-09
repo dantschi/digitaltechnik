@@ -100,12 +100,21 @@ if [[ ! -f "$rsvg_dir/.installed-sha256" ]] || [[ "$(cat "$rsvg_dir/.installed-s
   mv "$stage" "$rsvg_dir"
 fi
 source "$repo_dir/scripts/activate.sh"
+tlpdb="$toolchain_dir/texlive-$TEXLIVE_VERSION/tlpkg/texlive.tlpdb"
+for entry in $TEXLIVE_EXTRA_PACKAGES; do
+  package="${entry%%:*}"
+  grep -qx "name $package" "$tlpdb" && continue
+  archive="$toolchain_dir/downloads/tlnet-${TEXLIVE_EXTRA_SNAPSHOT//\//-}-$package.tar.xz"
+  download "https://www.texlive.info/tlnet-archive/$TEXLIVE_EXTRA_SNAPSHOT/tlnet/archive/$package.tar.xz" "$archive" "${entry#*:}"
+  tlmgr install --no-depends --file "$archive"
+done
 quarto --version
 node --version
 "$QUARTO_CHROMIUM" --version
 lualatex --version | head -1
 rsvg-convert --version
-for package in tcolorbox.sty sectsty.sty needspace.sty adjustbox.sty texgyreheros-regular.otf; do
+for package in tcolorbox.sty sectsty.sty needspace.sty adjustbox.sty texgyreheros-regular.otf \
+  luatexbase.sty selnolig.sty hyph-de-1996.pat.txt; do
   kpsewhich "$package" >/dev/null || { echo "Missing package in pinned TeX bundle: $package" >&2; exit 1; }
 done
 echo 'Toolchain ready. Run: source scripts/activate.sh'

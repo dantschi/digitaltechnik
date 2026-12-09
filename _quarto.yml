@@ -6,12 +6,10 @@ project:
     - "vorlesungen/"
     - "!labs/"
 
-# Deutsche Beschriftungen für Abbildungen und Tabellen in den PDF-Handouts.
-# Bewusst ohne `lang: de`: Das würde Babel mit zusätzlichen TeX-Paketen erfordern,
-# die die versionierte Toolchain (scripts/setup.sh) nicht enthält.
-language:
-  crossref-fig-title: "Abbildung"
-  crossref-tbl-title: "Tabelle"
+# Dokumentsprache: deutsche Beschriftungen („Abbildung“, „Tabelle“) und Oberflächentexte,
+# lang="de" im HTML sowie Babel mit deutscher Silbentrennung in den PDFs. Die dafür
+# nötigen TeX-Pakete installiert scripts/setup.sh (TEXLIVE_EXTRA_PACKAGES).
+lang: de
 
 # WaveDrom + PlantUML (Kroki) via quarto-livefigures; Mermaid bleibt Quarto-nativ.
 # Syntax: ```{.wavedrom} / ```{.plantuml} — Klassenform mit Punkt (siehe AGENTS.md, Diagramm-Entscheidungsbaum).
