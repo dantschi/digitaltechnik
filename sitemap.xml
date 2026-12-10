@@ -2,22 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/index.html</loc>
-    <lastmod>2026-12-10T14:37:26.453Z</lastmod>
+    <lastmod>2026-12-10T20:28:58.669Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/01_einfuehrung_zahlensysteme.html</loc>
-    <lastmod>2026-12-10T14:37:26.455Z</lastmod>
+    <lastmod>2026-12-10T20:28:58.670Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/02_arithmetik_codes.html</loc>
-    <lastmod>2026-12-10T14:37:26.456Z</lastmod>
+    <lastmod>2026-12-10T20:28:58.670Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/03_fehlererkennung_schaltalgebra.html</loc>
-    <lastmod>2026-12-10T14:37:26.456Z</lastmod>
+    <lastmod>2026-12-10T20:28:58.670Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/04_funktionen_normalformen.html</loc>
-    <lastmod>2026-12-10T14:37:26.456Z</lastmod>
+    <lastmod>2026-12-10T20:28:58.671Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/05_systematische_vereinfachung.html</loc>
+    <lastmod>2026-12-10T20:28:58.671Z</lastmod>
   </url>
 </urlset>
