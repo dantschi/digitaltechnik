@@ -45,13 +45,14 @@ LINE = "#656D76"
 RED = "#E2001A"
 
 # Linienstile der Blöcke: Farbe und Strichmuster unterscheiden sich gemeinsam
-# (Kontrast zu Weiß: Rot 4,9:1, Blau 6,4:1, Schwarz 16,8:1, Braun 5,9:1).
+# (Kontrast zu Weiß: Rot 4,9:1, Blau 6,4:1, Schwarz 16,8:1, Braun 5,9:1, Violett 7,6:1).
 STYLES = [
     {"color": RED, "dash": None, "width": 3.6},
     {"color": "#1F5FA8", "dash": "10 6", "width": 3.4},
     {"color": TEXT, "dash": "1 6", "width": 3.8, "cap": "round"},
     {"color": "#8A5A00", "dash": "14 5 3 5", "width": 3.4},
     {"color": RED, "dash": "12 4 2 4 2 4", "width": 3.4},
+    {"color": "#5E3A8C", "dash": "4 4", "width": 3.6},
 ]
 
 S = 64            # Kantenlänge eines Felds
@@ -147,6 +148,7 @@ class Figure:
     panels: list[KV]
     gap: int = 48
     cols: int = 0                      # Diagramme je Zeile (0: alle in einer Zeile)
+    scale: float = 1.0                 # Darstellungsgröße (width/height) relativ zum viewBox
 
 
 # ---------------------------------------------------------------------------
@@ -335,8 +337,11 @@ def draw_panel(kv: KV, ox: float, oy: float, pid: str) -> list[str]:
     for cell in range(2 ** kv.n):
         r, c = pos_of(cell, kv.n)
         x, y = gx + c * S, gy + r * S
-        if kv.show_index:
-            out.append(text(x + 4, y + 14, str(cell), 13, anchor="start", cls="idx"))
+        if kv.show_index and not kv.values:
+            # Diagramm ohne Funktionswerte: Die Feldnummer ist der Inhalt und steht groß in der Mitte.
+            out.append(text(x + S / 2, y + S / 2 + 8, str(cell), 23, cls="idx"))
+        elif kv.show_index:
+            out.append(text(x + 4, y + 15, str(cell), 14, anchor="start", cls="idx"))
         v = kv.values.get(cell)
         if v:
             out.append(text(x + S / 2 + 2, y + S / 2 + 10, v, 27, weight="600" if v != "0" else "normal"))
@@ -389,8 +394,8 @@ def render(fig: Figure) -> str:
             body += draw_panel(fig.panels[k], x, y, f"{fig.name.replace('.', '_')}_{k}")
             x += colw[c] + fig.gap
         y += h + 30
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0f}" height="{height:.0f}" '
-            f'viewBox="0 0 {width:.0f} {height:.0f}" role="img">\n<title>{fig.title}</title>\n'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width * fig.scale:.0f}" '
+            f'height="{height * fig.scale:.0f}" viewBox="0 0 {width:.0f} {height:.0f}" role="img">\n<title>{fig.title}</title>\n'
             f"<desc>{fig.desc}</desc>\n{STYLE_CSS}\n" + "\n".join(body) + "\n</svg>\n")
 
 
@@ -471,8 +476,8 @@ PSEUDO = set(range(10, 16))
 FIGURES: list[Figure] = []
 
 
-def fig(name, title, desc, panels, gap=48, cols=0):
-    FIGURES.append(Figure(name, title, desc, panels, gap, cols))
+def fig(name, title, desc, panels, gap=48, cols=0, scale=1.0):
+    FIGURES.append(Figure(name, title, desc, panels, gap, cols, scale))
 
 
 # Abschnitt 1 ---------------------------------------------------------------
@@ -480,22 +485,23 @@ fig("t05_kv2.svg", "KV-Diagramm für zwei Variablen",
     "KV-Diagramm mit zwei Zeilen für a gleich 0 und 1 und zwei Spalten für b gleich 0 und 1. Die Felder tragen die "
     "Zeilennummern 0 bis 3 der Wahrheitstabelle. In den Feldern 1 und 3, der rechten Spalte, steht eine 1, in den Feldern "
     "0 und 2 eine 0. Ein Block umfasst die rechte Spalte; die Legende nennt den Term b.",
-    [KV(2, vals(2, {1, 3}), [Block(T("-1"))], final="dnf")])
+    [KV(2, vals(2, {1, 3}), [Block(T("-1"))], final="dnf")], scale=1.5)
 
 fig("t05_kv3_leer.svg", "KV-Diagramm für drei Variablen",
     "KV-Diagramm mit zwei Zeilen für a gleich 0 und 1 und vier Spalten für bc in der Reihenfolge 00, 01, 11, 10. Die "
     "Felder tragen die Zeilennummern der Wahrheitstabelle: obere Zeile 0, 1, 3, 2, untere Zeile 4, 5, 7, 6.",
-    [KV(3)])
+    [KV(3)], scale=1.5)
 
 fig("t05_kv3_mehrheit.svg", "Mehrheitsentscheid im KV-Diagramm",
     "KV-Diagramm für drei Variablen mit Einsen in den Feldern 3, 5, 6 und 7. Drei Zweierblöcke überlappen im Feld 7: "
     "Feld 6 und 7 ergeben a und b, Feld 5 und 7 ergeben a und c, Feld 3 und 7 ergeben b und c.",
-    [KV(3, vals(3, MEHRHEIT), [Block(T("11-"), 0), Block(T("1-1"), 1), Block(T("-11"), 2)], final="dnf")])
+    [KV(3, vals(3, MEHRHEIT), [Block(T("11-"), 0), Block(T("1-1"), 1), Block(T("-11"), 2)], final="dnf")],
+    scale=1.5)
 
 fig("t05_kv3_einstieg.svg", "Alarmfunktion der Einstiegsfrage im KV-Diagramm",
     "KV-Diagramm für drei Variablen mit Einsen in den Feldern 1, 3, 5 und 7, also in den beiden mittleren Spalten "
     "bc gleich 01 und 11. Ein Viererblock umfasst diese vier Felder; die Legende nennt den Term c.",
-    [KV(3, vals(3, {1, 3, 5, 7}), [Block(T("--1"))], final="dnf")])
+    [KV(3, vals(3, {1, 3, 5, 7}), [Block(T("--1"))], final="dnf")], scale=1.35)
 
 fig("t05_kv3_vierer.svg", "Viererblöcke im KV-Diagramm für drei Variablen",
     "Drei KV-Diagramme für drei Variablen nebeneinander. Links umfasst ein Block die untere Zeile, die Felder 4, 5, 7 "
@@ -507,7 +513,7 @@ fig("t05_kv3_vierer.svg", "Viererblöcke im KV-Diagramm für drei Variablen",
      KV(3, vals(3, {0, 2, 4, 6}), [Block(T("--0"), 0)], legend="none", caption=Block(T("--0")))], gap=40)
 
 fig("t05_kv3_unzulaessig.svg", "Unzulässige Blöcke",
-    "Drei KV-Diagramme für drei Variablen mit gestrichelt gezeichneten, unzulässigen Gruppen. Links umfasst eine Gruppe "
+    "Drei KV-Diagramme für drei Variablen mit unzulässigen Gruppen, gezeichnet als rote Strich-Zweipunkt-Linie. Links umfasst eine Gruppe "
     "die drei Einsen in den Feldern 0, 1 und 3; drei Felder sind keine Zweierpotenz. In der Mitte umfasst eine Gruppe die "
     "Felder 1, 3, 5 und 7, von denen Feld 5 eine 0 enthält. Rechts umfasst eine Gruppe sechs Felder, 1, 3, 2, 5, 7 und 6; "
     "sechs ist keine Zweierpotenz.",
@@ -523,14 +529,15 @@ fig("t05_kv4_leer.svg", "KV-Diagramm für vier Variablen",
     "KV-Diagramm mit vier Zeilen für ab und vier Spalten für cd, beide in der Reihenfolge 00, 01, 11, 10. Die Felder "
     "tragen die Zeilennummern der Wahrheitstabelle: erste Zeile 0, 1, 3, 2; zweite Zeile 4, 5, 7, 6; dritte Zeile 12, 13, "
     "15, 14; vierte Zeile 8, 9, 11, 10.",
-    [KV(4)])
+    [KV(4)], scale=1.45)
 
 fig("t05_kv4_rand.svg", "Blöcke über den Rand im KV-Diagramm für vier Variablen",
     "KV-Diagramm für vier Variablen ohne Funktionswerte mit drei Beispielblöcken. Rot durchgezogen: die vier Eckfelder "
     "0, 2, 8 und 10, an allen Rändern offen gezeichnet, Term nicht b und nicht d. Blau gestrichelt: die Felder 1, 3, 9 und "
     "11 in der ersten und letzten Zeile, oben und unten offen, Term nicht b und d. Schwarz gepunktet: die acht Felder der "
     "zweiten und dritten Zeile, Term b.",
-    [KV(4, {}, [Block(T("-0-0"), 0, level=0), Block(T("-0-1"), 1, level=1), Block(T("-1--"), 2, level=0)])])
+    [KV(4, {}, [Block(T("-0-0"), 0, level=0), Block(T("-0-1"), 1, level=1), Block(T("-1--"), 2, level=0)])],
+    scale=1.45)
 
 PIS_BEISPIEL = [Block(T("-0-0"), 0, level=0), Block(T("11-1"), 1, level=0), Block(T("010-"), 2, level=0),
                 Block(T("0-00"), 3, level=2), Block(T("-101"), 4, level=2)]
@@ -539,12 +546,12 @@ fig("t05_kv4_beispiel_pi.svg", "Beispiel mit vier Variablen: alle Primimplikante
     "Primimplikanten: die vier Eckfelder (nicht b und nicht d), die Felder 13 und 15 (a und b und d), die Felder 4 und 5 "
     "(nicht a und b und nicht c), die Felder 0 und 4 (nicht a und nicht c und nicht d) sowie die Felder 5 und 13 "
     "(b und nicht c und d).",
-    [KV(4, vals(4, BEISPIEL), PIS_BEISPIEL)])
+    [KV(4, vals(4, BEISPIEL), PIS_BEISPIEL)], scale=1.3)
 
 fig("t05_kv4_beispiel_min.svg", "Beispiel mit vier Variablen: minimale Auswahl",
     "Dasselbe KV-Diagramm mit nur drei Blöcken: den vier Eckfeldern (nicht b und nicht d), den Feldern 13 und 15 "
     "(a und b und d) und den Feldern 4 und 5 (nicht a und b und nicht c). Zusammen überdecken sie alle acht Einsen.",
-    [KV(4, vals(4, BEISPIEL), PIS_BEISPIEL[:3], final="dnf")])
+    [KV(4, vals(4, BEISPIEL), PIS_BEISPIEL[:3], final="dnf")], scale=0.92)
 
 fig("t05_kv4_falle.svg", "Ein überflüssiger Viererblock",
     "KV-Diagramm für vier Variablen mit Einsen in den Feldern 3, 4, 5, 7, 9, 13, 14 und 15. Vier Zweierblöcke: Felder 4 "
@@ -552,7 +559,7 @@ fig("t05_kv4_falle.svg", "Ein überflüssiger Viererblock",
     "Felder 5, 7, 13 und 15; er ist überflüssig, weil die vier Zweierblöcke seine Felder bereits überdecken.",
     [KV(4, vals(4, FALLE), [Block(T("010-"), 0, level=0), Block(T("0-11"), 1, level=0), Block(T("111-"), 3, level=0),
                              Block(T("1-01"), 4, level=0), Block(T("-1-1"), 2, level=2, note=" überflüssig")],
-        final="dnf")])
+        final="dnf")], scale=1.45)
 
 fig("t05_kv4_knf.svg", "Beispiel mit vier Variablen: Blöcke aus Nullen",
     "Dasselbe Beispiel wie zuvor, jetzt mit Blöcken aus Nullen. Die Nullen stehen in den Feldern 1, 3, 6, 7, 9, 11, 12 "
@@ -573,7 +580,7 @@ fig("t05_kv3_buendel_einzeln.svg", "Zwei Ausgänge, einzeln minimiert",
     "Zwei KV-Diagramme für drei Variablen. Links y1, angenommen: Einsen in den Feldern 3, 5, 6, 7 mit den drei Zweierblöcken "
     "a und b, a und c, b und c. Rechts y2, knapp angenommen: Einsen in den Feldern 3, 5 und 6, die nicht benachbart sind; "
     "jedes Feld ist ein eigener Block.",
-    [KV(3, vals(3, MEHRHEIT), [Block(T("11-"), 0), Block(T("1-1"), 1), Block(T("-11"), 2)], final="dnf",
+    [KV(3, vals(3, MEHRHEIT), [Block(T("11-"), 0), Block(T("1-1"), 5), Block(T("-11"), 2)], final="dnf",
         title="y₁: angenommen", legend="below"),
      KV(3, vals(3, {3, 5, 6}), [Block(T("011"), 3), Block(T("101"), 1), Block(T("110"), 4)], final="dnf",
         title="y₂: knapp angenommen", legend="below")], gap=56)
@@ -655,7 +662,7 @@ fig("t05_lab_a6a.svg", "Musterlösung Aufgabe 6 a: zwei minimale Formen",
      KV(3, vals(3, {0, 1, 2, 5, 6, 7}), [Block(T("0-0"), 0), Block(T("11-"), 1), Block(T("-01"), 2)], final="dnf",
         title="Auswahl 2", legend="below")], gap=56)
 
-fig("t05_lab_a6b.svg", "Musterlösung Aufgabe 6 b: Füllstandsanzeige",
+fig("t05_lab_a6b.svg", "Musterlösung Aufgabe 6 b: Füllstandssteuerung",
     "Zwei KV-Diagramme für die drei Sensoren u, m, o (Zeile u, Spalten mo) mit X in den Feldern 1, 2, 3 und 5. Links die "
     "Pumpe p mit Einsen in den Feldern 0 und 4: Viererblock der Felder 0, 1, 4, 5 (nicht m). Rechts der Alarm w mit einer "
     "Eins in Feld 7: Viererblock der mittleren Spalten (o).",

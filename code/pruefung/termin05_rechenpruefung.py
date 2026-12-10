@@ -268,6 +268,14 @@ check("Beispiel Felder mit zwei Primimplikanten",
 minimal("Beispiel disjunktiv", 4, BEISPIEL, (), F("010-", "11-1", "-0-0"), kosten_soll=(3, 8))
 minimal("Beispiel konjunktiv", 4, BEISPIEL, (), F("-0-1", "011-", "11-0"), art="knf", kosten_soll=(3, 8))
 check("Beispiel Nullen", sorted(z), [1, 3, 6, 7, 9, 11, 12, 14])
+# Blöcke aus Nullen: fünf Primimplikanten, nur zwei davon Kernprimimplikanten
+pz = primimplikanten(4, z, z)
+check("Beispiel Primimplikanten der Nullen", pz, {"-0-1", "11-0", "011-", "0-11", "-110"})
+check("Beispiel Kernprimimplikanten der Nullen", kernprimimplikanten(pz, z), {"-0-1", "11-0"})
+check("Beispiel Nullen nur in einem Primimplikanten",
+      {f: [t for t in pz if f in felder(t)] for f in sorted(z) if sum(f in felder(t) for t in pz) == 1},
+      {1: ["-0-1"], 9: ["-0-1"], 11: ["-0-1"], 12: ["11-0"]})
+check("Beispiel offene Nullen 6 und 7", sorted(z - felder("-0-1") - felder("11-0")), [6, 7])
 check("Beispiel DNF-Kosten", (len(e), 4 * len(e)), (8, 32))
 check("Beispiel Probe Feld 6", wert_disjunktiv({"010-", "11-1", "-0-0"}, 6), 0)
 check("Beispiel Probe Feld 13", wert_disjunktiv({"010-", "11-1", "-0-0"}, 13), 1)
@@ -293,6 +301,8 @@ check("BCD ≥ 5 Kernprimimplikanten",
       kernprimimplikanten(primimplikanten(4, {5, 6, 7, 8, 9}, {5, 6, 7, 8, 9} | PSEUDO), {5, 6, 7, 8, 9}),
       {"1---", "-11-", "-1-1"})
 minimal("BCD ≥ 5 ohne X", 4, {5, 6, 7, 8, 9}, (), F("011-", "01-1", "100-"), kosten_soll=(3, 9))
+check("BCD ≥ 5 Aufwand mit und ohne X", (aufwand([F("1---", "-11-", "-1-1")]), aufwand([F("011-", "01-1", "100-")])),
+      ((3, 7), (4, 12)))
 check("BCD ≥ 5 Werte der X", pruefe_form("BCD ≥ 5", 4, {5, 6, 7, 8, 9}, PSEUDO, {"1---", "-11-", "-1-1"}),
       {i: 1 for i in range(10, 16)})
 
@@ -396,10 +406,11 @@ check("A4 XOR", [bits(i, 4)[0] ^ bits(i, 4)[3] for i in range(16)],
 minimal("A4 ohne X", 4, MONAT31, (), F("0--1", "10-0", "1-00"), kosten_soll=(3, 8))
 
 # Aufgabe 5: Fehlersuche
-check("A5a drei Felder", block_von({0, 1, 3}, 3), None)
-check("A5a ā deckt Feld 2", felder("0--"), frozenset({0, 1, 2, 3}))
-minimal("A5a richtig", 3, {0, 1, 3}, (), F("00-", "0-1"))
-minimal("A5b Rand", 3, {0, 2}, (), F("0-0"), kosten_soll=(1, 2))
+check("A5a drei Felder", block_von({4, 5, 7}, 3), None)
+check("A5a a deckt Feld 6", felder("1--"), frozenset({4, 5, 6, 7}))
+minimal("A5a richtig", 3, {4, 5, 7}, (), F("10-", "1-1"), kosten_soll=(2, 4))
+check("A5b Rand", block_von({8, 10}, 4), "10-0")
+minimal("A5b Rand", 4, {8, 10}, (), F("10-0"), kosten_soll=(1, 3))
 # A5c: nicht jedes X muss in einen Block (Beispiel: Ziffer 0 mit Pseudotetraden als X)
 minimal("A5c Ziffer 0", 4, {0}, PSEUDO, F("0000"), kosten_soll=(1, 4))
 check("A5c X bleiben 0", pruefe_form("A5c", 4, {0}, PSEUDO, {"0000"}), {i: 0 for i in range(10, 16)})
@@ -435,24 +446,32 @@ check("A6b sicher bei Ausfall von m", wert_disjunktiv({"-00"}, 5), 0)
 # ===========================================================================
 # Quiz
 # ===========================================================================
-check("Quiz 1 Ecken", block_von({0, 2, 8, 10}, 4) is not None, True)
+check("Quiz 1 Rand oben und unten", block_von({1, 3, 9, 11}, 4), "-0-1")
 check("Quiz 1 drei Felder", block_von({0, 1, 3}, 4), None)
-check("Quiz 1 Diagonale", block_von({0, 5, 15, 10}, 4), None)
+check("Quiz 1 Diagonale", block_von({0, 5}, 4), None)
 check("Quiz 1 sechs Felder", block_von({0, 1, 3, 4, 5, 7}, 4), None)
 check("Quiz 2 Zeilen 01, 11 und Spalten 01, 11", (sorted(4 * r + c for r in (1, 3) for c in (1, 3)),
                                                   block_von({5, 7, 13, 15}, 4)), ([5, 7, 13, 15], "-1-1"))
-minimal("Quiz 3 Ziffern 8 und 9", 4, {8, 9}, PSEUDO, F("1---"), kosten_soll=(1, 1))
-check("Quiz 3 Ablenker sind Implikanten, aber teurer",
-      [felder(t) <= {8, 9} | PSEUDO and {8, 9} <= felder(t) for t in ("100-", "10--", "1-0-")], [True] * 3)
-check("Quiz 3 ohne X", minimale_formen(4, {8, 9}, {8, 9})[1], {F("100-")})
-# Quiz 4: Viererblock, dessen Einsen von Kernprimimplikanten überdeckt sind (Falle)
-check("Quiz 4 Viererblock überflüssig", felder("-1-1") <= set().union(*(felder(t) for t in kernprimimplikanten(pf, FALLE))),
-      True)
+minimal("Quiz 3 Ziffern 4 bis 7", 4, {4, 5, 6, 7}, PSEUDO, F("-1--"), kosten_soll=(1, 1))
+check("Quiz 3 ohne X", minimale_formen(4, {4, 5, 6, 7}, {4, 5, 6, 7})[1], {F("01--")})
+check("Quiz 3 a ∨ b deckt 8 und 9", {8, 9} <= felder("1---"), True)
+check("Quiz 3 b ∧ ¬c deckt 6 und 7 nicht", felder("-10-") & {6, 7}, frozenset())
+Q4 = {0, 1, 3, 7}
+pq4 = primimplikanten(3, Q4, Q4)
+check("Quiz 4 Primimplikanten", pq4, {"00-", "0-1", "-11"})
+check("Quiz 4 Kernprimimplikanten", kernprimimplikanten(pq4, Q4), {"00-", "-11"})
+minimal("Quiz 4", 3, Q4, (), F("00-", "-11"), kosten_soll=(2, 4))
 check("Quiz 5 Nullenblock 4, 6", (block_von({4, 6}, 3), text("1-0", "oder")), ("1-0", "(¬a ∨ c)"))
 check("Quiz 5 Probe", [wert_konjunktiv({"1-0"}, i) for i in range(8)], [1, 1, 1, 1, 0, 1, 0, 1])
-# Quiz 6: gemeinsamer Term, der für y1 kein Primimplikant ist, spart Aufwand
-check("Quiz 6 Einzelfeld kein Primimplikant von y1", "011" in primimplikanten(3, MEHRHEIT, MEHRHEIT), False)
-check("Quiz 6 Ersparnis", (aufwand(einzeln), aufwand(gemeinsam)), ((8, 21), (6, 17)))
+Q6Y1, Q6Y2 = felder("11-") | felder("0-1"), felder("11-") | felder("1-1")
+check("Quiz 6 Einsen", (sorted(Q6Y1), sorted(Q6Y2)), ([1, 3, 6, 7], [5, 6, 7]))
+minimal("Quiz 6 y1", 3, Q6Y1, (), F("11-", "0-1"), kosten_soll=(2, 4))
+minimal("Quiz 6 y2", 3, Q6Y2, (), F("11-", "1-1"), kosten_soll=(2, 4))
+check("Quiz 6 einzeln", aufwand([F("11-", "0-1")])[0] + aufwand([F("11-", "1-1")])[0], 6)
+best6, _ = buendel(3, [Q6Y1, Q6Y2])
+check("Quiz 6 Bündel: Gatter", best6[0], 5)
+# Folie „Gemeinsam minimiert“: Ersparnis (weiterhin geprüft)
+check("Bündel Ersparnis", (aufwand(einzeln), aufwand(gemeinsam)), ((8, 21), (6, 17)))
 
 if FEHLER:
     print("\n".join(FEHLER))

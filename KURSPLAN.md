@@ -227,7 +227,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - Halb- und Volladdierer aus Wahrheitstabellen herleiten und zu einem n-Bit-Ripple-Carry-Addierer verschalten;
   - begründen, warum die Laufzeit eines Ripple-Carry-Addierers mit der Bitbreite wächst;
   - einen Komparator für kleine Bitbreiten analysieren bzw. entwerfen.
-- **Wiederholungsquiz (Termin 5):** sechs Fragen in `quizacademy/termin_05.csv`: zulässiger Block im KV-Diagramm für vier Variablen, Term eines Blocks ablesen, minimale Form mit Don't-Cares (BCD-Ziffern 8 und 9), überflüssiger Viererblock neben Kernprimimplikanten, ODER-Term eines Blocks aus Nullen, Nutzen eines gemeinsamen Terms bei der Bündelminimierung.
+- **Wiederholungsquiz (Termin 5):** sechs Fragen in `quizacademy/termin_05.csv`: zulässiger Block im KV-Diagramm für vier Variablen, Term eines Blocks ablesen, minimale Form mit Don't-Cares (BCD-Ziffern 4 bis 7), überflüssigen Primimplikanten erkennen, ODER-Term eines Blocks aus Nullen, Gatterzahl einer Bündellösung mit gemeinsamem Term.
 - **Einstiegsfrage:** Addieren Sie schriftlich 0110 + 0111. Welche Information muss von Stelle zu Stelle weitergegeben werden, und was folgt daraus für die Rechendauer bei 64 Bit?
   - Auflösung: Ergebnis 1101; der Übertrag wandert von Stelle zu Stelle. Im vereinfachten Modell mit gleicher Laufzeit je Stufe wächst die Rechendauer linear mit der Bitbreite.
   - Typische Fehlvorstellung: Alle Stellen sind gleichzeitig fertig.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="496" height="198" viewBox="0 0 496 198" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="297" viewBox="0 0 496 198" role="img">
 <title>Mehrheitsentscheid im KV-Diagramm</title>
 <desc>KV-Diagramm für drei Variablen mit Einsen in den Feldern 3, 5, 6 und 7. Drei Zweierblöcke überlappen im Feld 7: Feld 6 und 7 ergeben a und b, Feld 5 und 7 ergeben a und c, Feld 3 und 7 ergeben b und c.</desc>
 <style>
@@ -27,21 +27,21 @@
 <rect x="201.0" y="127.0" width="118.0" height="54.0" rx="15.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
 <rect x="141.5" y="131.5" width="109.0" height="45.0" rx="15.0" fill="none" stroke="#1F5FA8" stroke-width="3.4" stroke-dasharray="10 6"/>
 <rect x="210.0" y="72.0" width="36.0" height="100.0" rx="15.0" fill="none" stroke="#1D1D1F" stroke-width="3.8" stroke-dasharray="1 6" stroke-linecap="round"/>
-<text class="idx" x="72.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">0</text>
+<text class="idx" x="72.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">0</text>
 <text x="102.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="136.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">1</text>
+<text class="idx" x="136.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">1</text>
 <text x="166.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="264.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">2</text>
+<text class="idx" x="264.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">2</text>
 <text x="294.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="200.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">3</text>
+<text class="idx" x="200.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">3</text>
 <text x="230.0" y="100.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="72.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">4</text>
+<text class="idx" x="72.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">4</text>
 <text x="102.0" y="164.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="136.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">5</text>
+<text class="idx" x="136.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">5</text>
 <text x="166.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="264.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">6</text>
+<text class="idx" x="264.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">6</text>
 <text x="294.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="200.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">7</text>
+<text class="idx" x="200.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">7</text>
 <text x="230.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
 <line x1="352.0" y1="69.0" x2="398.0" y2="69.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
 <text x="416.5" y="76.0" font-size="21" text-anchor="middle" font-weight="600">a</text>

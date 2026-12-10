@@ -127,7 +127,7 @@ Das KV-Diagramm für zwei Variablen hat vier Felder, eines für jede Zeile der W
 
 Im Beispiel ist $y = 1$ in den Zeilen 1 und 3, also für die Belegungen 01 und 11. Diese beiden Felder liegen in der rechten Spalte nebeneinander. Wir fassen sie zu einem Block zusammen, eingezeichnet als abgerundetes Rechteck. Innerhalb des Blocks hat $b$ überall den Wert 1, $a$ dagegen nimmt beide Werte an. Eine Variable, die im Block wechselt, hat auf das Ergebnis keinen Einfluss und fällt weg. Es bleibt $y = b$. Algebraisch ist das genau das Zusammenfassen: $(\overline{a} \wedge b) \vee (a \wedge b) = b$.
 
-Bei zwei Variablen ist jede Anordnung der vier Felder als Quadrat bereits geeignet: Jedes Feld hat zwei Nachbarn, die sich in je einer Variablen unterscheiden. Interessant wird es ab drei Variablen.
+Bei zwei Variablen steht an jeder Achse nur eine Variable mit der Reihenfolge 0, 1; Dualzahl und Gray-Code stimmen hier noch überein. Jedes Feld hat zwei Nachbarn, die sich in je einer Variablen unterscheiden. Interessant wird es ab drei Variablen.
 :::
 
 ## Drei Variablen: Gray-Code an der Kante
@@ -135,8 +135,8 @@ Bei zwei Variablen ist jede Anordnung der vier Felder als Quadrat bereits geeign
 ![Felder des KV-Diagramms für drei Variablen.](../assets/images/t05_kv3_leer.svg){fig-alt="KV-Diagramm mit zwei Zeilen für a gleich 0 und 1 und vier Spalten für bc in der Reihenfolge 00, 01, 11, 10. Die Felder tragen die Zeilennummern der Wahrheitstabelle: obere Zeile 0, 1, 3, 2, untere Zeile 4, 5, 7, 6."}
 
 - Zeilen: $a$; Spalten: $bc$ im Gray-Code 00, 01, 11, 10
-- Felder nebeneinander oder übereinander unterscheiden sich in genau einer Variablen
-- Auch die linke und die rechte Spalte sind benachbart (00 und 10)
+- Nachbarfelder unterscheiden sich in genau einer Variablen
+- Auch die Spalten 00 und 10 am Rand sind benachbart
 
 ::: notes
 Bei drei Variablen gehören die beiden Zeilen zu $a$ und die vier Spalten zu den Wertepaaren von $b$ und $c$. Die Spalten stehen nicht in der Reihenfolge der Dualzahlen 00, 01, 10, 11, sondern im Gray-Code 00, 01, 11, 10. Nur so unterscheiden sich zwei nebeneinanderliegende Spalten in genau einem Bit. Bei der Dualreihenfolge stünden 01 und 10 nebeneinander, die sich in zwei Bits unterscheiden.
@@ -228,12 +228,12 @@ Dasselbe Ergebnis liefert die Algebra. Klammert man $c$ aus, bleibt $y_1 = c \we
 
 Damit ist auch die Fehlvorstellung geklärt, die längere Form sei genauer oder sicherer. Zwar kommen in $y_1$ die Tür und das Fenster vor, aber für jede Stellung von Tür und Fenster gibt es einen Minterm. Die Sensoren $a$ und $b$ haben deshalb auf den Alarm keinen Einfluss: Er wird genau dann ausgelöst, wenn der Bewegungsmelder anspricht. Beide Ausdrücke beschreiben dieselbe Wahrheitstabelle und damit dieselbe Funktion. Ob Tür und Fenster eigentlich einen Alarm auslösen sollten, ist eine Frage an die Spezifikation, nicht an die Formel. Sollten sie es, wäre schon die Wahrheitstabelle falsch gewesen, und keine Umformung hätte das bemerkt.
 
-Die zweite Einstiegsfrage, wie man bei größeren Funktionen sicher die kürzeste Form findet, beantworten wir nach dem zweiten Abschnitt.
+Die zweite Einstiegsfrage, wie man bei größeren Funktionen sicher die kürzeste Form findet, beantworten wir am Ende des Termins.
 :::
 
 ## Unzulässige Blöcke
 
-![Drei Gruppen, die keine Blöcke sind.](../assets/images/t05_kv3_unzulaessig.svg){fig-alt="Drei KV-Diagramme für drei Variablen mit strichpunktiert gezeichneten, unzulässigen Gruppen. Links umfasst eine Gruppe die drei Einsen in den Feldern 0, 1 und 3; drei Felder sind keine Zweierpotenz. In der Mitte umfasst eine Gruppe die Felder 1, 3, 5 und 7, von denen Feld 5 eine 0 enthält. Rechts umfasst eine Gruppe sechs Felder, 1, 3, 2, 5, 7 und 6; sechs ist keine Zweierpotenz."}
+![Drei Gruppen, die keine Blöcke sind.](../assets/images/t05_kv3_unzulaessig.svg){fig-alt="Drei KV-Diagramme für drei Variablen mit unzulässigen Gruppen, gezeichnet als rote Strich-Zweipunkt-Linie. Links umfasst eine Gruppe die drei Einsen in den Feldern 0, 1 und 3; drei Felder sind keine Zweierpotenz. In der Mitte umfasst eine Gruppe die Felder 1, 3, 5 und 7, von denen Feld 5 eine 0 enthält. Rechts umfasst eine Gruppe sechs Felder, 1, 3, 2, 5, 7 und 6; sechs ist keine Zweierpotenz."}
 
 - Diagonal liegende Felder sind keine Nachbarn: Sie unterscheiden sich in zwei Variablen
 
@@ -302,7 +302,7 @@ Für vier Variablen ordnen wir die ersten beiden Variablen $a$ und $b$ den Zeile
 
 Die Nummern folgen einem festen Muster. Die erste Zeile enthält 0, 1, 3, 2, wie bei drei Variablen. Die zweite Zeile ($ab = 01$) enthält dieselben Nummern plus 4. Die dritte Zeile hat $ab = 11$ und enthält die Nummern plus 12, also 12, 13, 15, 14; die vierte Zeile hat $ab = 10$ und enthält die Nummern plus 8, also 8, 9, 11, 10. In beiden Richtungen sind also die dritte und vierte Position gegenüber der Zählreihenfolge vertauscht. Schreiben Sie sich die Nummern beim Üben klein in die Ecken, bis Sie das Muster sicher beherrschen.
 
-Weil der Gray-Code in beiden Richtungen zyklisch ist, sind jetzt der linke und der rechte Rand benachbart und ebenso der obere und der untere. Das Diagramm ist ein Torus, eine Fläche in Form eines Rings, die man sich durch Zusammenkleben beider Randpaare entstanden denken kann. Jedes Feld hat genau vier Nachbarn, einen für jede Variable. Feld 0 zum Beispiel hat die Nachbarn 1 und 2 in derselben Zeile sowie 4 und 8 in derselben Spalte; das sind die Belegungen, die sich von 0000 in genau einem Bit unterscheiden.
+Weil der Gray-Code in beiden Richtungen zyklisch ist, sind jetzt der linke und der rechte Rand benachbart und ebenso der obere und der untere. Das Diagramm ist ein Torus, eine Fläche in Form eines Rings, die man sich als durch Zusammenkleben beider Randpaare entstanden denken kann. Jedes Feld hat genau vier Nachbarn, einen für jede Variable. Feld 0 zum Beispiel hat die Nachbarn 1 und 2 in derselben Zeile sowie 4 und 8 in derselben Spalte; das sind die Belegungen, die sich von 0000 in genau einem Bit unterscheiden.
 :::
 
 ## Blöcke über den Rand
@@ -393,7 +393,7 @@ Damit haben wir fünf Primimplikanten: einen Viererblock und vier Zweierblöcke.
 ::: notes
 Schritt 3: Wir gehen die Einsen durch. Die Felder 2, 8 und 10 liegen nur im Eckblock; $\overline{b} \wedge \overline{d}$ ist ein Kernprimimplikant. Feld 15 liegt nur im Block aus 13 und 15; auch $a \wedge b \wedge d$ ist ein Kernprimimplikant. Für die Felder 0, 4, 5 und 13 gibt es jeweils zwei Primimplikanten, sie liefern keinen weiteren Kernprimimplikanten.
 
-Nach Schritt 3 sind die Felder 0, 2, 8 und 10 sowie 13 und 15 überdeckt. Offen sind noch die Felder 4 und 5. Schritt 4: Der Primimplikant $\overline{a} \wedge b \wedge \overline{c}$ überdeckt beide auf einmal. Die Alternative wäre, Feld 4 mit $\overline{a} \wedge \overline{c} \wedge \overline{d}$ und Feld 5 mit $b \wedge \overline{c} \wedge d$ zu überdecken, das wären zwei Terme statt einem. Die beiden Primimplikanten $\overline{a} \wedge \overline{c} \wedge \overline{d}$ und $b \wedge \overline{c} \wedge d$ sind damit überflüssig.
+Nach Schritt 3 sind die Felder 0, 2, 8 und 10 sowie 13 und 15 überdeckt. Offen sind noch die Felder 4 und 5. Schritt 4: Der Primimplikant $\overline{a} \wedge b \wedge \overline{c}$ überdeckt beide auf einmal. Die Alternative wäre, Feld 4 mit $\overline{a} \wedge \overline{c} \wedge \overline{d}$ und Feld 5 mit $b \wedge \overline{c} \wedge d$ zu überdecken, das wären zwei Terme statt eines. Die beiden Primimplikanten $\overline{a} \wedge \overline{c} \wedge \overline{d}$ und $b \wedge \overline{c} \wedge d$ sind damit überflüssig.
 
 Schritt 5: Die minimale disjunktive Form hat drei Terme mit zusammen acht Variablen, gegenüber acht Termen mit 32 Variablen in der DNF. Sie ist hier eindeutig. Zur Probe zwei Felder: Für Feld 13, also $a = 1$, $b = 1$, $c = 0$, $d = 1$, ist $a \wedge b \wedge d = 1$, also $y = 1$, wie eingetragen. Für Feld 6, also 0110, sind alle drei Terme 0: Im ersten ist $c = 1$, im zweiten $a = 0$ und im dritten $b = 1$. Also ist $y = 0$, wie eingetragen. Vollständig geprüft sind alle sechzehn Felder im Prüfskript zu diesem Termin.
 :::
@@ -420,7 +420,7 @@ Die minimale disjunktive Form lautet $y = (\overline{a} \wedge b \wedge \overlin
 ::: notes
 Wie die KNF aus den Nullen der Wahrheitstabelle entsteht, lässt sich auch die minimale konjunktive Form aus den Nullen im KV-Diagramm gewinnen. Man bildet Blöcke, die nur Nullen enthalten, nach denselben Regeln wie bei den Einsen: Zweierpotenz, Rechteck, Ränder benachbart, Überlappung erlaubt. Jede 0 muss in mindestens einem Block liegen.
 
-Das Ablesen ist dual zum Ablesen eines Einserblocks und folgt der Maxterm-Regel aus Termin 4. Eine Variable, die im ganzen Block den Wert 0 hat, steht unnegiert im ODER-Term; eine Variable mit dem Wert 1 steht negiert; eine wechselnde Variable entfällt. Der Grund: Der ODER-Term soll genau in den Feldern des Blocks 0 sein. Das ist er, wenn jede seiner Variablen dort 0 ergibt, und eine Variable, die im Block den Wert 1 hat, ergibt nur negiert 0. Die ODER-Terme aller Blöcke werden durch UND verknüpft, denn $y$ soll 0 sein, sobald einer der Blöcke zutrifft.
+Das Ablesen ist dual zum Ablesen eines Einsenblocks und folgt der Maxterm-Regel aus Termin 4. Eine Variable, die im ganzen Block den Wert 0 hat, steht unnegiert im ODER-Term; eine Variable mit dem Wert 1 steht negiert; eine wechselnde Variable entfällt. Der Grund: Der ODER-Term soll genau in den Feldern des Blocks 0 sein. Das ist er, wenn jede seiner Variablen dort 0 ergibt, und eine Variable, die im Block den Wert 1 hat, ergibt nur negiert 0. Die ODER-Terme aller Blöcke werden durch UND verknüpft, denn $y$ soll 0 sein, sobald einer der Blöcke zutrifft.
 
 Kosten, Primimplikanten und Kernprimimplikanten werden für die Nullen genauso bestimmt, und das Vorgehen in fünf Schritten gilt sinngemäß. Eine andere Sicht auf dasselbe Ergebnis: Die Blöcke aus Nullen sind die Blöcke aus Einsen der negierten Funktion $\overline{y}$. Man kann also die minimale disjunktive Form von $\overline{y}$ bestimmen und mit den De-Morgan-Regeln negieren: Strich teilen, Zeichen tauschen. Dabei entstehen genau die ODER-Terme dieser Folie.
 :::
@@ -435,7 +435,7 @@ Kosten, Primimplikanten und Kernprimimplikanten werden für die Nullen genauso b
 ::: notes
 Wir kehren zum ersten Beispiel zurück und bilden Blöcke aus den acht Nullen in den Feldern 1, 3, 6, 7, 9, 11, 12 und 14. Die Felder 1, 3, 9 und 11 liegen in der ersten und letzten Zeile in den Spalten 01 und 11; über den oberen und unteren Rand bilden sie einen Viererblock. Dort ist $b = 0$ und $d = 1$ konstant. Nach der Regel steht $b$ unnegiert und $d$ negiert im ODER-Term: $b \vee \overline{d}$. Die Felder 6 und 7 bilden einen Zweierblock mit $a = 0$, $b = 1$, $c = 1$; der Term ist $a \vee \overline{b} \vee \overline{c}$. Die Felder 12 und 14 liegen in der Zeile 11 ganz links und ganz rechts, also über den Rand benachbart; mit $a = 1$, $b = 1$, $d = 0$ ergibt sich $\overline{a} \vee \overline{b} \vee d$.
 
-Alle drei Blöcke sind Kernprimimplikanten der Nullen, und zusammen überdecken sie alle Nullen. Die minimale konjunktive Form ist eindeutig und hat drei Terme mit zusammen acht Variablen. Probe für Feld 7, also 0111: Der zweite Term ergibt $0 \vee 0 \vee 0 = 0$, also $y = 0$. Probe für Feld 0, also 0000: $b \vee \overline{d} = 1$, $a \vee \overline{b} \vee \overline{c} = 1$, $\overline{a} \vee \overline{b} \vee d = 1$, also $y = 1$.
+Die Suche nach Kernprimimplikanten verläuft wie bei den Einsen. Zu den Nullen gibt es fünf Primimplikanten: neben den drei gezeigten Blöcken noch die Felder 3 und 7 ($a \vee \overline{c} \vee \overline{d}$) und die Felder 6 und 14 ($\overline{b} \vee \overline{c} \vee d$). Kernprimimplikanten sind nur $b \vee \overline{d}$, allein für die Felder 1, 9 und 11, und $\overline{a} \vee \overline{b} \vee d$, allein für Feld 12. Offen bleiben die Nullen 6 und 7. Der Block aus 6 und 7 überdeckt beide mit einem Term; die Alternative aus den Blöcken 3, 7 und 6, 14 bräuchte zwei. Die minimale konjunktive Form ist deshalb eindeutig und hat drei Terme mit zusammen acht Variablen. Probe für Feld 7, also 0111: Der zweite Term ergibt $0 \vee 0 \vee 0 = 0$, also $y = 0$. Probe für Feld 0, also 0000: $b \vee \overline{d} = 1$, $a \vee \overline{b} \vee \overline{c} = 1$, $\overline{a} \vee \overline{b} \vee d = 1$, also $y = 1$.
 
 In diesem Beispiel sind beide minimalen Formen gleich teuer. Das ist nicht die Regel. In Übung B finden Sie eine Funktion, bei der die konjunktive Form deutlich günstiger ist, und es gibt ebenso Funktionen, bei denen es umgekehrt ist. Bestimmen Sie deshalb bei einer Entwurfsaufgabe beide Formen, wenn nicht eine vorgegeben ist, und vergleichen Sie die Kosten.
 :::
@@ -460,6 +460,7 @@ Zur dritten Frage: Die vier Ecken sind die Felder 0, 2, 8 und 10 mit den Belegun
 
 a) Alle Primimplikanten und Kernprimimplikanten bestimmen, minimale disjunktive Form angeben
 b) Minimale konjunktive Form angeben und die Kosten beider Formen vergleichen
+c) Beide Formen an den Belegungen 0110 und 1011 prüfen
 
 ::: notes
 *Ablauf:* Einzeln bearbeiten; nach Teil a) mit der Nachbarin oder dem Nachbarn die Primimplikanten vergleichen, bevor Sie Teil b) beginnen. Wer früh fertig ist, beginnt mit Aufgabe 5. Die Funktion ist als Wahrheitstabelle gegeben; Teil a) übt das vollständige Vorgehen in fünf Schritten, Teil b) die Blöcke aus Nullen und den Vergleich der Kosten.
@@ -497,7 +498,7 @@ In Termin 2 haben Sie den BCD-Code kennengelernt: Jede Dezimalziffer wird einzel
 
 Für solche Belegungen muss die Spezifikation keinen Ausgangswert festlegen. Man sagt, der Wert sei gleichgültig, englisch don't care. Im Kurs heißt eine solche Belegung Don't-Care und wird in Wahrheitstabelle und KV-Diagramm mit X gekennzeichnet. Ein Don't-Care kann auch entstehen, wenn eine Belegung zwar vorkommt, ihr Ausgangswert aber keine Rolle spielt, etwa weil der Ausgang in dieser Situation nicht ausgewertet wird.
 
-Beim Minimieren darf man jedes X so behandeln, wie es am günstigsten ist. Liegt es in einem Block, wird es zur 1; liegt es in keinem Block, wird es zur 0. Ein X darf also in Blöcke einbezogen werden, um sie zu vergrößern, muss aber nicht überdeckt werden. Ein Block nur aus X ist sinnlos, er würde einen Term kosten und keine 1 überdecken.
+Beim Minimieren darf man jedes X so behandeln, wie es am günstigsten ist. Liegt es in einem Block aus Einsen, wird es zur 1; liegt es in keinem, wird es zur 0. Bei der konjunktiven Form gilt das duale: Ein X in einem Block aus Nullen wird zur 0, sonst zur 1. Ein X darf also in Blöcke einbezogen werden, um sie zu vergrößern, muss aber nicht überdeckt werden. Ein Block nur aus X ist sinnlos, er würde einen Term kosten und keine 1 überdecken.
 
 Wichtig ist die Begründung. Ein X ist keine Erleichterung, die man nach Belieben einsetzt, sondern eine Annahme über die Anwendung. Nach den Fachregeln des Kurses muss jede Don't-Care-Annahme begründet werden, etwa „die Eingänge kommen von einem BCD-Zähler, der nur 0 bis 9 ausgibt“. Ist diese Annahme falsch, verhält sich die Schaltung in einer Weise, die niemand geplant hat.
 :::
@@ -514,7 +515,7 @@ Als Anwendung betrachten wir eine Rundungsentscheidung. Ein Messgerät zeigt ein
 
 Mit den X lassen sich die Blöcke deutlich vergrößern. Die Einsen in den Feldern 8 und 9 bilden zusammen mit den X in den Feldern 10 bis 15 die beiden unteren Zeilen, einen Achterblock mit dem Term $a$. Die Einsen in den Feldern 6 und 7 bilden mit den X in 14 und 15 einen Viererblock mit $b \wedge c$; die Einsen in 5 und 7 mit den X in 13 und 15 einen Viererblock mit $b \wedge d$. Alle drei sind Kernprimimplikanten: Feld 8 liegt nur in $a$, Feld 6 nur in $b \wedge c$, Feld 5 nur in $b \wedge d$. Die minimale Form hat drei Terme mit zusammen fünf Variablen. In Worten: Aufrunden bei 8 und 9 ($a = 1$) sowie bei 6 und 7 ($b$ und $c$) und bei 5 und 7 ($b$ und $d$).
 
-Ohne Don't-Cares, also wenn man die Pseudotetraden als Nullen einträgt, entstehen nur Zweierblöcke: $\overline{a} \wedge b \wedge c$ aus 6 und 7, $\overline{a} \wedge b \wedge d$ aus 5 und 7 und $a \wedge \overline{b} \wedge \overline{c}$ aus 8 und 9. Das sind ebenfalls drei Terme, aber mit neun Variablen. Die Don't-Cares sparen hier vier Gattereingänge und machen aus drei UND-Gattern mit drei Eingängen zwei mit zwei Eingängen; der Term $a$ braucht gar kein UND-Gatter.
+Ohne Don't-Cares, also wenn man die Pseudotetraden als Nullen einträgt, entstehen nur Zweierblöcke: $\overline{a} \wedge b \wedge c$ aus 6 und 7, $\overline{a} \wedge b \wedge d$ aus 5 und 7 und $a \wedge \overline{b} \wedge \overline{c}$ aus 8 und 9. Das sind ebenfalls drei Terme, aber mit neun Variablen. Die Don't-Cares sparen hier vier Variablen: Aus drei UND-Gattern mit drei Eingängen werden zwei mit zwei Eingängen, der Term $a$ braucht gar kein UND-Gatter. Zusammen mit dem ODER-Gatter sinkt der Aufwand von vier Gattern mit zwölf Eingängen auf drei Gatter mit sieben Eingängen.
 :::
 
 ## Was ein Don't-Care festlegt
@@ -542,10 +543,10 @@ Halten Sie deshalb bei jedem Entwurf mit Don't-Cares zweierlei fest: die Begrün
 | 6 | 1 | 1 | 0 | 1 | 1 |
 | 7 | 1 | 1 | 1 | 1 | 0 |
 
-Zeilen 0 bis 2: höchstens eine Ja-Stimme, $y_1 = y_2 = 0$
+Zeilen 0 bis 2 wie Zeile 4: höchstens eine Ja-Stimme, $y_1 = y_2 = 0$
 
 ::: notes
-Für die Bündelminimierung erweitern wir den Mehrheitsentscheid. Die Abstimmungsanlage mit drei Stimmen $a$, $b$ und $c$ soll zwei Anzeigen ansteuern. Die Anzeige $y_1$ leuchtet, wenn der Antrag angenommen ist, also bei mindestens zwei Ja-Stimmen; das ist der bekannte Mehrheitsentscheid mit Einsen in den Zeilen 3, 5, 6 und 7. Die Anzeige $y_2$ leuchtet zusätzlich, wenn der Antrag nur knapp angenommen ist, also bei genau zwei Ja-Stimmen; sie hat Einsen in den Zeilen 3, 5 und 6. In den Zeilen 0, 1 und 2 gibt es höchstens eine Ja-Stimme, beide Ausgänge sind 0; die Tabelle zeigt deshalb nur die übrigen Zeilen.
+Für die Bündelminimierung erweitern wir den Mehrheitsentscheid. Die Abstimmungsanlage mit drei Stimmen $a$, $b$ und $c$ soll zwei Anzeigen ansteuern. Die Anzeige $y_1$ leuchtet, wenn der Antrag angenommen ist, also bei mindestens zwei Ja-Stimmen; das ist der bekannte Mehrheitsentscheid mit Einsen in den Zeilen 3, 5, 6 und 7. Die Anzeige $y_2$ leuchtet zusätzlich, wenn der Antrag nur knapp angenommen ist, also bei genau zwei Ja-Stimmen; sie hat Einsen in den Zeilen 3, 5 und 6. In den Zeilen 0, 1, 2 und 4 gibt es höchstens eine Ja-Stimme, beide Ausgänge sind 0. Aus Platzgründen zeigt die Tabelle die Zeilen 3 bis 7; die Zeilen 0 bis 2 verhalten sich wie Zeile 4.
 
 Beide Ausgänge hängen von denselben drei Eingängen ab und werden in derselben Schaltung erzeugt. Eine Schaltung mit mehreren Ausgängen nennt man auch Bündel von Schaltfunktionen; daher der Name Bündelminimierung. Die naheliegende Methode ist, jeden Ausgang mit seinem eigenen KV-Diagramm zu minimieren und die beiden Schaltungen nebeneinander aufzubauen. Die nächsten Folien zeigen, dass das nicht immer die günstigste Gesamtschaltung ergibt.
 :::
@@ -635,9 +636,11 @@ b) Zwei Ausgänge einzeln und gemeinsam minimieren, Aufwand vergleichen
 ::: notes
 *Ablauf:* Einzeln oder zu zweit bearbeiten; nach Teil a) kurz die Ergebnisse vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 6. Teil a) verbindet einen Text mit Wahrheitstabelle, Don't-Cares und mehreren KV-Diagrammen; Teil b) übt die Bündelminimierung an einem kleinen Beispiel.
 
-*Musterlösung:* a) Ein Zähler liefert die Augenzahl $w = 1$ bis 6 als Dualzahl $a, b, c$ mit $a$ als MSB; die Belegungen 000 und 111 kommen nicht vor und sind X. Die sieben Leuchtdioden bilden vier Gruppen: $y_1$ die Mitte, $y_2$ die Diagonale oben links und unten rechts, $y_3$ die andere Diagonale, $y_4$ das mittlere Paar links und rechts. Einsen: $y_1$ bei 1, 3, 5; $y_2$ bei 2 bis 6; $y_3$ bei 4, 5, 6; $y_4$ bei 6. Minimal mit X: $y_1 = c$, $y_2 = a \vee b$, $y_3 = a$, $y_4 = a \wedge b$. Ohne X wären es $y_1 = (\overline{a} \wedge c) \vee (\overline{b} \wedge c)$, $y_2 = (a \wedge \overline{b}) \vee (\overline{a} \wedge b) \vee (b \wedge \overline{c})$ oder gleich teuer mit $a \wedge \overline{c}$ statt $b \wedge \overline{c}$, $y_3 = (a \wedge \overline{b}) \vee (a \wedge \overline{c})$ und $y_4 = a \wedge b \wedge \overline{c}$: acht statt fünf Terme mit insgesamt 17 statt 6 Variablen. Die Begründung der X: Der Zähler gibt nur 1 bis 6 aus. b) $y_1$ hat Einsen bei 1, 3, 4, 5, 7, $y_2$ bei 2, 3, 4, 6, 7. Einzeln: $y_1 = c \vee (a \wedge \overline{b})$, $y_2 = b \vee (a \wedge \overline{c})$, zwei UND- und zwei ODER-Gatter mit acht Eingängen. Gemeinsam: $y_1 = c \vee (a \wedge \overline{b} \wedge \overline{c})$, $y_2 = b \vee (a \wedge \overline{b} \wedge \overline{c})$ mit einem gemeinsamen UND-Gatter, zusammen drei Gatter mit sieben Eingängen.
+*Musterlösung:* a) Ein Zähler liefert die Augenzahl $w = 1$ bis 6 als Dualzahl $a, b, c$ mit $a$ als MSB; die Belegungen 000 und 111 kommen nicht vor und sind X. Die sieben Leuchtdioden bilden vier Gruppen: $y_1$ die Mitte, $y_2$ die Diagonale oben links und unten rechts, $y_3$ die andere Diagonale, $y_4$ das mittlere Paar links und rechts. Einsen: $y_1$ bei 1, 3, 5; $y_2$ bei 2 bis 6; $y_3$ bei 4, 5, 6; $y_4$ bei 6. Die Begründung der X: Der Zähler gibt nur 1 bis 6 aus. Minimal mit X: $y_1 = c$, $y_2 = a \vee b$, $y_3 = a$, $y_4 = a \wedge b$. Zu a) 3: Ohne X ergibt sich $y_3 = (a \wedge \overline{b}) \vee (a \wedge \overline{c})$ mit zwei Termen und vier Variablen statt einem Term mit einer Variablen; über alle vier Ausgänge wären es acht statt fünf Terme mit 17 statt 6 Variablen. Zu a) 4: Bei 000 sind alle vier Ausdrücke 0, keine Leuchtdiode leuchtet; bei 111 sind alle vier 1, alle sieben leuchten. Beides ist unkritisch, weil der Zähler diese Werte im Normalbetrieb nicht ausgibt; eine Störung fällt so sogar auf. b) $y_1$ hat Einsen bei 1, 3, 4, 5, 7, $y_2$ bei 2, 3, 4, 6, 7. Einzeln: $y_1 = c \vee (a \wedge \overline{b})$, $y_2 = b \vee (a \wedge \overline{c})$, zwei UND- und zwei ODER-Gatter mit acht Eingängen. Gemeinsam: $y_1 = c \vee (a \wedge \overline{b} \wedge \overline{c})$, $y_2 = b \vee (a \wedge \overline{b} \wedge \overline{c})$ mit einem gemeinsamen UND-Gatter, zusammen drei Gatter mit sieben Eingängen.
 
 *Typische Fehler:* in a) die Lage der Leuchtdioden falsch zuordnen oder die X als Nullen eintragen; in a) einen Block nur aus X bilden; in b) den gemeinsamen Term verwerfen, weil er für einen Ausgang allein kein Primimplikant ist.
+
+*Moderation:* Teil a) umfasst vier kleine KV-Diagramme. Wird die Zeit knapp, beginnen die Studierenden nach a) 2 mit Teil b); a) 3 bleibt dann für das Selbststudium, a) 4 wird in der Besprechung gemeinsam beantwortet.
 :::
 
 ## Zurück zur Einstiegsfrage (2/2)
@@ -650,11 +653,11 @@ b) Zwei Ausgänge einzeln und gemeinsam minimieren, Aufwand vergleichen
 | Mehr als 4 Variablen? | Rechnergestützte Verfahren, etwa nach Quine und McCluskey |
 
 ::: notes
-Zum Abschluss kehren wir zur Einstiegsfrage zurück. Die erste Frage haben wir am Ende des ersten Abschnitts beantwortet: $y_1$ und $y_2 = c$ beschreiben dieselbe Funktion. Im KV-Diagramm füllen die vier Minterme einen Viererblock, in dem nur $c$ konstant ist. Die längere Form ist nicht genauer: Dass Tür und Fenster in ihr vorkommen, bedeutet nicht, dass sie den Alarm beeinflussen. Zwei Ausdrücke sind genau dann gleichwertig, wenn ihre Wahrheitstabellen übereinstimmen, und die kürzere Form ist bei gleicher Funktion immer vorzuziehen: Sie braucht weniger Gatter und ist leichter zu prüfen.
+Zum Abschluss kehren wir zur Einstiegsfrage zurück. Die erste Frage haben wir am Ende des ersten Abschnitts beantwortet: $y_1$ und $y_2 = c$ beschreiben dieselbe Funktion. Im KV-Diagramm füllen die vier Minterme einen Viererblock, in dem nur $c$ konstant ist. Die längere Form ist nicht genauer: Dass Tür und Fenster in ihr vorkommen, bedeutet nicht, dass sie den Alarm beeinflussen. Zwei Ausdrücke sind genau dann gleichwertig, wenn ihre Wahrheitstabellen übereinstimmen, und im Kostenmaß dieses Kurses ist die kürzere Form bei gleicher Funktion vorzuziehen: Sie braucht weniger Gatter und ist leichter zu prüfen.
 
 Die zweite Frage war, wie man bei vier Variablen und zehn Einsen sicher die kürzeste Form findet. Die Antwort ist das Vorgehen in fünf Schritten: Funktion eintragen, alle Primimplikanten suchen, Kernprimimplikanten zuerst wählen, die übrigen Einsen mit möglichst wenigen und großen Primimplikanten überdecken, ablesen und prüfen. Übung B war genau eine solche Funktion mit zehn Einsen. Mit dem festgelegten Kostenmaß ist „die kürzeste Form“ eindeutig definiert, auch wenn es mehrere gleich günstige Formen geben kann.
 
-Das KV-Diagramm ist für Rechnungen von Hand bis zu vier Variablen gut geeignet. Bei fünf und sechs Variablen braucht man zwei bzw. vier Diagramme, deren Nachbarschaften schwer zu überblicken sind; darüber hinaus ist es unbrauchbar. Für größere Funktionen gibt es tabellarische Verfahren, die sich programmieren lassen, etwa das Verfahren von Quine und McCluskey, das ebenfalls alle Primimplikanten bestimmt und dann eine Auswahl trifft. Das Simulationswerkzeug Digital, das Sie ab Termin 6 verwenden, minimiert Funktionen aus einer Wahrheitstabelle nach diesem Verfahren. Das Verständnis aus dem KV-Diagramm brauchen Sie trotzdem: um Ergebnisse zu beurteilen, Don't-Cares begründet zu setzen und Aufgaben ohne Rechner zu lösen.
+Das KV-Diagramm ist für Rechnungen von Hand bis zu vier Variablen gut geeignet. Bei fünf und sechs Variablen braucht man zwei bzw. vier Diagramme, deren Nachbarschaften schwer zu überblicken sind; darüber hinaus ist es unbrauchbar. Für größere Funktionen gibt es tabellarische Verfahren, die sich programmieren lassen, etwa das Verfahren von Quine und McCluskey, das ebenfalls alle Primimplikanten bestimmt und dann eine Auswahl trifft. Das Simulationswerkzeug Digital, das Sie ab Termin 6 verwenden, minimiert Funktionen aus einer Wahrheitstabelle laut seiner Projektbeschreibung nach diesem Verfahren. Das Verständnis aus dem KV-Diagramm brauchen Sie trotzdem: um Ergebnisse zu beurteilen, Don't-Cares begründet zu setzen und Aufgaben ohne Rechner zu lösen.
 :::
 
 ## Zusammenfassung

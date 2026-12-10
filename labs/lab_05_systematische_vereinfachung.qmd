@@ -50,7 +50,7 @@ c) Einsen in den Feldern 1, 2, 4 und 7 (ungerade Anzahl von Einsen in der Belegu
 
 ![KV-Diagramm der Flurlampe.](../assets/images/t05_lab_a1c.svg){width=40% fig-alt="KV-Diagramm für drei Variablen mit Einsen in den Feldern 1, 2, 4 und 7 und Nullen in den übrigen Feldern. Die Einsen bilden ein Schachbrettmuster: Kein Feld mit einer 1 hat ein benachbartes Feld mit einer 1."}
 
-Benachbarte Felder unterscheiden sich in genau einer Variablen, also in der Stellung genau eines Schalters. Nach der Aufgabenstellung ändert jedes Umlegen eines Schalters den Zustand der Lampe. Deshalb hat jeder Nachbar einer 1 den Wert 0, und es entsteht ein Schachbrettmuster. Jede 1 ist ein eigener Block; die minimale disjunktive Form ist die DNF mit vier Termen und zwölf Variablen:
+Benachbarte Felder unterscheiden sich in genau einer Variablen, also in der Stellung genau eines Schalters. Zwischen Nachbarfeldern ändert sich die Anzahl der Schalter in Stellung 1 um genau eins, also von ungerade zu gerade oder umgekehrt. Deshalb hat jeder Nachbar einer 1 den Wert 0, und es entsteht ein Schachbrettmuster. Jede 1 ist ein eigener Block; die minimale disjunktive Form ist die DNF mit vier Termen und zwölf Variablen:
 $$y = (\overline{a} \wedge \overline{b} \wedge c) \vee (\overline{a} \wedge b \wedge \overline{c}) \vee (a \wedge \overline{b} \wedge \overline{c}) \vee (a \wedge b \wedge c)$$
 Mit dem KV-Diagramm lässt sich diese Funktion nicht vereinfachen. Kürzer wird sie nur mit Exklusiv-Oder-Gattern: $y = (a \oplus b) \oplus c$.
 
@@ -217,17 +217,17 @@ e) Mit $y = a \oplus d$: 0000 ergibt 0, 1101 ergibt 0, 1110 ergibt 1, 1111 ergib
 
 Die folgenden Aussagen enthalten jeweils einen Fehler. Finden Sie ihn, begründen Sie, warum die Aussage falsch ist, und geben Sie eine richtige Lösung an.
 
-a) „Eine Funktion $y(a, b, c)$ hat Einsen in den Feldern 0, 1 und 3, sonst Nullen. Die drei Einsen liegen in einer Zeile nebeneinander und bilden einen Block; also ist $y = \overline{a}$.“
-b) „Eine Funktion $y(a, b, c)$ hat Einsen nur in den Feldern 0 und 2. Diese Felder liegen im KV-Diagramm nicht nebeneinander, also lässt sich die DNF nicht vereinfachen.“
+a) „Eine Funktion $y(a, b, c)$ hat Einsen in den Feldern 4, 5 und 7, sonst Nullen. Die drei Einsen liegen in einer Zeile nebeneinander und bilden einen Block; also ist $y = a$.“
+b) „Eine Funktion $y(a, b, c, d)$ hat Einsen nur in den Feldern 8 und 10. Diese Felder liegen im KV-Diagramm nicht nebeneinander, also lässt sich die DNF nicht vereinfachen.“
 c) „Bei einer Funktion mit Don't-Cares muss jedes X in einem Block liegen, sonst ist die Lösung unvollständig.“
 d) „In einem KV-Diagramm für $a, b, c, d$ umfasst ein Block aus Nullen die ganze Zeile $ab = 10$. Er liefert für die minimale konjunktive Form den Term $a \wedge \overline{b}$.“
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**
 
-a) Drei Felder sind keine Zweierpotenz und bilden keinen Block. Der Term $\overline{a}$ gehört zur ganzen oberen Zeile, also zu den Feldern 0, 1, 3 und 2, und wäre auch in Feld 2 gleich 1, wo $y = 0$ ist. Richtig sind zwei überlappende Zweierblöcke: $y = (\overline{a} \wedge \overline{b}) \vee (\overline{a} \wedge c)$.
+a) Drei Felder sind keine Zweierpotenz und bilden keinen Block. Der Term $a$ gehört zur ganzen unteren Zeile, also zu den Feldern 4, 5, 7 und 6, und wäre auch in Feld 6 gleich 1, wo $y = 0$ ist. Richtig sind zwei überlappende Zweierblöcke, die Felder 4 und 5 sowie 5 und 7: $y = (a \wedge \overline{b}) \vee (a \wedge c)$.
 
-b) Die Felder 0 und 2 liegen am linken und am rechten Rand und sind über den Rand benachbart: Ihre Belegungen 000 und 010 unterscheiden sich nur in $b$. Sie bilden einen Zweierblock, $y = \overline{a} \wedge \overline{c}$.
+b) Die Felder 8 und 10 liegen in der Zeile $ab = 10$ am linken und am rechten Rand und sind über den Rand benachbart: Ihre Belegungen 1000 und 1010 unterscheiden sich nur in $c$. Sie bilden einen Zweierblock, $y = a \wedge \overline{b} \wedge \overline{d}$.
 
 c) Ein X darf in einen Block einbezogen werden, muss aber nicht. Nur die Einsen müssen überdeckt werden. Ein X einzubeziehen, das keinen Block vergrößert, kostet zusätzliche Terme. Beispiel: $y = 1$ nur für die BCD-Ziffer 0 mit den Pseudotetraden als X; die minimale Form ist $\overline{a} \wedge \overline{b} \wedge \overline{c} \wedge \overline{d}$, und alle sechs X bleiben 0, weil kein Block mit Feld 0 eine Pseudotetrade enthalten kann, ohne auch eine 0 einzuschließen.
 
@@ -273,7 +273,7 @@ $$p = \overline{m}, \qquad w = o$$
 
 2\. Bei vollem Behälter sind alle Sensoren nass, wegen des Ausfalls liegt aber 101 an. Diese Belegung war ein Don't-Care, und die Schaltung liefert $p = \overline{m} = 1$ und $w = o = 1$. Die Pumpe läuft also weiter, obwohl der Behälter voll ist; der Behälter läuft über, der Alarm meldet es nur. Das Verhalten ist nicht sicher: Ein Don't-Care hat hier ausgerechnet im Fehlerfall den gefährlichen Wert erhalten.
 
-3\. Meldet $o$ Wasser, soll $p = 0$ sein: In den Feldern 1, 3 und 5 steht jetzt 0 statt X, nur Feld 2 bleibt X. Die Einsen 0 und 4 bilden den Zweierblock aus den Spalten 00 (Feld 0 und 4); mit Feld 2 lässt sich kein größerer Block bilden, der Feld 4 enthält.
+3\. Meldet $o$ Wasser, soll $p = 0$ sein: In den Feldern 1, 3 und 5 steht jetzt 0 statt X, nur Feld 2 bleibt X. Die Einsen 0 und 4 bilden den Zweierblock aus der Spalte 00 (Felder 0 und 4); mit Feld 2 lässt sich kein größerer Block bilden, der Feld 4 enthält.
 $$p = \overline{m} \wedge \overline{o}$$
 Die Festlegung kostet ein UND-Gatter mit zwei Eingängen. Dafür schaltet die Pumpe ab, sobald der obere Sensor Wasser meldet, auch wenn $m$ ausgefallen ist. Allgemein gilt: Ein Don't-Care ist nur für Belegungen gerechtfertigt, deren Ausgangswert auch im Fehlerfall keine Rolle spielt.
 

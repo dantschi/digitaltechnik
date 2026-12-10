@@ -25,21 +25,21 @@
 <rect class="frame" x="68.0" y="58.0" width="256" height="128"/>
 <clipPath id="clipt05_kv3_vierer_svg_0"><rect x="68.0" y="58.0" width="256" height="128"/></clipPath>
 <rect x="73.0" y="127.0" width="246.0" height="54.0" rx="15.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
-<text class="idx" x="72.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">0</text>
+<text class="idx" x="72.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">0</text>
 <text x="102.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="136.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">1</text>
+<text class="idx" x="136.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">1</text>
 <text x="166.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="264.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">2</text>
+<text class="idx" x="264.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">2</text>
 <text x="294.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="200.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">3</text>
+<text class="idx" x="200.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">3</text>
 <text x="230.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="72.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">4</text>
+<text class="idx" x="72.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">4</text>
 <text x="102.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="136.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">5</text>
+<text class="idx" x="136.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">5</text>
 <text x="166.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="264.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">6</text>
+<text class="idx" x="264.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">6</text>
 <text x="294.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="200.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">7</text>
+<text class="idx" x="200.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">7</text>
 <text x="230.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
 <text x="171.5" y="222.0" font-size="21" text-anchor="start" font-weight="normal">y = </text>
 <text x="214.0" y="222.0" font-size="21" text-anchor="middle" font-weight="600">a</text>
@@ -59,21 +59,21 @@
 <rect class="frame" x="432.0" y="58.0" width="256" height="128"/>
 <clipPath id="clipt05_kv3_vierer_svg_1"><rect x="432.0" y="58.0" width="256" height="128"/></clipPath>
 <rect x="437.0" y="63.0" width="118.0" height="118.0" rx="15.0" fill="none" stroke="#1F5FA8" stroke-width="3.4" stroke-dasharray="10 6"/>
-<text class="idx" x="436.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">0</text>
+<text class="idx" x="436.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">0</text>
 <text x="466.0" y="100.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="500.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">1</text>
+<text class="idx" x="500.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">1</text>
 <text x="530.0" y="100.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="628.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">2</text>
+<text class="idx" x="628.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">2</text>
 <text x="658.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="564.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">3</text>
+<text class="idx" x="564.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">3</text>
 <text x="594.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="436.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">4</text>
+<text class="idx" x="436.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">4</text>
 <text x="466.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="500.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">5</text>
+<text class="idx" x="500.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">5</text>
 <text x="530.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="628.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">6</text>
+<text class="idx" x="628.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">6</text>
 <text x="658.0" y="164.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="564.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">7</text>
+<text class="idx" x="564.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">7</text>
 <text x="594.0" y="164.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
 <text x="535.5" y="222.0" font-size="21" text-anchor="start" font-weight="normal">y = </text>
 <text x="578.0" y="222.0" font-size="21" text-anchor="middle" font-weight="600">b</text>
@@ -95,21 +95,21 @@
 <clipPath id="clipt05_kv3_vierer_svg_2"><rect x="796.0" y="58.0" width="256" height="128"/></clipPath>
 <rect x="756.0" y="63.0" width="99.0" height="118.0" rx="15.0" fill="none" stroke="#E2001A" stroke-width="3.6" clip-path="url(#clipt05_kv3_vierer_svg_2)"/>
 <rect x="993.0" y="63.0" width="99.0" height="118.0" rx="15.0" fill="none" stroke="#E2001A" stroke-width="3.6" clip-path="url(#clipt05_kv3_vierer_svg_2)"/>
-<text class="idx" x="800.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">0</text>
+<text class="idx" x="800.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">0</text>
 <text x="830.0" y="100.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="864.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">1</text>
+<text class="idx" x="864.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">1</text>
 <text x="894.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="992.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">2</text>
+<text class="idx" x="992.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">2</text>
 <text x="1022.0" y="100.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="928.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">3</text>
+<text class="idx" x="928.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">3</text>
 <text x="958.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="800.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">4</text>
+<text class="idx" x="800.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">4</text>
 <text x="830.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="864.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">5</text>
+<text class="idx" x="864.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">5</text>
 <text x="894.0" y="164.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="992.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">6</text>
+<text class="idx" x="992.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">6</text>
 <text x="1022.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="928.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">7</text>
+<text class="idx" x="928.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">7</text>
 <text x="958.0" y="164.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
 <text x="899.5" y="222.0" font-size="21" text-anchor="start" font-weight="normal">y = </text>
 <text x="942.0" y="222.0" font-size="21" text-anchor="middle" font-weight="600">c</text>

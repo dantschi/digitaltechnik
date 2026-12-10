@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="329" height="198" viewBox="0 0 329 198" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="494" height="297" viewBox="0 0 329 198" role="img">
 <title>KV-Diagramm für zwei Variablen</title>
 <desc>KV-Diagramm mit zwei Zeilen für a gleich 0 und 1 und zwei Spalten für b gleich 0 und 1. Die Felder tragen die Zeilennummern 0 bis 3 der Wahrheitstabelle. In den Feldern 1 und 3, der rechten Spalte, steht eine 1, in den Feldern 0 und 2 eine 0. Ein Block umfasst die rechte Spalte; die Legende nennt den Term b.</desc>
 <style>
@@ -21,13 +21,13 @@
 <rect class="frame" x="68.0" y="58.0" width="128" height="128"/>
 <clipPath id="clipt05_kv2_svg_0"><rect x="68.0" y="58.0" width="128" height="128"/></clipPath>
 <rect x="137.0" y="63.0" width="54.0" height="118.0" rx="15.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
-<text class="idx" x="72.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">0</text>
+<text class="idx" x="72.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">0</text>
 <text x="102.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="136.0" y="72.0" font-size="13" text-anchor="start" font-weight="normal">1</text>
+<text class="idx" x="136.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">1</text>
 <text x="166.0" y="100.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
-<text class="idx" x="72.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">2</text>
+<text class="idx" x="72.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">2</text>
 <text x="102.0" y="164.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
-<text class="idx" x="136.0" y="136.0" font-size="13" text-anchor="start" font-weight="normal">3</text>
+<text class="idx" x="136.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">3</text>
 <text x="166.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
 <line x1="224.0" y1="69.0" x2="270.0" y2="69.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
 <text x="288.5" y="76.0" font-size="21" text-anchor="middle" font-weight="600">b</text>
