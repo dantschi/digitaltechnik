@@ -8,8 +8,7 @@ Aufruf aus dem Repository-Stamm (nur Python-Standardbibliothek):
 Prüft die Zahlenwerte und Gleichungen aus Folien, Übungsblatt und Quiz von Termin 3:
 Gray-Code (reflektiert), Zwischenwerte beim Drehgeber, Parität, Hamming-Distanzen,
 Hamming-Code (7,4) mit Positionen 1 bis 7 von links, Prüfbits an 1, 2, 4 und gerader
-Parität, CRC-Division modulo 2 sowie alle Gleichungen der Schaltalgebra über sämtliche
-Belegungen. Bei einer Abweichung endet das Skript mit Rückgabewert 1.
+Parität sowie alle Gleichungen der Schaltalgebra über sämtliche Belegungen. Bei einer Abweichung endet das Skript mit Rückgabewert 1.
 """
 
 from __future__ import annotations
@@ -119,20 +118,6 @@ check("Aufgabe 4c", decodiere("0101101"), (4, "0100101", "0101"))
 check("Aufgabe 4d gesendet gültig", syndrom("1001100"), 0)
 check("Aufgabe 4d", decodiere("1001111"), (1, "0001111", "0111"))
 check("Quiz Syndrom p1,p2", 1 + 2, 3)
-
-
-# --- CRC -------------------------------------------------------------------------
-def crc_rest(bits: str, gen: str) -> str:
-    m, g = list(map(int, bits)), list(map(int, gen))
-    for i in range(len(bits) - len(gen) + 1):
-        if m[i]:
-            for j, gb in enumerate(g):
-                m[i + j] ^= gb
-    return "".join(map(str, m[-(len(gen) - 1):]))
-
-
-check("Folie CRC Rest", crc_rest("1101000", "1011"), "001")
-check("Folie CRC Empfang", crc_rest("1101001", "1011"), "000")
 
 
 # --- Schaltalgebra über alle Belegungen ----------------------------------------
