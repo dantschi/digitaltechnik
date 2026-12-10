@@ -388,8 +388,7 @@ Damit haben wir fünf Primimplikanten: einen Viererblock und vier Zweierblöcke.
 
 - Kernprimimplikanten: $\overline{b} \wedge \overline{d}$ und $a \wedge b \wedge d$
 - Felder 4 und 5: ein Block $\overline{a} \wedge b \wedge \overline{c}$ statt zwei
-
-$$y = (\overline{a} \wedge b \wedge \overline{c}) \vee (a \wedge b \wedge d) \vee (\overline{b} \wedge \overline{d})$$
+- $y = (\overline{a} \wedge b \wedge \overline{c}) \vee (a \wedge b \wedge d) \vee (\overline{b} \wedge \overline{d})$
 
 ::: notes
 Schritt 3: Wir gehen die Einsen durch. Die Felder 2, 8 und 10 liegen nur im Eckblock; $\overline{b} \wedge \overline{d}$ ist ein Kernprimimplikant. Feld 15 liegt nur im Block aus 13 und 15; auch $a \wedge b \wedge d$ ist ein Kernprimimplikant. Für die Felder 0, 4, 5 und 13 gibt es jeweils zwei Primimplikanten, sie liefern keinen weiteren Kernprimimplikanten.
