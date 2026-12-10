@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="336" height="198" viewBox="0 0 336 198" role="img">
+<title>Musterlösung Aufgabe 1 c</title>
+<desc>KV-Diagramm für drei Variablen mit Einsen in den Feldern 1, 2, 4 und 7 und Nullen in den übrigen Feldern. Die Einsen bilden ein Schachbrettmuster: Kein Feld mit einer 1 hat ein benachbartes Feld mit einer 1.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .grid { fill: none; stroke: #656D76; stroke-width: 1.5; }
+  .frame { fill: none; stroke: #656D76; stroke-width: 2.5; }
+  .idx { fill: #656D76; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+  .bar { stroke: #1D1D1F; stroke-width: 1.8; }
+</style>
+<rect x="0" y="0" width="336" height="198" fill="#FFFFFF"/>
+<line class="grid" x1="10.0" y1="10.0" x2="68.0" y2="58.0"/>
+<text x="62.0" y="28.0" font-size="19" text-anchor="end" font-weight="600">bc</text>
+<text x="12.0" y="52.0" font-size="19" text-anchor="start" font-weight="600">a</text>
+<text x="100.0" y="46.0" font-size="19" text-anchor="middle" font-weight="normal">00</text>
+<text x="164.0" y="46.0" font-size="19" text-anchor="middle" font-weight="normal">01</text>
+<text x="228.0" y="46.0" font-size="19" text-anchor="middle" font-weight="normal">11</text>
+<text x="292.0" y="46.0" font-size="19" text-anchor="middle" font-weight="normal">10</text>
+<text x="56.0" y="97.0" font-size="19" text-anchor="end" font-weight="normal">0</text>
+<text x="56.0" y="161.0" font-size="19" text-anchor="end" font-weight="normal">1</text>
+<line class="grid" x1="132.0" y1="58.0" x2="132.0" y2="186.0"/>
+<line class="grid" x1="196.0" y1="58.0" x2="196.0" y2="186.0"/>
+<line class="grid" x1="260.0" y1="58.0" x2="260.0" y2="186.0"/>
+<line class="grid" x1="68.0" y1="122.0" x2="324.0" y2="122.0"/>
+<rect class="frame" x="68.0" y="58.0" width="256" height="128"/>
+<clipPath id="clipt05_lab_a1c_svg_0"><rect x="68.0" y="58.0" width="256" height="128"/></clipPath>
+<text class="idx" x="72.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">0</text>
+<text x="102.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="136.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">1</text>
+<text x="166.0" y="100.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
+<text class="idx" x="264.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">2</text>
+<text x="294.0" y="100.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
+<text class="idx" x="200.0" y="73.0" font-size="14" text-anchor="start" font-weight="normal">3</text>
+<text x="230.0" y="100.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="72.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">4</text>
+<text x="102.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
+<text class="idx" x="136.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">5</text>
+<text x="166.0" y="164.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="264.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">6</text>
+<text x="294.0" y="164.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="200.0" y="137.0" font-size="14" text-anchor="start" font-weight="normal">7</text>
+<text x="230.0" y="164.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
+</svg>
