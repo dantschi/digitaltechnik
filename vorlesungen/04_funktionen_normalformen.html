@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="de"><head>
 <link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/tabby.min.js"></script>
@@ -326,7 +326,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Wie viele verschiedene Schaltfunktionen gibt es mit <span class="math inline">\(n\)</span> Eingängen? Eine Funktion ist durch ihre Ausgangsspalte festgelegt. Diese Spalte hat <span class="math inline">\(2^n\)</span> Einträge, und jeder Eintrag kann unabhängig von den anderen 0 oder 1 sein. Also gibt es <span class="math inline">\(2^{2^n}\)</span> verschiedene Ausgangsspalten und ebenso viele Funktionen.</p>
 <p>Für eine Variable sind das vier, die die Tabelle vollständig zeigt. Zwei davon sind Konstanten, die vom Eingang gar nicht abhängen. Die Funktion <span class="math inline">\(y = a\)</span> reicht den Eingang unverändert durch; in Schaltungen heißt ein solches Element Puffer oder Treiber und dient dazu, ein Signal elektrisch zu verstärken. Die einzige echte Verknüpfung mit einer Variablen ist die Negation.</p>
-<p>Mit zwei Variablen gibt es bereits 16 Funktionen. Darunter sind wieder die beiden Konstanten, die vier Funktionen <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(\overline{a}\)</span> und <span class="math inline">\(\overline{b}\)</span>, die nur von einer Variablen abhängen, die bekannten Verknüpfungen UND und ODER, das Exklusiv-Oder aus Termin 2 und 3 sowie einige weitere. Mit drei Variablen sind es schon 256 und mit vier Variablen 65 536. Niemand baut für jede dieser Funktionen ein eigenes Bauteil. Stattdessen gibt es Gatter für wenige, technisch wichtige Verknüpfungen, und alle anderen Funktionen werden daraus zusammengesetzt. Welche Gatter das sind, zeigen die nächsten beiden Folien; wie man aus ihnen jede beliebige Funktion zusammensetzt, zeigt der zweite Abschnitt.</p>
+<p>Mit zwei Variablen gibt es bereits 16 Funktionen. Darunter sind wieder die beiden Konstanten, die vier Funktionen <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(\overline{a}\)</span> und <span class="math inline">\(\overline{b}\)</span>, die nur von einer Variablen abhängen, die bekannten Verknüpfungen UND und ODER, das Exklusiv-Oder aus Termin 3 sowie einige weitere. Mit drei Variablen sind es schon 256 und mit vier Variablen 65 536. Niemand baut für jede dieser Funktionen ein eigenes Bauteil. Stattdessen gibt es Gatter für wenige, technisch wichtige Verknüpfungen, und alle anderen Funktionen werden daraus zusammengesetzt. Welche Gatter das sind, zeigen die nächsten beiden Folien; wie man aus ihnen jede beliebige Funktion zusammensetzt, zeigt der zweite Abschnitt.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -381,7 +381,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p><span class="math display">\[\text{NAND: } \overline{a \wedge b} \qquad \text{NOR: } \overline{a \vee b} \qquad \text{XOR: } a \oplus b \qquad \text{XNOR: } \overline{a \oplus b}\]</span></p>
 <aside class="notes">
 <p>Neben den Grundgattern gibt es vier weitere Gatter, die technisch so wichtig sind, dass sie eigene Schaltzeichen und eigene Bausteine haben. Das NAND-Gatter, von engl. <em>not and</em>, ist ein UND mit negiertem Ausgang: <span class="math inline">\(y = \overline{a \wedge b}\)</span>. Im Schaltzeichen ist das ein UND-Rechteck mit Kreis am Ausgang. Ebenso ist das NOR-Gatter, von <em>not or</em>, ein ODER mit negiertem Ausgang: <span class="math inline">\(y = \overline{a \vee b}\)</span>. Achten Sie auf die Schreibweise: Der Strich steht über dem ganzen Ausdruck. <span class="math inline">\(\overline{a \wedge b}\)</span> ist etwas anderes als <span class="math inline">\(\overline{a} \wedge \overline{b}\)</span>, wie die De-Morgan-Regeln zeigen.</p>
-<p>Das XOR-Gatter realisiert das Exklusiv-Oder aus Termin 2 und 3, die Antivalenz: Der Ausgang ist 1, wenn die Eingänge verschieden sind. Das Kennzeichen =1 bedeutet: Genau ein Eingang muss 1 sein. Bei zwei Eingängen ist das dasselbe wie „verschieden“. Das XNOR-Gatter ist das negierte XOR. Sein Ausgang ist 1, wenn beide Eingänge gleich sind; deshalb heißt die Verknüpfung auch Äquivalenz. Statt des XOR-Zeichens mit Kreis findet man für die Äquivalenz auch ein Rechteck mit dem Kennzeichen =, das „alle Eingänge gleich“ bedeutet; bei zwei Eingängen beschreiben beide Zeichen dieselbe Funktion.</p>
+<p>Das XOR-Gatter realisiert das Exklusiv-Oder aus Termin 3, die Antivalenz: Der Ausgang ist 1, wenn die Eingänge verschieden sind. Das Kennzeichen =1 bedeutet: Genau ein Eingang muss 1 sein. Bei zwei Eingängen ist das dasselbe wie „verschieden“. Das XNOR-Gatter ist das negierte XOR. Sein Ausgang ist 1, wenn beide Eingänge gleich sind; deshalb heißt die Verknüpfung auch Äquivalenz. Statt des XOR-Zeichens mit Kreis findet man für die Äquivalenz auch ein Rechteck mit dem Kennzeichen =, das „alle Eingänge gleich“ bedeutet; bei zwei Eingängen beschreiben beide Zeichen dieselbe Funktion.</p>
 <p>Warum NAND und NOR so wichtig sind, dass sie zu den Grundbausteinen der Digitaltechnik gehören, ist die Frage des dritten Abschnitts. Das XOR-Gatter brauchen Sie in Termin 6 für den Addierer und haben es in Termin 3 schon für Paritätsbits und Gray-Code verwendet.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -2172,12 +2172,12 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           // flash "checked"
           button.classList.add('code-copy-button-checked');
           var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
+          button.setAttribute("title", "Kopiert");
           let tooltip;
           if (window.bootstrap) {
             button.setAttribute("data-bs-toggle", "tooltip");
             button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
+            button.setAttribute("data-bs-title", "Kopiert");
             tooltip = new bootstrap.Tooltip(button, 
               { trigger: "manual", 
                 customClass: "code-copy-button-tooltip",

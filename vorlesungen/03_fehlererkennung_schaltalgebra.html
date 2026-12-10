@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="de"><head>
 <link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/tabby.min.js"></script>
@@ -176,14 +176,13 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <ul>
 <li>Ein Code ordnet Zeichen Codewörter zu; nicht jedes Bitmuster muss ein Codewort sein.</li>
 <li>Ungenutzte Muster können Fehler verraten (Pseudotetraden bei BCD).</li>
-<li>Exklusiv-Oder: Ergebnis 1 genau dann, wenn zwei Bits verschieden sind (<span class="math inline">\(a \oplus b\)</span>)</li>
 <li>Ein Bitmuster bedeutet erst durch eine Vereinbarung etwas.</li>
 </ul>
 <aside class="notes">
 <p>Vor dem neuen Stoff ordnen wir kurz ein, was aus Termin 2 heute gebraucht wird. Falls im Wiederholungsquiz eine Frage häufig falsch beantwortet wurde, ist jetzt Gelegenheit, sie aufzugreifen.</p>
 <p>Erstens: Ein Code ordnet den Zeichen eines Zeichenvorrats umkehrbar eindeutig Codewörter zu. Bei BCD haben wir gesehen, dass ein Code nicht alle Bitmuster verwenden muss. Zweitens: Genau diese ungenutzten Muster sind nützlich, denn ein ungenutztes Muster, das trotzdem auftritt, verrät einen Fehler. Heute bauen wir diese Idee systematisch aus und fragen, wie man Codes so konstruiert, dass Fehler sicher erkannt oder sogar korrigiert werden.</p>
-<p>Drittens brauchen wir die Verknüpfung, die in Termin 2 bei der Überlaufregel auftauchte: Das Exklusiv-Oder, kurz XOR, liefert 1 genau dann, wenn zwei Bits verschieden sind. Wir schreiben es als <span class="math inline">\(a \oplus b\)</span>. Es gilt also <span class="math inline">\(0 \oplus 0 = 0\)</span>, <span class="math inline">\(0 \oplus 1 = 1\)</span>, <span class="math inline">\(1 \oplus 0 = 1\)</span> und <span class="math inline">\(1 \oplus 1 = 0\)</span>. In Termin 4 wird es als Gatter eingeführt; heute nutzen wir es zum Rechnen mit Codes.</p>
-<p>Viertens gilt weiterhin: Ein Bitmuster bedeutet erst durch eine Vereinbarung etwas. Das gilt auch für die Codes von heute, etwa für die Frage, welche Bits Daten und welche Prüfbits sind.</p>
+<p>Drittens gilt weiterhin: Ein Bitmuster bedeutet erst durch eine Vereinbarung etwas. Das gilt auch für die Codes von heute, etwa für die Frage, welche Bits Daten und welche Prüfbits sind.</p>
+<p>Neu hinzu kommt heute eine Verknüpfung zweier Bits, das Exklusiv-Oder. Wir führen es im ersten Abschnitt an der Stelle ein, an der wir es zum ersten Mal brauchen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -455,6 +454,61 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Den reflektierten Gray-Code bildet man schrittweise. Man beginnt mit einem Bit: 0 und 1. Für zwei Bit schreibt man die bisherige Liste ab und hängt darunter dieselbe Liste in umgekehrter Reihenfolge an, also gespiegelt: 0, 1, 1, 0. Dann stellt man der oberen Hälfte eine 0 und der unteren Hälfte eine 1 voran. Es ergibt sich 00, 01, 11, 10. Für drei Bit wiederholt man das Verfahren mit dieser Liste: oben 000, 001, 011, 010, unten gespiegelt mit vorangestellter 1: 110, 111, 101, 100. Die vorangestellten Bits sind fett gedruckt.</p>
 <p>Warum ist das Ergebnis einschrittig? Innerhalb der oberen Hälfte ändert sich zwischen Nachbarn nur ein Bit, weil die alte Liste einschrittig war. In der unteren Hälfte gilt dasselbe, denn die gespiegelte Liste hat dieselben Nachbarschaften. An der Nahtstelle zwischen den Hälften stehen zweimal dasselbe Codewort der alten Liste, nur mit unterschiedlichem vorangestelltem Bit; dort ändert sich also nur dieses neue Bit. Und zwischen dem letzten und dem ersten Codewort gilt dasselbe Argument, weshalb der Code zyklisch ist.</p>
 <p>Das Verfahren lässt sich beliebig fortsetzen. Für vier Bit spiegelt man die 3-Bit-Liste und erhält 16 Codewörter; genau das machen Sie in Übung A.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="exklusiv-oder" class="slide level2">
+<h2>Exklusiv-Oder</h2>
+<p>Ergebnis 1 genau dann, wenn die beiden Bits verschieden sind: <span class="math inline">\(a \oplus b\)</span></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(b\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(a \oplus b\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Termin 2: <span class="math inline">\(V = 1 \Leftrightarrow c_n \ne c_{n-1}\)</span>, jetzt kurz <span class="math inline">\(V = c_n \oplus c_{n-1}\)</span></li>
+<li><span class="math inline">\(x \oplus 0 = x\)</span> und <span class="math inline">\(x \oplus 1 = \overline{x}\)</span>: Eine 1 kehrt das Bit um.</li>
+</ul>
+<aside class="notes">
+<p>Das Spiegeln liefert die ganze Liste. Will man nur ein einzelnes Codewort umrechnen, braucht man eine Regel, die einzelne Bits miteinander vergleicht. Dafür führen wir eine neue Verknüpfung zweier Bits ein, die wir in diesem Termin ständig verwenden: beim Gray-Code, beim Paritätsbit, bei der Hamming-Distanz, beim Hamming-Code und bei der zyklischen Redundanzprüfung.</p>
+<p>Die Verknüpfung heißt Exklusiv-Oder, auch Antivalenz, englisch exclusive or, kurz XOR. Wir schreiben sie mit dem Zeichen <span class="math inline">\(\oplus\)</span>. Ihr Ergebnis ist 1 genau dann, wenn die beiden Bits verschieden sind, wenn also genau eines von ihnen 1 ist. Die Wahrheitstabelle zeigt alle vier Fälle: <span class="math inline">\(0 \oplus 0 = 0\)</span>, <span class="math inline">\(0 \oplus 1 = 1\)</span>, <span class="math inline">\(1 \oplus 0 = 1\)</span> und <span class="math inline">\(1 \oplus 1 = 0\)</span>. Das Wort „exklusiv“ bedeutet: das eine oder das andere, aber nicht beides. Darin unterscheidet sich die Verknüpfung vom gewöhnlichen Oder, das Sie in Abschnitt 3 kennenlernen und das auch für zwei Einsen den Wert 1 liefert.</p>
+<p>Ganz neu ist die Idee nicht. In Termin 2 haben Sie einen Überlauf im Rechenwerk daran erkannt, dass sich der Übertrag <span class="math inline">\(c_{n-1}\)</span> in die höchste Stelle und der Übertrag <span class="math inline">\(c_n\)</span> aus ihr heraus unterscheiden. Diese Regel ist ein Exklusiv-Oder; mit dem neuen Zeichen lautet sie <span class="math inline">\(V = c_n \oplus c_{n-1}\)</span>.</p>
+<p>Zwei Eigenschaften lassen sich direkt an der Tabelle ablesen und werden gleich mehrfach gebraucht. Verknüpft man ein Bit <span class="math inline">\(x\)</span> mit 0, bleibt es unverändert, <span class="math inline">\(x \oplus 0 = x\)</span>; verknüpft man es mit 1, wird es umgekehrt, <span class="math inline">\(x \oplus 1 = \overline{x}\)</span>. Der Überstrich bezeichnet wie in Termin 2 das Umkehren eines Bits. Ein Exklusiv-Oder mit 1 wirkt also wie ein Schalter, der ein Bit kippt; genau so arbeitet die Umrechnung vom Gray-Code in die Dualzahl zwei Folien weiter. Für Wörter wendet man das Exklusiv-Oder bitweise an, Stelle für Stelle: <span class="math inline">\(1011 \oplus 1110 = 0101\)</span>. In Termin 4 lernen Sie das Exklusiv-Oder schließlich als Gatter kennen.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2376,12 +2430,12 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           // flash "checked"
           button.classList.add('code-copy-button-checked');
           var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
+          button.setAttribute("title", "Kopiert");
           let tooltip;
           if (window.bootstrap) {
             button.setAttribute("data-bs-toggle", "tooltip");
             button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
+            button.setAttribute("data-bs-title", "Kopiert");
             tooltip = new bootstrap.Tooltip(button, 
               { trigger: "manual", 
                 customClass: "code-copy-button-tooltip",
