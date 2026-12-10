@@ -204,7 +204,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li>Abschluss</li>
 </ol>
 <aside class="notes">
-<p>Der Termin hat drei Abschnitte, die zwei verschiedene Themen verbinden. Die ersten beiden Abschnitte setzen das Thema Codes aus Termin 2 fort. Im ersten Abschnitt geht es um den Gray-Code, bei dem sich benachbarte Codewörter in nur einem Bit unterscheiden; er löst das Problem aus der Einstiegsfrage und wird Ihnen in Termin 5 bei den KV-Diagrammen wieder begegnen. Im zweiten Abschnitt geht es um Codes, die Übertragungsfehler erkennen und korrigieren: das Paritätsbit, die Hamming-Distanz als Maß für die Leistungsfähigkeit eines Codes, den Hamming-Code und das Prinzip der zyklischen Redundanzprüfung.</p>
+<p>Der Termin hat drei Abschnitte, die zwei verschiedene Themen verbinden. Die ersten beiden Abschnitte setzen das Thema Codes aus Termin 2 fort. Im ersten Abschnitt geht es um den Gray-Code, bei dem sich benachbarte Codewörter in nur einem Bit unterscheiden; er löst das Problem aus der Einstiegsfrage und wird Ihnen in Termin 5 bei den KV-Diagrammen wieder begegnen. Im zweiten Abschnitt geht es um Codes, die Übertragungsfehler erkennen und korrigieren: das Paritätsbit, die Hamming-Distanz als Maß für die Leistungsfähigkeit eines Codes und den Hamming-Code.</p>
 <p>Der dritte Abschnitt schlägt die Brücke zum Kern der Digitaltechnik: der Schaltalgebra. Sie liefert die Rechenregeln für Variablen, die nur die Werte 0 und 1 annehmen, und ist das Werkzeug für alle folgenden Termine.</p>
 <p>Nach jedem Abschnitt bearbeiten Sie eine Übung: Übung A ist Aufgabe 1 des Übungsblatts 3, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.</p>
 <style type="text/css">
@@ -381,7 +381,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <p>Auch von 7 zurück nach 0 ändert sich nur ein Bit: Der Code ist zyklisch.</p>
 <aside class="notes">
 <p>Der Gray-Code ist nach dem Ingenieur Frank Gray benannt, der ihn in den 1940er Jahren für die Pulscodemodulation verwendete; das Patent wurde 1947 angemeldet und 1953 erteilt. Seine definierende Eigenschaft: Zwei benachbarte Codewörter unterscheiden sich in genau einem Bit. Codes mit dieser Eigenschaft heißen einschrittig.</p>
-<p>Die Tabelle stellt den 3-Bit-Gray-Code dem Dualcode gegenüber. Prüfen Sie die Eigenschaft an einigen Stellen: Von Position 3 (010) zu Position 4 (110) ändert sich nur das MSB; im Dualcode änderten sich hier alle drei Bits. Von Position 1 (001) zu Position 2 (011) ändert sich nur das mittlere Bit. Auch der Übergang vom letzten Codewort 100 zurück zum ersten 000 betrifft nur ein Bit. Diese Eigenschaft heißt zyklisch oder geschlossen und ist für Drehgeber wichtig, weil sich die Welle über Position 7 hinaus zu Position 0 weiterdreht. Bei der zyklischen Redundanzprüfung am Ende des zweiten Abschnitts bedeutet „zyklisch“ etwas anderes.</p>
+<p>Die Tabelle stellt den 3-Bit-Gray-Code dem Dualcode gegenüber. Prüfen Sie die Eigenschaft an einigen Stellen: Von Position 3 (010) zu Position 4 (110) ändert sich nur das MSB; im Dualcode änderten sich hier alle drei Bits. Von Position 1 (001) zu Position 2 (011) ändert sich nur das mittlere Bit. Auch der Übergang vom letzten Codewort 100 zurück zum ersten 000 betrifft nur ein Bit. Diese Eigenschaft heißt zyklisch oder geschlossen und ist für Drehgeber wichtig, weil sich die Welle über Position 7 hinaus zu Position 0 weiterdreht.</p>
 <p>Der Preis: Im Gray-Code haben die Stellen keine festen Gewichte mehr. Man kann mit Gray-Codewörtern deshalb nicht direkt rechnen; zur Weiterverarbeitung rechnet man sie in Dualzahlen um. Es gibt viele einschrittige Codes. Der hier gezeigte ist der reflektierte Gray-Code, der sich durch ein einfaches Spiegelverfahren bilden lässt und meist gemeint ist, wenn man vom Gray-Code spricht.</p>
 <p>Quelle: F. Gray, Pulse Code Communication, US-Patent 2 632 058, erteilt 1953.</p>
 <style type="text/css">
@@ -505,7 +505,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li><span class="math inline">\(x \oplus 0 = x\)</span> und <span class="math inline">\(x \oplus 1 = \overline{x}\)</span>: Eine 1 kehrt das Bit um.</li>
 </ul>
 <aside class="notes">
-<p>Das Spiegeln liefert die ganze Liste. Will man nur ein einzelnes Codewort umrechnen, braucht man eine Regel, die einzelne Bits miteinander vergleicht. Dafür führen wir eine neue Verknüpfung zweier Bits ein, die wir in diesem Termin ständig verwenden: beim Gray-Code, beim Paritätsbit, bei der Hamming-Distanz, beim Hamming-Code und bei der zyklischen Redundanzprüfung.</p>
+<p>Das Spiegeln liefert die ganze Liste. Will man nur ein einzelnes Codewort umrechnen, braucht man eine Regel, die einzelne Bits miteinander vergleicht. Dafür führen wir eine neue Verknüpfung zweier Bits ein, die wir in diesem Termin ständig verwenden: beim Gray-Code, beim Paritätsbit, bei der Hamming-Distanz und beim Hamming-Code.</p>
 <p>Die Verknüpfung heißt Exklusiv-Oder, auch Antivalenz, englisch exclusive or, kurz XOR. Wir schreiben sie mit dem Zeichen <span class="math inline">\(\oplus\)</span>. Ihr Ergebnis ist 1 genau dann, wenn die beiden Bits verschieden sind, wenn also genau eines von ihnen 1 ist. Die Wahrheitstabelle zeigt alle vier Fälle: <span class="math inline">\(0 \oplus 0 = 0\)</span>, <span class="math inline">\(0 \oplus 1 = 1\)</span>, <span class="math inline">\(1 \oplus 0 = 1\)</span> und <span class="math inline">\(1 \oplus 1 = 0\)</span>. Das Wort „exklusiv“ bedeutet: das eine oder das andere, aber nicht beides. Darin unterscheidet sich die Verknüpfung vom gewöhnlichen Oder, das Sie in Abschnitt 3 kennenlernen und das auch für zwei Einsen den Wert 1 liefert.</p>
 <p>Ganz neu ist die Idee nicht. In Termin 2 haben Sie einen Überlauf im Rechenwerk daran erkannt, dass sich der Übertrag <span class="math inline">\(c_{n-1}\)</span> in die höchste Stelle und der Übertrag <span class="math inline">\(c_n\)</span> aus ihr heraus unterscheiden. Diese Regel ist ein Exklusiv-Oder; mit dem neuen Zeichen lautet sie <span class="math inline">\(V = c_n \oplus c_{n-1}\)</span>.</p>
 <p>Zwei Eigenschaften lassen sich direkt an der Tabelle ablesen und werden gleich mehrfach gebraucht. Verknüpft man ein Bit <span class="math inline">\(x\)</span> mit 0, bleibt es unverändert, <span class="math inline">\(x \oplus 0 = x\)</span>; verknüpft man es mit 1, wird es umgekehrt, <span class="math inline">\(x \oplus 1 = \overline{x}\)</span>. Der Überstrich bezeichnet wie in Termin 2 das Umkehren eines Bits. Ein Exklusiv-Oder mit 1 wirkt also wie ein Schalter, der ein Bit kippt; genau so arbeitet die Umrechnung vom Gray-Code in die Dualzahl zwei Folien weiter. Für Wörter wendet man das Exklusiv-Oder bitweise an, Stelle für Stelle: <span class="math inline">\(1011 \oplus 1110 = 0101\)</span>. In Termin 4 lernen Sie das Exklusiv-Oder schließlich als Gatter kennen.</p>
@@ -720,7 +720,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Der Gray-Code vermeidet Fehler, die beim Übergang zwischen zwei Positionen entstehen. Der zweite Abschnitt behandelt eine andere Art von Fehlern: Bits, die bei der Übertragung oder Speicherung verfälscht werden. Ein Kabel liegt neben einer Störquelle, ein Funkkanal ist verrauscht, eine Speicherzelle verliert ihre Ladung. Dann kommt statt einer 1 eine 0 an oder umgekehrt.</p>
 <p>Ganz verhindern lassen sich solche Fehler nicht. Man kann aber Codes so konstruieren, dass der Empfänger Fehler bemerkt und in manchen Fällen sogar korrigieren kann. Der Grundgedanke ist uns aus Termin 2 bekannt: Ein Code verwendet absichtlich nicht alle Bitmuster. Kommt ein Muster an, das kein Codewort ist, muss ein Fehler passiert sein. Diesen Gedanken machen wir jetzt präzise.</p>
-<p>Wir beginnen mit dem einfachsten Verfahren, dem Paritätsbit. Dann führen wir mit der Hamming-Distanz ein Maß ein, das für jeden Code sagt, wie viele Fehler er erkennen und korrigieren kann. Als Beispiel für einen korrigierenden Code lernen Sie den Hamming-Code kennen, und zum Schluss das Prinzip der zyklischen Redundanzprüfung, die in vielen Bussystemen und Netzwerken eingesetzt wird. In Übung B codieren Sie selbst mit dem Hamming-Code und korrigieren einen Fehler.</p>
+<p>Wir beginnen mit dem einfachsten Verfahren, dem Paritätsbit. Dann führen wir mit der Hamming-Distanz ein Maß ein, das für jeden Code sagt, wie viele Fehler er erkennen und korrigieren kann. Zum Schluss lernen Sie mit dem Hamming-Code einen Code kennen, der einen Fehler nicht nur erkennt, sondern auch korrigiert. In Übung B codieren Sie selbst mit dem Hamming-Code und korrigieren einen Fehler.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -742,7 +742,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <li>Redundanz: zusätzliche Bits, die keine neue Information tragen, aber Fehler sichtbar machen</li>
 </ul>
 <aside class="notes">
-<p>Ein Bitfehler liegt vor, wenn ein Bit beim Empfänger mit dem falschen Wert ankommt. Ursachen gibt es viele: elektromagnetische Störungen auf langen Leitungen, Rauschen auf Funkstrecken, Spannungseinbrüche oder Alterung in Speicherbausteinen. Für unsere Überlegungen ist die Ursache unerheblich. Wir verwenden ein einfaches Modell: Jedes Bit kann unabhängig von den anderen kippen, und ein einzelner Bitfehler ist wahrscheinlicher als zwei, zwei sind wahrscheinlicher als drei. Dieses Modell trifft nicht immer zu; Störimpulse verfälschen oft mehrere aufeinanderfolgende Bits auf einmal. Für solche Bündelfehler ist die zyklische Redundanzprüfung am Ende des Abschnitts besonders geeignet.</p>
+<p>Ein Bitfehler liegt vor, wenn ein Bit beim Empfänger mit dem falschen Wert ankommt. Ursachen gibt es viele: elektromagnetische Störungen auf langen Leitungen, Rauschen auf Funkstrecken, Spannungseinbrüche oder Alterung in Speicherbausteinen. Für unsere Überlegungen ist die Ursache unerheblich. Wir verwenden ein einfaches Modell: Jedes Bit kann unabhängig von den anderen kippen, und ein einzelner Bitfehler ist wahrscheinlicher als zwei, zwei sind wahrscheinlicher als drei. Dieses Modell trifft nicht immer zu; Störimpulse verfälschen oft mehrere aufeinanderfolgende Bits auf einmal. Für solche Bündelfehler setzt man in der Praxis, etwa bei Ethernet oder beim CAN-Bus, eigene Prüfverfahren ein; sie gehen über diesen Kurs hinaus.</p>
 <p>Um Fehler zu erkennen, muss man zusätzliche Bits übertragen, die selbst keine neue Information enthalten, sondern sich aus den Daten berechnen lassen. Man nennt das Redundanz. Der Empfänger berechnet diese Bits aus den empfangenen Daten erneut und vergleicht. Stimmt der Vergleich nicht, ist etwas schiefgegangen.</p>
 <p>Jede Redundanz kostet Übertragungskapazität oder Speicherplatz. Die Kunst besteht darin, mit möglichst wenigen zusätzlichen Bits möglichst viele Fehler zu erkennen. Die folgenden Verfahren zeigen, wie unterschiedlich gut das gelingt.</p>
 <style type="text/css">
@@ -1188,55 +1188,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Der Hamming-Code (7,4) hat die minimale Distanz 3. Nach der Regel kann er einen Fehler korrigieren, aber nicht zugleich zwei Fehler erkennen. Das Beispiel zeigt, was bei zwei Fehlern passiert. Im Codewort 0110011 kippen die Bits an den Positionen 1 und 2; empfangen wird 1010011. Die Gruppe von <span class="math inline">\(p_1\)</span> enthält jetzt die Bits 1, 1, 0, 1, die Gruppe von <span class="math inline">\(p_2\)</span> die Bits 0, 1, 1, 1; beide haben eine ungerade Anzahl Einsen. Die Gruppe von <span class="math inline">\(p_4\)</span> ist unverändert in Ordnung. Das Syndrom ist <span class="math inline">\(1 + 2 = 3\)</span>.</p>
 <p>Der Empfänger geht davon aus, dass ein einzelner Fehler an Position 3 vorliegt, und kehrt dieses Bit um. Damit macht er alles schlimmer: Jetzt sind drei Bits falsch, und das Ergebnis 1000011 ist ein gültiges Codewort mit den Daten 0011. Der Fehler wird nicht bemerkt, sondern verschleiert.</p>
-<p>Wenn Doppelfehler nicht ausgeschlossen werden können, ergänzt man ein achtes Bit, das die Parität des gesamten Codeworts sichert. Dieser erweiterte Hamming-Code (8,4) hat <span class="math inline">\(d_{\min} = 4\)</span> und kann Einzelfehler korrigieren und Doppelfehler erkennen. Codes nach diesem Prinzip, Einzelfehler korrigieren und Doppelfehler erkennen, werden etwa in Arbeitsspeichern mit Fehlerkorrektur eingesetzt, dort mit deutlich längeren Datenwörtern. Die zyklische Redundanzprüfung, die als Nächstes folgt, verfolgt ein anderes Ziel: Sie verzichtet auf Korrektur und erkennt dafür auch Bündelfehler in langen Datenblöcken.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="zyklische-redundanzprüfung-crc-das-prinzip" class="slide level2">
-<h2>Zyklische Redundanzprüfung (CRC): das Prinzip</h2>
-<ul>
-<li>Datenbits als Polynom auffassen und durch ein festes Generatorpolynom teilen, Rechnung modulo 2: Subtraktion = XOR</li>
-<li>Der Divisionsrest wird als Prüfwert angehängt.</li>
-<li>Empfänger teilt erneut: Rest <span class="math inline">\(\ne 0\)</span> ⇒ Fehler</li>
-<li>Stark bei Bündelfehlern; eingesetzt z. B. bei Ethernet (32-Bit-CRC) und klassischem CAN-Bus (15-Bit-CRC)</li>
-</ul>
-<aside class="notes">
-<p>Für längere Datenblöcke ist die zyklische Redundanzprüfung, englisch cyclic redundancy check, kurz CRC, das wichtigste Verfahren zur Fehlererkennung. Wir behandeln sie nur als Konzept. Die Idee ähnelt einer Prüfsumme: Der Sender berechnet aus dem Datenblock einen kurzen Prüfwert und hängt ihn an. Der Empfänger berechnet ihn erneut und vergleicht.</p>
-<p>Berechnet wird der Prüfwert durch eine Division. Man fasst die Bitfolge als Polynom auf, dessen Koeffizienten die Bits sind; die Bitfolge 1101 steht dann für <span class="math inline">\(x^3 + x^2 + 1\)</span>. Diese wird durch ein vereinbartes Generatorpolynom geteilt, wobei modulo 2 gerechnet wird. Dabei gibt es keine Überträge, und Addition wie Subtraktion entsprechen dem Exklusiv-Oder. Der Rest der Division ist der Prüfwert. Der Sender wählt die angehängten Bits so, dass die gesamte Bitfolge ohne Rest durch das Generatorpolynom teilbar ist. Der Empfänger teilt die empfangene Folge erneut; bleibt ein Rest, ist ein Fehler aufgetreten.</p>
-<p>Der Vorteil der CRC liegt in ihren Eigenschaften bei Bündelfehlern: Ein CRC mit <span class="math inline">\(r\)</span> Prüfbits erkennt bei geeignetem Generatorpolynom jeden Bündelfehler, der höchstens <span class="math inline">\(r\)</span> aufeinanderfolgende Bits betrifft. Ethernet verwendet einen 32-Bit-CRC, der klassische CAN-Bus in Fahrzeugen einen 15-Bit-CRC; neuere CAN-Varianten verwenden längere Prüfwerte. Die CRC dient nur der Erkennung: Fehlerhafte Rahmen werden verworfen, und ob und wie erneut gesendet wird, regelt das jeweilige Protokoll. Reale Verfahren ergänzen die Division außerdem um festgelegte Start- und Endwerte, sodass der Empfänger auf einen festen Rest statt auf 0 prüft; das Prinzip bleibt dasselbe. Der Name „zyklisch“ bezieht sich auf eine Eigenschaft der zugrunde liegenden Codes: Verschiebt man ein Codewort zyklisch, entsteht wieder ein Codewort. Das ist eine andere Bedeutung als beim zyklischen Gray-Code.</p>
-<p>Quellen: IEEE 802.3 (Ethernet, Rahmenprüfsumme); ISO 11898-1 (CAN, CRC-Feld). Die Normtexte wurden für diesen Kurs nicht im Volltext eingesehen.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="crc-ein-kleines-beispiel" class="slide level2">
-<h2>CRC: ein kleines Beispiel</h2>
-<p>Daten 1101, Generator 1011 (<span class="math inline">\(x^3 + x + 1\)</span>), 3 Nullen anhängen:</p>
-<p><span class="math display">\[\begin{array}{rcl} 1101000 \oplus 1011000 &amp;=&amp; 0110000\\ 0110000 \oplus 0101100 &amp;=&amp; 0011100\\ 0011100 \oplus 0010110 &amp;=&amp; 0001010\\ 0001010 \oplus 0001011 &amp;=&amp; 000\,\mathbf{001} \end{array}\]</span></p>
-<p>Generator jeweils unter die führende 1 geschoben; Rest = letzte 3 Bit</p>
-<p>Gesendet: 1101 001, Rest beim Empfänger 000</p>
-<aside class="notes">
-<p>Ein kleines Beispiel zeigt die Rechnung. Die Daten sind 1101, das Generatorpolynom ist <span class="math inline">\(x^3 + x + 1\)</span>, als Bitfolge 1011. Weil der Generator den Grad 3 hat, werden drei Prüfbits benötigt. Man hängt deshalb drei Nullen an die Daten an und teilt 1101000 durch 1011.</p>
-<p>Die Division funktioniert wie die schriftliche Division, nur mit Exklusiv-Oder statt Subtraktion. Man sucht die am weitesten links stehende 1, schiebt den Generator so darunter, dass seine führende 1 unter ihr steht, und verknüpft stellenweise mit XOR. Auf der Folie ist der Generator dafür jeweils mit Nullen auf sieben Stellen aufgefüllt. Im ersten Schritt ergibt <span class="math inline">\(1101000 \oplus 1011000 = 0110000\)</span>. Die führende 1 steht jetzt an der zweiten Stelle; der Generator wird um eine Stelle nach rechts geschoben, und so weiter. Man wiederholt das, bis alle Stellen der ursprünglichen Daten, hier die ersten vier, null sind; dann bleibt der Rest in den letzten drei Stellen: 001. Hier sind dafür vier Schritte nötig; stehen in den Daten Nullen, braucht man entsprechend weniger. Das entspricht der schriftlichen Division, bei der man jeweils die nächste Stelle herunterholt.</p>
-<p>Der Sender ersetzt die drei angehängten Nullen durch den Rest und sendet 1101001. Der Empfänger teilt diese Folge durch 1011 und erhält den Rest 000. Kippt unterwegs ein Bit, ergibt sich ein Rest ungleich null. Eine solche Rechnung von Hand ist in der Klausur nicht vorgesehen.</p>
-<p><em>Moderation:</em> Optional; bei Zeitmangel nur das Ergebnis zeigen und auf das Handout verweisen.</p>
+<p>Wenn Doppelfehler nicht ausgeschlossen werden können, ergänzt man ein achtes Bit, das die Parität des gesamten Codeworts sichert. Dieser erweiterte Hamming-Code (8,4) hat <span class="math inline">\(d_{\min} = 4\)</span> und kann Einzelfehler korrigieren und Doppelfehler erkennen. Codes nach diesem Prinzip, Einzelfehler korrigieren und Doppelfehler erkennen, werden etwa in Arbeitsspeichern mit Fehlerkorrektur eingesetzt, dort mit deutlich längeren Datenwörtern. Ob ein Code Fehler korrigieren oder nur erkennen soll, ist also eine Entwurfsentscheidung, die sich an <span class="math inline">\(d_{\min}\)</span> ablesen lässt; der folgende Kurzcheck übt genau diese Abwägung.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1974,7 +1926,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </ul>
 <aside class="notes">
 <p>Fassen wir zusammen. Der Gray-Code ist ein einschrittiger Code: Benachbarte Codewörter unterscheiden sich in genau einem Bit. Deshalb erzeugt nicht gleichzeitiges Umschalten bei Positionsgebern keine fremden Werte. Man bildet ihn durch Spiegeln und rechnet mit dem Exklusiv-Oder zwischen Dualzahl und Gray-Code um.</p>
-<p>Zur Fehlererkennung fügt man Redundanz hinzu. Das Paritätsbit erkennt jeden Einzelfehler, aber keine Doppelfehler, und kann nicht korrigieren. Allgemein bestimmt die minimale Hamming-Distanz eines Codes seine Leistungsfähigkeit: Bis zu <span class="math inline">\(d_{\min} - 1\)</span> Fehler werden sicher erkannt, bis zu <span class="math inline">\(\lfloor (d_{\min} - 1)/2 \rfloor\)</span> korrigiert; die Klammern <span class="math inline">\(\lfloor \; \rfloor\)</span> bedeuten Abrunden auf eine ganze Zahl. Der Hamming-Code (7,4) hat <span class="math inline">\(d_{\min} = 3\)</span>; aus den drei Prüfgruppen ergibt sich das Syndrom, das direkt die Fehlerposition angibt. Die CRC erkennt Fehler in längeren Datenblöcken, besonders Bündelfehler.</p>
+<p>Zur Fehlererkennung fügt man Redundanz hinzu. Das Paritätsbit erkennt jeden Einzelfehler, aber keine Doppelfehler, und kann nicht korrigieren. Allgemein bestimmt die minimale Hamming-Distanz eines Codes seine Leistungsfähigkeit: Bis zu <span class="math inline">\(d_{\min} - 1\)</span> Fehler werden sicher erkannt, bis zu <span class="math inline">\(\lfloor (d_{\min} - 1)/2 \rfloor\)</span> korrigiert; die Klammern <span class="math inline">\(\lfloor \; \rfloor\)</span> bedeuten Abrunden auf eine ganze Zahl. Der Hamming-Code (7,4) hat <span class="math inline">\(d_{\min} = 3\)</span>; aus den drei Prüfgruppen ergibt sich das Syndrom, das direkt die Fehlerposition angibt.</p>
 <p>Die Schaltalgebra beschreibt das Rechnen mit Variablen, die nur 0 oder 1 sind. Aus vier Axiompaaren folgen alle Regeln, und jede Regel hat nach dem Dualitätsprinzip eine duale Form. Gleichungen weist man mit der Wahrheitstabelle oder algebraisch nach. Die De-Morgan-Regeln lösen Negationen über Ausdrücken auf: Strich teilen, Zeichen tauschen.</p>
 <p>Prüfen Sie sich anhand der Lernziele: Können Sie einen Gray-Code bilden und begründen, Paritätsbits berechnen und aus <span class="math inline">\(d_{\min}\)</span> die Fehlererkennung und -korrektur ableiten sowie Ausdrücke mit den Regeln umformen?</p>
 <style type="text/css">
