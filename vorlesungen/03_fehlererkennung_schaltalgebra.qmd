@@ -32,7 +32,6 @@ Halten Sie Ihre Vermutung fest. Wir beantworten die Frage in Abschnitt 1 vollst�
 
 - Ein Code ordnet Zeichen Codewörter zu; nicht jedes Bitmuster muss ein Codewort sein.
 - Ungenutzte Muster können Fehler verraten (Pseudotetraden bei BCD).
-- Exklusiv-Oder: Ergebnis 1 genau dann, wenn zwei Bits verschieden sind ($a \oplus b$)
 - Ein Bitmuster bedeutet erst durch eine Vereinbarung etwas.
 
 ::: notes
@@ -40,9 +39,9 @@ Vor dem neuen Stoff ordnen wir kurz ein, was aus Termin 2 heute gebraucht wird. 
 
 Erstens: Ein Code ordnet den Zeichen eines Zeichenvorrats umkehrbar eindeutig Codewörter zu. Bei BCD haben wir gesehen, dass ein Code nicht alle Bitmuster verwenden muss. Zweitens: Genau diese ungenutzten Muster sind nützlich, denn ein ungenutztes Muster, das trotzdem auftritt, verrät einen Fehler. Heute bauen wir diese Idee systematisch aus und fragen, wie man Codes so konstruiert, dass Fehler sicher erkannt oder sogar korrigiert werden.
 
-Drittens brauchen wir die Verknüpfung, die in Termin 2 bei der Überlaufregel auftauchte: Das Exklusiv-Oder, kurz XOR, liefert 1 genau dann, wenn zwei Bits verschieden sind. Wir schreiben es als $a \oplus b$. Es gilt also $0 \oplus 0 = 0$, $0 \oplus 1 = 1$, $1 \oplus 0 = 1$ und $1 \oplus 1 = 0$. In Termin 4 wird es als Gatter eingeführt; heute nutzen wir es zum Rechnen mit Codes.
+Drittens gilt weiterhin: Ein Bitmuster bedeutet erst durch eine Vereinbarung etwas. Das gilt auch für die Codes von heute, etwa für die Frage, welche Bits Daten und welche Prüfbits sind.
 
-Viertens gilt weiterhin: Ein Bitmuster bedeutet erst durch eine Vereinbarung etwas. Das gilt auch für die Codes von heute, etwa für die Frage, welche Bits Daten und welche Prüfbits sind.
+Neu hinzu kommt heute eine Verknüpfung zweier Bits, das Exklusiv-Oder. Wir führen es im ersten Abschnitt an der Stelle ein, an der wir es zum ersten Mal brauchen.
 :::
 
 ## Termin 3: Lernweg
@@ -164,6 +163,30 @@ Den reflektierten Gray-Code bildet man schrittweise. Man beginnt mit einem Bit: 
 Warum ist das Ergebnis einschrittig? Innerhalb der oberen Hälfte ändert sich zwischen Nachbarn nur ein Bit, weil die alte Liste einschrittig war. In der unteren Hälfte gilt dasselbe, denn die gespiegelte Liste hat dieselben Nachbarschaften. An der Nahtstelle zwischen den Hälften stehen zweimal dasselbe Codewort der alten Liste, nur mit unterschiedlichem vorangestelltem Bit; dort ändert sich also nur dieses neue Bit. Und zwischen dem letzten und dem ersten Codewort gilt dasselbe Argument, weshalb der Code zyklisch ist.
 
 Das Verfahren lässt sich beliebig fortsetzen. Für vier Bit spiegelt man die 3-Bit-Liste und erhält 16 Codewörter; genau das machen Sie in Übung A.
+:::
+
+## Exklusiv-Oder
+
+Ergebnis 1 genau dann, wenn die beiden Bits verschieden sind: $a \oplus b$
+
+| $a$ | $b$ | $a \oplus b$ |
+|:-:|:-:|:-:|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+- Termin 2: $V = 1 \Leftrightarrow c_n \ne c_{n-1}$, jetzt kurz $V = c_n \oplus c_{n-1}$
+- $x \oplus 0 = x$ und $x \oplus 1 = \overline{x}$: Eine 1 kehrt das Bit um.
+
+::: notes
+Das Spiegeln liefert die ganze Liste. Will man nur ein einzelnes Codewort umrechnen, braucht man eine Regel, die einzelne Bits miteinander vergleicht. Dafür führen wir eine neue Verknüpfung zweier Bits ein, die wir in diesem Termin ständig verwenden: beim Gray-Code, beim Paritätsbit, bei der Hamming-Distanz, beim Hamming-Code und bei der zyklischen Redundanzprüfung.
+
+Die Verknüpfung heißt Exklusiv-Oder, auch Antivalenz, englisch exclusive or, kurz XOR. Wir schreiben sie mit dem Zeichen $\oplus$. Ihr Ergebnis ist 1 genau dann, wenn die beiden Bits verschieden sind, wenn also genau eines von ihnen 1 ist. Die Wahrheitstabelle zeigt alle vier Fälle: $0 \oplus 0 = 0$, $0 \oplus 1 = 1$, $1 \oplus 0 = 1$ und $1 \oplus 1 = 0$. Das Wort „exklusiv“ bedeutet: das eine oder das andere, aber nicht beides. Darin unterscheidet sich die Verknüpfung vom gewöhnlichen Oder, das Sie in Abschnitt 3 kennenlernen und das auch für zwei Einsen den Wert 1 liefert.
+
+Ganz neu ist die Idee nicht. In Termin 2 haben Sie einen Überlauf im Rechenwerk daran erkannt, dass sich der Übertrag $c_{n-1}$ in die höchste Stelle und der Übertrag $c_n$ aus ihr heraus unterscheiden. Diese Regel ist ein Exklusiv-Oder; mit dem neuen Zeichen lautet sie $V = c_n \oplus c_{n-1}$.
+
+Zwei Eigenschaften lassen sich direkt an der Tabelle ablesen und werden gleich mehrfach gebraucht. Verknüpft man ein Bit $x$ mit 0, bleibt es unverändert, $x \oplus 0 = x$; verknüpft man es mit 1, wird es umgekehrt, $x \oplus 1 = \overline{x}$. Der Überstrich bezeichnet wie in Termin 2 das Umkehren eines Bits. Ein Exklusiv-Oder mit 1 wirkt also wie ein Schalter, der ein Bit kippt; genau so arbeitet die Umrechnung vom Gray-Code in die Dualzahl zwei Folien weiter. Für Wörter wendet man das Exklusiv-Oder bitweise an, Stelle für Stelle: $1011 \oplus 1110 = 0101$. In Termin 4 lernen Sie das Exklusiv-Oder schließlich als Gatter kennen.
 :::
 
 ## Umrechnung: Dualzahl → Gray-Code

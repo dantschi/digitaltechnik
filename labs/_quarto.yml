@@ -1,10 +1,8 @@
 project:
   type: default
 
-# Deutsche Beschriftungen für Abbildungen und Tabellen (ohne `lang: de`, siehe _quarto.yml)
-language:
-  crossref-fig-title: "Abbildung"
-  crossref-tbl-title: "Tabelle"
+# Dokumentsprache Deutsch (eigenes Projekt, erbt nicht aus ../_quarto.yml)
+lang: de
 
 format:
   pdf:

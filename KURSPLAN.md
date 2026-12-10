@@ -153,7 +153,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 - **Ablauf:** Quiz 15 · Einstiegsfrage 8 und Rückblick mit Lernweg 2 · Theorie 85 (Abschnitte 20/35/30) · Übungen 55 · Abschluss 15 min
 - **Materialien:** [Folien](vorlesungen/03_fehlererkennung_schaltalgebra.qmd), [Übungsblatt 3](labs/lab_03_fehlererkennung_schaltalgebra.qmd), [Quiz zu Termin 3](quizacademy/termin_03.csv) (Einsatz zu Beginn von Termin 4)
 - **Voraussetzungen:** Termine 1–2
-- **Inhalte:** Gray-Code (wichtig für KV-Diagramme), Parität, Hamming-Distanz, CRC (Konzept); Axiome der Schaltalgebra, De-Morgan-Regeln
+- **Inhalte:** Gray-Code (wichtig für KV-Diagramme), Exklusiv-Oder, Parität, Hamming-Distanz, CRC (Konzept); Axiome der Schaltalgebra, De-Morgan-Regeln
 - **Lernziele:** Die Studierenden können
   - einen Gray-Code bilden und seinen Einsatz bei Positionsgebern begründen;
   - Paritätsbits berechnen, mit dem Hamming-Code (7,4) codieren und Einzelfehler korrigieren sowie aus der minimalen Hamming-Distanz eines Codes ableiten, wie viele Bitfehler erkannt bzw. korrigiert werden können;
@@ -163,7 +163,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - Auflösung: Alle drei Bits wechseln; je nach Schaltreihenfolge sind kurzzeitig beliebige andere Codewörter lesbar, etwa 111 (Position 7) oder 000. Beim Gray-Code ändert sich zwischen benachbarten Positionen genau ein Bit, sodass keine fremde Position entstehen kann.
   - Typische Fehlvorstellung: Mechanische Kontakte schalten gleichzeitig.
 - **Theorie mit eingestreuten Übungen:**
-  1. Codescheibe im Dualcode, Auflösung der Einstiegsfrage (1/2), Gray-Code, Spiegeln, Umrechnung in beide Richtungen, Anwendungen, Kurzcheck (20 min; Anwendungsfolie bei Zeitmangel kürzen) → Übung A, Übungsblatt 3 Aufgabe 1: 4-Bit-Gray-Code bilden, Codescheibe ausfüllen, umrechnen (10 min)
+  1. Codescheibe im Dualcode, Auflösung der Einstiegsfrage (1/2), Gray-Code, Spiegeln, Exklusiv-Oder (Anknüpfung an die Überlaufregel aus Termin 2), Umrechnung in beide Richtungen, Anwendungen, Kurzcheck (20 min; Anwendungsfolie bei Zeitmangel kürzen) → Übung A, Übungsblatt 3 Aufgabe 1: 4-Bit-Gray-Code bilden, Codescheibe ausfüllen, umrechnen (10 min)
   2. Bitfehler, Paritätsbit, Hamming-Distanz, $d_{\min}$ mit Würfelbild, Regeln für Erkennen und Korrigieren, Hamming-Code (7,4) mit Codieren, Syndrom und Grenzen, CRC als Konzept mit optionalem Beispiel, Kurzcheck (35 min; CRC-Beispiel bei Zeitmangel nur als Ergebnis) → Übung B, Aufgabe 2: Hamming-Code codieren und korrigieren, Parität, $d_{\min}$ eines Codes (25 min)
   3. Schalter in Reihe und parallel, Grundverknüpfungen, Schreibweise und Vorrang, Axiome, Dualität, abgeleitete Regeln, Wahrheitstabellen-Nachweis, Vereinfachen, De Morgan mit Anwendung, Kurzcheck (30 min) → Übung C, Aufgabe 3: Nachweis per Tabelle und algebraisch, Vereinfachen, De Morgan (20 min)
 - **Selbststudium:** Übungsblatt 3, Aufgaben 4–6, etwa 1 h (prüfungsnah Hamming-Code decodieren, Fehlersuche, Ausdrücke vereinfachen)
