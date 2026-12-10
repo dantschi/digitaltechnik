@@ -196,23 +196,27 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 
 #### Termin 5 – Systematische Vereinfachung
 
-- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 55 · Übungen 85 · Abschluss 15 min
-- **Voraussetzungen:** Termine 3 (Gray-Code) und 4
-- **Inhalte:** KV-Diagramme (Karnaugh-Veitch) bis 4 Variablen, Bündelminimierung, Don't-Care-Zustände
+- **Ablauf:** Quiz 15 · Einstiegsfrage 8 und Rückblick mit Lernweg 2 · Theorie 55 (Abschnitte 20/20/15) · Übungen 85 · Abschluss 15 min
+- **Materialien:** [Folien](vorlesungen/05_systematische_vereinfachung.qmd), [Übungsblatt 5](labs/lab_05_systematische_vereinfachung.qmd), [Quiz zu Termin 5](quizacademy/termin_05.csv) (Einsatz zu Beginn von Termin 6)
+- **Voraussetzungen:** Termine 3 (Gray-Code, Schaltalgebra) und 4 (Wahrheitstabelle, Minterme, Maxterme)
+- **Inhalte:** KV-Diagramme (Karnaugh-Veitch) für zwei bis vier Variablen, Blöcke und ihre Terme, Implikant, Primimplikant, Kernprimimplikant, Kostenmaß und minimale disjunktive bzw. konjunktive Form, Don't-Cares, Bündelminimierung
 - **Lernziele:** Die Studierenden können
   - Schaltfunktionen bis vier Variablen mit dem KV-Diagramm minimieren und als minimale disjunktive bzw. konjunktive Form angeben;
-  - Don't-Care-Zustände begründet nutzen;
+  - Don't-Cares begründet nutzen;
   - bei Funktionen mit mehreren Ausgängen gemeinsame Terme erkennen (Bündelminimierung).
 - **Wiederholungsquiz (Termin 4):** sechs Fragen in `quizacademy/termin_04.csv`: DNF zu einer Wahrheitstabelle auswählen, Mindestzahl von NAND-Gattern für $a \vee \overline{b}$, Nullstellen eines Gatternetzes aus NOR und NAND, Maxterm einer Zeile, Begründung für die Unvollständigkeit von UND und ODER, Anzahl der Terme in DNF und KNF.
-- **Einstiegsfrage:** Für eine Alarmfunktion liegen zwei Ausdrücke vor: $y_1 = \overline{a} \wedge \overline{b} \wedge c \vee \overline{a} \wedge b \wedge c \vee a \wedge \overline{b} \wedge c \vee a \wedge b \wedge c$ und $y_2 = c$. Beschreiben beide dieselbe Funktion? Wie würden Sie bei einer größeren Funktion sicher die kürzeste Form finden?
-  - Auflösung: Ja, durch Ausklammern von $c$ ergibt sich $y_1 = c \wedge (\overline{a} \wedge \overline{b} \vee \overline{a} \wedge b \vee a \wedge \overline{b} \vee a \wedge b) = c$. Die algebraische Vereinfachung hängt von Geschick ab; das KV-Diagramm macht zusammenfassbare Terme systematisch sichtbar.
-  - Typische Fehlvorstellung: Die längere Form sei „genauer“.
+- **Einstiegsfrage:** Die Alarmanlage eines Lagers wertet drei Sensoren aus: Tür offen ($a$), Fenster offen ($b$), Bewegung erkannt ($c$). Aus der Wahrheitstabelle entstand die DNF $y_1 = (\overline{a} \wedge \overline{b} \wedge c) \vee (\overline{a} \wedge b \wedge c) \vee (a \wedge \overline{b} \wedge c) \vee (a \wedge b \wedge c)$; ein Kollege meint, $y_2 = c$ genüge. Beschreiben beide dieselbe Funktion? Wie fänden Sie bei vier Variablen und zehn Einsen sicher die kürzeste Form?
+  - Auflösung (1/2, am Ende von Abschnitt 1): Die vier Minterme bilden im KV-Diagramm einen Viererblock, in dem nur $c$ konstant 1 ist; also $y_1 = c$. Gegenprobe durch Ausklammern von $c$.
+  - Auflösung (2/2, im Abschluss): Die längere Form ist nicht genauer, $a$ und $b$ beeinflussen den Alarm nicht. Sicher findet man die kürzeste Form mit dem Vorgehen in fünf Schritten (alle Primimplikanten, Kernprimimplikanten zuerst); für mehr als vier Variablen gibt es rechnergestützte Verfahren wie Quine–McCluskey, das auch Digital verwendet.
+  - Typische Fehlvorstellungen: Die längere Form sei „genauer“ oder „sicherer“; ein Ausdruck, in dem eine Variable vorkommt, hänge auch tatsächlich von ihr ab.
 - **Theorie mit eingestreuten Übungen:**
-  1. KV-Diagramm bis 4 Variablen, Blockbildung, minimale Formen (30 min) → Übung: Funktionen mit 3 und 4 Variablen minimieren (40 min)
-  2. Don't-Care-Zustände, Bündelminimierung (25 min) → Übung: von der Textaufgabe über Wahrheitstabelle und KV-Diagramm zur minimalen Schaltung (45 min)
-- **Fachliche Festlegungen:** Verwendete Don't-Care-Annahmen begründen; Ergebnis über alle Eingangskombinationen prüfen.
+  1. Nachbarschaft und Zusammenfassen ($x \wedge y \vee x \wedge \overline{y} = x$), KV-Diagramm für zwei und drei Variablen mit Gray-Code an der Kante, Blöcke bilden und ablesen, Mehrheitsentscheid, Viererblöcke und Rand, Auflösung der Einstiegsfrage (1/2), unzulässige Blöcke, Kurzcheck (20 min) → Übung A, Übungsblatt 5 Aufgabe 1: KV-Diagramme mit drei Variablen aus Tabelle und Ausdruck, Flurlampe aus Übungsblatt 4 (18 + 7 min)
+  2. KV-Diagramm für vier Variablen, Blöcke über Ränder und Ecken, Kostenmaß, Implikant, Primimplikant, Kernprimimplikant, Vorgehen in fünf Schritten mit durchgehendem Beispiel, „der größte Block ist nicht immer nötig“, minimale konjunktive Form aus Blöcken aus Nullen, Kurzcheck (20 min) → Übung B, Aufgabe 2: Funktion mit zehn Einsen disjunktiv und konjunktiv minimieren, Probe (22 + 8 min)
+  3. Don't-Cares mit Begründung, Beispiel Aufrunden ab BCD-Ziffer 5, Werte der fertigen Schaltung für die Don't-Cares, Bündelminimierung an einer Abstimmungsanzeige (einzeln vs. gemeinsam, Schaltung), Vorgehen, Kurzcheck (15 min; bei Zeitmangel die Schaltungsfolie nur zeigen) → Übung C, Aufgabe 3: Würfelanzeige mit Don't-Cares, Bündel mit gemeinsamem Term (22 + 8 min)
+- **Selbststudium:** Übungsblatt 5, Aufgaben 4–6, etwa 1 h (prüfungsnah Monate mit 31 Tagen vom Text zur minimalen Form, Fehlersuche in KV-Diagrammen, Funktion ohne Kernprimimplikanten und Füllstandssteuerung mit Beurteilung des Fehlerfalls)
+- **Fachliche Festlegungen:** KV-Diagramm mit den ersten Variablen in den Zeilen und den letzten in den Spalten, beide in der Reihenfolge 00, 01, 11, 10; Feldnummer = Zeilennummer der Wahrheitstabelle, im Diagramm klein eingetragen. Kostenmaß für eine einzelne Funktion: zuerst Anzahl der Terme, dann Gesamtzahl der Variablen; für Bündel: zuerst Anzahl der Gatter (UND-Gatter mit mindestens zwei Eingängen und ODER-Gatter), dann Anzahl der Gattereingänge, Negationen werden nicht gezählt, nur zweistufige Realisierungen. Don't-Cares (X) nur mit Begründung aus der Anwendung; zu jeder Lösung wird angegeben, welchen Wert die fertige Schaltung für jedes X liefert. Schreibweise wie ab Termin 3 ($\overline{a}$, $\wedge$, $\vee$), keine Kurzschreibweisen $\sum m$ und $\prod M$. Alle Minimierungen, Kostenangaben und Eindeutigkeitsaussagen in Folien, Übungsblatt und Quiz sind mit `code/pruefung/termin05_rechenpruefung.py` durch vollständige Suche geprüft; die KV-Diagramme erzeugt und prüft `code/abbildungen/termin05_kv.py` (Blöcke zulässig, abgebildete Formen minimal), die Bündelschaltung wird über alle Belegungen simuliert.
 - **Literatur:** Fricke, „Schaltalgebra“ (S. 15–30) und „Schaltnetze“ (S. 53–70); Gehrke/Winzker, „Kombinatorische Schaltungen“ (S. 85–114)
-- **Prüfungsbezug:** Zentraler Klausurinhalt laut Gliederung; im Selbststudium Aufgabenserie mit Don't-Cares und mehreren Ausgängen.
+- **Prüfungsbezug:** Zentraler Klausurinhalt laut Gliederung: Minimierung mit dem KV-Diagramm bis vier Variablen einschließlich Don't-Cares als Teil jeder Entwurfsaufgabe; Bündelminimierung bei zwei Ausgängen.
 
 #### Termin 6 – Kombinatorische Schaltungskomponenten I
 
@@ -223,7 +227,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - Halb- und Volladdierer aus Wahrheitstabellen herleiten und zu einem n-Bit-Ripple-Carry-Addierer verschalten;
   - begründen, warum die Laufzeit eines Ripple-Carry-Addierers mit der Bitbreite wächst;
   - einen Komparator für kleine Bitbreiten analysieren bzw. entwerfen.
-- **Wiederholungsquiz (Termin 5):** Zulässige und unzulässige Blöcke im KV-Diagramm, Nutzen eines Don't-Cares, minimale Form zu einem KV-Diagramm.
+- **Wiederholungsquiz (Termin 5):** sechs Fragen in `quizacademy/termin_05.csv`: zulässiger Block im KV-Diagramm für vier Variablen, Term eines Blocks ablesen, minimale Form mit Don't-Cares (BCD-Ziffern 8 und 9), überflüssiger Viererblock neben Kernprimimplikanten, ODER-Term eines Blocks aus Nullen, Nutzen eines gemeinsamen Terms bei der Bündelminimierung.
 - **Einstiegsfrage:** Addieren Sie schriftlich 0110 + 0111. Welche Information muss von Stelle zu Stelle weitergegeben werden, und was folgt daraus für die Rechendauer bei 64 Bit?
   - Auflösung: Ergebnis 1101; der Übertrag wandert von Stelle zu Stelle. Im vereinfachten Modell mit gleicher Laufzeit je Stufe wächst die Rechendauer linear mit der Bitbreite.
   - Typische Fehlvorstellung: Alle Stellen sind gleichzeitig fertig.
