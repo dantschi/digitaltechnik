@@ -15,14 +15,14 @@ Ausgabe nach assets/images/ (Folien: t06_*; Übungsblatt 6: t06_lab_*):
 - t06_addsub4.svg          Addier-Subtrahier-Werk mit Steuereingang M und Überlauf V
 - t06_komparator1.svg      1-Bit-Komparator mit den Ausgängen G, E, L
 - t06_gleichheit4.svg      Gleichheit zweier 4-Bit-Werte aus vier XNOR und einem UND
-- t06_kaskade.svg          8-Bit-Vergleich aus zwei 4-Bit-Vergleichern mit Kaskadeneingängen
+- t06_kaskade.svg          8-Bit-Komparator aus zwei 4-Bit-Komparatoren mit Kaskadeneingängen
 - t06_lab_a1_kv.svg        Musterlösung Aufgabe 1: KV-Diagramme von s und c_out
 - t06_lab_a3_kv.svg        Musterlösung Aufgabe 3: KV-Diagramme von G und E (2 Bit)
 
 Gatterschaltungen verwenden die Schaltzeichen nach IEC 60617 und die Prüfung aus
 termin04_gatter.py: Aus der Geometrie wird die Verbindungsliste gewonnen und die
 Schaltung über alle Eingangsbelegungen simuliert. Blockschaltbilder (Volladdierer,
-Vergleicher) werden aus einer Netzliste gezeichnet; geprüft werden orthogonale
+Komparatoren) werden aus einer Netzliste gezeichnet; geprüft werden orthogonale
 Leitungen, keine Leitung durch einen Block, die Lage der Anschlüsse auf dem Blockrand
 und die Funktion der Netzliste über alle Eingangsbelegungen (4-Bit-Addierer und
 Addier-Subtrahier-Werk: 512 Belegungen, 8-Bit-Vergleich: 65 536). Die KV-Diagramme
@@ -521,21 +521,21 @@ def addsub_figure() -> BlockFig:
     return f
 
 
-# --- Kaskadierte Vergleicher ---------------------------------------------------
+# --- Kaskadierte Komparatoren --------------------------------------------------
 def kaskade_figure() -> BlockFig:
-    f = BlockFig(985, 350, "8-Bit-Vergleich aus zwei 4-Bit-Vergleichern",
-                 "Zwei Blöcke 4-Bit-Vergleicher nebeneinander. Der rechte vergleicht die niederwertigen Hälften a3 bis "
+    f = BlockFig(985, 350, "8-Bit-Komparator aus zwei 4-Bit-Komparatoren",
+                 "Zwei Blöcke 4-Bit-Komparator nebeneinander. Der rechte vergleicht die niederwertigen Hälften a3 bis "
                  "a0 und b3 bis b0, der linke die höherwertigen a7 bis a4 und b7 bis b4; die Eingänge kommen jeweils "
                  "als 4 Bit breite Leitungen von oben. Jeder Block hat rechts drei Kaskadeneingänge für größer, gleich "
                  "und kleiner und links die Ausgänge G, E, L. Die Ausgänge des rechten Blocks führen in die "
-                 "Kaskadeneingänge des linken. Die Kaskadeneingänge des rechten Blocks liegen fest auf 0, 1 und 0. "
-                 "Die Ausgänge des linken Blocks sind das Ergebnis G, E, L des 8-Bit-Vergleichs.")
+                 "Kaskadeneingänge des linken, beschriftet mit G, E, L und dem Index N für niederwertig. Die Kaskadeneingänge des rechten Blocks liegen fest auf 0, 1 und 0. "
+                 "Die Ausgänge des linken Blocks sind das Ergebnis G, E, L des 8-Bit-Komparators.")
     y0, w, h = 130, 190, 190
     ys = [y0 + 50, y0 + 95, y0 + 140]
     xh, xl = 230, 600
-    for nm, x0, top in (("H", xh, ("a", "7…4", "b", "7…4")), ("L", xl, ("a", "3…0", "b", "3…0"))):
+    for nm, x0, top in (("H", xh, ("a", "7…4", "b", "7…4")), ("N", xl, ("a", "3…0", "b", "3…0"))):
         f.boxes.append(Box(nm, x0, y0, w, h, []))
-        f.labels.append(text(x0 + w / 2, y0 + h - 14, "4-Bit-Vergleicher", 18, weight="normal"))
+        f.labels.append(text(x0 + w / 2, y0 + h - 14, "4-Bit-Komparator", 18, weight="normal"))
         for j, dx in enumerate((55, 135)):
             f.buses.append([(x0 + dx, 55), (x0 + dx, y0)])
             f.pins.append((nm, (x0 + dx, y0)))
@@ -550,7 +550,7 @@ def kaskade_figure() -> BlockFig:
             f.labels.append(text(x0 + w - 10, y + 7, in_n, 20, anchor="end"))
     for y, cnst, lab in zip(ys, ("0", "1", "0"), ("G", "E", "L")):
         f.wire((xl, y), (xh + w, y))
-        f.labels.append(text((xl + xh + w) / 2, y - 8, name(lab, "L", 19), 19))
+        f.labels.append(text((xl + xh + w) / 2, y - 8, name(lab, "N", 19), 19))
         f.wire((xl + w + 50, y), (xl + w, y))
         f.labels.append(text(xl + w + 62, y + 8, cnst, 22, anchor="start"))
         f.wire((xh, y), (140, y))

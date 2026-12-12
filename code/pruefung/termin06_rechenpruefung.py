@@ -530,6 +530,24 @@ check("A5a 8 Bit zweistufig: c8, s7", (max(rca(8, va_zweistufig).laengster_pfad(
                                         max(rca(8, va_zweistufig).laengster_pfad()["s7"].values())), (16, 15))
 check("A5a 16 Bit zwei HA: c16", max(rca(16).laengster_pfad()["c16"].values()), 33)
 
+# A5 c: Addier- und Subtrahierwerk (XOR vor jedem b-Eingang, M an c0, V = c4 XOR c3):
+# längster Pfad und größte Einschwingzeit über alle 2^9 x 2^9 Eingangswechsel
+lp_as = asu.laengster_pfad()
+check("A5c Addier-/Subtrahierwerk: längste Pfade c4, s3, V",
+      (max(lp_as["c4"].values()), max(lp_as["s3"].values()), max(lp_as["V"].values())), (10, 9, 11))
+check("A5c längster Pfad zu c4 beginnt bei b0 oder M",
+      sorted(x for x, v in lp_as["c4"].items() if v == 10), ["M", "b0"])
+ez_as = einschwingzeiten(asu, ["c4", "s3", "V"])
+check("A5c größte Einschwingzeit c4, s3, V", (ez_as["c4"][0], ez_as["s3"][0], ez_as["V"][0]), (10, 9, 11))
+# Beispiel der Lösung: M = 1, a = 1110, b 1111 -> 1110 (b0 fällt): alle Überträge kippen
+_, verl_as = asu.simuliere({**{f"a{i}": (0b1110 >> i) & 1 for i in range(4)},
+                            **{f"b{i}": (0b1111 >> i) & 1 for i in range(4)}, "M": 1},
+                           {**{f"a{i}": (0b1110 >> i) & 1 for i in range(4)},
+                            **{f"b{i}": (0b1110 >> i) & 1 for i in range(4)}, "M": 1}, 14)
+check("A5c Beispiel: letzte Änderung c4, s3, V",
+      tuple(max(t for t in range(1, len(verl_as)) if verl_as[t][y] != verl_as[t - 1][y]) for y in ("c4", "s3", "V")),
+      (10, 9, 11))
+
 # Einstiegsfrage 0110 + 0111 aus 0000 + 0000: Einschwingen
 SPE = zeitverlauf((0, 0), (0b0110, 0b0111), 9)
 check("Einstiegsfrage: Ergebnis stabil ab", max(max((t for t, _ in aenderungen(SPE, y)), default=0)
@@ -656,9 +674,12 @@ check("Folie Subtraktion: 0011 - 0110", rechne(0b0011, 0b0110, 1), ("1101", 0, 0
 # ===========================================================================
 # Quiz
 # ===========================================================================
-check("Quiz 1 VA 1, 0, 1", VA[(1, 0, 1)], (0, 1))
+check("Quiz 1 s = c_out = 1 nur bei 1, 1, 1", [k for k, v in VA.items() if v == (1, 1)], [(1, 1, 1)])
+check("Quiz 1 Distraktoren (s, c_out)", [VA[(1, 1, 0)], VA[(1, 0, 1)], VA[(0, 0, 1)]], [(0, 1), (0, 1), (1, 0)])
 check("Quiz 2 8 -> 16 Bit", (2 * 8 + 1, 2 * 16 + 1), (17, 33))
-check("Quiz 3 1000 vs. 0111", vergleich(0b1000, 0b0111), (1, 0, 0))
+check("Quiz 3 Kaskade oben gleich, unten kleiner", kaskade((0, 1, 0), (0, 0, 1)), (0, 0, 1))
+check("Quiz 3 Beispiel 0101 0010 < 0101 0110", (vergleich(0x52, 0x56), kaskade(vergleich(5, 5), kaskade(vergleich(2, 6), (0, 1, 0)))),
+      ((0, 0, 1), (0, 0, 1)))
 check("Quiz 4 Gleichheit: 4 XNOR + UND richtig, 4 XOR + UND falsch",
       (all(int(a == b) == int(all(not (x ^ y) for x, y in zip(bits(a, 4), bits(b, 4))))
            for a in range(16) for b in range(16)),

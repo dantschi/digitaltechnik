@@ -201,6 +201,14 @@ $mermaid-font-family: $font-family-sans-serif;
   max-height: min(74vh, 540px);
 }
 
+// WaveDrom-/PlantUML-Grafiken (Extension livefigures) kommen in natürlicher Größe
+// und wären auf dem Beamer zu klein: auf die Folienbreite skalieren, Seitenverhältnis halten.
+.reveal .slides section img.livefigure {
+  width: min(100%, 1000px);
+  max-height: min(66vh, 480px);
+  object-fit: contain;
+}
+
 // Falls lokal doch r-stretch gesetzt wird: nicht auf Höhe 0 kollabieren
 .reveal .slides section img.r-stretch {
   max-height: min(52vh, 480px) !important;

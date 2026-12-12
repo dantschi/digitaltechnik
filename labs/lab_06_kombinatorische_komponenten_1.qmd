@@ -76,11 +76,11 @@ Die letzte Zeile stimmt in allen acht Spalten mit $c_\mathrm{out}$ aus a) übere
 
 ## Aufgabe 2: 4-Bit-Addierer in Digital (Übung B)
 
-Arbeiten Sie zu zweit. Legen Sie für diese Aufgabe einen eigenen Ordner an und speichern Sie alle Schaltungen darin. Benennen Sie Ein- und Ausgänge genau wie angegeben, ohne Leerzeichen und in Kleinbuchstaben.
+Arbeiten Sie zu zweit. Ziel für die Übung ist Teil c); die Analyse in b) und Teil d) sind Zusatz. Legen Sie für diese Aufgabe einen eigenen Ordner an und speichern Sie alle Schaltungen darin. Benennen Sie Ein- und Ausgänge genau wie angegeben, ohne Leerzeichen und in Kleinbuchstaben.
 
 a) Bauen Sie einen Halbaddierer mit den Eingängen `a`, `b` und den Ausgängen `s`, `c` auf und speichern Sie ihn als `ha.dig`. Fügen Sie einen Testfall mit der vollständigen Wahrheitstabelle ein und führen Sie ihn aus.
 
-b) Bauen Sie in einer neuen Datei `va.dig` einen Volladdierer aus zwei Halbaddierern und einem ODER-Gatter auf. Fügen Sie die Halbaddierer über Bauteile → Benutzerdefiniert ein. Ein- und Ausgänge: `a`, `b`, `cin`, `s`, `cout`. Schreiben Sie einen Testfall mit allen acht Zeilen aus Aufgabe 1 a). Lassen Sie sich mit Analyse → Analyse die Wahrheitstabelle und die Ausdrücke anzeigen und vergleichen Sie sie mit Aufgabe 1.
+b) Bauen Sie in einer neuen Datei `va.dig` einen Volladdierer aus zwei Halbaddierern und einem ODER-Gatter auf. Fügen Sie die Halbaddierer über Bauteile → Benutzerdefiniert ein. Ein- und Ausgänge: `a`, `b`, `cin`, `s`, `cout`. Schreiben Sie einen Testfall mit allen acht Zeilen aus Aufgabe 1 a). Zusatz: Lassen Sie sich mit Analyse → Analyse die Wahrheitstabelle und die Ausdrücke anzeigen und vergleichen Sie sie mit Aufgabe 1.
 
 c) Bauen Sie in `rca4.dig` aus vier Volladdierern einen 4-Bit-Ripple-Carry-Addierer mit den Eingängen `c0`, `a3` … `a0`, `b3` … `b0` und den Ausgängen `c4`, `s3` … `s0`. Prüfen Sie ihn zuerst mit dem Beispiel aus der Vorlesung und dann mit dem folgenden Testfall über alle 512 Belegungen:
 
@@ -96,7 +96,7 @@ end loop
 
 Erläutern Sie, was die Zeilen `loop`, `bits(4,A)` und `bits(5,A+B+1)` bewirken.
 
-d) Zusatz: Ersetzen Sie in `va.dig` das ODER-Gatter durch ein XOR-Gatter und führen Sie den Test von c) erneut aus. Ersetzen Sie danach in einem der Halbaddierer das UND-Gatter durch ein ODER-Gatter. Erklären Sie beide Ergebnisse.
+d) Zusatz: Ersetzen Sie in `va.dig` das ODER-Gatter durch ein XOR-Gatter und führen Sie den Test von c) erneut aus. Ersetzen Sie danach in `ha.dig` das UND-Gatter durch ein ODER-Gatter. Eine Änderung in `ha.dig` oder `va.dig` wirkt auf alle eingebetteten Exemplare. Erklären Sie beide Ergebnisse und machen Sie die Änderungen danach rückgängig, weil Aufgabe 4 b) auf dem Addierer aufbaut.
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 2**
@@ -136,14 +136,14 @@ c0 a3 a2 a1 a0 b3 b2 b1 b0 c4 s3 s2 s1 s0
 
 Im vorgegebenen Testfall durchläuft `loop(A,16)` die Werte $A = 0$ bis 15, darin `loop(B,16)` die Werte $B = 0$ bis 15. Für jedes Paar erzeugt jede der beiden Zeilen eine Testzeile: `bits(4,A)` schreibt die vier Bits von $A$ in die Spalten `a3` bis `a0`, `bits(4,B)` entsprechend für $B$. `bits(5,A+B+1)` schreibt die erwartete Summe als fünf Bits in die Spalten `c4` bis `s0`; das höchste dieser fünf Bits ist der Übertrag. Die erste Zeile prüft mit `c0 = 0`, die zweite mit `c0 = 1`. Zusammen sind das $2 \cdot 16 \cdot 16 = 512$ Zeilen, also alle Belegungen der neun Eingänge.
 
-d) Mit XOR statt ODER besteht der Test weiterhin. Die beiden Übertragsausgänge der Halbaddierer sind nie gleichzeitig 1; für die Kombinationen 00, 01 und 10 liefern ODER und XOR dasselbe. Wird ein UND durch ein ODER ersetzt, meldet der Test fehlerhafte Zeilen. Ist es das UND von Halbaddierer 1, liefert zum Beispiel $a = 1$, $b = 0$, $c_\mathrm{in} = 0$ fälschlich $c_\mathrm{out} = 1$. Ein Testfall findet also Fehler, die die Funktion ändern; eine andere Realisierung derselben Funktion bemerkt er nicht.
+d) Mit XOR statt ODER besteht der Test weiterhin. Die beiden Übertragsausgänge der Halbaddierer sind nie gleichzeitig 1; für die Kombinationen 00, 01 und 10 liefern ODER und XOR dasselbe. Wird in `ha.dig` das UND durch ein ODER ersetzt, ändern sich beide Halbaddierer jedes Volladdierers, und der Test meldet fehlerhafte Zeilen: Der Übertrag wird $c_\mathrm{out} = (a \vee b) \vee \bigl((a \oplus b) \vee c_\mathrm{in}\bigr) = a \vee b \vee c_\mathrm{in}$, zum Beispiel liefert $a = 1$, $b = 0$, $c_\mathrm{in} = 0$ fälschlich $c_\mathrm{out} = 1$. Ein Testfall findet also Fehler, die die Funktion ändern; eine andere Realisierung derselben Funktion bemerkt er nicht.
 
 *Typische Fehler:* Bezeichnungen im Testfall und an den Anschlüssen stimmen nicht überein (Groß- und Kleinschreibung, Leerzeichen, `c_in` statt `cin`); die Teilschaltung liegt in einem anderen Ordner; die Überträge sind in falscher Richtung verkettet; in c) wird nur mit `c0 = 0` geprüft.
 :::
 
 ## Aufgabe 3: 2-Bit-Komparator entwerfen (Übung C)
 
-Ein Komparator vergleicht die vorzeichenlosen 2-Bit-Zahlen $A = a_1 a_0$ und $B = b_1 b_0$.
+Ein Komparator vergleicht die vorzeichenlosen 2-Bit-Zahlen $A$ mit den Bits $a_1$ (höherwertig) und $a_0$ sowie $B$ mit den Bits $b_1$ und $b_0$.
 
 a) Stellen Sie die Wahrheitstabelle für $G$, $E$ und $L$ mit der Variablenreihenfolge $a_1, a_0, b_1, b_0$ auf.
 
@@ -253,7 +253,7 @@ Geben Sie dazu zuerst für beide Varianten die Laufzeiten innerhalb eines Vollad
 
 b) An einem 4-Bit-Ripple-Carry-Addierer (Variante 1, $c_0 = 0$) liegt lange $0000 + 0000$ an. Zum Zeitpunkt 0 wechseln die Eingänge auf $a = 1011$ und $b = 0101$. Geben Sie für $c_1$ bis $c_4$ und $s_0$ bis $s_3$ an, zu welchen Zeitpunkten sie sich ändern, und welche Werte $c_4\,s_3 s_2 s_1 s_0$ nacheinander am Ausgang erscheinen.
 
-c) Der Addierer aus b) wird auch zum Subtrahieren verwendet, $c_0$ kann also 1 sein. Ein nachfolgendes Register soll das Ergebnis eine feste Zeit nach jeder Änderung der Eingänge übernehmen. Welche Zeit muss mindestens eingestellt werden? Warum genügt das Ergebnis aus b) nicht als Begründung?
+c) Der Addierer aus b) wird in das Addier- und Subtrahierwerk aus Aufgabe 4 eingebaut: XOR-Gatter vor jedem b-Eingang, $M$ zusätzlich an $c_0$, Überlauf $V = c_4 \oplus c_3$. Ein nachfolgendes Register soll $s_3 \ldots s_0$, $C$ und $V$ eine feste Zeit nach jeder Änderung von $a$, $b$ oder $M$ übernehmen. Welche Zeit muss mindestens eingestellt werden? Warum genügen weder das Ergebnis aus b) noch die Formel $(2n + 1)\,t_\mathrm{G}$ als Begründung?
 
 ::: {.content-visible when-profile="solution"}
 **Musterlösung Aufgabe 5**
@@ -279,18 +279,20 @@ b) In allen Stufen schalten nach $1\,t_\mathrm{G}$ die Gatter von Halbaddierer 1
 | $s_3$ | ↑ bei $2\,t_\mathrm{G}$, ↓ bei $7\,t_\mathrm{G}$ |
 | $c_1, c_2, c_3, c_4$ | ↑ bei $2$, $4$, $6$, $8\,t_\mathrm{G}$ |
 
-Am Ausgang $c_4\,s_3 s_2 s_1 s_0$ erscheinen nacheinander 0 0000 (bis $2\,t_\mathrm{G}$), 0 1110 (ab $2\,t_\mathrm{G}$), 0 1100 (ab $3\,t_\mathrm{G}$), 0 1000 (ab $5\,t_\mathrm{G}$), 0 0000 (ab $7\,t_\mathrm{G}$) und schließlich 1 0000 (ab $8\,t_\mathrm{G}$), das richtige Ergebnis $11 + 5 = 16$. Der Übertrag läuft von Stufe 0 durch alle Stufen; jedes Summenbit $s_i$ ist zuerst 1, weil Halbaddierer 2 noch mit dem alten Übertrag 0 rechnet, und fällt auf 0, sobald $c_i$ ankommt.
+Am Ausgang $c_4\,s_3 s_2 s_1 s_0$ erscheinen nacheinander 0 0000 (bis $2\,t_\mathrm{G}$), 0 1110 (ab $2\,t_\mathrm{G}$), 0 1100 (ab $3\,t_\mathrm{G}$), 0 1000 (ab $5\,t_\mathrm{G}$), 0 0000 (ab $7\,t_\mathrm{G}$) und schließlich 1 0000 (ab $8\,t_\mathrm{G}$), das richtige Ergebnis $11 + 5 = 16$. Der Übertrag läuft von Stufe 0 durch alle Stufen; die Summenbits $s_1$ bis $s_3$ sind zuerst 1, weil Halbaddierer 2 noch mit dem alten Übertrag 0 rechnet, und fallen auf 0, sobald $c_i$ ankommt.
 
-c) Mindestens $9\,t_\mathrm{G}$, die Laufzeit des längsten Pfads $(2n + 1)\,t_\mathrm{G}$ für $n = 4$. Er wird durchlaufen, wenn bei $c_0 = 1$ ein Wechsel von $a_0$ oder $b_0$ den Übertrag über den langen Weg in Stufe 0 erzeugt und alle anderen Stufen ihn weiterleiten. Das Beispiel aus b) braucht nur $8\,t_\mathrm{G}$, weil $c_0 = 0$ ist. Ein einzelner beobachteter Ablauf zeigt nur, wie lange dieser eine Fall dauert. Das Register muss aber für alle Eingangswechsel das richtige Ergebnis übernehmen; maßgeblich ist deshalb der ungünstigste Fall.
+c) Mindestens $11\,t_\mathrm{G}$. Der längste Pfad beginnt bei $b_0$ oder $M$: Über das XOR-Gatter erreicht der Wechsel nach $1\,t_\mathrm{G}$ den b-Eingang von Stufe 0. Von dort bis $c_1$ sind es wie in a) drei Gatter, $c_1$ steht also nach $4\,t_\mathrm{G}$ fest. Jede weitere Stufe gibt den Übertrag mit $2\,t_\mathrm{G}$ weiter: $c_3$ nach $8\,t_\mathrm{G}$, $s_3$ nach $9\,t_\mathrm{G}$, $c_4 = C$ nach $10\,t_\mathrm{G}$. Das XOR-Gatter für $V = c_4 \oplus c_3$ braucht eine weitere Gatterlaufzeit: $V$ steht nach $11\,t_\mathrm{G}$ fest. Der Pfad wird auch durchlaufen, etwa bei $M = 1$, $a = 1110$ und einem Wechsel von $b = 1111$ auf $b = 1110$: Vorher wird $1110 + 0000 + 1 = 0\,1111$ berechnet, nachher $1110 + 0001 + 1 = 1\,0000$. Das ist das Beispiel der Folie „Ungünstigster Fall“ im Subtraktionsbetrieb.
 
-*Typische Fehler:* in a) $8 \cdot 3 = 24\,t_\mathrm{G}$ rechnen, also für jede Stufe den langen Weg von $a$, $b$ ansetzen; in b) annehmen, die Summenbits wechselten nur einmal; in c) die Zeit aus dem Beispiel übernehmen.
+Das Beispiel aus b) braucht nur $8\,t_\mathrm{G}$. Ein einzelner beobachteter Ablauf zeigt aber nur, wie lange dieser eine Fall dauert; das Register muss für alle Eingangswechsel das richtige Ergebnis übernehmen, maßgeblich ist deshalb der ungünstigste Fall. Die Formel $(2n + 1)\,t_\mathrm{G} = 9\,t_\mathrm{G}$ gilt für den Ripple-Carry-Addierer allein. Die XOR-Gatter vor den b-Eingängen und das XOR-Gatter für $V$ verlängern den längsten Pfad um je eine Gatterlaufzeit.
+
+*Typische Fehler:* in a) $8 \cdot 3 = 24\,t_\mathrm{G}$ rechnen, also für jede Stufe den langen Weg von $a$, $b$ ansetzen; in b) annehmen, die Summenbits wechselten nur einmal; in c) die Zeit aus dem Beispiel oder die Formel für den Addierer allein übernehmen, das XOR-Gatter vor den b-Eingängen oder das XOR-Gatter für $V$ übersehen.
 :::
 
 ## Aufgabe 6: Komparatoren in neuen Situationen
 
 a) Ein 12-Bit-Komparator soll aus drei 4-Bit-Komparatoren mit Kaskadeneingängen aufgebaut werden. Beschreiben Sie die Verschaltung einschließlich der Belegung der freien Kaskadeneingänge. Geben Sie $G$ und $E$ des 12-Bit-Komparators als Gleichungen der Vergleichsergebnisse $G_k$, $E_k$ der drei Blöcke an; Block 2 vergleicht die Bits 11 bis 8, Block 1 die Bits 7 bis 4, Block 0 die Bits 3 bis 0.
 
-b) Ein Füllstandssensor liefert den Füllstand als vorzeichenlose 4-Bit-Zahl $w = w_3 w_2 w_1 w_0$. Bei $w \geq 12$ soll die Pumpe abschalten ($y_\mathrm{P} = 1$), bei $w \geq 10$ eine Warnleuchte leuchten ($y_\mathrm{W} = 1$). Bestimmen Sie die minimalen disjunktiven Formen von $y_\mathrm{P}$ und $y_\mathrm{W}$. Vergleichen Sie den Aufwand mit zwei allgemeinen 4-Bit-Komparatoren nach der Folie „Größer: Die erste ungleiche Stelle entscheidet“, deren zweiter Operand fest verdrahtet ist.
+b) Ein Füllstandssensor liefert den Füllstand als vorzeichenlose 4-Bit-Zahl $w$ mit den Bits $w_3$ (MSB) bis $w_0$. Bei $w \geq 12$ soll die Pumpe abschalten ($y_\mathrm{P} = 1$), bei $w \geq 10$ eine Warnleuchte leuchten ($y_\mathrm{W} = 1$). Bestimmen Sie die minimalen disjunktiven Formen von $y_\mathrm{P}$ und $y_\mathrm{W}$. Vergleichen Sie den Aufwand mit zwei allgemeinen 4-Bit-Komparatoren nach der Folie „Die erste ungleiche Stelle entscheidet“, deren zweiter Operand fest verdrahtet ist.
 
 c) Ein Kollege möchte $A > B$ für vorzeichenlose 4-Bit-Zahlen mit dem Addier- und Subtrahierwerk aus Aufgabe 4 erkennen: „Bei $M = 1$ ist $C = 1$ genau dann, wenn $A > B$ ist.“ Beurteilen Sie die Aussage an einem geeigneten Beispiel und geben Sie eine richtige Schaltung für $G$ aus $C$ und $s_3 \ldots s_0$ an.
 
@@ -318,10 +320,10 @@ Das ODER über die Summenbits ist 1, wenn die Differenz nicht 0 ist; es ist die 
 | Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
 |---|---|---|---|
 | 1 | Volladdierer herleiten | Tabelle aus der Zahlengleichung statt aus einer vorgegebenen Tabelle; Fehlen von Blöcken aus der Arithmetik begründen; zwei Realisierungen auf Gleichheit prüfen und im Aufwand vergleichen | Anwendung, 14 min + 6 min Besprechung |
-| 2 | Volladdierer und Ripple-Carry-Addierer verschalten; Prüfen mit Testfällen | Hierarchischer Aufbau in Digital, Testfall selbst schreiben, Schleifentest lesen; Zusatz: beurteilen, welche Änderungen ein Funktionstest erkennt | Anwendung, 5 min Vorführung + 23 min + 7 min |
+| 2 | Volladdierer und Ripple-Carry-Addierer verschalten; Prüfen mit Testfällen | Hierarchischer Aufbau in Digital, Testfall selbst schreiben, Schleifentest lesen; Zusatz: Analyse mit Aufgabe 1 vergleichen, beurteilen, welche Änderungen ein Funktionstest erkennt. Reicht die Zeit nicht, ist c) das Ziel; der Rest geht ins Selbststudium | Anwendung, 5 min Vorführung + 23 min + 7 min |
 | 3 | Komparator entwerfen | Tabelle mit vier Eingängen aus der Vergleichsvorschrift, Block über den Rand, Begründung für isolierte Einsen, strukturierter gegen zweistufigen Entwurf | Anwendung bis Analyse, 15 min + 5 min |
 | 4 | Addier- und Subtrahierwerk anwenden | Ohne Zwischenhilfen: interne Überträge, $C$ und $V$ für vier Fälle und beide Interpretationen beurteilen; Erwartungswert im Testfall erklären | prüfungsnah (Annahme), ca. 25 min |
-| 5 | Laufzeit begründen | Pfadlängen im Volladdierer bestimmen und auf $n$ Stufen übertragen; Zeitverlauf mit Zwischenwerten herleiten; Einzelfall gegen ungünstigsten Fall abgrenzen | Anwendung bis Analyse, ca. 20 min |
+| 5 | Laufzeit begründen | Pfadlängen im Volladdierer bestimmen und auf $n$ Stufen übertragen; Zeitverlauf mit Zwischenwerten herleiten; Pfadanalyse auf das Addier- und Subtrahierwerk übertragen und Einzelfall gegen ungünstigsten Fall abgrenzen | Anwendung bis Analyse, ca. 20 min |
 | 6 | Komparatoren in neuen Situationen | Kaskade auf drei Blöcke übertragen, Komparator mit konstantem Operanden minimieren, fehlerhafte Aussage an einem Gegenbeispiel widerlegen | Transfer, ca. 15 min |
 
 Summe Selbststudium (Aufgaben 4–6): etwa 60 min; Aufgabe 4 b) setzt den Addierer aus Aufgabe 2 voraus. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 4 als prüfungsnah ist eine Annahme. Alle Wahrheitstabellen, minimalen Formen, Gatterzahlen, Rechenergebnisse, Flags, Laufzeiten und Zeitverläufe werden mit dem Skript `code/pruefung/termin06_rechenpruefung.py` durch vollständiges Durchprobieren bzw. durch Simulation im Stufenmodell über alle Eingangswechsel nachgerechnet; die Schaltungen und KV-Diagramme erzeugt und prüft `code/abbildungen/termin06_addierer.py`. Die Testfalltexte für Digital wurden mit der Kommandozeilenfunktion von Digital 0.31 an entsprechend benannten Schaltungen ausgeführt (`code/pruefung/termin06_digital_tests.py`, benötigt eine lokale Digital-Installation). Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
