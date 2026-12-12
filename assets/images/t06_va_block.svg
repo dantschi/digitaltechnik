@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" role="img">
+<title>Volladdierer als Baustein</title>
+<desc>Rechteckiger Block mit der Aufschrift VA. Oben führen die Eingänge a und b hinein, rechts der Übertragseingang c_in. Links tritt der Übertragsausgang c_out aus, unten die Summe s.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+</style>
+<rect x="0" y="0" width="560" height="300" fill="#FFFFFF"/>
+<polyline class="wire" points="245.0,30.0 245.0,90.0"/>
+<polyline class="wire" points="315.0,30.0 315.0,90.0"/>
+<polyline class="wire" points="440.0,150.0 360.0,150.0"/>
+<polyline class="wire" points="200.0,150.0 120.0,150.0"/>
+<polyline class="wire" points="280.0,210.0 280.0,270.0"/>
+<rect class="blk" x="200.0" y="90.0" width="160.0" height="120.0" rx="6"/>
+<text x="280.0" y="160.8" font-size="30" text-anchor="middle" font-weight="600">VA</text>
+<text x="245.0" y="22.0" font-size="22" text-anchor="middle" font-weight="600">a</text>
+<text x="315.0" y="22.0" font-size="22" text-anchor="middle" font-weight="600">b</text>
+<text x="452.0" y="158.0" font-size="22" text-anchor="start" font-weight="600">c<tspan font-size="15" dy="6.6">in</tspan></text>
+<text x="108.0" y="158.0" font-size="22" text-anchor="end" font-weight="600">c<tspan font-size="15" dy="6.6">out</tspan></text>
+<text x="280.0" y="294.0" font-size="22" text-anchor="middle" font-weight="600">s</text>
+</svg>

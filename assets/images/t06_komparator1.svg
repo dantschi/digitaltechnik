@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="380" viewBox="0 0 560 380" role="img">
+<title>1-Bit-Komparator</title>
+<desc>Schaltung mit den Eingängen a und b links und drei Gattern untereinander. Oben ein UND-Gatter mit Negationskreis am Eingang b: Ausgang G, a größer b. In der Mitte ein XOR-Gatter mit Negationskreis am Ausgang (XNOR): Ausgang E, a gleich b. Unten ein UND-Gatter mit Negationskreis am Eingang a: Ausgang L, a kleiner b. Die Abzweigungen von a und b kreuzen sich an zwei Stellen ohne Verbindung.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="560" height="380" fill="#FFFFFF"/>
+<polyline class="wire" points="320.0,80.0 400.0,80.0"/>
+<polyline class="wire" points="332.0,200.0 400.0,200.0"/>
+<polyline class="wire" points="320.0,320.0 400.0,320.0"/>
+<polyline class="wire" points="50.0,60.0 260.0,60.0"/>
+<polyline class="wire" points="150.0,60.0 150.0,300.0 248.0,300.0"/>
+<polyline class="wire" points="150.0,180.0 260.0,180.0"/>
+<polyline class="wire" points="50.0,100.0 248.0,100.0"/>
+<polyline class="wire" points="110.0,100.0 110.0,340.0 260.0,340.0"/>
+<polyline class="wire" points="110.0,220.0 260.0,220.0"/>
+<rect class="gate" x="260.0" y="40.0" width="60" height="80.0"/>
+<text x="290.0" y="89.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="254.0" cy="100.0" r="6"/>
+<rect class="gate" x="260.0" y="160.0" width="60" height="80.0"/>
+<text x="290.0" y="208.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<circle class="neg" cx="326.0" cy="200.0" r="6"/>
+<rect class="gate" x="260.0" y="280.0" width="60" height="80.0"/>
+<text x="290.0" y="329.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="254.0" cy="300.0" r="6"/>
+<circle class="dot" cx="150.0" cy="60.0" r="5"/>
+<circle class="dot" cx="150.0" cy="180.0" r="5"/>
+<circle class="dot" cx="110.0" cy="100.0" r="5"/>
+<circle class="dot" cx="110.0" cy="220.0" r="5"/>
+<text x="40.0" y="68.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="40.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="412.0" y="88.0" font-size="22" text-anchor="start" font-weight="600">G</text>
+<text x="440.0" y="88.0" font-size="20" text-anchor="start" font-weight="normal">(a &gt; b)</text>
+<text x="412.0" y="208.0" font-size="22" text-anchor="start" font-weight="600">E</text>
+<text x="440.0" y="208.0" font-size="20" text-anchor="start" font-weight="normal">(a = b)</text>
+<text x="412.0" y="328.0" font-size="22" text-anchor="start" font-weight="600">L</text>
+<text x="440.0" y="328.0" font-size="20" text-anchor="start" font-weight="normal">(a &lt; b)</text>
+</svg>

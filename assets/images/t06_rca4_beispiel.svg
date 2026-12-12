@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img">
+<title>Ripple-Carry-Addierer: 0110 + 0111</title>
+<desc>Vier Volladdierer nebeneinander, Stelle 3 links, Stelle 0 rechts, wie bei der schriftlichen Addition. Oben die Eingänge mit ihren Werten in Rot: a3 = 0, b3 = 0, a2 = 1, b2 = 1, a1 = 1, b1 = 1, a0 = 0, b0 = 1. Der Übertrag läuft von rechts nach links: c0 = 0, c1 = 0, c2 = 1, c3 = 1, c4 = 0. Unten die Summenbits s3 = 1, s2 = 1, s1 = 0, s0 = 1, also 1101.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+</style>
+<rect x="0" y="0" width="1040" height="390" fill="#FFFFFF"/>
+<polyline class="wire" points="805.0,70.0 805.0,150.0"/>
+<polyline class="wire" points="865.0,70.0 865.0,150.0"/>
+<polyline class="wire" points="835.0,260.0 835.0,330.0"/>
+<polyline class="wire" points="770.0,205.0 690.0,205.0"/>
+<polyline class="wire" points="595.0,70.0 595.0,150.0"/>
+<polyline class="wire" points="655.0,70.0 655.0,150.0"/>
+<polyline class="wire" points="625.0,260.0 625.0,330.0"/>
+<polyline class="wire" points="560.0,205.0 480.0,205.0"/>
+<polyline class="wire" points="385.0,70.0 385.0,150.0"/>
+<polyline class="wire" points="445.0,70.0 445.0,150.0"/>
+<polyline class="wire" points="415.0,260.0 415.0,330.0"/>
+<polyline class="wire" points="350.0,205.0 270.0,205.0"/>
+<polyline class="wire" points="175.0,70.0 175.0,150.0"/>
+<polyline class="wire" points="235.0,70.0 235.0,150.0"/>
+<polyline class="wire" points="205.0,260.0 205.0,330.0"/>
+<polyline class="wire" points="970.0,205.0 900.0,205.0"/>
+<polyline class="wire" points="140.0,205.0 30.0,205.0"/>
+<rect class="blk" x="770.0" y="150.0" width="130.0" height="110.0" rx="6"/>
+<text x="835.0" y="213.6" font-size="24" text-anchor="middle" font-weight="600">VA</text>
+<rect class="blk" x="560.0" y="150.0" width="130.0" height="110.0" rx="6"/>
+<text x="625.0" y="213.6" font-size="24" text-anchor="middle" font-weight="600">VA</text>
+<rect class="blk" x="350.0" y="150.0" width="130.0" height="110.0" rx="6"/>
+<text x="415.0" y="213.6" font-size="24" text-anchor="middle" font-weight="600">VA</text>
+<rect class="blk" x="140.0" y="150.0" width="130.0" height="110.0" rx="6"/>
+<text x="205.0" y="213.6" font-size="24" text-anchor="middle" font-weight="600">VA</text>
+<text x="805.0" y="60.0" font-size="22" text-anchor="middle" font-weight="600">a<tspan font-size="15" dy="6.6">0</tspan></text>
+<text style="fill: #E2001A" x="814.0" y="116.0" font-size="22" text-anchor="start" font-weight="600">0</text>
+<text x="865.0" y="60.0" font-size="22" text-anchor="middle" font-weight="600">b<tspan font-size="15" dy="6.6">0</tspan></text>
+<text style="fill: #E2001A" x="874.0" y="116.0" font-size="22" text-anchor="start" font-weight="600">1</text>
+<text x="835.0" y="358.0" font-size="22" text-anchor="middle" font-weight="600">s<tspan font-size="15" dy="6.6">0</tspan></text>
+<text style="fill: #E2001A" x="844.0" y="302.0" font-size="22" text-anchor="start" font-weight="600">1</text>
+<text x="730.0" y="193.0" font-size="21" text-anchor="middle" font-weight="600">c<tspan font-size="15" dy="6.3">1</tspan></text>
+<text style="fill: #E2001A" x="730.0" y="237.0" font-size="22" text-anchor="middle" font-weight="600">0</text>
+<text x="595.0" y="60.0" font-size="22" text-anchor="middle" font-weight="600">a<tspan font-size="15" dy="6.6">1</tspan></text>
+<text style="fill: #E2001A" x="604.0" y="116.0" font-size="22" text-anchor="start" font-weight="600">1</text>
+<text x="655.0" y="60.0" font-size="22" text-anchor="middle" font-weight="600">b<tspan font-size="15" dy="6.6">1</tspan></text>
+<text style="fill: #E2001A" x="664.0" y="116.0" font-size="22" text-anchor="start" font-weight="600">1</text>
+<text x="625.0" y="358.0" font-size="22" text-anchor="middle" font-weight="600">s<tspan font-size="15" dy="6.6">1</tspan></text>
+<text style="fill: #E2001A" x="634.0" y="302.0" font-size="22" text-anchor="start" font-weight="600">0</text>
+<text x="520.0" y="193.0" font-size="21" text-anchor="middle" font-weight="600">c<tspan font-size="15" dy="6.3">2</tspan></text>
+<text style="fill: #E2001A" x="520.0" y="237.0" font-size="22" text-anchor="middle" font-weight="600">1</text>
+<text x="385.0" y="60.0" font-size="22" text-anchor="middle" font-weight="600">a<tspan font-size="15" dy="6.6">2</tspan></text>
+<text style="fill: #E2001A" x="394.0" y="116.0" font-size="22" text-anchor="start" font-weight="600">1</text>
+<text x="445.0" y="60.0" font-size="22" text-anchor="middle" font-weight="600">b<tspan font-size="15" dy="6.6">2</tspan></text>
+<text style="fill: #E2001A" x="454.0" y="116.0" font-size="22" text-anchor="start" font-weight="600">1</text>
+<text x="415.0" y="358.0" font-size="22" text-anchor="middle" font-weight="600">s<tspan font-size="15" dy="6.6">2</tspan></text>
+<text style="fill: #E2001A" x="424.0" y="302.0" font-size="22" text-anchor="start" font-weight="600">1</text>
+<text x="310.0" y="193.0" font-size="21" text-anchor="middle" font-weight="600">c<tspan font-size="15" dy="6.3">3</tspan></text>
+<text style="fill: #E2001A" x="310.0" y="237.0" font-size="22" text-anchor="middle" font-weight="600">1</text>
+<text x="175.0" y="60.0" font-size="22" text-anchor="middle" font-weight="600">a<tspan font-size="15" dy="6.6">3</tspan></text>
+<text style="fill: #E2001A" x="184.0" y="116.0" font-size="22" text-anchor="start" font-weight="600">0</text>
+<text x="235.0" y="60.0" font-size="22" text-anchor="middle" font-weight="600">b<tspan font-size="15" dy="6.6">3</tspan></text>
+<text style="fill: #E2001A" x="244.0" y="116.0" font-size="22" text-anchor="start" font-weight="600">0</text>
+<text x="205.0" y="358.0" font-size="22" text-anchor="middle" font-weight="600">s<tspan font-size="15" dy="6.6">3</tspan></text>
+<text style="fill: #E2001A" x="214.0" y="302.0" font-size="22" text-anchor="start" font-weight="600">1</text>
+<text x="980.0" y="213.0" font-size="22" text-anchor="start" font-weight="600">c<tspan font-size="15" dy="6.6">0</tspan></text>
+<text style="fill: #E2001A" x="935.0" y="237.0" font-size="22" text-anchor="middle" font-weight="600">0</text>
+<text x="82.0" y="193.0" font-size="21" text-anchor="middle" font-weight="600">c<tspan font-size="15" dy="6.3">4</tspan><tspan dy="-6.3"> = C</tspan></text>
+<text style="fill: #E2001A" x="82.0" y="237.0" font-size="22" text-anchor="middle" font-weight="600">0</text>
+</svg>

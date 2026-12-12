@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="270" viewBox="0 0 560 270" role="img">
+<title>Halbaddierer</title>
+<desc>Schaltung mit den Eingängen a und b links. a und b führen auf ein XOR-Gatter (Kennzeichen =1), dessen Ausgang die Summe s ist, und über Abzweigungen auf ein UND-Gatter (Kennzeichen &amp;), dessen Ausgang der Übertrag c ist. Die Abzweigung von a kreuzt die Leitung von b ohne Verbindung.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="560" height="270" fill="#FFFFFF"/>
+<polyline class="wire" points="50.0,70.0 240.0,70.0"/>
+<polyline class="wire" points="140.0,70.0 140.0,190.0 240.0,190.0"/>
+<polyline class="wire" points="50.0,110.0 240.0,110.0"/>
+<polyline class="wire" points="100.0,110.0 100.0,230.0 240.0,230.0"/>
+<polyline class="wire" points="300.0,90.0 380.0,90.0"/>
+<polyline class="wire" points="300.0,210.0 380.0,210.0"/>
+<rect class="gate" x="240.0" y="50.0" width="60" height="80.0"/>
+<text x="270.0" y="98.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<rect class="gate" x="240.0" y="170.0" width="60" height="80.0"/>
+<text x="270.0" y="219.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="dot" cx="140.0" cy="70.0" r="5"/>
+<circle class="dot" cx="100.0" cy="110.0" r="5"/>
+<text x="40.0" y="78.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="40.0" y="118.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="392.0" y="98.0" font-size="22" text-anchor="start" font-weight="600">s</text>
+<text x="392.0" y="218.0" font-size="22" text-anchor="start" font-weight="600">c</text>
+<text x="412.0" y="98.0" font-size="20" text-anchor="start" font-weight="normal">(Summe)</text>
+<text x="412.0" y="218.0" font-size="20" text-anchor="start" font-weight="normal">(Übertrag)</text>
+</svg>

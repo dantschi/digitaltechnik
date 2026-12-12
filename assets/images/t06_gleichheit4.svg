@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="500" viewBox="0 0 640 500" role="img">
+<title>Gleichheit zweier 4-Bit-Werte</title>
+<desc>Vier XNOR-Gatter, Kennzeichen =1 mit Negationskreis am Ausgang, untereinander. Jedes vergleicht ein Bitpaar: a3 mit b3, a2 mit b2, a1 mit b1, a0 mit b0. Ihre Ausgänge führen auf ein UND-Gatter mit vier Eingängen, dessen Ausgang E genau dann 1 ist, wenn alle vier Bitpaare gleich sind.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="640" height="500" fill="#FFFFFF"/>
+<polyline class="wire" points="80.0,60.0 220.0,60.0"/>
+<polyline class="wire" points="80.0,100.0 220.0,100.0"/>
+<polyline class="wire" points="80.0,170.0 220.0,170.0"/>
+<polyline class="wire" points="80.0,210.0 220.0,210.0"/>
+<polyline class="wire" points="80.0,280.0 220.0,280.0"/>
+<polyline class="wire" points="80.0,320.0 220.0,320.0"/>
+<polyline class="wire" points="80.0,390.0 220.0,390.0"/>
+<polyline class="wire" points="80.0,430.0 220.0,430.0"/>
+<polyline class="wire" points="292.0,80.0 340.0,80.0 340.0,185.0 380.0,185.0"/>
+<polyline class="wire" points="292.0,190.0 355.0,190.0 355.0,225.0 380.0,225.0"/>
+<polyline class="wire" points="292.0,300.0 355.0,300.0 355.0,265.0 380.0,265.0"/>
+<polyline class="wire" points="292.0,410.0 340.0,410.0 340.0,305.0 380.0,305.0"/>
+<polyline class="wire" points="440.0,245.0 500.0,245.0"/>
+<rect class="gate" x="220.0" y="40.0" width="60" height="80.0"/>
+<text x="250.0" y="88.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<circle class="neg" cx="286.0" cy="80.0" r="6"/>
+<rect class="gate" x="220.0" y="150.0" width="60" height="80.0"/>
+<text x="250.0" y="198.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<circle class="neg" cx="286.0" cy="190.0" r="6"/>
+<rect class="gate" x="220.0" y="260.0" width="60" height="80.0"/>
+<text x="250.0" y="308.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<circle class="neg" cx="286.0" cy="300.0" r="6"/>
+<rect class="gate" x="220.0" y="370.0" width="60" height="80.0"/>
+<text x="250.0" y="418.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<circle class="neg" cx="286.0" cy="410.0" r="6"/>
+<rect class="gate" x="380.0" y="165.0" width="60" height="160.0"/>
+<text x="410.0" y="254.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<text x="70.0" y="68.0" font-size="22" text-anchor="end" font-weight="600">a<tspan font-size="15" dy="6.6">3</tspan></text>
+<text x="70.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">b<tspan font-size="15" dy="6.6">3</tspan></text>
+<text x="70.0" y="178.0" font-size="22" text-anchor="end" font-weight="600">a<tspan font-size="15" dy="6.6">2</tspan></text>
+<text x="70.0" y="218.0" font-size="22" text-anchor="end" font-weight="600">b<tspan font-size="15" dy="6.6">2</tspan></text>
+<text x="70.0" y="288.0" font-size="22" text-anchor="end" font-weight="600">a<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="70.0" y="328.0" font-size="22" text-anchor="end" font-weight="600">b<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="70.0" y="398.0" font-size="22" text-anchor="end" font-weight="600">a<tspan font-size="15" dy="6.6">0</tspan></text>
+<text x="70.0" y="438.0" font-size="22" text-anchor="end" font-weight="600">b<tspan font-size="15" dy="6.6">0</tspan></text>
+<text x="512.0" y="253.0" font-size="22" text-anchor="start" font-weight="600">E</text>
+<text x="540.0" y="253.0" font-size="20" text-anchor="start" font-weight="normal">(A = B)</text>
+</svg>
