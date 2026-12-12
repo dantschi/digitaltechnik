@@ -220,23 +220,27 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 
 #### Termin 6 – Kombinatorische Schaltungskomponenten I
 
-- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 65 · Übungen 75 · Abschluss 15 min
-- **Voraussetzungen:** Termine 2 und 5; Digital installiert
-- **Inhalte:** Halbaddierer, Volladdierer, Ripple-Carry-Addierer, Komparatoren
+- **Ablauf:** Quiz 15 · Einstiegsfrage 8 und Rückblick mit Lernweg 2 · Theorie 65 (Abschnitte 20/20/25) · Übungen 75 · Abschluss 15 min
+- **Materialien:** [Folien](vorlesungen/06_kombinatorische_komponenten_1.qmd), [Übungsblatt 6](labs/lab_06_kombinatorische_komponenten_1.qmd), [Quiz zu Termin 6](quizacademy/termin_06.csv) (Einsatz zu Beginn von Termin 7)
+- **Voraussetzungen:** Termine 2 (Addition, Subtraktion als $a + \overline{b} + 1$, $C$ und $V$), 4 (Gatter, XOR) und 5 (KV-Diagramm); Digital installiert
+- **Inhalte:** Halbaddierer, Volladdierer (aus Wahrheitstabelle und aus zwei Halbaddierern), Ripple-Carry-Addierer, Addier- und Subtrahierwerk mit XOR und Steuerleitung $M$, Gatterlaufzeit im Stufenmodell und Laufzeit des Ripple-Carry-Addierers, Komparatoren (1 Bit, Gleichheit, größer/kleiner, Kaskadierung, Vergleich durch Subtraktion), Einstieg in Digital mit Testfällen
 - **Lernziele:** Die Studierenden können
   - Halb- und Volladdierer aus Wahrheitstabellen herleiten und zu einem n-Bit-Ripple-Carry-Addierer verschalten;
   - begründen, warum die Laufzeit eines Ripple-Carry-Addierers mit der Bitbreite wächst;
   - einen Komparator für kleine Bitbreiten analysieren bzw. entwerfen.
 - **Wiederholungsquiz (Termin 5):** sechs Fragen in `quizacademy/termin_05.csv`: zulässiger Block im KV-Diagramm für vier Variablen, Term eines Blocks ablesen, minimale Form mit Don't-Cares (BCD-Ziffern 4 bis 7), überflüssigen Primimplikanten erkennen, ODER-Term eines Blocks aus Nullen, Gatterzahl einer Bündellösung mit gemeinsamem Term.
 - **Einstiegsfrage:** Addieren Sie schriftlich 0110 + 0111. Welche Information muss von Stelle zu Stelle weitergegeben werden, und was folgt daraus für die Rechendauer bei 64 Bit?
-  - Auflösung: Ergebnis 1101; der Übertrag wandert von Stelle zu Stelle. Im vereinfachten Modell mit gleicher Laufzeit je Stufe wächst die Rechendauer linear mit der Bitbreite.
-  - Typische Fehlvorstellung: Alle Stellen sind gleichzeitig fertig.
+  - Auflösung (1/2, am Ende von Abschnitt 1): Ergebnis 1101 ($6 + 7 = 13$); weitergegeben wird nur der Übertrag, ein Bit je Stelle. Gezeigt an vier Volladdierern mit den Werten der Einstiegsaufgabe.
+  - Auflösung (2/2, im Abschluss): Jede Stufe wartet auf den Übertrag ihrer Nachbarin. Im Stufenmodell steht $c_n$ spätestens nach $(2n + 1)\,t_\mathrm{G}$ fest, bei 4 Bit nach $9\,t_\mathrm{G}$, bei 64 Bit nach $129\,t_\mathrm{G}$; die Rechendauer wächst linear mit der Bitbreite. Im Beispiel steht das Ergebnis schon nach $3\,t_\mathrm{G}$ fest, übernommen werden darf es trotzdem erst nach dem ungünstigsten Fall.
+  - Typische Fehlvorstellung: Alle Stellen sind gleichzeitig fertig, weil die Volladdierer parallel nebeneinander liegen.
 - **Theorie mit eingestreuten Übungen:**
-  1. Halb- und Volladdierer (20 min) → Übung: Volladdierer aus der Wahrheitstabelle herleiten (20 min)
-  2. Ripple-Carry-Addierer und Laufzeit im Stufenmodell (20 min) → Übung: Einführung in Digital, 4-Bit-Addierer aufbauen und mit Testfällen prüfen (35 min)
-  3. Komparatoren (25 min) → Übung: 2-Bit-Komparator entwerfen (20 min)
-- **Literatur:** Fricke, „Arithmetische Bausteine“ (S. 139–154); Gehrke/Winzker, „Schaltungsstrukturen“ (S. 171–200)
-- **Prüfungsbezug:** Herleitung des Volladdierers als Entwurfsaufgabe.
+  1. Zwei Bits addieren, Halbaddierer, warum er nicht reicht, Volladdierer als Zahlengleichung, Volladdierer aus zwei Halbaddierern mit Begründung für das ODER-Gatter, Auflösung der Einstiegsfrage (1/2), Kurzcheck (20 min) → Übung A, Übungsblatt 6 Aufgabe 1: Volladdierer aus der Wahrheitstabelle, KV-Diagramme, Gleichheit und Gatterzahl beider Realisierungen (14 + 6 min)
+  2. Ripple-Carry-Addierer, Addier- und Subtrahierwerk mit $V = c_n \oplus c_{n-1}$, Stufenmodell mit Laufzeiten im Volladdierer, Zeitverlauf einer Addition (WaveDrom), ungünstigster Fall $(2n + 1)\,t_\mathrm{G}$, Vertiefung Carry-Lookahead (nicht prüfungsrelevant, bei Zeitmangel überspringen), Kurzcheck (20 min) → Übung B, Aufgabe 2: Vorführung von Digital, Halbaddierer, Volladdierer als Teilschaltung und 4-Bit-Addierer mit Testfällen über alle 512 Belegungen (5 + 23 + 7 min)
+  3. Ausgänge $G$, $E$, $L$, 1-Bit-Komparator, Gleichheit von $n$ Bit (Warnung vor der XOR-Kette als Paritätsprüfung), „die erste ungleiche Stelle entscheidet“, Kaskadierung mit Kaskadeneingängen, Vergleich durch Subtraktion, Kurzcheck (25 min) → Übung C, Aufgabe 3: 2-Bit-Komparator mit KV-Diagramm und strukturiert (15 + 5 min)
+- **Selbststudium:** Übungsblatt 6, Aufgaben 4–6, etwa 1 h (prüfungsnah Addier- und Subtrahierwerk von Hand mit $C$ und $V$ und Aufbau in Digital, Laufzeit eines 8-Bit-Addierers für zwei Volladdierer-Varianten und Zeitverlauf einer Addition, Komparatoren für 12 Bit, mit konstantem Operanden und über die Flags)
+- **Fachliche Festlegungen:** Volladdierer mit $a$, $b$, $c_\mathrm{in}$ und $s$, $c_\mathrm{out}$, beschrieben durch $a + b + c_\mathrm{in} = 2\,c_\mathrm{out} + s$ (Pluszeichen nur für die Addition von Zahlen); im Ripple-Carry-Addierer Stufe $i$ mit $a_i$, $b_i$, $c_i$ und $s_i$, $c_{i+1}$, $C = c_n$, $V = c_n \oplus c_{n-1}$. Stufenmodell: Jedes Gatter einschließlich XOR hat dieselbe Gatterlaufzeit $t_\mathrm{G}$, Leitungen keine; der Volladdierer besteht, wenn nichts anderes angegeben ist, aus zwei Halbaddierern und einem ODER-Gatter ($c_\mathrm{in} \to c_\mathrm{out}$: $2\,t_\mathrm{G}$, $a, b \to c_\mathrm{out}$: $3\,t_\mathrm{G}$). $s = a \oplus b \oplus c_\mathrm{in}$ ist die Paritätsfunktion als Kette zweieingängiger XOR-Gatter. Komparatoren nur für vorzeichenlose Zahlen mit den Ausgängen $G$, $E$, $L$. Alle Tabellen, minimalen Formen, Gatterzahlen, Flags und Laufzeiten sind mit `code/pruefung/termin06_rechenpruefung.py` geprüft; die Laufzeiten durch eine Simulation im Stufenmodell über alle Eingangswechsel, die auch das WaveDrom-Diagramm der Folien mit dem simulierten Zeitverlauf vergleicht. Die Schaltungen erzeugt und prüft `code/abbildungen/termin06_addierer.py` (vollständige Simulation über alle Belegungen). Die Digital-Testfälle des Übungsblatts wurden mit der Kommandozeile von Digital 0.31 ausgeführt (`code/pruefung/termin06_digital_tests.py`, benötigt eine lokale Digital-Installation).
+- **Literatur:** Fricke, „Arithmetische Bausteine“ (S. 139–154); Gehrke/Winzker, „Schaltungsstrukturen“ (S. 171–200); Digital-Dokumentation v0.31 (`docu/Documentation_de.pdf`), Abschnitte zu Teilschaltungen, Testfällen und „Gatterlaufzeiten“
+- **Prüfungsbezug:** Herleitung des Volladdierers als Entwurfsaufgabe; Rechnen mit dem Addier- und Subtrahierwerk mit $C$ und $V$; Laufzeitabschätzung im Stufenmodell (Annahme, keine Klausurbeispiele vorhanden).
 
 #### Termin 7 – Kombinatorische Schaltungskomponenten II
 
@@ -247,7 +251,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - die Funktion von Multiplexer, Demultiplexer, Decoder und Encoder anhand von Wahrheitstabelle und Schaltung erklären;
   - eine gegebene Schaltfunktion mit einem Multiplexer realisieren;
   - die Ansteuerfunktion eines Segments einer 7-Segment-Anzeige mit Don't-Cares entwerfen.
-- **Wiederholungsquiz (Termin 6):** Summen- und Übertragsausgang eines Volladdierers, Abhängigkeit der Ripple-Laufzeit von der Bitbreite, Ausgang eines Komparators.
+- **Wiederholungsquiz (Termin 6):** sechs Fragen in `quizacademy/termin_06.csv`: Summen- und Übertragsausgang eines Volladdierers, Abhängigkeit der Ripple-Laufzeit von der Bitbreite, Ausgänge eines Komparators für 1000 und 0111, Schaltung für den Gleichheitstest, Herkunft der „+1“ bei der Subtraktion, Bedeutung von $C = 1$ nach $A + \overline{B} + 1$.
 - **Einstiegsfrage:** Eine Aufzuganzeige zeigt die Stockwerke 0–9 auf einer 7-Segment-Anzeige. Wie viele Eingangsleitungen braucht die Ansteuerung mindestens, und nach welcher Regel leuchtet das Segment unten links?
   - Auflösung: Mindestens 4 Leitungen (BCD). Das Segment unten links leuchtet bei den Ziffern 0, 2, 6 und 8; die Codes 1010–1111 kommen nicht vor und sind Don't-Cares (Bezug zu Termin 5).
   - Typische Fehlvorstellung: Je Ziffer sei eine eigene Leitung nötig. Diese 1-aus-10-Codierung ist möglich, aber aufwendiger; die Umsetzung zwischen beiden Codes leisten Encoder und Decoder.

@@ -1,0 +1,614 @@
+---
+title: "Termin 6 · Kombinatorische Schaltungskomponenten I"
+subtitle: "Digitaltechnik · DHBW Stuttgart"
+author: "Prof. Dr.-Ing. Daniel Klünder"
+# Vortrag:  quarto preview vorlesungen/06_kombinatorische_komponenten_1.qmd
+#           (Notizen nur mit Taste S)
+# Handout:  quarto render vorlesungen/06_kombinatorische_komponenten_1.qmd --profile handout --to pdf
+# Abbildungen: python3 code/abbildungen/termin06_addierer.py
+# Rechenprüfung: python3 code/pruefung/termin06_rechenpruefung.py (prüft auch das WaveDrom-Diagramm)
+# Vor den Folien: Wiederholungsquiz zu Termin 5 in QuizAcademy (quizacademy/termin_05.csv)
+format: revealjs
+---
+
+## Schriftlich addieren – und wie lange dauert das?
+
+Addieren Sie schriftlich, ohne Umweg über das Dezimalsystem:
+
+$$0110 + 0111$$
+
+- Welche Information muss von Stelle zu Stelle weitergegeben werden?
+- Ein Rechenwerk addiert so 64-Bit-Zahlen. Was folgt daraus für die Rechendauer?
+
+::: notes
+Zu Beginn des Termins haben Sie im Wiederholungsquiz das Minimieren mit dem KV-Diagramm aufgefrischt. Heute wenden Sie alles an, was Sie seit Termin 2 gelernt haben: Aus einer Rechenvorschrift wird eine Wahrheitstabelle, daraus mit dem KV-Diagramm eine minimale Form und daraus eine Gatterschaltung. Die Schaltungen von heute sind Bausteine, die in fast jedem digitalen System vorkommen: Addierer und Vergleicher. Die Einstiegsfrage führt direkt zur ersten von ihnen.
+
+Addieren Sie die beiden 4-Bit-Dualzahlen 0110 und 0111 schriftlich, so wie Sie es in Termin 2 geübt haben: Stelle für Stelle von rechts nach links. Achten Sie dabei darauf, was Sie zwischen den Stellen notieren müssen. Die zweite Frage geht einen Schritt weiter. Ein Prozessor addiert 64-Bit-Zahlen mit einem Rechenwerk, das im einfachsten Fall genauso vorgeht wie Sie auf dem Papier. Überlegen Sie, was das für die Zeit bedeutet, bis das Ergebnis feststeht.
+
+*Moderation (ca. 8 min, danach 2 min für Rückblick und Lernweg):* Zwei Minuten allein rechnen, dann zu zweit das Ergebnis und die Antworten auf beide Fragen vergleichen. Lassen Sie das Ergebnis nennen und sammeln Sie anschließend Vermutungen zur zweiten Frage, etwa per Handzeichen: Die Rechendauer ist unabhängig von der Bitbreite, sie wächst mit der Bitbreite, oder sie hängt von den Zahlen ab. Sammeln Sie Begründungen, ohne sie zu bewerten. Die erste Frage lösen wir am Ende des ersten Abschnitts auf, die zweite im Abschluss.
+
+Beim Ergebnis sind Fehler im Übertrag zu erwarten, etwa $1 + 1 = 10$ in einer Stelle notiert, aber den Übertrag in der nächsten Stelle vergessen. Bei der zweiten Frage meinen viele, eine Schaltung rechne „sofort“ oder alle Stellen würden gleichzeitig berechnet, weil sie ja parallel nebeneinander liegen. Andere vermuten richtig, dass die Überträge nacheinander entstehen. Halten Sie fest, welche Antworten genannt werden; im Abschluss prüfen wir sie mit einem einfachen Laufzeitmodell.
+:::
+
+## Rückblick: Was wir aus Termin 2, 4 und 5 brauchen
+
+- Addition mit Überträgen; $C$ = Übertrag aus der höchsten Stelle, $V$ = Überlauf
+- Subtraktion als $a + \overline{b} + 1$ mit demselben Addierwerk
+- XOR: $a \oplus b = 1$ genau dann, wenn $a \neq b$; XNOR (Äquivalenz) als Negation
+- Vom Text zur Wahrheitstabelle, mit dem KV-Diagramm zur minimalen Form
+- Kostenmaß: Anzahl der Terme, dann Anzahl der Variablen
+
+::: notes
+Vor dem neuen Stoff sammeln wir, was heute gebraucht wird. Aus Termin 2 kennen Sie die Addition von Dualzahlen mit fester Wortbreite. Jede Stelle liefert ein Summenbit und gegebenenfalls einen Übertrag in die nächsthöhere Stelle. Der Übertrag aus der höchsten Stelle heißt im Kurs $C$; er zeigt bei vorzeichenlosen Zahlen eine Bereichsüberschreitung an. Für Zahlen im Zweierkomplement ist stattdessen der Überlauf $V$ maßgeblich. Die Subtraktion haben wir auf eine Addition zurückgeführt: $a - b = a + \overline{b} + 1$. Dabei wurde versprochen, dass dasselbe Addierwerk beides kann, wenn man die Bits von $b$ invertiert und die „+1“ über den Übertragseingang der niederwertigsten Stelle einspeist. Dieses Versprechen lösen wir heute ein.
+
+Aus Termin 4 brauchen wir das XOR-Gatter. Es liefert eine 1, wenn seine beiden Eingänge verschieden sind; das negierte XOR, die Äquivalenz oder XNOR, liefert eine 1, wenn sie gleich sind. Beide Gatter spielen heute die Hauptrolle: XOR beim Addieren, XNOR beim Vergleichen.
+
+Aus Termin 5 brauchen wir den Entwurfsweg: von der Aufgabenstellung zur Wahrheitstabelle, mit dem KV-Diagramm zur minimalen Form, dazu das Kostenmaß des Kurses. In Übung A und C wenden Sie diesen Weg auf Addierer und Vergleicher an.
+:::
+
+## Termin 6: Lernweg
+
+1. Eine Stelle der Addition: Halb- und Volladdierer → Übung A
+2. Vom Volladdierer zum n-Bit-Addierer, Laufzeit, Digital → Übung B
+3. Komparatoren → Übung C
+4. Abschluss
+
+::: notes
+Der Termin hat drei Abschnitte. Im ersten Abschnitt entwerfen wir die Schaltung für eine einzige Stelle der Addition. Für die niederwertigste Stelle genügt der Halbaddierer mit zwei Eingängen; jede weitere Stelle braucht den Volladdierer, der zusätzlich den Übertrag der Nachbarstelle verarbeitet. In Übung A leiten Sie den Volladdierer systematisch aus seiner Wahrheitstabelle her.
+
+Im zweiten Abschnitt setzen wir Volladdierer zu einem Addierer für $n$ Bit zusammen und erweitern ihn um die Subtraktion. Dann fragen wir, wie lange die Schaltung zum Rechnen braucht. Dazu führen wir ein einfaches Laufzeitmodell ein. In Übung B arbeiten Sie zum ersten Mal mit dem Simulationswerkzeug Digital: Sie bauen einen 4-Bit-Addierer auf und prüfen ihn mit Testfällen über alle Belegungen.
+
+Im dritten Abschnitt geht es um Komparatoren, also Schaltungen, die zwei Zahlen vergleichen. Wir beginnen mit einem Bit, prüfen dann mehrere Bits auf Gleichheit, entscheiden, welche Zahl größer ist, und schalten Komparatoren hintereinander. In Übung C entwerfen Sie einen 2-Bit-Komparator.
+
+Übung A ist Aufgabe 1 des Übungsblatts 6, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.
+:::
+
+## Termin 6: Lernziele
+
+Am Ende dieses Termins können Sie
+
+- Halb- und Volladdierer aus Wahrheitstabellen herleiten und zu einem n-Bit-Ripple-Carry-Addierer verschalten,
+- begründen, warum die Laufzeit eines Ripple-Carry-Addierers mit der Bitbreite wächst,
+- einen Komparator für kleine Bitbreiten analysieren und entwerfen.
+
+::: notes
+Das erste Lernziel verbindet den Entwurfsweg aus den Terminen 4 und 5 mit der Arithmetik aus Termin 2. Sie sollen die Wahrheitstabellen von Halb- und Volladdierer aus der Rechenvorschrift aufstellen, die Schaltungen herleiten und daraus einen Addierer für beliebige Bitbreite zusammensetzen. Die Herleitung des Volladdierers ist eine typische Entwurfsaufgabe der Klausur.
+
+Beim zweiten Lernziel geht es um eine Eigenschaft, die bisher keine Rolle spielte: Gatter brauchen Zeit. Sie sollen mit einem einfachen Modell bestimmen, wann die Ausgänge eines Addierers feststehen, und begründen, warum die Rechendauer mit der Bitbreite wächst.
+
+Das dritte Lernziel betrifft den Vergleich zweier Zahlen. Sie sollen die Gleichungen eines Komparators herleiten, eine gegebene Komparatorschaltung analysieren und beurteilen, ob eine Schaltung tatsächlich vergleicht.
+:::
+
+## Abschnitt 1: Eine Stelle der Addition
+
+Bisher: Addition von Hand, Stelle für Stelle mit Übertrag.
+
+Frage dieses Abschnitts: Welche Schaltung berechnet eine einzelne Stelle?
+
+::: notes
+In Termin 2 haben Sie Dualzahlen schriftlich addiert: Man beginnt rechts, addiert die beiden Bits einer Stelle und den Übertrag aus der rechten Nachbarstelle, schreibt das Summenbit hin und gibt den neuen Übertrag nach links weiter. Jede Stelle wird dabei nach derselben Regel behandelt. Das legt nahe, auch die Schaltung aus gleichen Bausteinen aufzubauen, je einem pro Stelle.
+
+In diesem Abschnitt entwerfen wir diesen Baustein. Wir beginnen mit der einfachsten Situation, zwei Bits ohne hereinkommenden Übertrag, und erhalten den Halbaddierer. Dann sehen wir, warum er für die höheren Stellen nicht reicht, und erweitern ihn zum Volladdierer. Wir bauen den Volladdierer aus zwei Halbaddierern auf und lösen damit den ersten Teil der Einstiegsfrage. In Übung A leiten Sie den Volladdierer zusätzlich systematisch aus seiner Wahrheitstabelle her und vergleichen beide Wege.
+:::
+
+## Zwei Bits addieren
+
+| $a$ | $b$ | $c$ | $s$ | als Zahl |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 1 | 1 | 1 | 0 | 2 |
+
+$$s = a \oplus b, \qquad c = a \wedge b$$
+
+::: notes
+Wir beginnen mit der niederwertigsten Stelle einer Addition ohne Übertragseingang. Zwei Bits $a$ und $b$ werden addiert. Das Ergebnis liegt zwischen 0 und 2 und braucht deshalb zwei Bit: das Summenbit $s$, das in derselben Stelle stehen bleibt, und den Übertrag $c$, der in die nächste Stelle geht. Die Spalte „als Zahl“ zeigt den Wert $2c + s$; er stimmt in jeder Zeile mit $a + b$ überein. Das Pluszeichen bedeutet hier die gewöhnliche Addition von Zahlen, nicht eine logische Verknüpfung; logische Verknüpfungen schreiben wir im Kurs immer mit $\wedge$, $\vee$ und $\oplus$.
+
+Die beiden Ausgänge lassen sich direkt ablesen. Das Summenbit ist 1, wenn genau einer der beiden Eingänge 1 ist, also wenn sie verschieden sind. Das ist die XOR-Verknüpfung: $s = a \oplus b$. Der Übertrag ist nur dann 1, wenn beide Eingänge 1 sind: $c = a \wedge b$. Ein KV-Diagramm ist bei zwei Variablen nicht nötig; beide Ausdrücke sind bereits minimal.
+
+Diese Schaltung heißt Halbaddierer, abgekürzt HA, im Englischen half adder. Den Namen erklärt die nächste Folie: Sie kann nur einen Teil dessen, was eine Stelle der Addition leisten muss.
+:::
+
+## Halbaddierer
+
+![Halbaddierer aus einem XOR- und einem UND-Gatter.](../assets/images/t06_halbaddierer.svg){fig-alt="Schaltung des Halbaddierers. Die Eingänge a und b führen über Verzweigungspunkte zu zwei Gattern: zu einem XOR-Gatter mit dem Kennzeichen =1, dessen Ausgang s ist, und zu einem UND-Gatter mit dem Kennzeichen &, dessen Ausgang c ist."}
+
+- Zwei Gatter, jeder Ausgang hängt über genau ein Gatter von den Eingängen ab
+
+::: notes
+Die Schaltung des Halbaddierers besteht aus zwei Gattern. Die Eingänge $a$ und $b$ werden verzweigt; die Verzweigungspunkte sind als Punkte gezeichnet. Das XOR-Gatter mit dem Kennzeichen =1 liefert das Summenbit $s$, das UND-Gatter mit dem Kennzeichen & den Übertrag $c$. Beide Gatter arbeiten unabhängig voneinander mit denselben Eingängen.
+
+Für die spätere Laufzeitbetrachtung merken wir uns schon jetzt: Zwischen jedem Eingang und jedem Ausgang liegt genau ein Gatter. Das XOR-Gatter ist dabei ein vollwertiges Gatter. Es ist in CMOS-Technik zwar aufwendiger aufgebaut als ein NAND, im einfachen Modell dieses Kurses behandeln wir aber alle Gatter gleich.
+
+Den Halbaddierer verwenden wir gleich als Baustein für den Volladdierer. In Übung B bauen Sie ihn in Digital auf und prüfen ihn mit einem Testfall, der genau die Tabelle der vorigen Folie enthält.
+:::
+
+## Warum der Halbaddierer nicht reicht
+
+| Stelle | 3 | 2 | 1 | 0 |
+|---|:-:|:-:|:-:|:-:|
+| Übertrag hinein | 1 | 1 | 0 | – |
+| $a$ | 0 | 1 | 1 | 0 |
+| $b$ | 0 | 1 | 1 | 1 |
+| Summe | 1 | 1 | 0 | 1 |
+
+- Ab Stelle 1 sind drei Bits zu addieren: $a_i$, $b_i$ und der Übertrag aus Stelle $i-1$
+
+::: notes
+Betrachten wir die Einstiegsaufgabe Stelle für Stelle. In Stelle 0 ist $0 + 1 = 1$, es entsteht kein Übertrag; hier genügt ein Halbaddierer. In Stelle 1 ist $1 + 1 = 10_2$: Summenbit 0, Übertrag 1. In Stelle 2 sind jetzt drei Bits zu addieren, $1 + 1$ und der hereinkommende Übertrag 1, zusammen $3 = 11_2$: Summenbit 1 und wieder ein Übertrag. In Stelle 3 ergibt $0 + 0 + 1 = 1$. Das Ergebnis ist 1101.
+
+Die Tabelle zeigt das Problem des Halbaddierers: Er hat nur zwei Eingänge, aber ab Stelle 1 kann ein Übertrag aus der Nachbarstelle hinzukommen. Eine Stelle der Addition hat also im Allgemeinen drei Eingänge. Die größte Summe ist dann $1 + 1 + 1 = 3$; sie passt noch in zwei Bit. Auch mit drei Eingängen genügen also ein Summenbit und ein Übertrag als Ausgänge.
+
+Die Zeile „Übertrag hinein“ entspricht der Zeile „Überträge“ aus Termin 2: Sie zeigt für jede Stelle den Übertrag, der aus der rechten Nachbarstelle kommt. Wir brauchen also einen Baustein mit drei Eingängen. Das ist der Volladdierer.
+:::
+
+## Volladdierer
+
+![Schaltzeichen des Volladdierers als Block.](../assets/images/t06_va_block.svg){fig-alt="Rechteckiger Block mit der Aufschrift VA. Oben die Eingänge a und b, rechts der Übertragseingang c_in, links der Übertragsausgang c_out, unten der Summenausgang s."}
+
+$$a + b + c_\mathrm{in} = 2\,c_\mathrm{out} + s \qquad \text{(Addition von Zahlen)}$$
+
+Beispiel: $a = 1$, $b = 1$, $c_\mathrm{in} = 0$: Summe $2 = 10_2$, also $c_\mathrm{out} = 1$, $s = 0$
+
+::: notes
+Der Volladdierer, abgekürzt VA, im Englischen full adder, addiert drei Bits: die beiden Operandenbits $a$ und $b$ einer Stelle und den Übertragseingang $c_\mathrm{in}$ aus der rechten Nachbarstelle. Er liefert das Summenbit $s$ und den Übertragsausgang $c_\mathrm{out}$ für die linke Nachbarstelle. Die Indizes stehen für englisch in und out.
+
+Die Gleichung beschreibt die Aufgabe vollständig. Links steht die Summe der drei Eingangsbits als Zahl zwischen 0 und 3, rechts ihre Darstellung als zweistellige Dualzahl mit $c_\mathrm{out}$ als höherwertigem Bit mit dem Gewicht 2 und $s$ als niederwertigem Bit. Auch hier bedeutet das Pluszeichen die Addition von Zahlen. Aus dieser Gleichung lässt sich für jede der acht Belegungen der Eingänge die Zeile der Wahrheitstabelle ablesen. Im Beispiel ist $1 + 1 + 0 = 2$, als Dualzahl $10$; also $c_\mathrm{out} = 1$ und $s = 0$. Die vollständige Tabelle stellen Sie in Übung A auf.
+
+Das Blockschaltbild ist so gezeichnet, wie die Volladdierer später nebeneinander angeordnet werden: Der Übertrag kommt von rechts herein und geht nach links hinaus, so wie beim schriftlichen Addieren. Die Operandenbits kommen von oben, das Summenbit geht nach unten.
+
+Wie baut man diesen Block aus Gattern? Ein naheliegender Weg nutzt den Halbaddierer, den wir schon haben: Zuerst addiert man $a$ und $b$, dann addiert man zum Ergebnis den Übertrag.
+:::
+
+## Volladdierer aus zwei Halbaddierern
+
+![Volladdierer aus zwei Halbaddierern und einem ODER-Gatter.](../assets/images/t06_volladdierer.svg){.fig-tall fig-alt="Schaltung des Volladdierers. Halbaddierer 1, gestrichelt umrahmt, besteht aus einem XOR- und einem UND-Gatter mit den Eingängen a und b; sein XOR-Ausgang ist mit a XOR b beschriftet, sein UND-Ausgang mit a UND b. Halbaddierer 2, ebenfalls gestrichelt umrahmt, verknüpft a XOR b mit dem Übertragseingang c_in, der von oben kommt: Sein XOR-Gatter liefert s, sein UND-Gatter führt zusammen mit a UND b auf ein ODER-Gatter mit dem Kennzeichen ≥1, dessen Ausgang c_out ist."}
+
+::: notes
+Die Schaltung setzt den Volladdierer aus zwei Halbaddierern zusammen, die gestrichelt umrahmt sind. Halbaddierer 1 addiert $a$ und $b$. Sein Summenausgang $a \oplus b$ ist das Zwischenergebnis der Stelle, sein Übertragsausgang $a \wedge b$ meldet, dass schon $a$ und $b$ allein einen Übertrag erzeugen. Halbaddierer 2 addiert zum Zwischenergebnis den Übertragseingang $c_\mathrm{in}$. Sein Summenausgang ist das Summenbit der Stelle, sein Übertragsausgang $(a \oplus b) \wedge c_\mathrm{in}$ meldet, dass der hereinkommende Übertrag zusammen mit genau einer Eins aus $a$ und $b$ einen Übertrag ergibt. Ein ODER-Gatter fasst beide Überträge zusammen. Aus der Schaltung liest man ab:
+
+$$s = (a \oplus b) \oplus c_\mathrm{in}, \qquad c_\mathrm{out} = (a \wedge b) \vee \bigl((a \oplus b) \wedge c_\mathrm{in}\bigr)$$
+
+Warum genügt ein ODER-Gatter, obwohl wir doch zwei Überträge „addieren“? Weil beide Überträge nie gleichzeitig 1 sind. Ist $a \wedge b = 1$, dann sind $a$ und $b$ beide 1, also ist $a \oplus b = 0$ und damit auch der Übertrag von Halbaddierer 2 gleich 0. Die Summe der beiden Überträge ist deshalb höchstens 1, und für die Werte 0 und 1 stimmen ODER und Addition überein. Auch ein XOR-Gatter würde hier dasselbe liefern.
+
+Die Schaltung braucht fünf Gatter: zwei XOR, zwei UND und ein ODER. Ob das die günstigste Lösung ist, untersuchen Sie in Übung A. Dort leiten Sie die Wahrheitstabelle aus der Gleichung der vorigen Folie her, minimieren mit dem KV-Diagramm und vergleichen das Ergebnis mit dieser Schaltung. Ein Hinweis vorab: Die Summenfunktion kennen Sie schon. Sie ist 1, wenn eine ungerade Anzahl der drei Eingänge 1 ist; das ist die Flurlampe mit drei Schaltern aus den Übungsblättern 4 und 5.
+:::
+
+## Zurück zur Einstiegsfrage (1/2)
+
+![Vier Volladdierer rechnen 0110 + 0111.](../assets/images/t06_rca4_beispiel.svg){fig-alt="Vier Volladdierer nebeneinander, rechts die Stelle 0, links die Stelle 3. Die Eingänge a3 bis a0 tragen die Werte 0, 1, 1, 0, die Eingänge b3 bis b0 die Werte 0, 1, 1, 1. Der Übertragseingang c0 ist 0. Zwischen den Stufen stehen die Überträge c1 gleich 0, c2 gleich 1, c3 gleich 1, links c4 gleich C gleich 0. Die Summenausgänge s3 bis s0 tragen die Werte 1, 1, 0, 1."}
+
+- Ergebnis: $0110 + 0111 = 1101$ (6 + 7 = 13), kein Übertrag aus der höchsten Stelle
+- Weitergegeben wird der Übertrag: Jede Stelle braucht den Übertrag ihrer rechten Nachbarin
+
+::: notes
+Mit dem Volladdierer lässt sich die erste Einstiegsfrage beantworten. Für jede Stelle verwenden wir einen Volladdierer und verbinden den Übertragsausgang jeder Stelle mit dem Übertragseingang der linken Nachbarstelle. Die Abbildung zeigt die Werte für die Einstiegsaufgabe in Rot. In Stelle 0 ergibt $0 + 1 + 0 = 1$: $s_0 = 1$, $c_1 = 0$. In Stelle 1 ergibt $1 + 1 + 0 = 2$: $s_1 = 0$, $c_2 = 1$. In Stelle 2 ergibt $1 + 1 + 1 = 3$: $s_2 = 1$, $c_3 = 1$. In Stelle 3 ergibt $0 + 0 + 1 = 1$: $s_3 = 1$, $c_4 = 0$. Das Ergebnis ist 1101, dezimal $6 + 7 = 13$. Da $c_4 = C = 0$ ist, liegt das Ergebnis vorzeichenlos im Bereich von 4 Bit.
+
+Die Information, die von Stelle zu Stelle weitergegeben werden muss, ist genau ein Bit: der Übertrag. Mehr braucht eine Stelle von ihrer Nachbarin nicht zu wissen. Das ist die Antwort auf die erste Frage. Die Schaltung hat eine bemerkenswerte Eigenschaft: Jede Stelle kann ihr endgültiges Ergebnis erst liefern, wenn der Übertrag ihrer rechten Nachbarin feststeht. Was das für die Rechendauer bedeutet, ist die zweite Frage; sie beantworten wir im Abschluss.
+
+Diese Anordnung heißt Ripple-Carry-Addierer. Wir betrachten sie im zweiten Abschnitt genauer.
+:::
+
+## Kurzcheck: Volladdierer
+
+Ein Volladdierer aus zwei Halbaddierern erhält $a = 0$, $b = 1$, $c_\mathrm{in} = 1$.
+
+- Welche Werte haben $s$ und $c_\mathrm{out}$?
+- Welcher der beiden Halbaddierer liefert den Übertrag?
+- Können beide Halbaddierer gleichzeitig einen Übertrag liefern?
+
+::: notes
+Der Kurzcheck dauert etwa zwei Minuten. Die Summe der drei Eingangsbits ist $0 + 1 + 1 = 2 = 10_2$; also ist $s = 0$ und $c_\mathrm{out} = 1$.
+
+Halbaddierer 1 addiert $a = 0$ und $b = 1$: Summe $a \oplus b = 1$, Übertrag $a \wedge b = 0$. Halbaddierer 2 addiert dieses Zwischenergebnis 1 und $c_\mathrm{in} = 1$: Summe 0, Übertrag 1. Der Übertrag kommt also aus Halbaddierer 2. Halbaddierer 1 liefert nur dann einen Übertrag, wenn $a$ und $b$ beide 1 sind.
+
+Beide Halbaddierer können nicht gleichzeitig einen Übertrag liefern. Ist $a = b = 1$, dann ist das Zwischenergebnis $a \oplus b = 0$, und Halbaddierer 2 kann keinen Übertrag erzeugen, gleichgültig, welchen Wert $c_\mathrm{in}$ hat. Deshalb genügt ein ODER-Gatter, um die beiden Überträge zusammenzuführen. Wer bei der dritten Frage „ja, bei $a = b = c_\mathrm{in} = 1$“ antwortet, hat übersehen, dass Halbaddierer 2 nicht $b$, sondern $a \oplus b$ verarbeitet.
+:::
+
+## Übung A: Volladdierer aus der Wahrheitstabelle
+
+**Übungsblatt 6, Aufgabe 1** · Bearbeitung 14 min · Besprechung 6 min
+
+a) Wahrheitstabelle aus $a + b + c_\mathrm{in} = 2\,c_\mathrm{out} + s$
+b) Minimale disjunktive Formen für $s$ und $c_\mathrm{out}$ mit dem KV-Diagramm
+c) Warum entsteht für $s$ kein Block? Darstellung mit XOR
+d) Vergleich mit dem Volladdierer aus zwei Halbaddierern: gleiche Funktion, Gatterzahl
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, nach Teil b) mit der Nachbarin oder dem Nachbarn die KV-Diagramme vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 4. In a) und b) wenden Sie den Entwurfsweg aus Termin 5 an, in c) begründen Sie ein Ergebnis aus der Struktur der Funktion, in d) vergleichen Sie zwei Realisierungen.
+
+*Musterlösung:* a) Mit $a$ als MSB ist $s = 1$ in den Zeilen 1, 2, 4 und 7, $c_\mathrm{out} = 1$ in den Zeilen 3, 5, 6 und 7. b) Für $s$ entsteht ein Schachbrettmuster; die minimale disjunktive Form ist die DNF mit vier Mintermen, $s = (\overline{a} \wedge \overline{b} \wedge c_\mathrm{in}) \vee (\overline{a} \wedge b \wedge \overline{c_\mathrm{in}}) \vee (a \wedge \overline{b} \wedge \overline{c_\mathrm{in}}) \vee (a \wedge b \wedge c_\mathrm{in})$. Für $c_\mathrm{out}$ gibt es drei Zweierblöcke um Feld 7: $c_\mathrm{out} = (a \wedge b) \vee (a \wedge c_\mathrm{in}) \vee (b \wedge c_\mathrm{in})$, die Mehrheitsfunktion aus Termin 4. c) Ändert sich ein einzelnes Eingangsbit, ändert sich die Summe um 1 und damit das Summenbit; benachbarte Felder haben deshalb immer verschiedene Werte. $s = 1$ genau bei einer ungeraden Anzahl von Einsen, also $s = a \oplus b \oplus c_\mathrm{in}$ mit zwei XOR-Gattern. d) Aus der Tabelle: Beide Ausdrücke für $c_\mathrm{out}$ stimmen in allen acht Zeilen überein. Zweistufig mit XOR für $s$: drei UND, ein ODER und zwei XOR, also sechs Gatter; aus zwei Halbaddierern: fünf Gatter, weil $a \oplus b$ für Summe und Übertrag gemeinsam genutzt wird.
+
+*Typische Fehler:* in a) die Ausgänge vertauschen, also $s$ als höherwertiges Bit lesen; in b) für $s$ diagonale Felder zusammenfassen; in d) die Gleichheit nur an einer Zeile prüfen statt an allen acht.
+:::
+
+## Abschnitt 2: Vom Volladdierer zum n-Bit-Addierer
+
+Bisher: ein Volladdierer für eine Stelle, ohne Blick auf die Zeit.
+
+Frage dieses Abschnitts: Wie rechnet ein Addierer mit $n$ Bit, und wann steht sein Ergebnis fest?
+
+::: notes
+Im ersten Abschnitt haben wir den Baustein für eine Stelle entworfen. Jetzt setzen wir Volladdierer zu einem Addierer für $n$ Bit zusammen, prüfen ihn an der Einstiegsaufgabe und erweitern ihn mit wenigen zusätzlichen Gattern zu einem Addier- und Subtrahierwerk. Damit lösen wir das Versprechen aus Termin 2 ein.
+
+Danach geben wir eine Vereinfachung auf, die wir seit Termin 4 stillschweigend gemacht haben: dass Gatter ihr Ergebnis ohne Verzögerung liefern. Mit einem einfachen Laufzeitmodell bestimmen wir, wann die Ausgänge des Addierers feststehen, und sehen, dass der Übertrag die Rechendauer bestimmt. In Übung B bauen Sie den 4-Bit-Addierer in Digital auf und prüfen ihn mit Testfällen über alle Belegungen.
+:::
+
+## Ripple-Carry-Addierer
+
+![4-Bit-Ripple-Carry-Addierer aus vier Volladdierern.](../assets/images/t06_rca4.svg){fig-alt="Vier Volladdierer nebeneinander. Von oben kommen jeweils a_i und b_i, von rechts nach links von Stufe 0 bis Stufe 3. Der Übertragseingang der rechten Stufe ist c0, zwischen den Stufen liegen c1, c2 und c3, links tritt c4 aus, beschriftet mit c4 gleich C. Nach unten gehen die Summenbits s0 bis s3."}
+
+- Stufe $i$: Eingänge $a_i$, $b_i$, $c_i$; Ausgänge $s_i$, $c_{i+1}$
+- Übertragseingang $c_0$ (bei der Addition 0), Übertrag $C = c_n$
+
+::: notes
+Ein Addierer für $n$ Bit besteht aus $n$ Volladdierern, einem für jede Stelle. Stufe $i$ erhält die Operandenbits $a_i$ und $b_i$ und den Übertrag $c_i$ von ihrer rechten Nachbarin; sie liefert das Summenbit $s_i$ und den Übertrag $c_{i+1}$ an ihre linke Nachbarin. Die rechte Stufe 0 erhält den Übertragseingang $c_0$ von außen; bei einer gewöhnlichen Addition ist $c_0 = 0$. Der Übertrag aus der linken Stufe ist $c_n$; bei 4 Bit also $c_4$. Er ist das Übertragsflag $C$ aus Termin 2.
+
+Die Schaltung heißt Ripple-Carry-Addierer, im Deutschen auch Addierer mit durchlaufendem Übertrag. Das englische ripple bedeutet sich kräuseln oder wellenförmig ausbreiten: Ein Übertrag, der in einer Stufe entsteht, kann sich wie eine Welle durch alle folgenden Stufen fortpflanzen. Der Aufbau ist regelmäßig, er lässt sich für jede Bitbreite verlängern, und jede Stufe ist gleich. Das macht ihn einfach zu entwerfen und zu prüfen.
+
+Für die Stufe 0 würde ein Halbaddierer genügen, wenn $c_0$ immer 0 ist. Man verwendet trotzdem einen Volladdierer: Der Übertragseingang $c_0$ wird für die Subtraktion gebraucht, und man kann mehrere Addierer zu größeren Bitbreiten verketten, indem man $c_n$ des einen mit $c_0$ des nächsten verbindet.
+:::
+
+## Subtrahieren mit demselben Addierwerk
+
+![Addier- und Subtrahierwerk mit XOR-Gattern und Steuereingang M.](../assets/images/t06_addsub4.svg){.fig-tall fig-alt="Vier Volladdierer wie beim Ripple-Carry-Addierer. Vor dem b-Eingang jeder Stufe liegt ein XOR-Gatter, dessen einer Eingang b_i und dessen anderer Eingang die Steuerleitung M ist. M führt außerdem rechts auf den Übertragseingang c0. Links tritt c4 als C aus. Ein weiteres XOR-Gatter verknüpft c4 und c3 zum Überlauf V."}
+
+- $M = 0$: XOR reicht $b_i$ durch, $c_0 = 0$: Ergebnis $a + b$
+- $M = 1$: XOR invertiert $b_i$, $c_0 = 1$: Ergebnis $a + \overline{b} + 1 = a - b$
+- $V = c_n \oplus c_{n-1}$
+
+::: notes
+Aus Termin 2 wissen Sie, dass $a - b = a + \overline{b} + 1$ gilt. Für die Hardware braucht man also zwei Dinge: Die Bits von $b$ müssen invertiert werden, und es muss 1 addiert werden. Beides lässt sich mit dem Ripple-Carry-Addierer und einer Steuerleitung $M$ erledigen, nach englisch mode.
+
+Vor jeden b-Eingang wird ein XOR-Gatter geschaltet, dessen zweiter Eingang $M$ ist. Ein XOR-Gatter wirkt als steuerbarer Inverter: Es gilt $b_i \oplus 0 = b_i$ und $b_i \oplus 1 = \overline{b_i}$. Bei $M = 0$ kommt $b$ also unverändert am Addierer an, bei $M = 1$ invertiert. Dieselbe Leitung $M$ führt auf den Übertragseingang $c_0$. Bei $M = 0$ ist $c_0 = 0$, und der Addierer berechnet $a + b$. Bei $M = 1$ ist $c_0 = 1$, und der Addierer berechnet $a + \overline{b} + 1$, also $a - b$. Die „+1“ kostet kein einziges zusätzliches Gatter.
+
+Ein Beispiel mit 4 Bit: $0110 - 0011$ wird zu $0110 + 1100 + 1 = 1\,0011$. Das Ergebnis ist $0011 = 3$, und $C = 1$ zeigt, dass vorzeichenlos nicht geborgt werden musste. Umgekehrt wird $0011 - 0110$ zu $0011 + 1001 + 1 = 0\,1101$: Das Muster 1101 ist im Zweierkomplement $-3$, und $C = 0$ zeigt das Borgen an.
+
+Das zusätzliche XOR-Gatter unten links liefert den Überlauf $V = c_4 \oplus c_3$. Diese Regel haben Sie in Termin 2 als Vertiefung kennengelernt: Ein Überlauf liegt genau dann vor, wenn der Übertrag in die höchste Stelle und der Übertrag aus ihr verschieden sind. Damit stehen beide Flags aus Termin 2 als Schaltungsausgänge zur Verfügung. Diese Schaltung ist der Kern des Rechenwerks eines einfachen Prozessors. In Aufgabe 4 des Übungsblatts rechnen Sie mit ihr von Hand und bauen sie in Digital auf.
+
+Zur Abbildung: Die Leitungen $a_1$ bis $a_3$ kreuzen die Steuerleitung $M$ ohne Verbindung. Verbindungen sind immer durch einen Punkt gekennzeichnet.
+:::
+
+## Gatter brauchen Zeit: das Stufenmodell
+
+- Jedes Gatter, auch XOR, braucht dieselbe Gatterlaufzeit $t_\mathrm{G}$; Leitungen keine
+- Ändert sich ein Eingang, folgt der Ausgang des Gatters nach $t_\mathrm{G}$
+- Laufzeit eines Pfads: Anzahl der Gatter auf dem Weg × $t_\mathrm{G}$
+
+| Volladdierer aus zwei HA | nach $s$ | nach $c_\mathrm{out}$ |
+|---|:-:|:-:|
+| von $a$, $b$ | $2\,t_\mathrm{G}$ | $3\,t_\mathrm{G}$ |
+| von $c_\mathrm{in}$ | $1\,t_\mathrm{G}$ | $2\,t_\mathrm{G}$ |
+
+::: notes
+Bisher haben wir Gatter als ideal betrachtet: Ihr Ausgang folgt den Eingängen ohne Verzögerung. Reale Gatter brauchen dafür Zeit, weil Transistoren umschalten und Leitungs- und Eingangskapazitäten umgeladen werden müssen. Diese Zeit ist sehr kurz, aber nicht null; Kennwerte realer Bausteine lesen Sie in Termin 14 aus einem Datenblatt ab.
+
+Für den Vergleich von Schaltungsstrukturen genügt ein einfaches Modell, das wir Stufenmodell nennen. Jedes Gatter hat dieselbe Gatterlaufzeit $t_\mathrm{G}$, unabhängig von seiner Art und der Anzahl seiner Eingänge. Ändert sich ein Eingang, so ändert sich der Ausgang, falls überhaupt, genau $t_\mathrm{G}$ später. Leitungen haben keine Laufzeit. Die Laufzeit von einem Eingang zu einem Ausgang ist dann die Anzahl der Gatter auf dem längsten Pfad zwischen ihnen, multipliziert mit $t_\mathrm{G}$. Das Modell ist eine Vereinfachung. In Wirklichkeit ist ein XOR-Gatter langsamer als ein NAND, die Laufzeit hängt von der Last am Ausgang ab und ist für steigende und fallende Flanken verschieden. Für die Frage, wie die Rechendauer mit der Bitbreite wächst, reicht das Modell aber aus. Auch das Simulationswerkzeug Digital verwendet diese Annahme: Laut seiner Dokumentation hat jedes Bauteil dieselbe Gatterlaufzeit.
+
+Die Tabelle wendet das Modell auf den Volladdierer aus zwei Halbaddierern an. Von $a$ oder $b$ zum Summenbit führt der Weg über zwei XOR-Gatter: $2\,t_\mathrm{G}$. Von $a$ oder $b$ zum Übertrag gibt es zwei Wege: über das UND von Halbaddierer 1 und das ODER, also zwei Gatter, oder über das XOR von Halbaddierer 1, das UND von Halbaddierer 2 und das ODER, also drei Gatter. Maßgeblich ist der längere Weg: $3\,t_\mathrm{G}$. Vom Übertragseingang $c_\mathrm{in}$ ist der Weg kürzer: ein XOR-Gatter bis zum Summenbit, ein UND und ein ODER bis zum Übertrag. Gerade dieser kurze Weg von $c_\mathrm{in}$ nach $c_\mathrm{out}$ mit $2\,t_\mathrm{G}$ wird gleich wichtig.
+:::
+
+## Der Übertrag läuft durch
+
+```{.wavedrom fig-cap="Zeitverlauf im 4-Bit-Ripple-Carry-Addierer: Zum Zeitpunkt 0 wechseln die Eingänge von 0000 + 0000 auf 0101 + 0011 (c₀ = 0)."}
+{"signal": [
+  {"name": "a₃…a₀", "wave": "==........", "data": ["0000", "0101"]},
+  {"name": "b₃…b₀", "wave": "==........", "data": ["0000", "0011"]},
+  {},
+  {"name": "c₁", "wave": "0..1......"},
+  {"name": "c₂", "wave": "0....1...."},
+  {"name": "c₃", "wave": "0......1.."},
+  {},
+  {"name": "s₁", "wave": "0..10....."},
+  {"name": "s₂", "wave": "0..1..0..."},
+  {"name": "s₃", "wave": "0.......1."},
+  {"name": "s₃…s₀", "wave": "=..==.=.=.", "data": ["0000", "0110", "0100", "0000", "1000"]}
+],
+ "head": {"tick": -1},
+ "foot": {"text": "Zeit in Gatterlaufzeiten"},
+ "config": {"hscale": 2}}
+```
+
+::: notes
+Das Zeitdiagramm zeigt, wie der Addierer im Stufenmodell auf eine Änderung der Eingänge reagiert. Vor dem Zeitpunkt 0 liegt an beiden Operanden 0000 an, alle Ausgänge sind 0. Zum Zeitpunkt 0 wechseln die Eingänge auf $a = 0101$ und $b = 0011$; der Übertragseingang $c_0$ bleibt 0. Das richtige Ergebnis ist $5 + 3 = 8 = 1000$. Die Zahlen an der Zeitachse sind Vielfache von $t_\mathrm{G}$.
+
+Nach $1\,t_\mathrm{G}$ haben die Gatter von Halbaddierer 1 in allen Stufen umgeschaltet: $a_i \oplus b_i$ ist in den Stufen 1 und 2 jetzt 1, und in Stufe 0 ist $a_0 \wedge b_0 = 1$. Nach $2\,t_\mathrm{G}$ ändern sich die ersten Ausgänge: $c_1$ wird 1, und die Summenbits $s_1$ und $s_2$ werden 1, weil ihre Halbaddierer 2 noch mit dem alten Übertrag 0 rechnen. Am Ausgang steht 0110, also 6. Nach $3\,t_\mathrm{G}$ hat Stufe 1 den neuen Übertrag verarbeitet, $s_1$ fällt auf 0, am Ausgang steht 0100. Der Übertrag $c_2$ entsteht in Stufe 1 aus $c_1$ über ein UND und ein ODER und ist nach $4\,t_\mathrm{G}$ da, $c_3$ entsprechend nach $6\,t_\mathrm{G}$. Dazwischen fällt $s_2$ bei $5\,t_\mathrm{G}$ auf 0; kurzzeitig steht am Ausgang 0000. Erst nach $7\,t_\mathrm{G}$ wird $s_3$ zu 1, und das richtige Ergebnis 1000 liegt an. Das Summenbit $s_0$ bleibt die ganze Zeit 0 und ist nicht dargestellt, ebenso $c_4$.
+
+Zwei Beobachtungen sind wichtig. Erstens wandert der Übertrag Stufe für Stufe nach links, je Stufe mit $2\,t_\mathrm{G}$: genau der Weg von $c_\mathrm{in}$ nach $c_\mathrm{out}$ aus der Tabelle der vorigen Folie. Zweitens liefert der Addierer vorübergehend falsche Werte, hier 6, 4 und 0, bevor er das richtige Ergebnis 8 anzeigt. Eine Schaltung, die das Ergebnis weiterverarbeitet, darf es deshalb erst übernehmen, wenn sicher alle Ausgänge eingeschwungen sind. Wie lange das höchstens dauert, zeigt die nächste Folie. Solche kurzzeitig falschen Werte während des Einschwingens begegnen Ihnen bei den Zählern in Termin 10 wieder.
+
+Dieses Diagramm wurde mit dem Prüfskript zu Termin 6 durch eine Simulation im Stufenmodell nachgerechnet.
+:::
+
+## Ungünstigster Fall: Der Übertrag durchläuft alle Stufen
+
+- Längster Pfad: $a_0$ oder $b_0$ → $c_1$ in $3\,t_\mathrm{G}$, dann je Stufe $2\,t_\mathrm{G}$
+- $c_n$ spätestens nach $(2n + 1)\,t_\mathrm{G}$, $s_{n-1}$ nach $2n\,t_\mathrm{G}$
+- Beispiel mit 4 Bit: $1110 + 0000 + 1 \to 1110 + 0001 + 1$, alle Ausgänge kippen
+
+| Bitbreite $n$ | 4 | 8 | 16 | 32 | 64 |
+|---|:-:|:-:|:-:|:-:|:-:|
+| $c_n$ stabil nach | $9\,t_\mathrm{G}$ | $17\,t_\mathrm{G}$ | $33\,t_\mathrm{G}$ | $65\,t_\mathrm{G}$ | $129\,t_\mathrm{G}$ |
+
+::: notes
+Wie lange dauert es im ungünstigsten Fall, bis alle Ausgänge feststehen? Dazu sucht man den längsten Pfad durch die Schaltung. Er beginnt bei $a_0$ oder $b_0$. Bis zum Übertrag $c_1$ sind es drei Gatter, also $3\,t_\mathrm{G}$: XOR, UND und ODER in Stufe 0. Jede weitere Stufe gibt den Übertrag über ein UND und ein ODER weiter, also mit $2\,t_\mathrm{G}$. Für $n$ Stufen ergibt sich für den letzten Übertrag $3 + 2(n - 1) = 2n + 1$ Gatterlaufzeiten. Das höchste Summenbit $s_{n-1}$ hängt über ein XOR-Gatter von $c_{n-1}$ ab und steht nach $2(n-1) + 1 + 1 = 2n$ Gatterlaufzeiten fest.
+
+Wird dieser längste Pfad auch tatsächlich durchlaufen? Ja, zum Beispiel bei der angegebenen Änderung. Vorher wird $1110 + 0000 + 1 = 0\,1111$ berechnet, nachher $1110 + 0001 + 1 = 1\,0000$. Die Änderung von $b_0$ erzeugt in Stufe 0 einen Übertrag über den langen Weg mit $3\,t_\mathrm{G}$, weil dort $c_0 = 1$ ist. In allen anderen Stufen ist $a_i \oplus b_i = 1$; jede Stufe gibt den Übertrag deshalb weiter. Das Summenbit $s_3$ kippt nach $8\,t_\mathrm{G}$, $c_4$ nach $9\,t_\mathrm{G}$. Das Prüfskript zu diesem Termin hat durch Simulation aller Eingangswechsel bestätigt, dass $9\,t_\mathrm{G}$ für 4 Bit tatsächlich der größte Wert ist. Ist $c_0$ fest 0, also bei einem reinen Addierer, kann der lange Weg in Stufe 0 nicht wirksam werden; dann ist der ungünstigste Fall um $1\,t_\mathrm{G}$ kürzer. Für die Abschätzung verwenden wir die Formel des längsten Pfads.
+
+Die Tabelle zeigt die Konsequenz: Die Rechendauer wächst linear mit der Bitbreite. Verdoppelt man die Bitbreite, verdoppelt sich die Rechendauer ungefähr. Ein 64-Bit-Addierer braucht im ungünstigsten Fall $129\,t_\mathrm{G}$. Je nach Zahlen kann das Ergebnis auch viel früher feststehen, wie im Beispiel der vorigen Folie. Eine Schaltung, die das Ergebnis übernimmt, kennt die Zahlen aber nicht im Voraus und muss deshalb immer den ungünstigsten Fall abwarten. Die Rechendauer im ungünstigsten Fall begrenzt so die Taktfrequenz eines Prozessors.
+:::
+
+## Vertiefung: Schneller addieren
+
+- Erzeugen und Weiterleiten je Stufe: $g_i = a_i \wedge b_i$, $p_i = a_i \oplus b_i$
+- $c_{i+1} = g_i \vee (p_i \wedge c_i)$, eingesetzt:
+  $c_2 = g_1 \vee (p_1 \wedge g_0) \vee (p_1 \wedge p_0 \wedge c_0)$
+- Carry-Lookahead: alle Überträge zweistufig aus $g_i$, $p_i$ und $c_0$, Laufzeit unabhängig von $n$
+- Preis: Gatter mit vielen Eingängen und viel mehr Gattern; in der Praxis in Blöcken
+
+Nicht prüfungsrelevant.
+
+::: notes
+Diese Folie ist eine Vertiefung und wird bei Zeitmangel übersprungen; sie ist nicht prüfungsrelevant. Sie zeigt, wie man die lange Übertragskette umgeht.
+
+In jeder Stufe kann man zwei Signale bilden, die nur von $a_i$ und $b_i$ abhängen. $g_i = a_i \wedge b_i$ bedeutet, dass die Stufe selbst einen Übertrag erzeugt, nach englisch generate. $p_i = a_i \oplus b_i$ bedeutet, dass die Stufe einen hereinkommenden Übertrag weiterleitet, nach englisch propagate. Das sind genau die beiden Ausgänge von Halbaddierer 1 im Volladdierer. Der Übertrag der Stufe ist dann $c_{i+1} = g_i \vee (p_i \wedge c_i)$. Setzt man diese Gleichung in sich selbst ein, hängt jeder Übertrag nur noch von den $g_i$, den $p_i$ und $c_0$ ab, etwa $c_2 = g_1 \vee (p_1 \wedge g_0) \vee (p_1 \wedge p_0 \wedge c_0)$. Jeder dieser Ausdrücke ist eine zweistufige Form. Im Stufenmodell steht damit jeder Übertrag nach $3\,t_\mathrm{G}$ fest, eine Gatterlaufzeit für $g_i$ und $p_i$ und zwei für die zweistufige Form, unabhängig von der Bitbreite. Dieses Verfahren heißt Carry-Lookahead, auf Deutsch etwa Übertragsvorausberechnung.
+
+Der Preis ist hoch: Für $c_n$ braucht man $n + 1$ UND-Terme mit bis zu $n + 1$ Eingängen. Gatter mit sehr vielen Eingängen sind in CMOS nicht sinnvoll und in Wirklichkeit langsamer als das Stufenmodell annimmt. In der Praxis verwendet man deshalb Blöcke von etwa vier Bit mit Vorausberechnung und verbindet die Blöcke wieder in einer Kette oder einem Baum. Digital enthält in seinen Beispielen einen solchen Addierer. Genaueres finden Sie bei Fricke im Kapitel „Arithmetische Bausteine“.
+:::
+
+## Kurzcheck: Laufzeit
+
+Ein 8-Bit-Ripple-Carry-Addierer aus Volladdierern mit je zwei Halbaddierern:
+
+- Nach wie vielen Gatterlaufzeiten steht $c_8$ spätestens fest?
+- Ein Kollege misst für $0000\,0001 + 0000\,0001$ ein Ergebnis nach $3\,t_\mathrm{G}$. Genügt es, das Ergebnis immer nach $3\,t_\mathrm{G}$ zu übernehmen?
+
+::: notes
+Der Kurzcheck dauert etwa zwei Minuten. Mit der Formel ist $c_8$ spätestens nach $(2 \cdot 8 + 1)\,t_\mathrm{G} = 17\,t_\mathrm{G}$ stabil. Wer $8 \cdot 3\,t_\mathrm{G} = 24\,t_\mathrm{G}$ rechnet, hat übersehen, dass nur in Stufe 0 der lange Weg von $a_0$, $b_0$ über drei Gatter zählt; in allen weiteren Stufen läuft der Übertrag über den kurzen Weg von $c_\mathrm{in}$ nach $c_\mathrm{out}$ mit zwei Gattern.
+
+Die zweite Frage zielt auf die Fehlvorstellung, eine Beobachtung an einem Beispiel sage etwas über alle Fälle. Im Beispiel entsteht in Stufe 0 ein Übertrag, aber Stufe 1 leitet ihn nicht weiter, weil dort $a_1 \oplus b_1 = 0$ ist. Bei anderen Zahlen läuft der Übertrag durch alle Stufen, und das Ergebnis steht erst nach $17\,t_\mathrm{G}$ fest. Eine Schaltung, die das Ergebnis übernimmt, muss deshalb immer die Laufzeit des ungünstigsten Falls abwarten. Ein beobachteter Einzelablauf ersetzt keinen Nachweis für alle Eingänge.
+:::
+
+## Digital: Schaltungen simulieren und prüfen
+
+- Ein- und Ausgänge platzieren und benennen; Simulation mit der Leertaste starten
+- Eigene Schaltung als Baustein: im selben Ordner speichern, Bauteile → Benutzerdefiniert
+- Testfall: erwartete Wahrheitstabelle als Text, Ausführen mit F8
+
+```text
+a b c s
+0 0 0 0
+0 1 0 1
+1 0 0 1
+1 1 1 0
+```
+
+::: notes
+Ab heute arbeiten Sie mit Digital, einem freien Simulationswerkzeug für digitale Schaltungen von Helmut Neemann. Der Kurs verwendet Version 0.31. Die Installation ist in der README des Kurses beschrieben: Archiv entpacken und die Datei Digital.jar mit Java ab Version 8 starten. Die folgenden Hinweise stammen aus der mitgelieferten Dokumentation; die genaue Bedienung zeigt die kurze Vorführung zu Beginn von Übung B.
+
+Eine Schaltung entsteht aus Bauteilen, die Sie aus dem Menü Bauteile auf die Arbeitsfläche ziehen und mit Leitungen verbinden: Eingänge, Ausgänge und Gatter. Jeder Ein- und Ausgang erhält über seinen Eigenschaftsdialog (rechte Maustaste) eine Bezeichnung. Mit der Leertaste starten und stoppen Sie die Simulation; durch Anklicken der Eingänge ändern Sie deren Werte. Die Leitungsfarben zeigen dann 0 und 1 an.
+
+Eine gespeicherte Schaltung lässt sich als Baustein in eine andere einbetten. Dazu speichern Sie beide Dateien im selben Ordner und fügen die Teilschaltung über Bauteile → Benutzerdefiniert ein. Die Bezeichnungen ihrer Ein- und Ausgänge erscheinen dann als Anschlüsse des Bausteins. So bauen Sie in Übung B den Volladdierer aus zwei Halbaddierern und den 4-Bit-Addierer aus vier Volladdierern.
+
+Das wichtigste Werkzeug zum Prüfen ist der Testfall, ein eigenes Bauteil. In seinen Eigenschaften steht eine Tabelle als Text: In der ersten Zeile die Namen der Ein- und Ausgänge, darunter je Zeile die Eingangswerte und die erwarteten Ausgangswerte. Das Beispiel prüft den Halbaddierer. Die Taste F8 führt alle Testfälle aus; Digital zeigt für jede Zeile an, ob die Schaltung das Erwartete liefert. Ein Testfall prüft eine Schaltung bei wenigen Eingängen vollständig, also über alle Belegungen; das ist der Prüfschritt aus Termin 4, nur automatisch. Für größere Schaltungen erzeugt man die Zeilen mit Schleifen; das Übungsblatt gibt den Testfall für den 4-Bit-Addierer vor. Außerdem ermittelt Analyse → Analyse die Wahrheitstabelle einer Schaltung und daraus minimierte Ausdrücke.
+:::
+
+## Übung B: 4-Bit-Addierer in Digital
+
+**Übungsblatt 6, Aufgabe 2** · Vorführung 5 min · Bearbeitung 23 min · Besprechung 7 min
+
+a) Halbaddierer aufbauen und mit Testfall prüfen
+b) Volladdierer aus zwei Halbaddierern, Testfall mit acht Zeilen, Analyse
+c) 4-Bit-Ripple-Carry-Addierer aus vier Volladdierern, vorgegebener Test über alle 512 Belegungen
+d) Zusatz: Fehler einbauen und vom Testfall finden lassen
+
+::: notes
+*Ablauf:* Zu Beginn führen Sie in fünf Minuten am Beamer vor, wie man in Digital Ein- und Ausgänge platziert und benennt, Gatter verbindet, die Simulation startet und einen Testfall anlegt. Danach arbeiten die Studierenden zu zweit an einem Laptop. Wer kein Gerät hat, schließt sich einer Gruppe an. Wer früh fertig ist, bearbeitet Teil d) oder beginnt mit Aufgabe 4 b).
+
+*Musterlösung:* a) Ein XOR- und ein UND-Gatter mit den Eingängen a, b und den Ausgängen s, c; der Testfall aus der Folie „Digital: Schaltungen simulieren und prüfen“ läuft fehlerfrei. b) Halbaddierer im selben Ordner speichern, zweimal über Bauteile → Benutzerdefiniert einfügen und wie in der Abbildung des Volladdierers mit einem ODER-Gatter verbinden; Ein- und Ausgänge a, b, cin, s, cout. Der Testfall enthält die acht Zeilen der Wahrheitstabelle aus Übung A. Analyse → Analyse zeigt die Wahrheitstabelle der Schaltung und minimierte Ausdrücke, die Sie mit den Ergebnissen aus Übung A vergleichen. c) Vier Volladdierer einbetten und die Überträge verketten; mit dem vorgegebenen Testfall prüft Digital alle 512 Belegungen von c0, a3 bis a0 und b3 bis b0. d) Wird etwa in einem Volladdierer das ODER durch ein XOR ersetzt, besteht der Test trotzdem, weil die beiden Überträge nie gleichzeitig 1 sind; wird ein UND durch ein ODER ersetzt, meldet der Test fehlerhafte Zeilen.
+
+*Typische Fehler:* Bezeichnungen im Testfall und an den Anschlüssen stimmen nicht überein, etwa wegen Großbuchstaben oder Leerzeichen; Teilschaltung in einem anderen Ordner gespeichert, sodass Digital sie nicht findet; Überträge in falscher Richtung verkettet, sodass $c_1$ in Stufe 3 statt in Stufe 1 eingeht; Testfall erst ganz am Ende statt nach jedem Teilschritt ausgeführt.
+
+*Moderation:* Die Bedienung von Digital ist für viele neu. Wird die Zeit knapp, ist Teil c) das Ziel der Präsenzübung; Teil d) und die Analyse in b) können ins Selbststudium verschoben werden.
+:::
+
+## Abschnitt 3: Komparatoren
+
+Bisher: Rechenschaltungen für Summe und Differenz.
+
+Frage dieses Abschnitts: Wie stellt eine Schaltung fest, ob zwei Zahlen gleich sind oder welche größer ist?
+
+::: notes
+Neben dem Rechnen ist das Vergleichen die zweite Grundaufgabe vieler digitaler Systeme. Ein Füllstandsregler vergleicht den Messwert mit einem Grenzwert, ein Speicherbaustein vergleicht eine Adresse mit seinem Adressbereich, ein Zähler wird beim Erreichen eines Endwerts zurückgesetzt. Die Schaltung, die das leistet, heißt Komparator oder Vergleicher.
+
+Wir entwickeln den Komparator wie den Addierer von einem Bit aus. Zuerst vergleichen wir zwei einzelne Bits, dann prüfen wir mehrere Bits auf Gleichheit, dann entscheiden wir, welche von zwei Zahlen größer ist. Danach sehen Sie, wie man Komparatoren zu größeren Bitbreiten zusammenschaltet und wie das Addier- und Subtrahierwerk aus Abschnitt 2 als Komparator dienen kann. In Übung C entwerfen Sie einen 2-Bit-Komparator mit dem KV-Diagramm und vergleichen ihn mit dem strukturierten Aufbau.
+:::
+
+## Wozu vergleichen?
+
+- Vergleich zweier vorzeichenloser Zahlen $A$ und $B$ mit je $n$ Bit
+- Drei Ausgänge: $G$ ($A > B$), $E$ ($A = B$), $L$ ($A < B$)
+- Für jede Belegung ist genau einer der drei Ausgänge 1
+- Beispiele: Füllstand ≥ Grenzwert, Zählerstand = Endwert, Adresse im Bereich
+
+::: notes
+Ein Komparator erhält zwei Zahlen $A$ und $B$ mit derselben Bitbreite $n$, hier als vorzeichenlose Dualzahlen. Er hat drei Ausgänge. $G$ ist 1, wenn $A$ größer ist als $B$, nach englisch greater. $E$ ist 1, wenn beide gleich sind, nach equal. $L$ ist 1, wenn $A$ kleiner ist, nach less. In Datenblättern und in Digital heißen diese Ausgänge oft einfach $A > B$, $A = B$ und $A < B$.
+
+Für jedes Zahlenpaar trifft genau einer der drei Fälle zu. Deshalb ist für jede Belegung genau ein Ausgang 1. Daraus folgt, dass man einen der drei Ausgänge aus den anderen beiden gewinnen kann, etwa $L = \overline{G \vee E}$. Viele Anwendungen brauchen ohnehin nur einen Ausgang oder eine Kombination, etwa „größer oder gleich“ als $G \vee E$.
+
+Die Beispiele zeigen typische Anwendungen. Ein Füllstandsregler schaltet die Pumpe ab, wenn der Messwert den Grenzwert erreicht oder überschreitet. Ein Zähler wird zurückgesetzt, wenn sein Stand gleich dem Endwert ist; dafür genügt der Ausgang $E$. Ein Baustein reagiert nur auf Adressen in seinem Bereich. Ist einer der beiden Werte eine feste Konstante, vereinfacht sich der Komparator erheblich; das untersuchen Sie in Aufgabe 6. Für Zahlen im Zweierkomplement gelten andere Regeln für „größer“; wir betrachten hier nur vorzeichenlose Zahlen.
+:::
+
+## 1-Bit-Komparator
+
+![1-Bit-Komparator mit den Ausgängen G, E und L.](../assets/images/t06_komparator1.svg){fig-alt="Schaltung mit den Eingängen a und b. Ein UND-Gatter mit negiertem b-Eingang, gezeichnet als Kreis am Eingang, liefert G. Ein XOR-Gatter mit Kreis am Ausgang, also ein XNOR, liefert E. Ein UND-Gatter mit negiertem a-Eingang liefert L."}
+
+$$G = a \wedge \overline{b}, \qquad E = \overline{a \oplus b}, \qquad L = \overline{a} \wedge b$$
+
+::: notes
+Für ein einzelnes Bit gibt es nur vier Belegungen. $a > b$ gilt nur für $a = 1$, $b = 0$; das ergibt $G = a \wedge \overline{b}$. $a < b$ gilt nur für $a = 0$, $b = 1$; das ergibt $L = \overline{a} \wedge b$. Gleichheit gilt für 00 und 11, also wenn die Bits nicht verschieden sind: $E = \overline{a \oplus b}$, die Äquivalenz.
+
+In der Schaltung sind die Negationen der Eingänge als Kreise an den Gattereingängen gezeichnet, wie in IEC 60617 üblich. Das XOR-Gatter mit dem Kreis am Ausgang ist ein XNOR-Gatter. Prüfen Sie an der Schaltung, dass für jede Belegung genau ein Ausgang 1 ist: Für 00 und 11 ist nur $E = 1$, für 10 nur $G$, für 01 nur $L$.
+
+Dieser 1-Bit-Komparator ist der Baustein für die folgenden Folien. Für mehrere Bits bezeichnen wir die Ausgänge des Vergleichs der Stelle $i$ mit $G_i$, $E_i$ und $L_i$.
+:::
+
+## Gleichheit von n Bit
+
+![Gleichheitsprüfung für 4 Bit mit vier XNOR-Gattern und einem UND-Gatter.](../assets/images/t06_gleichheit4.svg){fig-alt="Vier XNOR-Gatter, jeweils ein XOR-Rechteck mit Kreis am Ausgang, vergleichen a3 mit b3, a2 mit b2, a1 mit b1 und a0 mit b0. Ihre Ausgänge führen auf ein UND-Gatter mit vier Eingängen, dessen Ausgang E, also A gleich B, ist."}
+
+$$E = E_3 \wedge E_2 \wedge E_1 \wedge E_0 \quad \text{mit } E_i = \overline{a_i \oplus b_i}$$
+
+::: notes
+Zwei Zahlen sind genau dann gleich, wenn sie in jeder Stelle übereinstimmen. Man vergleicht deshalb jede Stelle mit einem XNOR-Gatter und verknüpft die Ergebnisse mit UND. Für 4 Bit braucht man vier XNOR-Gatter und ein UND-Gatter mit vier Eingängen; die Laufzeit beträgt im Stufenmodell $2\,t_\mathrm{G}$, unabhängig davon, an welcher Stelle sich die Zahlen unterscheiden.
+
+Eine gleichwertige Variante verwendet XOR-Gatter, die für jede Stelle „verschieden“ melden, und ein NOR-Gatter: Die Zahlen sind gleich, wenn keine Stelle verschieden ist. Nach De Morgan sind beide Varianten dieselbe Funktion.
+
+Vorsicht vor einem naheliegenden Fehlschluss: Man könnte meinen, eine Kette von XOR-Gattern über alle acht Bits melde Gleichheit, wenn ihr Ausgang 0 ist. Diese Kette ist aber die Paritätsfunktion aus Termin 3. Sie meldet nur, ob die Anzahl der Einsen in $A$ und $B$ zusammen gerade ist. Unterscheiden sich die Zahlen in zwei Stellen, etwa $A = 0011$ und $B = 0000$, ist die Parität gerade, und die Kette meldet fälschlich Gleichheit. Wie beim Paritätsbit erkennt man so nur eine ungerade Anzahl von Unterschieden. Für den Gleichheitstest muss jede Stelle einzeln geprüft und das Ergebnis mit UND verknüpft werden.
+:::
+
+## Größer: Die erste ungleiche Stelle entscheidet
+
+- Dezimal: $4721$ und $4712$ stimmen in Tausendern und Hundertern überein, die Zehner entscheiden
+- Dual, 2 Bit: $G = G_1 \vee (E_1 \wedge G_0)$
+- Dual, 4 Bit:
+  $$G = G_3 \vee (E_3 \wedge G_2) \vee (E_3 \wedge E_2 \wedge G_1) \vee (E_3 \wedge E_2 \wedge E_1 \wedge G_0)$$
+- $L$ entsprechend mit $L_i$ statt $G_i$
+
+::: notes
+Wie entscheidet man, welche von zwei Zahlen größer ist? Bei Dezimalzahlen gleicher Stellenzahl geht man von links nach rechts vor. 4721 und 4712 stimmen in den Tausendern und den Hundertern überein. In den Zehnern ist $2 > 1$, also ist 4721 größer. Die Einer spielen keine Rolle mehr, obwohl dort $1 < 2$ ist. Entscheidend ist die erste ungleiche Stelle von links, weil sie mehr wiegt als alle niederwertigeren Stellen zusammen.
+
+Bei Dualzahlen gilt dasselbe. Mit 2 Bit ist $A > B$, wenn die höhere Stelle entscheidet, also $G_1 = 1$, oder wenn die höheren Stellen gleich sind und die niedrigere Stelle entscheidet, also $E_1 \wedge G_0 = 1$. Für 4 Bit setzt sich das fort: Jeder Term steht für eine Stelle, die als erste ungleiche Stelle von links für $A$ ausfällt; alle höheren Stellen müssen gleich sein. Die Terme schließen sich gegenseitig aus, und genau einer ist 1, wenn $A > B$ gilt. Für $L$ ersetzt man $G_i$ durch $L_i$. Gleichheit liefert $E = E_3 \wedge E_2 \wedge E_1 \wedge E_0$ wie auf der vorigen Folie.
+
+Ein häufiger Irrtum ist, dass die Zahl mit mehr Einsen größer sei. $1000$ hat eine Eins, $0111$ hat drei, aber $1000 = 8$ ist größer als $0111 = 7$, weil sich die Zahlen schon im MSB unterscheiden. Die Formel liefert $G = G_3 = 1$.
+
+Diese Gleichungen sind kein Ergebnis einer Minimierung, sondern eines strukturierten Entwurfs aus 1-Bit-Komparatoren. In Übung C vergleichen Sie für 2 Bit beide Wege.
+:::
+
+## Komparatoren kaskadieren
+
+![Zwei 4-Bit-Vergleicher zu einem 8-Bit-Vergleicher kaskadiert.](../assets/images/t06_kaskade.svg){fig-alt="Zwei Blöcke mit der Aufschrift 4-Bit-Vergleicher. Der rechte Block vergleicht a3 bis a0 mit b3 bis b0; seine Kaskadeneingänge größer, gleich und kleiner auf der rechten Seite liegen fest auf 0, 1 und 0. Seine Ausgänge G, E und L auf der linken Seite führen als G_L, E_L und L_L auf die Kaskadeneingänge des linken Blocks, der a7 bis a4 mit b7 bis b4 vergleicht. Dessen Ausgänge G, E und L sind die Ausgänge des 8-Bit-Vergleichers."}
+
+$$G = G_H \vee (E_H \wedge G_L), \quad E = E_H \wedge E_L, \quad L = L_H \vee (E_H \wedge L_L)$$
+
+::: notes
+Wie beim Addierer möchte man größere Komparatoren aus kleineren zusammensetzen. Die Regel der vorigen Folie gilt auch für Gruppen von Stellen: Vergleicht der obere Block die höherwertigen Bits und liefert $G_H$, $E_H$, $L_H$, und der untere Block die niederwertigen Bits mit $G_L$, $E_L$, $L_L$, dann entscheidet der obere Block, außer wenn seine Bits gleich sind; dann entscheidet der untere. Das ergibt die drei Gleichungen auf der Folie. Der Index H steht für die höherwertigen, L für die niederwertigen Bits.
+
+Damit man dafür keine zusätzlichen Gatter braucht, haben Komparatorbausteine Kaskadeneingänge. Ein Kaskadeneingang nimmt das Ergebnis eines niederwertigeren Komparators entgegen und wertet es aus, wenn die eigenen Bits gleich sind. Beim untersten Block gibt es nichts Niederwertigeres. Seine Kaskadeneingänge werden deshalb fest auf $0, 1, 0$ gelegt, also auf „gleich“. Damit liefert er genau sein eigenes Vergleichsergebnis. Wer sie dagegen auf 0, 0, 0 legt, erhält bei gleichen Zahlen an keinem Ausgang eine 1.
+
+Der Ergebnisfluss läuft wie der Übertrag beim Ripple-Carry-Addierer von den niederwertigen zu den höherwertigen Stellen. Entsprechend wächst auch hier die Laufzeit mit der Anzahl der Blöcke. Die Bibliothek von Digital enthält mit dem 7485 das Modell eines klassischen 4-Bit-Komparators aus der 74xx-Logikfamilie mit solchen Kaskadeneingängen.
+:::
+
+## Vergleichen durch Subtrahieren
+
+Das Addier- und Subtrahierwerk berechnet $A - B$ als $A + \overline{B} + 1$ (vorzeichenlos):
+
+- $C = 1$ genau dann, wenn $A \geq B$ (kein Borgen)
+- Alle $s_i = 0$ genau dann, wenn $A = B$
+- $A > B$: $C = 1$ und nicht alle $s_i = 0$
+
+Beispiel: $0110 - 0011 = 0011$, $C = 1$; $0011 - 0110 = 1101$, $C = 0$
+
+::: notes
+Wer schon ein Addier- und Subtrahierwerk hat, braucht für den Vergleich keinen eigenen Komparator. Man berechnet $A - B$ und wertet nur die Flags aus. Aus Termin 2 wissen Sie, dass bei der Subtraktion vorzeichenloser Zahlen $C = 0$ das Borgen anzeigt, also $A < B$. Umgekehrt bedeutet $C = 1$, dass $A \geq B$ gilt. Die Differenz ist genau dann 0, wenn $A = B$ ist; das erkennt ein NOR-Gatter über alle Summenbits. „Größer“ ergibt sich als $C = 1$ und Differenz ungleich 0.
+
+Im ersten Beispiel ist $6 - 3 = 3$ mit $C = 1$, also $A \geq B$, und die Differenz ist nicht 0, also $A > B$. Im zweiten Beispiel ist $C = 0$, also $A < B$; das Muster 1101 ist die Differenz $-3$ im Zweierkomplement.
+
+Viele Prozessoren vergleichen genau so: Ein Vergleichsbefehl subtrahiert, verwirft das Ergebnis und setzt nur die Flags, die ein folgender Sprungbefehl auswertet. Der Preis ist die Laufzeit: Das Ergebnis steht erst fest, wenn der Übertrag durch alle Stufen gelaufen ist, während die Gleichheitsprüfung mit XNOR und UND nach $2\,t_\mathrm{G}$ fertig ist. Für Zahlen im Zweierkomplement gilt die Regel mit $C$ nicht; dort braucht man das Vorzeichen des Ergebnisses und den Überlauf $V$. Das ist Stoff der Mikrocomputertechnik.
+:::
+
+## Kurzcheck: Komparatoren
+
+- Ein Kollege prüft $A = B$ für 4 Bit mit einer XOR-Kette über alle acht Bits: Ausgang 0 bedeute „gleich“. Finden Sie ein Gegenbeispiel.
+- Ein 4-Bit-Komparator erhält $A = 1000$ und $B = 0111$. Welche Ausgänge sind 1?
+- Die Kaskadeneingänge des untersten Blocks liegen auf 0, 0, 0. Was liefert der Komparator für $A = B$?
+
+::: notes
+Der Kurzcheck dauert etwa drei Minuten. Erstens: Die XOR-Kette berechnet die Parität aller acht Bits. Sie ist 0, wenn die Anzahl der Einsen in $A$ und $B$ zusammen gerade ist. Jedes Paar, das sich in zwei Stellen unterscheidet, ist ein Gegenbeispiel, etwa $A = 0011$ und $B = 0000$: Die Kette liefert 0 und meldet Gleichheit. Auch $A = 0001$, $B = 0010$ ist ein Gegenbeispiel. Ein Gleichheitstest braucht ein XNOR je Stelle und ein UND.
+
+Zweitens: Die erste ungleiche Stelle von links ist das MSB, dort ist $a_3 = 1 > b_3 = 0$. Also ist $G = 1$, $E = 0$, $L = 0$. Dass $B$ mehr Einsen hat, spielt keine Rolle.
+
+Drittens: Bei gleichen Zahlen entscheiden die Kaskadeneingänge. Liegen sie alle auf 0, liefert der Komparator $G = E = L = 0$; die Regel, dass genau ein Ausgang 1 ist, ist verletzt, und eine nachfolgende Schaltung, die auf $E$ wartet, reagiert nie. Richtig ist die Belegung 0, 1, 0.
+:::
+
+## Übung C: 2-Bit-Komparator entwerfen
+
+**Übungsblatt 6, Aufgabe 3** · Bearbeitung 15 min · Besprechung 5 min
+
+a) Wahrheitstabelle für $G$, $E$, $L$ mit $a_1, a_0, b_1, b_0$
+b) Minimale disjunktive Form von $G$ mit dem KV-Diagramm
+c) $E$ im KV-Diagramm: Warum gibt es keine Blöcke? $L$ aus $G$ und $E$
+d) Strukturierter Entwurf mit 1-Bit-Komparatoren und Vergleich des Aufwands
+
+::: notes
+*Ablauf:* Einzeln oder zu zweit bearbeiten. Wer früh fertig ist, prüft die Lösung in Digital mit dem auf dem Übungsblatt angegebenen Testfall oder beginnt mit Aufgabe 6. Teil a) und b) wenden den Entwurfsweg an, Teil c) verlangt eine Begründung aus der Struktur, Teil d) einen Vergleich zweier Entwürfe.
+
+*Musterlösung:* a) Mit der Zeilennummer $4\,A + B$ ist $G = 1$ in den Zeilen 4, 8, 9, 12, 13, 14, $E = 1$ in 0, 5, 10, 15, $L = 1$ in den übrigen sechs Zeilen. b) Drei Blöcke: $G = (a_1 \wedge \overline{b_1}) \vee (a_0 \wedge \overline{b_1} \wedge \overline{b_0}) \vee (a_1 \wedge a_0 \wedge \overline{b_0})$, drei Terme mit acht Variablen, eindeutig minimal. c) Die vier Einsen von $E$ liegen auf der Diagonale und sind nicht benachbart: Ändert man ein Bit, sind die Zahlen nicht mehr gleich. Die minimale disjunktive Form hat vier Minterme; kürzer ist $E = \overline{a_1 \oplus b_1} \wedge \overline{a_0 \oplus b_0}$. $L = \overline{G \vee E}$, weil genau ein Ausgang 1 ist. d) $G = G_1 \vee (E_1 \wedge G_0)$ mit $G_1 = a_1 \wedge \overline{b_1}$, $E_1 = \overline{a_1 \oplus b_1}$, $G_0 = a_0 \wedge \overline{b_0}$. Für $E$ zweistufig vier UND-Gatter mit je vier Eingängen und ein ODER-Gatter, also fünf Gatter, strukturiert zwei XNOR und ein UND, also drei Gatter; $E_1$ wird zusätzlich für $G$ genutzt.
+
+*Typische Fehler:* in a) die Zeilen von $A$ und $B$ verwechseln, also $G$ und $L$ vertauschen; in b) den Term $a_1 \wedge a_0 \wedge \overline{b_0}$ übersehen, der das Feld 14 abdeckt; in c) Einsen auf der Diagonale zu Blöcken zusammenfassen.
+:::
+
+## Zurück zur Einstiegsfrage (2/2)
+
+| Frage | Antwort |
+|---|---|
+| Was wird weitergegeben? | Der Übertrag, ein Bit je Stelle |
+| Sind alle Stellen gleichzeitig fertig? | Nein: Jede Stufe wartet auf den Übertrag ihrer Nachbarin |
+| Rechendauer bei 4 und 64 Bit? | Ungünstigster Fall $9\,t_\mathrm{G}$ bzw. $129\,t_\mathrm{G}$, linear in $n$ |
+| Im Beispiel 0110 + 0111? | Ergebnis nach $3\,t_\mathrm{G}$; übernommen wird trotzdem erst nach $9\,t_\mathrm{G}$ |
+
+::: notes
+Zum Abschluss kehren wir zur Einstiegsfrage zurück. Das Ergebnis der Addition ist $0110 + 0111 = 1101$. Von Stelle zu Stelle weitergegeben wird nur der Übertrag. Im Ripple-Carry-Addierer ist das die Leitung vom Übertragsausgang einer Stufe zum Übertragseingang ihrer linken Nachbarin.
+
+Die zweite Frage war, was daraus für die Rechendauer folgt. Die Vorstellung, alle Stellen seien gleichzeitig fertig, weil die Volladdierer nebeneinander liegen und parallel arbeiten, trifft nicht zu. Die Volladdierer arbeiten zwar gleichzeitig, aber jede Stufe kann ihr endgültiges Ergebnis erst liefern, wenn der Übertrag ihrer rechten Nachbarin feststeht. Im Stufenmodell braucht der Übertrag je Stufe $2\,t_\mathrm{G}$, und im ungünstigsten Fall durchläuft er alle Stufen. Der letzte Übertrag steht nach $(2n + 1)\,t_\mathrm{G}$ fest: bei 4 Bit nach $9\,t_\mathrm{G}$, bei 64 Bit nach $129\,t_\mathrm{G}$. Die Rechendauer wächst linear mit der Bitbreite.
+
+Auch die Vermutung, die Rechendauer hänge von den Zahlen ab, ist richtig, aber nicht hilfreich. Bei der Einstiegsaufgabe entstehen die Überträge in den Stufen 1 und 2 selbst, weil dort $a_i = b_i = 1$ ist; sie müssen nicht weit laufen. Im Stufenmodell steht das Ergebnis deshalb schon nach $3\,t_\mathrm{G}$ fest, wenn die Eingänge von 0000 + 0000 auf diese Werte wechseln. Eine Schaltung, die das Ergebnis übernimmt, kennt die Zahlen aber nicht im Voraus und muss den ungünstigsten Fall abwarten. Deshalb begrenzt der längste Pfad die Taktfrequenz. Schnellere Addierer, etwa mit Übertragsvorausberechnung, verkürzen diesen Pfad auf Kosten zusätzlicher Gatter.
+:::
+
+## Zusammenfassung
+
+- Halbaddierer: $s = a \oplus b$, $c = a \wedge b$; Volladdierer mit Übertragseingang: $a + b + c_\mathrm{in} = 2\,c_\mathrm{out} + s$
+- Volladdierer aus zwei HA und ODER: $s = a \oplus b \oplus c_\mathrm{in}$, $c_\mathrm{out} = (a \wedge b) \vee ((a \oplus b) \wedge c_\mathrm{in})$
+- Ripple-Carry-Addierer: $n$ Volladdierer in Kette; mit XOR und $M$ auch Subtraktion
+- Stufenmodell: $c_n$ spätestens nach $(2n + 1)\,t_\mathrm{G}$, linear in $n$
+- Komparator: $E = \bigwedge_i \overline{a_i \oplus b_i}$; die erste ungleiche Stelle von oben entscheidet über $G$ und $L$
+
+::: notes
+Fassen wir zusammen. Eine Stelle der Addition verarbeitet im Allgemeinen drei Bits: die beiden Operandenbits und den Übertrag der Nachbarstelle. Der Halbaddierer addiert nur zwei Bits; der Volladdierer addiert drei und liefert Summenbit und Übertrag. Seine Gleichungen lassen sich aus der Wahrheitstabelle oder aus dem Aufbau mit zwei Halbaddierern herleiten; das Summenbit ist die Paritätsfunktion der drei Eingänge, der Übertrag die Mehrheitsfunktion.
+
+Der Ripple-Carry-Addierer verkettet $n$ Volladdierer über ihre Überträge. Mit einem XOR-Gatter vor jedem b-Eingang und der Steuerleitung $M$ am Übertragseingang $c_0$ subtrahiert dieselbe Schaltung, und ein weiteres XOR-Gatter liefert den Überlauf.
+
+Im Stufenmodell hat jedes Gatter die Laufzeit $t_\mathrm{G}$. Der Übertrag braucht je Stufe $2\,t_\mathrm{G}$; im ungünstigsten Fall steht der letzte Übertrag nach $(2n + 1)\,t_\mathrm{G}$ fest. Die Rechendauer wächst linear mit der Bitbreite, und während des Einschwingens liefert der Addierer vorübergehend falsche Werte.
+
+Ein Komparator prüft Gleichheit mit einem XNOR-Gatter je Stelle und einem UND-Gatter. Über „größer“ und „kleiner“ entscheidet die erste ungleiche Stelle von links. Komparatoren lassen sich über Kaskadeneingänge verketten, und ein Subtrahierwerk kann über die Flags vergleichen.
+
+Prüfen Sie sich anhand der Lernziele: Können Sie den Volladdierer aus seiner Wahrheitstabelle herleiten und zu einem n-Bit-Addierer verschalten, begründen, warum dessen Laufzeit mit der Bitbreite wächst, und einen 2-Bit-Komparator entwerfen?
+:::
+
+## Selbststudium bis Termin 7
+
+Übungsblatt 6, Aufgaben 4–6 (ca. 1 h, dazu ca. 1 h Nacharbeit):
+
+- 4 Prüfungsnah: Addier- und Subtrahierwerk von Hand, mit $C$ und $V$; Aufbau in Digital
+- 5 Laufzeit eines 8-Bit-Addierers und Zeitverlauf einer Addition
+- 6 Komparatoren für 12 Bit, Vergleich mit Konstanten, Vergleich durch Subtraktion
+
+Formelsammlung: Gleichungen von HA und VA, Laufzeit $(2n + 1)\,t_\mathrm{G}$, Gleichungen des Komparators und der Kaskade
+
+::: notes
+Für das Selbststudium bis Termin 7 sind die Aufgaben 4 bis 6 des Übungsblatts 6 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Sie berechnen mit dem Addier- und Subtrahierwerk von Hand Ergebnis, Übertrag und Überlauf für vier Fälle und bauen das Werk in Digital auf. In Aufgabe 5 bestimmen Sie die Laufzeit eines 8-Bit-Addierers für zwei Varianten des Volladdierers und verfolgen eine Addition im Stufenmodell Schritt für Schritt. Aufgabe 6 überträgt die Komparatoren auf neue Situationen: einen 12-Bit-Komparator aus drei Blöcken, den Vergleich mit einer festen Konstante und den Vergleich über die Flags eines Subtrahierwerks.
+
+Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie. Zu Beginn von Termin 7 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um die Gleichungen von Halb- und Volladdierer, die Laufzeitformel des Ripple-Carry-Addierers im Stufenmodell und die Gleichungen des Komparators einschließlich der Kaskade. Zum Nachlesen eignen sich bei Fricke das Kapitel „Arithmetische Bausteine“, bei Gehrke/Winzker das Kapitel „Schaltungsstrukturen“.
+:::
+
+## Ausblick auf Termin 7
+
+- Eine Aufzuganzeige zeigt die Stockwerke 0–9: Wie viele Leitungen braucht ihre Ansteuerung mindestens?
+- Multiplexer, Demultiplexer, Decoder und Encoder
+- 7-Segment-Ansteuerung mit Don't-Cares
+
+::: notes
+Termin 7 setzt die kombinatorischen Schaltungskomponenten fort. Die Einstiegsfrage betrifft die Anzeige eines Aufzugs, die die Stockwerke 0 bis 9 auf einer 7-Segment-Anzeige darstellt. Überlegen Sie bis dahin, wie viele Eingangsleitungen die Ansteuerung mindestens braucht und nach welcher Regel ein einzelnes Segment leuchtet.
+
+Neu sind Bausteine, die Daten auswählen und verteilen, Multiplexer und Demultiplexer, sowie Bausteine, die zwischen Codes umsetzen, Decoder und Encoder. Bei der 7-Segment-Ansteuerung brauchen Sie wieder das KV-Diagramm mit Don't-Cares aus Termin 5. Digital verwenden Sie weiter; halten Sie Ihre Schaltungen von heute bereit.
+:::

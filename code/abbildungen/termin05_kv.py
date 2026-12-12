@@ -133,7 +133,8 @@ class KV:
     caption_text: str | None = None
     show_index: bool = True
     func: str = "y"                    # Name in der Legende, etwa "y" oder "y₁"
-    names: str = ""                    # Variablennamen, erste Variable = MSB (Standard: a, b, c, d)
+    names: str | tuple = ""            # Variablennamen, erste Variable = MSB (Standard: a, b, c, d);
+                                       # als Tupel auch mit Index, etwa ("a₁", "a₀", "b₁", "b₀")
 
     def __post_init__(self):
         self.names = self.names or VARS[:self.n]
@@ -190,10 +191,39 @@ def is_valid_block(cells: frozenset[int], n: int) -> bool:
 # ---------------------------------------------------------------------------
 # Zeichnen
 # ---------------------------------------------------------------------------
+# Indizes als Unicode-Zeichen (₀, ₁, ᵢₙ …) sind in manchen Schriften schlecht lesbar (₀ wie „o“).
+# Mit SUB_TSPAN = True werden sie als verkleinerte, tiefgestellte Ziffern bzw. Buchstaben gesetzt.
+# Voreinstellung False, damit die Abbildungen von Termin 5 unverändert bleiben.
+SUB_TSPAN = False
+SUBS = {**{chr(0x2080 + d): str(d) for d in range(10)}, "ᵢ": "i", "ₙ": "n", "ₒ": "o", "ᵤ": "u", "ₜ": "t"}
+
+
+def sub_markup(s: str, size: float) -> str:
+    if not SUB_TSPAN or not any(ch in SUBS for ch in s):
+        return s
+    teile: list[list] = []                 # Abschnitte [tief?, Text]
+    for ch in s:
+        tief = ch in SUBS
+        if teile and teile[-1][0] == tief:
+            teile[-1][1] += SUBS.get(ch, ch)
+        else:
+            teile.append([tief, SUBS.get(ch, ch)])
+    dy, out, unten = 0.25 * size, [], False
+    for tief, txt in teile:
+        if tief:
+            out.append(f'<tspan dy="{dy:.1f}" font-size="{0.68 * size:.1f}">{txt}</tspan>')
+        elif unten:
+            out.append(f'<tspan dy="{-dy:.1f}">{txt}</tspan>')
+        else:
+            out.append(txt)
+        unten = tief
+    return "".join(out)
+
+
 def text(x, y, s, size=20, anchor="middle", weight="normal", cls=None) -> str:
     c = f' class="{cls}"' if cls else ""
     return (f'<text{c} x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" '
-            f'font-weight="{weight}">{s}</text>')
+            f'font-weight="{weight}">{sub_markup(s, size)}</text>')
 
 
 def term_glyphs(block: Block, names: str):
@@ -224,23 +254,39 @@ def term_glyphs(block: Block, names: str):
 ADV = {"∧": 26, "∨": 26, "(": 9, ")": 9}
 
 
+def adv(g: str) -> float:
+    """Vorschub eines Zeichens; Variablennamen mit Index (etwa „a₁“, „cᵢₙ“) sind breiter."""
+    if g in ADV:
+        return ADV[g]
+    return 13 + 8 * (len(g) - 1)
+
+
 def glyph_width(glyphs, size=21) -> float:
     k = size / 21
-    return sum(ADV.get(g, 13) * k for g, _ in glyphs)
+    return sum(adv(g) * k for g, _ in glyphs)
 
 
 def draw_glyphs(x, y, glyphs, size=21) -> list[str]:
-    """Zeichen mit festen Abständen; Überstrich über negierten Variablen."""
+    """Zeichen mit festen Abständen; Überstrich über negierten Variablen (bei Index nur über dem Buchstaben)."""
     out, k = [], size / 21
     for g, neg in glyphs:
-        w = ADV.get(g, 13) * k
-        cx = x + w / 2
-        out.append(text(cx, y, g, size, weight="600" if g.isalpha() else "normal"))
+        w = adv(g) * k
+        if len(g) == 1:
+            cx = x + w / 2
+            out.append(text(cx, y, g, size, weight="600" if g.isalpha() else "normal"))
+        else:
+            cx = x + 6.5 * k
+            out.append(text(x, y, g, size, anchor="start", weight="600"))
         if neg:
             yb = y - 0.80 * size
             out.append(f'<line class="bar" x1="{cx - 5.2 * k:.1f}" y1="{yb:.1f}" x2="{cx + 5.2 * k:.1f}" y2="{yb:.1f}"/>')
         x += w
     return out
+
+
+def axis_label(names) -> str:
+    """Achsenbeschriftung: einbuchstabige Namen ohne, Namen mit Index mit Abstand."""
+    return "".join(names) if all(len(n) == 1 for n in names) else " ".join(names)
 
 
 def stroke_attrs(style: dict) -> str:
@@ -286,8 +332,8 @@ def draw_panel(kv: KV, ox: float, oy: float, pid: str) -> list[str]:
     gx, gy = ox + HW, oy + HH
     # Kopf mit Diagonale
     out.append(f'<line class="grid" x1="{ox + 4:.1f}" y1="{oy + 4:.1f}" x2="{gx:.1f}" y2="{gy:.1f}"/>')
-    out.append(text(gx - 6, oy + 22, kv.names[rb:], 19, anchor="end", weight="600"))
-    out.append(text(ox + 6, gy - 6, kv.names[:rb], 19, anchor="start", weight="600"))
+    out.append(text(gx - 6, oy + 22, axis_label(kv.names[rb:]), 19, anchor="end", weight="600"))
+    out.append(text(ox + 6, gy - 6, axis_label(kv.names[:rb]), 19, anchor="start", weight="600"))
     for c in range(nc):
         lab = format(GRAY[cb][c], f"0{cb}b")
         out.append(text(gx + c * S + S / 2, gy - 12, lab, 19))

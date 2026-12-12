@@ -27,7 +27,7 @@ Jeder Termin umfasst 4 UE. Pro Termin: Folien (Reveal.js) und Handout-PDF in der
 | 3 | Fehlererkennung & Boolesche Algebra | Gray-Code, Parität, Hamming-Distanz, Axiome, De Morgan | [Folien](vorlesungen/03_fehlererkennung_schaltalgebra.html) · [Handout](vorlesungen/03_fehlererkennung_schaltalgebra-handout.pdf) | [Blatt](labs/lab_03_fehlererkennung_schaltalgebra.pdf) · [Lösung](labs/lab_03_fehlererkennung_schaltalgebra-musterloesung.pdf) |
 | 4 | Logische Funktionen & Normalformen | Wahrheitstabelle, DNF, KNF, Gatter, NAND/NOR-Universalität | [Folien](vorlesungen/04_funktionen_normalformen.html) · [Handout](vorlesungen/04_funktionen_normalformen-handout.pdf) | [Blatt](labs/lab_04_funktionen_normalformen.pdf) · [Lösung](labs/lab_04_funktionen_normalformen-musterloesung.pdf) |
 | 5 | Systematische Vereinfachung | KV-Diagramm bis 4 Variablen, Primimplikanten, Don't-Cares, Bündelminimierung | [Folien](vorlesungen/05_systematische_vereinfachung.html) · [Handout](vorlesungen/05_systematische_vereinfachung-handout.pdf) | [Blatt](labs/lab_05_systematische_vereinfachung.pdf) · [Lösung](labs/lab_05_systematische_vereinfachung-musterloesung.pdf) |
-| 6 | Kombinatorische Schaltungskomponenten I | Halb- und Volladdierer, Ripple-Carry-Addierer, Komparator | — | — |
+| 6 | Kombinatorische Schaltungskomponenten I | Halb- und Volladdierer, Ripple-Carry-Addierer, Laufzeit, Komparator, Einstieg in Digital | [Folien](vorlesungen/06_kombinatorische_komponenten_1.html) · [Handout](vorlesungen/06_kombinatorische_komponenten_1-handout.pdf) | [Blatt](labs/lab_06_kombinatorische_komponenten_1.pdf) · [Lösung](labs/lab_06_kombinatorische_komponenten_1-musterloesung.pdf) |
 | 7 | Kombinatorische Schaltungskomponenten II | Multiplexer, Demultiplexer, Decoder/Encoder, 7-Segment-Ansteuerung | — | — |
 
 ### Kapitel 2: Sequenzielle Logik (Schaltwerke) (Termine 8–12)
@@ -77,6 +77,17 @@ Definitionen, Terminologie und didaktischer Aufbau orientieren sich an diesen be
 | **Digital** (v0.31, Java ab Version 8) | Schaltnetze und Schaltwerke simulieren und mit Testfällen prüfen, Automaten entwerfen, ab Termin 6 | [github.com/hneemann/Digital](https://github.com/hneemann/Digital) |
 | **QuizAcademy** | Wiederholungsquiz zu Beginn jedes Termins | Zugang über die Lehrveranstaltung |
 | **Datenblatt eines 74HC-Logikbausteins** (Hersteller und Version noch festzulegen) | Pegel, Störspannungsabstand und Zeitverhalten in Termin 14 | — |
+
+### Digital installieren
+
+Installieren Sie Digital bis Termin 6 auf Ihrem Laptop:
+
+1. Prüfen Sie, ob eine Java-Laufzeitumgebung ab Version 8 vorhanden ist: `java -version` in der Kommandozeile. Andernfalls installieren Sie eine aktuelle Java-Laufzeitumgebung (JRE oder JDK).
+2. Laden Sie `Digital.zip` der Version v0.31 von der [Release-Seite des Projekts](https://github.com/hneemann/Digital/releases/tag/v0.31) herunter und entpacken Sie das Archiv in einen beliebigen Ordner. Eine Installation ist nicht nötig.
+3. Starten Sie Digital unter Windows mit `Digital.exe`, unter Linux mit `Digital.sh` und unter macOS sowie auf allen Systemen mit `java -jar Digital.jar` im entpackten Ordner. Treten unter Windows mit hochauflösenden Bildschirmen Darstellungsfehler auf, verwenden Sie laut der beiliegenden Datei `Windows_Read.me` stattdessen `Digital_noD3D.exe`.
+4. Die Dokumentation liegt im Ordner `docu/`, auf Deutsch als `Documentation_de.pdf`.
+
+Legen Sie für jede Übung einen eigenen Ordner an: Digital findet eingebettete Teilschaltungen nur im selben Ordner oder in Unterordnern.
 
 ## OER und Lizenz
 

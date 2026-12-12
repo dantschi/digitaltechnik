@@ -228,7 +228,12 @@ def check(fig: Figure, fname: str) -> None:
     rects = []
     for g in fig.gates:
         x0, y0, x1, y1 = g.rect()
-        rects.append((g.name, x0 - (2 * R if g.neg_in else 0), y0, x1 + (2 * R if g.neg_out else 0), y1))
+        rects.append((g.name, x0, y0, x1 + (2 * R if g.neg_out else 0), y1))
+        # Negationskreise an Eingängen als eigene Flächen: Eine Leitung zu einem nicht negierten
+        # Eingang desselben Gatters darf daneben bis an den Gatterrand führen.
+        for i in g.neg_in:
+            px, py = g.in_pin(i)
+            rects.append((f"{g.name}.Kreis{i}", px, py - R, x0, py + R))
     for (n1, *r1), (n2, *r2) in itertools.combinations(rects, 2):
         if r1[0] < r2[2] and r2[0] < r1[2] and r1[1] < r2[3] and r2[1] < r1[3]:
             err.append(f"Gatter {n1} und {n2} überlappen")
