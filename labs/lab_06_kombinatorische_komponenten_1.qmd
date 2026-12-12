@@ -1,0 +1,330 @@
+---
+title: "Übungsblatt 6: Kombinatorische Schaltungskomponenten I"
+subtitle: "Digitaltechnik (T4EIT1010)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 6 „Kombinatorische Schaltungskomponenten I“. Sie üben, Halb- und Volladdierer aus Wahrheitstabellen herzuleiten und zu einem n-Bit-Ripple-Carry-Addierer zu verschalten, die Laufzeit eines Ripple-Carry-Addierers im Stufenmodell zu bestimmen und Komparatoren für kleine Bitbreiten zu analysieren und zu entwerfen. Außerdem arbeiten Sie zum ersten Mal mit dem Simulationswerkzeug Digital.
+
+- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4–6** sind für das Selbststudium bis Termin 7 vorgesehen (zusammen etwa 1 Stunde).
+
+Hilfsmittel wie in der Klausur: kein Taschenrechner; für Aufgabe 2 und Aufgabe 4 b) Digital in Version 0.31. Es gelten folgende Festlegungen:
+
+- Schaltalgebra: $\overline{a}$ (NICHT), $a \wedge b$ (UND), $a \vee b$ (ODER), $a \oplus b$ (Exklusiv-Oder); Vorrang NICHT vor UND vor ODER. Das Zeichen $+$ bezeichnet ausschließlich die Addition von Zahlen.
+- Volladdierer: Eingänge $a$, $b$, $c_\mathrm{in}$, Ausgänge $s$ und $c_\mathrm{out}$ mit $a + b + c_\mathrm{in} = 2\,c_\mathrm{out} + s$. Ripple-Carry-Addierer mit $n$ Bit: Stufe $i$ hat die Eingänge $a_i$, $b_i$, $c_i$ und die Ausgänge $s_i$, $c_{i+1}$; $c_0$ ist der Übertragseingang, $C = c_n$ der Übertrag, $V = c_n \oplus c_{n-1}$ der Überlauf.
+- Wahrheitstabellen: Die erste Variable ist das MSB; die Zeilennummer ist die Belegung, als Dualzahl gelesen. KV-Diagramme und Kostenmaß wie in Übungsblatt 5.
+- Stufenmodell: Jedes Gatter, auch XOR und Gatter mit mehr als zwei Eingängen, hat dieselbe Gatterlaufzeit $t_\mathrm{G}$; Leitungen haben keine Laufzeit. Der Volladdierer besteht, wenn nichts anderes angegeben ist, aus zwei Halbaddierern und einem ODER-Gatter wie auf der Folie „Volladdierer aus zwei Halbaddierern“.
+- Komparator für vorzeichenlose Zahlen $A$ und $B$: Ausgänge $G$ ($A > B$), $E$ ($A = B$), $L$ ($A < B$); für die Stelle $i$ gelten $G_i = a_i \wedge \overline{b_i}$, $E_i = \overline{a_i \oplus b_i}$, $L_i = \overline{a_i} \wedge b_i$.
+
+## Aufgabe 1: Volladdierer aus der Wahrheitstabelle (Übung A)
+
+a) Stellen Sie aus der Gleichung $a + b + c_\mathrm{in} = 2\,c_\mathrm{out} + s$ die Wahrheitstabelle des Volladdierers mit den Eingängen $a$, $b$, $c_\mathrm{in}$ auf.
+
+b) Bestimmen Sie mit KV-Diagrammen die minimalen disjunktiven Formen von $s$ und $c_\mathrm{out}$.
+
+c) Begründen Sie aus der Aufgabenstellung, ohne auf das KV-Diagramm zu verweisen, warum für $s$ keine zwei Einsen benachbart sind. Geben Sie $s$ mit XOR-Verknüpfungen an.
+
+d) Der Volladdierer aus zwei Halbaddierern liefert $c_\mathrm{out} = (a \wedge b) \vee \bigl((a \oplus b) \wedge c_\mathrm{in}\bigr)$. Zeigen Sie, dass dies dieselbe Funktion ist wie Ihr Ergebnis aus b). Vergleichen Sie die Anzahl der Gatter beider Realisierungen, wenn $s$ in beiden Fällen mit XOR-Gattern mit zwei Eingängen gebildet wird.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a) Für jede Zeile wird die Summe der drei Eingangsbits als zweistellige Dualzahl $c_\mathrm{out}\,s$ geschrieben:
+
+| Zeile | $a$ | $b$ | $c_\mathrm{in}$ | Summe | $c_\mathrm{out}$ | $s$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 2 | 0 | 1 | 0 | 1 | 0 | 1 |
+| 3 | 0 | 1 | 1 | 2 | 1 | 0 |
+| 4 | 1 | 0 | 0 | 1 | 0 | 1 |
+| 5 | 1 | 0 | 1 | 2 | 1 | 0 |
+| 6 | 1 | 1 | 0 | 2 | 1 | 0 |
+| 7 | 1 | 1 | 1 | 3 | 1 | 1 |
+
+b) Die KV-Diagramme (Zeile $a$, Spalten $b\,c_\mathrm{in}$):
+
+![KV-Diagramme des Volladdierers.](../assets/images/t06_lab_a1_kv.svg){width=90% fig-alt="Zwei KV-Diagramme für drei Variablen, Zeile a, Spalten b und c_in. Links die Summe s mit Einsen in den Feldern 1, 2, 4 und 7: Die Einsen bilden ein Schachbrettmuster, keine zwei Einsen sind benachbart. Rechts der Übertrag c_out mit Einsen in den Feldern 3, 5, 6 und 7 und drei Zweierblöcken, die sich im Feld 7 überlappen: a und b, a und c_in, b und c_in."}
+
+Für $s$ gibt es keinen Block; die minimale disjunktive Form ist die DNF mit vier Mintermen (Kosten: 4 Terme, 12 Variablen):
+$$s = (\overline{a} \wedge \overline{b} \wedge c_\mathrm{in}) \vee (\overline{a} \wedge b \wedge \overline{c_\mathrm{in}}) \vee (a \wedge \overline{b} \wedge \overline{c_\mathrm{in}}) \vee (a \wedge b \wedge c_\mathrm{in})$$
+Für $c_\mathrm{out}$ sind alle drei Zweierblöcke Kernprimimplikanten, weil jeder als einziger eines der Felder 3, 5 und 6 überdeckt (Kosten: 3 Terme, 6 Variablen):
+$$c_\mathrm{out} = (a \wedge b) \vee (a \wedge c_\mathrm{in}) \vee (b \wedge c_\mathrm{in})$$
+Das ist die Mehrheitsfunktion aus Termin 4: Der Übertrag ist 1, wenn mindestens zwei der drei Bits 1 sind.
+
+c) Zwei benachbarte Felder unterscheiden sich in genau einem Eingangsbit. Ändert sich ein Eingangsbit, ändert sich die Summe $a + b + c_\mathrm{in}$ um genau 1, und damit wechselt das niederwertigste Bit $s$ zwischen gerade und ungerade. Benachbarte Felder haben deshalb immer verschiedene Werte von $s$. $s = 1$ gilt genau bei einer ungeraden Anzahl von Einsen; das ist die Paritätsfunktion, die Flurlampe aus den Übungsblättern 4 und 5:
+$$s = a \oplus b \oplus c_\mathrm{in} = (a \oplus b) \oplus c_\mathrm{in}$$
+
+d) Wertetabelle der Teilausdrücke:
+
+| $a\,b\,c_\mathrm{in}$ | 000 | 001 | 010 | 011 | 100 | 101 | 110 | 111 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $a \wedge b$ | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| $(a \oplus b) \wedge c_\mathrm{in}$ | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| ODER der beiden | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |
+
+Die letzte Zeile stimmt in allen acht Spalten mit $c_\mathrm{out}$ aus a) überein. Gatterzahl: Zweistufig braucht $c_\mathrm{out}$ drei UND-Gatter und ein ODER-Gatter, $s$ zwei XOR-Gatter, zusammen sechs Gatter. Die Realisierung aus zwei Halbaddierern braucht zwei XOR-, zwei UND- und ein ODER-Gatter, also fünf. Sie spart ein Gatter, weil der Zwischenwert $a \oplus b$ für Summe und Übertrag gemeinsam genutzt wird. Dafür ist ihr Übertragspfad von $a$ und $b$ um ein Gatter länger (siehe Aufgabe 5).
+
+*Typische Fehler:* in a) $s$ und $c_\mathrm{out}$ vertauschen, also das Bit mit dem Gewicht 2 als Summenbit lesen; in b) die diagonal liegenden Einsen von $s$ zusammenfassen; in c) nur „im KV-Diagramm sieht man das“ antworten statt mit der Änderung der Summe zu begründen; in d) die Gleichheit nur für eine Belegung prüfen.
+:::
+
+## Aufgabe 2: 4-Bit-Addierer in Digital (Übung B)
+
+Arbeiten Sie zu zweit. Ziel für die Übung ist Teil c); die Analyse in b) und Teil d) sind Zusatz. Legen Sie für diese Aufgabe einen eigenen Ordner an und speichern Sie alle Schaltungen darin. Benennen Sie Ein- und Ausgänge genau wie angegeben, ohne Leerzeichen und in Kleinbuchstaben.
+
+a) Bauen Sie einen Halbaddierer mit den Eingängen `a`, `b` und den Ausgängen `s`, `c` auf und speichern Sie ihn als `ha.dig`. Fügen Sie einen Testfall mit der vollständigen Wahrheitstabelle ein und führen Sie ihn aus.
+
+b) Bauen Sie in einer neuen Datei `va.dig` einen Volladdierer aus zwei Halbaddierern und einem ODER-Gatter auf. Fügen Sie die Halbaddierer über Bauteile → Benutzerdefiniert ein. Ein- und Ausgänge: `a`, `b`, `cin`, `s`, `cout`. Schreiben Sie einen Testfall mit allen acht Zeilen aus Aufgabe 1 a). Zusatz: Lassen Sie sich mit Analyse → Analyse die Wahrheitstabelle und die Ausdrücke anzeigen und vergleichen Sie sie mit Aufgabe 1.
+
+c) Bauen Sie in `rca4.dig` aus vier Volladdierern einen 4-Bit-Ripple-Carry-Addierer mit den Eingängen `c0`, `a3` … `a0`, `b3` … `b0` und den Ausgängen `c4`, `s3` … `s0`. Prüfen Sie ihn zuerst mit dem Beispiel aus der Vorlesung und dann mit dem folgenden Testfall über alle 512 Belegungen:
+
+```text
+c0 a3 a2 a1 a0 b3 b2 b1 b0 c4 s3 s2 s1 s0
+loop(A,16)
+  loop(B,16)
+0 bits(4,A) bits(4,B) bits(5,A+B)
+1 bits(4,A) bits(4,B) bits(5,A+B+1)
+  end loop
+end loop
+```
+
+Erläutern Sie, was die Zeilen `loop`, `bits(4,A)` und `bits(5,A+B+1)` bewirken.
+
+d) Zusatz: Ersetzen Sie in `va.dig` das ODER-Gatter durch ein XOR-Gatter und führen Sie den Test von c) erneut aus. Ersetzen Sie danach in `ha.dig` das UND-Gatter durch ein ODER-Gatter. Eine Änderung in `ha.dig` oder `va.dig` wirkt auf alle eingebetteten Exemplare. Erklären Sie beide Ergebnisse und machen Sie die Änderungen danach rückgängig, weil Aufgabe 4 b) auf dem Addierer aufbaut.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) Ein XOR-Gatter von `a`, `b` nach `s` und ein UND-Gatter von `a`, `b` nach `c`. Testfall:
+
+```text
+a b c s
+0 0 0 0
+0 1 0 1
+1 0 0 1
+1 1 1 0
+```
+
+b) Halbaddierer 1 erhält `a` und `b`, Halbaddierer 2 seinen Summenausgang und `cin`; der Summenausgang von Halbaddierer 2 ist `s`, die beiden Übertragsausgänge führen über das ODER-Gatter nach `cout`. Testfall:
+
+```text
+a b cin cout s
+0 0 0 0 0
+0 0 1 0 1
+0 1 0 0 1
+0 1 1 1 0
+1 0 0 0 1
+1 0 1 1 0
+1 1 0 1 0
+1 1 1 1 1
+```
+
+Die Spalten im Testfall dürfen in beliebiger Reihenfolge stehen, solange die Kopfzeile dazu passt. Die Analyse zeigt die Wahrheitstabelle aus Aufgabe 1 a) und minimierte Ausdrücke; für `cout` ist es die Mehrheitsfunktion.
+
+c) Die Volladdierer werden über Bauteile → Benutzerdefiniert eingefügt; `cout` jeder Stufe wird mit `cin` der linken Nachbarstufe verbunden, `cin` der Stufe 0 mit `c0`, `cout` der Stufe 3 mit `c4`. Ein Testfall für das Beispiel 0110 + 0111 aus der Vorlesung lautet:
+
+```text
+c0 a3 a2 a1 a0 b3 b2 b1 b0 c4 s3 s2 s1 s0
+0  0 1 1 0  0 1 1 1  0 1 1 0 1
+```
+
+Im vorgegebenen Testfall durchläuft `loop(A,16)` die Werte $A = 0$ bis 15, darin `loop(B,16)` die Werte $B = 0$ bis 15. Für jedes Paar erzeugt jede der beiden Zeilen eine Testzeile: `bits(4,A)` schreibt die vier Bits von $A$ in die Spalten `a3` bis `a0`, `bits(4,B)` entsprechend für $B$. `bits(5,A+B+1)` schreibt die erwartete Summe als fünf Bits in die Spalten `c4` bis `s0`; das höchste dieser fünf Bits ist der Übertrag. Die erste Zeile prüft mit `c0 = 0`, die zweite mit `c0 = 1`. Zusammen sind das $2 \cdot 16 \cdot 16 = 512$ Zeilen, also alle Belegungen der neun Eingänge.
+
+d) Mit XOR statt ODER besteht der Test weiterhin. Die beiden Übertragsausgänge der Halbaddierer sind nie gleichzeitig 1; für die Kombinationen 00, 01 und 10 liefern ODER und XOR dasselbe. Wird in `ha.dig` das UND durch ein ODER ersetzt, ändern sich beide Halbaddierer jedes Volladdierers, und der Test meldet fehlerhafte Zeilen: Der Übertrag wird $c_\mathrm{out} = (a \vee b) \vee \bigl((a \oplus b) \vee c_\mathrm{in}\bigr) = a \vee b \vee c_\mathrm{in}$, zum Beispiel liefert $a = 1$, $b = 0$, $c_\mathrm{in} = 0$ fälschlich $c_\mathrm{out} = 1$. Ein Testfall findet also Fehler, die die Funktion ändern; eine andere Realisierung derselben Funktion bemerkt er nicht.
+
+*Typische Fehler:* Bezeichnungen im Testfall und an den Anschlüssen stimmen nicht überein (Groß- und Kleinschreibung, Leerzeichen, `c_in` statt `cin`); die Teilschaltung liegt in einem anderen Ordner; die Überträge sind in falscher Richtung verkettet; in c) wird nur mit `c0 = 0` geprüft.
+:::
+
+## Aufgabe 3: 2-Bit-Komparator entwerfen (Übung C)
+
+Ein Komparator vergleicht die vorzeichenlosen 2-Bit-Zahlen $A$ mit den Bits $a_1$ (höherwertig) und $a_0$ sowie $B$ mit den Bits $b_1$ und $b_0$.
+
+a) Stellen Sie die Wahrheitstabelle für $G$, $E$ und $L$ mit der Variablenreihenfolge $a_1, a_0, b_1, b_0$ auf.
+
+b) Bestimmen Sie mit dem KV-Diagramm die minimale disjunktive Form von $G$ (Zeilen $a_1 a_0$, Spalten $b_1 b_0$).
+
+c) Tragen Sie $E$ in ein KV-Diagramm ein. Begründen Sie aus der Aufgabenstellung, warum keine zwei Einsen benachbart sind, und geben Sie eine kürzere Darstellung mit XNOR an. Wie erhält man $L$ aus $G$ und $E$?
+
+d) Entwerfen Sie $G$ und $E$ strukturiert aus 1-Bit-Komparatoren nach der Regel „die erste ungleiche Stelle von links entscheidet“. Vergleichen Sie für $E$ die Anzahl der Gatter mit der zweistufigen Realisierung aus der minimalen disjunktiven Form.
+
+Wenn Sie früh fertig sind: Bauen Sie Ihren Komparator in Digital auf (Ein- und Ausgänge `a1`, `a0`, `b1`, `b0`, `G`, `E`, `L`) und prüfen Sie ihn mit diesem Testfall:
+
+```text
+a1 a0 b1 b0 G E L
+loop(A,4)
+  loop(B,4)
+bits(2,A) bits(2,B) (A>B) (A=B) (A<B)
+  end loop
+end loop
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Zeilennummer $= 4A + B$:
+
+| $A$ | $B = 0$ | $B = 1$ | $B = 2$ | $B = 3$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | Zeile 0: E | Zeile 1: L | Zeile 2: L | Zeile 3: L |
+| 1 | Zeile 4: G | Zeile 5: E | Zeile 6: L | Zeile 7: L |
+| 2 | Zeile 8: G | Zeile 9: G | Zeile 10: E | Zeile 11: L |
+| 3 | Zeile 12: G | Zeile 13: G | Zeile 14: G | Zeile 15: E |
+
+Der eingetragene Buchstabe ist der Ausgang, der in dieser Zeile 1 ist; die beiden anderen sind 0. Also $G = 1$ in den Zeilen 4, 8, 9, 12, 13, 14, $E = 1$ in 0, 5, 10, 15 und $L = 1$ in 1, 2, 3, 6, 7, 11.
+
+b) und c):
+
+![KV-Diagramme des 2-Bit-Komparators.](../assets/images/t06_lab_a3_kv.svg){width=90% fig-alt="Zwei KV-Diagramme für vier Variablen, Zeilen a1 a0, Spalten b1 b0. Links G (A größer B) mit Einsen in den Feldern 4, 8, 9, 12, 13 und 14 und drei Blöcken: ein Viererblock aus 8, 9, 12, 13 für a1 und nicht b1, ein Zweierblock aus 4 und 12 für a0 und nicht b1 und nicht b0 und ein Zweierblock aus 12 und 14 für a1 und a0 und nicht b0. Rechts E (A gleich B) mit Einsen nur in den Feldern 0, 5, 10 und 15 auf der Diagonale; keine zwei Einsen sind benachbart."}
+
+Alle drei Blöcke von $G$ sind Kernprimimplikanten: Nur der Viererblock überdeckt die Felder 8 und 9, nur der Block aus 4 und 12 das Feld 4, nur der Block über den Rand aus 12 und 14 das Feld 14. Kosten: 3 Terme, 8 Variablen.
+$$G = (a_1 \wedge \overline{b_1}) \vee (a_0 \wedge \overline{b_1} \wedge \overline{b_0}) \vee (a_1 \wedge a_0 \wedge \overline{b_0})$$
+
+c) Benachbarte Felder unterscheiden sich in genau einem Bit von $A$ oder $B$. Sind $A$ und $B$ gleich, sind sie nach dem Ändern eines einzelnen Bits verschieden; deshalb hat keine Eins von $E$ eine benachbarte Eins. Die minimale disjunktive Form besteht aus vier Mintermen mit je vier Variablen. Kürzer ist der stellenweise Vergleich:
+$$E = \overline{a_1 \oplus b_1} \wedge \overline{a_0 \oplus b_0}$$
+Da für jede Belegung genau ein Ausgang 1 ist, gilt $L = \overline{G \vee E}$, ein NOR-Gatter.
+
+d) Strukturiert mit $G_1 = a_1 \wedge \overline{b_1}$, $E_1 = \overline{a_1 \oplus b_1}$, $G_0 = a_0 \wedge \overline{b_0}$ und $E_0 = \overline{a_0 \oplus b_0}$:
+$$G = G_1 \vee (E_1 \wedge G_0), \qquad E = E_1 \wedge E_0$$
+Für $E$ braucht die zweistufige Realisierung vier UND-Gatter mit je vier Eingängen und ein ODER-Gatter mit vier Eingängen, also fünf Gatter; die strukturierte zwei XNOR-Gatter und ein UND-Gatter, also drei. Für $G$ braucht die minimale Form drei UND- und ein ODER-Gatter; strukturiert sind es drei UND-Gatter ($G_1$, $G_0$, $E_1 \wedge G_0$) und ein ODER-Gatter, wobei $E_1$ gemeinsam mit $E$ genutzt wird. Die minimale zweistufige Form ist also nicht immer die günstigste Schaltung, sobald Gatter wie XNOR zur Verfügung stehen.
+
+Im Testfall für Digital setzen die Ausdrücke `(A>B)`, `(A=B)` und `(A<B)` jeweils 1 ein, wenn der Vergleich zutrifft, sonst 0.
+
+*Typische Fehler:* in a) $A$ und $B$ vertauschen, sodass $G$ und $L$ vertauscht sind; in b) den Block über den Rand aus 12 und 14 übersehen und Feld 14 einzeln abdecken; in c) Einsen auf der Diagonale zusammenfassen; in d) $G = G_1 \vee G_0$ schreiben und damit etwa $A = 01$, $B = 10$ fälschlich als größer werten.
+:::
+
+## Aufgabe 4: Prüfungsnah: Addier- und Subtrahierwerk
+
+Ein 4-Bit-Addier- und Subtrahierwerk ist wie in der Vorlesung aus vier Volladdierern aufgebaut. Vor jedem b-Eingang liegt ein XOR-Gatter mit der Steuerleitung $M$, die auch auf $c_0$ führt; $V = c_4 \oplus c_3$.
+
+a) Bestimmen Sie für die folgenden Fälle die Überträge $c_1$ bis $c_4$, das Ergebnis $s_3 \ldots s_0$ sowie $C$ und $V$. Geben Sie an, ob das Ergebnis vorzeichenlos bzw. im Zweierkomplement gültig ist, und nennen Sie jeweils den Dezimalwert.
+
+| Fall | $M$ | $a$ | $b$ |
+|:-:|:-:|:-:|:-:|
+| (i) | 1 | 0101 | 0011 |
+| (ii) | 1 | 0011 | 0101 |
+| (iii) | 0 | 0110 | 0011 |
+| (iv) | 1 | 1000 | 0001 |
+
+b) Erweitern Sie Ihren Addierer aus Aufgabe 2 in Digital zum Addier- und Subtrahierwerk mit dem Eingang `M` und dem Ausgang `C` statt `c4`. Prüfen Sie es mit dem folgenden Testfall und erläutern Sie den erwarteten Wert `bits(5,A-B+16)`:
+
+```text
+M a3 a2 a1 a0 b3 b2 b1 b0 C s3 s2 s1 s0
+loop(A,16)
+  loop(B,16)
+0 bits(4,A) bits(4,B) bits(5,A+B)
+1 bits(4,A) bits(4,B) bits(5,A-B+16)
+  end loop
+end loop
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Bei $M = 1$ wird $a + \overline{b} + 1$ berechnet; die Überträge $c_1$ bis $c_4$ gehören zu dieser Addition.
+
+| Fall | Rechnung | $c_1\,c_2\,c_3\,c_4$ | $s$ | $C$ | $V$ | vorzeichenlos | Zweierkomplement |
+|:-:|---|:-:|:-:|:-:|:-:|---|---|
+| (i) | $0101 + 1100 + 1$ | 1 0 1 1 | 0010 | 1 | 0 | $5 - 3 = 2$, gültig | $5 - 3 = 2$, gültig |
+| (ii) | $0011 + 1010 + 1$ | 1 1 0 0 | 1110 | 0 | 0 | ungültig (Borgen), gelesen 14 | $3 - 5 = -2$, gültig |
+| (iii) | $0110 + 0011 + 0$ | 0 1 1 0 | 1001 | 0 | 1 | $6 + 3 = 9$, gültig | ungültig (Überlauf), gelesen $-7$ |
+| (iv) | $1000 + 1110 + 1$ | 0 0 0 1 | 0111 | 1 | 1 | $8 - 1 = 7$, gültig | $-8 - 1 = -9$ ungültig, gelesen $+7$ |
+
+Bei der Subtraktion ist das vorzeichenlose Ergebnis genau dann gültig, wenn $C = 1$ ist; $C = 0$ zeigt das Borgen an. Im Zweierkomplement entscheidet $V$. In (iii) ist das Ergebnis vorzeichenlos richtig, im Zweierkomplement liegt 9 außerhalb von $-8$ bis $7$. In (iv) ist es umgekehrt: Vorzeichenlos ist $8 - 1 = 7$ richtig, im Zweierkomplement wäre $-9$ nicht darstellbar. Das Beispiel zeigt erneut, dass das Rechenwerk beide Flags liefert und erst die Interpretation entscheidet, welches gilt.
+
+b) Vor jeden b-Eingang wird ein XOR-Gatter mit `M` gesetzt, `M` wird zusätzlich auf `c0` geführt. Für $M = 1$ berechnet das Werk $A + (15 - B) + 1 = A - B + 16$, denn $\overline{B} = 15 - B$ bei 4 Bit. Als fünf Bits geschrieben ist das höchste Bit von $A - B + 16$ genau dann 1, wenn $A - B \geq 0$ ist. Das ist $C$, die unteren vier Bits sind die Differenz modulo 16. Der Ausdruck prüft also Differenz und Übertrag in einem.
+
+*Typische Fehler:* bei $M = 1$ die „+1“ vergessen oder doppelt addieren (einmal beim Negieren von $b$ und einmal über $c_0$); $V$ aus $C$ ablesen; in (ii) $C = 0$ als Fehler des Zweierkomplement-Ergebnisses deuten.
+:::
+
+## Aufgabe 5: Laufzeit im Stufenmodell
+
+a) Bestimmen Sie für einen 8-Bit-Ripple-Carry-Addierer, nach wie vielen Gatterlaufzeiten $c_8$ und $s_7$ spätestens feststehen, und zwar
+
+1. mit Volladdierern aus zwei Halbaddierern und einem ODER-Gatter,
+2. mit Volladdierern, deren Übertrag zweistufig als $(a \wedge b) \vee (a \wedge c_\mathrm{in}) \vee (b \wedge c_\mathrm{in})$ mit drei UND-Gattern und einem ODER-Gatter mit drei Eingängen und deren Summe als $(a \oplus b) \oplus c_\mathrm{in}$ gebildet wird.
+
+Geben Sie dazu zuerst für beide Varianten die Laufzeiten innerhalb eines Volladdierers an. Wie ändert sich die Rechendauer bei 16 Bit?
+
+b) An einem 4-Bit-Ripple-Carry-Addierer (Variante 1, $c_0 = 0$) liegt lange $0000 + 0000$ an. Zum Zeitpunkt 0 wechseln die Eingänge auf $a = 1011$ und $b = 0101$. Geben Sie für $c_1$ bis $c_4$ und $s_0$ bis $s_3$ an, zu welchen Zeitpunkten sie sich ändern, und welche Werte $c_4\,s_3 s_2 s_1 s_0$ nacheinander am Ausgang erscheinen.
+
+c) Der Addierer aus b) wird in das Addier- und Subtrahierwerk aus Aufgabe 4 eingebaut: XOR-Gatter vor jedem b-Eingang, $M$ zusätzlich an $c_0$, Überlauf $V = c_4 \oplus c_3$. Ein nachfolgendes Register soll $s_3 \ldots s_0$, $C$ und $V$ eine feste Zeit nach jeder Änderung von $a$, $b$ oder $M$ übernehmen. Welche Zeit muss mindestens eingestellt werden? Warum genügen weder das Ergebnis aus b) noch die Formel $(2n + 1)\,t_\mathrm{G}$ als Begründung?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) Laufzeiten innerhalb eines Volladdierers in $t_\mathrm{G}$:
+
+| Variante | $a, b \to s$ | $c_\mathrm{in} \to s$ | $a, b \to c_\mathrm{out}$ | $c_\mathrm{in} \to c_\mathrm{out}$ |
+|---|:-:|:-:|:-:|:-:|
+| 1: zwei HA und ODER | 2 | 1 | 3 | 2 |
+| 2: zweistufiger Übertrag | 2 | 1 | 2 | 2 |
+
+Variante 1: $c_1$ nach $3\,t_\mathrm{G}$, jede weitere Stufe $2\,t_\mathrm{G}$: $c_8$ nach $3 + 7 \cdot 2 = 17\,t_\mathrm{G}$. $c_7$ steht nach $15\,t_\mathrm{G}$ fest, $s_7$ eine Gatterlaufzeit später nach $16\,t_\mathrm{G}$.
+Variante 2: $c_1$ nach $2\,t_\mathrm{G}$, jede weitere Stufe $2\,t_\mathrm{G}$: $c_8$ nach $16\,t_\mathrm{G}$; $c_7$ nach $14\,t_\mathrm{G}$, $s_7$ nach $15\,t_\mathrm{G}$.
+Variante 2 ist um eine Gatterlaufzeit schneller und braucht je Stufe ein Gatter mehr (sechs statt fünf). An der linearen Abhängigkeit ändert das nichts: Bei 16 Bit steht $c_{16}$ nach $33\,t_\mathrm{G}$ (Variante 1) bzw. $32\,t_\mathrm{G}$ (Variante 2) fest; die Rechendauer verdoppelt sich ungefähr.
+
+b) In allen Stufen schalten nach $1\,t_\mathrm{G}$ die Gatter von Halbaddierer 1: $p_i = a_i \oplus b_i$ ergibt $p_3 p_2 p_1 p_0 = 1110$, und nur in Stufe 0 ist $a_0 \wedge b_0 = 1$.
+
+| Signal | Änderungen |
+|---|---|
+| $s_0$ | keine, bleibt 0 ($p_0 = 0$, $c_0 = 0$) |
+| $s_1$ | ↑ bei $2\,t_\mathrm{G}$, ↓ bei $3\,t_\mathrm{G}$ |
+| $s_2$ | ↑ bei $2\,t_\mathrm{G}$, ↓ bei $5\,t_\mathrm{G}$ |
+| $s_3$ | ↑ bei $2\,t_\mathrm{G}$, ↓ bei $7\,t_\mathrm{G}$ |
+| $c_1, c_2, c_3, c_4$ | ↑ bei $2$, $4$, $6$, $8\,t_\mathrm{G}$ |
+
+Am Ausgang $c_4\,s_3 s_2 s_1 s_0$ erscheinen nacheinander 0 0000 (bis $2\,t_\mathrm{G}$), 0 1110 (ab $2\,t_\mathrm{G}$), 0 1100 (ab $3\,t_\mathrm{G}$), 0 1000 (ab $5\,t_\mathrm{G}$), 0 0000 (ab $7\,t_\mathrm{G}$) und schließlich 1 0000 (ab $8\,t_\mathrm{G}$), das richtige Ergebnis $11 + 5 = 16$. Der Übertrag läuft von Stufe 0 durch alle Stufen; die Summenbits $s_1$ bis $s_3$ sind zuerst 1, weil Halbaddierer 2 noch mit dem alten Übertrag 0 rechnet, und fallen auf 0, sobald $c_i$ ankommt.
+
+c) Mindestens $11\,t_\mathrm{G}$. Der längste Pfad beginnt bei $b_0$ oder $M$: Über das XOR-Gatter erreicht der Wechsel nach $1\,t_\mathrm{G}$ den b-Eingang von Stufe 0. Von dort bis $c_1$ sind es wie in a) drei Gatter, $c_1$ steht also nach $4\,t_\mathrm{G}$ fest. Jede weitere Stufe gibt den Übertrag mit $2\,t_\mathrm{G}$ weiter: $c_3$ nach $8\,t_\mathrm{G}$, $s_3$ nach $9\,t_\mathrm{G}$, $c_4 = C$ nach $10\,t_\mathrm{G}$. Das XOR-Gatter für $V = c_4 \oplus c_3$ braucht eine weitere Gatterlaufzeit: $V$ steht nach $11\,t_\mathrm{G}$ fest. Der Pfad wird auch durchlaufen, etwa bei $M = 1$, $a = 1110$ und einem Wechsel von $b = 1111$ auf $b = 1110$: Vorher wird $1110 + 0000 + 1 = 0\,1111$ berechnet, nachher $1110 + 0001 + 1 = 1\,0000$. Das ist das Beispiel der Folie „Ungünstigster Fall“ im Subtraktionsbetrieb.
+
+Das Beispiel aus b) braucht nur $8\,t_\mathrm{G}$. Ein einzelner beobachteter Ablauf zeigt aber nur, wie lange dieser eine Fall dauert; das Register muss für alle Eingangswechsel das richtige Ergebnis übernehmen, maßgeblich ist deshalb der ungünstigste Fall. Die Formel $(2n + 1)\,t_\mathrm{G} = 9\,t_\mathrm{G}$ gilt für den Ripple-Carry-Addierer allein. Die XOR-Gatter vor den b-Eingängen und das XOR-Gatter für $V$ verlängern den längsten Pfad um je eine Gatterlaufzeit.
+
+*Typische Fehler:* in a) $8 \cdot 3 = 24\,t_\mathrm{G}$ rechnen, also für jede Stufe den langen Weg von $a$, $b$ ansetzen; in b) annehmen, die Summenbits wechselten nur einmal; in c) die Zeit aus dem Beispiel oder die Formel für den Addierer allein übernehmen, das XOR-Gatter vor den b-Eingängen oder das XOR-Gatter für $V$ übersehen.
+:::
+
+## Aufgabe 6: Komparatoren in neuen Situationen
+
+a) Ein 12-Bit-Komparator soll aus drei 4-Bit-Komparatoren mit Kaskadeneingängen aufgebaut werden. Beschreiben Sie die Verschaltung einschließlich der Belegung der freien Kaskadeneingänge. Geben Sie $G$ und $E$ des 12-Bit-Komparators als Gleichungen der Vergleichsergebnisse $G_k$, $E_k$ der drei Blöcke an; Block 2 vergleicht die Bits 11 bis 8, Block 1 die Bits 7 bis 4, Block 0 die Bits 3 bis 0.
+
+b) Ein Füllstandssensor liefert den Füllstand als vorzeichenlose 4-Bit-Zahl $w$ mit den Bits $w_3$ (MSB) bis $w_0$. Bei $w \geq 12$ soll die Pumpe abschalten ($y_\mathrm{P} = 1$), bei $w \geq 10$ eine Warnleuchte leuchten ($y_\mathrm{W} = 1$). Bestimmen Sie die minimalen disjunktiven Formen von $y_\mathrm{P}$ und $y_\mathrm{W}$. Vergleichen Sie den Aufwand mit zwei allgemeinen 4-Bit-Komparatoren nach der Folie „Die erste ungleiche Stelle entscheidet“, deren zweiter Operand fest verdrahtet ist.
+
+c) Ein Kollege möchte $A > B$ für vorzeichenlose 4-Bit-Zahlen mit dem Addier- und Subtrahierwerk aus Aufgabe 4 erkennen: „Bei $M = 1$ ist $C = 1$ genau dann, wenn $A > B$ ist.“ Beurteilen Sie die Aussage an einem geeigneten Beispiel und geben Sie eine richtige Schaltung für $G$ aus $C$ und $s_3 \ldots s_0$ an.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+a) Die Ausgänge $G$, $E$, $L$ von Block 0 führen auf die Kaskadeneingänge von Block 1, dessen Ausgänge auf die Kaskadeneingänge von Block 2. Die Ausgänge von Block 2 sind die Ausgänge des 12-Bit-Komparators. Die Kaskadeneingänge von Block 0 liegen fest auf „größer“ $= 0$, „gleich“ $= 1$, „kleiner“ $= 0$. Mit den Vergleichsergebnissen der Blöcke über ihre eigenen Bits gilt:
+$$G = G_2 \vee (E_2 \wedge G_1) \vee (E_2 \wedge E_1 \wedge G_0), \qquad E = E_2 \wedge E_1 \wedge E_0$$
+Das ist die Regel „die erste ungleiche Stelle von links entscheidet“, angewandt auf Gruppen von vier Bit.
+
+b) $y_\mathrm{P} = 1$ für $w = 12$ bis 15, also genau für $w_3 = w_2 = 1$: ein Viererblock, $y_\mathrm{P} = w_3 \wedge w_2$. $y_\mathrm{W} = 1$ für $w = 10$ bis 15: Viererblöcke 12–15 ($w_3 \wedge w_2$) und 10, 11, 14, 15 ($w_3 \wedge w_1$):
+$$y_\mathrm{P} = w_3 \wedge w_2, \qquad y_\mathrm{W} = (w_3 \wedge w_2) \vee (w_3 \wedge w_1) = w_3 \wedge (w_2 \vee w_1)$$
+Zusammen genügen drei Gatter: zwei UND-Gatter und ein ODER-Gatter, wenn $w_3 \wedge w_2$ gemeinsam genutzt wird, oder ein ODER- und zwei UND-Gatter in der ausgeklammerten Form. Ein allgemeiner 4-Bit-Komparator nach der Folie braucht vier UND-Gatter für die $G_i$, vier XNOR-Gatter für die $E_i$, drei UND-Gatter für die zusammengesetzten Terme und ein ODER-Gatter für $G$, ein UND-Gatter für $E$ und ein weiteres ODER-Gatter für $G \vee E$, also 14 Gatter; für zwei Grenzwerte sind es 28. Ist ein Operand konstant, lohnt sich der Entwurf über das KV-Diagramm.
+
+c) Die Aussage ist falsch. Bei $A = B$, etwa $0101 - 0101 = 0101 + 1010 + 1 = 1\,0000$, ist ebenfalls $C = 1$, obwohl $A > B$ nicht gilt. $C = 1$ bedeutet $A \geq B$. Richtig ist
+$$G = C \wedge (s_3 \vee s_2 \vee s_1 \vee s_0)$$
+Das ODER über die Summenbits ist 1, wenn die Differenz nicht 0 ist; es ist die Negation des NOR-Gatters, das $A = B$ erkennt. Zusammen mit $C = 1$ heißt das $A - B > 0$.
+
+*Typische Fehler:* in a) die Kaskadeneingänge von Block 0 offen lassen oder auf 0, 0, 0 legen; in b) $y_\mathrm{W} = w_3 \wedge w_1$ angeben und damit 12 und 13 vergessen; in c) den Fall $A = B$ übersehen.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
+|---|---|---|---|
+| 1 | Volladdierer herleiten | Tabelle aus der Zahlengleichung statt aus einer vorgegebenen Tabelle; Fehlen von Blöcken aus der Arithmetik begründen; zwei Realisierungen auf Gleichheit prüfen und im Aufwand vergleichen | Anwendung, 14 min + 6 min Besprechung |
+| 2 | Volladdierer und Ripple-Carry-Addierer verschalten; Prüfen mit Testfällen | Hierarchischer Aufbau in Digital, Testfall selbst schreiben, Schleifentest lesen; Zusatz: Analyse mit Aufgabe 1 vergleichen, beurteilen, welche Änderungen ein Funktionstest erkennt. Reicht die Zeit nicht, ist c) das Ziel; der Rest geht ins Selbststudium | Anwendung, 5 min Vorführung + 23 min + 7 min |
+| 3 | Komparator entwerfen | Tabelle mit vier Eingängen aus der Vergleichsvorschrift, Block über den Rand, Begründung für isolierte Einsen, strukturierter gegen zweistufigen Entwurf | Anwendung bis Analyse, 15 min + 5 min |
+| 4 | Addier- und Subtrahierwerk anwenden | Ohne Zwischenhilfen: interne Überträge, $C$ und $V$ für vier Fälle und beide Interpretationen beurteilen; Erwartungswert im Testfall erklären | prüfungsnah (Annahme), ca. 25 min |
+| 5 | Laufzeit begründen | Pfadlängen im Volladdierer bestimmen und auf $n$ Stufen übertragen; Zeitverlauf mit Zwischenwerten herleiten; Pfadanalyse auf das Addier- und Subtrahierwerk übertragen und Einzelfall gegen ungünstigsten Fall abgrenzen | Anwendung bis Analyse, ca. 20 min |
+| 6 | Komparatoren in neuen Situationen | Kaskade auf drei Blöcke übertragen, Komparator mit konstantem Operanden minimieren, fehlerhafte Aussage an einem Gegenbeispiel widerlegen | Transfer, ca. 15 min |
+
+Summe Selbststudium (Aufgaben 4–6): etwa 60 min; Aufgabe 4 b) setzt den Addierer aus Aufgabe 2 voraus. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 4 als prüfungsnah ist eine Annahme. Alle Wahrheitstabellen, minimalen Formen, Gatterzahlen, Rechenergebnisse, Flags, Laufzeiten und Zeitverläufe werden mit dem Skript `code/pruefung/termin06_rechenpruefung.py` durch vollständiges Durchprobieren bzw. durch Simulation im Stufenmodell über alle Eingangswechsel nachgerechnet; die Schaltungen und KV-Diagramme erzeugt und prüft `code/abbildungen/termin06_addierer.py`. Die Testfalltexte für Digital wurden mit der Kommandozeilenfunktion von Digital 0.31 an entsprechend benannten Schaltungen ausgeführt (`code/pruefung/termin06_digital_tests.py`, benötigt eine lokale Digital-Installation). Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
+:::

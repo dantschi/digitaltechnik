@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" role="img">
+<title>Volladdierer aus zwei Halbaddierern</title>
+<desc>Schaltung mit den Eingängen c_in, a und b links. Halbaddierer 1, gestrichelt umrahmt, besteht aus einem XOR-Gatter für a und b, dessen Ausgang a XOR b ist, und einem UND-Gatter für a und b. Halbaddierer 2, ebenfalls gestrichelt umrahmt, verknüpft a XOR b mit c_in: Sein XOR-Gatter liefert die Summe s, sein UND-Gatter den Term c_in UND (a XOR b). Ein ODER-Gatter verknüpft diesen Term mit a UND b zum Übertrag c_out.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="860" height="430" fill="#FFFFFF"/>
+<polyline class="wire" points="40.0,80.0 220.0,80.0"/>
+<polyline class="wire" points="140.0,80.0 140.0,320.0 220.0,320.0"/>
+<polyline class="wire" points="40.0,120.0 220.0,120.0"/>
+<polyline class="wire" points="100.0,120.0 100.0,360.0 220.0,360.0"/>
+<polyline class="wire" points="40.0,40.0 440.0,40.0 440.0,240.0 480.0,240.0"/>
+<polyline class="wire" points="440.0,80.0 480.0,80.0"/>
+<polyline class="wire" points="280.0,100.0 400.0,100.0 400.0,280.0 480.0,280.0"/>
+<polyline class="wire" points="400.0,120.0 480.0,120.0"/>
+<polyline class="wire" points="280.0,340.0 600.0,340.0 600.0,320.0 640.0,320.0"/>
+<polyline class="wire" points="540.0,260.0 580.0,260.0 580.0,280.0 640.0,280.0"/>
+<polyline class="wire" points="540.0,100.0 760.0,100.0"/>
+<polyline class="wire" points="700.0,300.0 760.0,300.0"/>
+<rect class="gate" x="220.0" y="60.0" width="60" height="80.0"/>
+<text x="250.0" y="108.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<rect class="gate" x="220.0" y="300.0" width="60" height="80.0"/>
+<text x="250.0" y="349.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="480.0" y="60.0" width="60" height="80.0"/>
+<text x="510.0" y="108.3" font-size="23" text-anchor="middle" font-weight="600">=1</text>
+<rect class="gate" x="480.0" y="220.0" width="60" height="80.0"/>
+<text x="510.0" y="269.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="640.0" y="260.0" width="60" height="80.0"/>
+<text x="670.0" y="308.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="dot" cx="140.0" cy="80.0" r="5"/>
+<circle class="dot" cx="100.0" cy="120.0" r="5"/>
+<circle class="dot" cx="440.0" cy="80.0" r="5"/>
+<circle class="dot" cx="400.0" cy="120.0" r="5"/>
+<rect class="grp" x="198" y="50" width="104" height="340" rx="10" fill="none" stroke="#656D76" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect class="grp" x="458" y="52" width="104" height="258" rx="10" fill="none" stroke="#656D76" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="250.0" y="416.0" font-size="19" text-anchor="middle" font-weight="normal">Halbaddierer 1</text>
+<text x="510.0" y="34.0" font-size="19" text-anchor="middle" font-weight="normal">Halbaddierer 2</text>
+<text style="fill: #656D76" x="340.0" y="92.0" font-size="18" text-anchor="middle" font-weight="normal">a <tspan font-family="DejaVu Sans, sans-serif" font-size="15">⊕</tspan> b</text>
+<text style="fill: #656D76" x="440.0" y="332.0" font-size="18" text-anchor="middle" font-weight="normal">a ∧ b</text>
+<text x="30.0" y="48.0" font-size="22" text-anchor="end" font-weight="600">c<tspan font-size="15" dy="6.6">in</tspan></text>
+<text x="30.0" y="88.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="30.0" y="128.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="772.0" y="108.0" font-size="22" text-anchor="start" font-weight="600">s</text>
+<text x="772.0" y="308.0" font-size="22" text-anchor="start" font-weight="600">c<tspan font-size="15" dy="6.6">out</tspan></text>
+</svg>
