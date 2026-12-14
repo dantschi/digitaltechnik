@@ -158,7 +158,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - einen Gray-Code bilden und seinen Einsatz bei Positionsgebern begründen;
   - Paritätsbits berechnen, mit dem Hamming-Code (7,4) codieren und Einzelfehler korrigieren sowie aus der minimalen Hamming-Distanz eines Codes ableiten, wie viele Bitfehler erkannt bzw. korrigiert werden können;
   - Ausdrücke mit den Axiomen der Schaltalgebra und den De-Morgan-Regeln umformen.
-- **Wiederholungsquiz (Termin 2):** sechs Fragen in `quizacademy/termin_02.csv`: Wertebereich im Zweierkomplement, Bitmuster im Zweierkomplement lesen, Übertrag und Überlauf an einer Subtraktion beurteilen, Vorzeichenerweiterung von 8 auf 16 Bit, gültige BCD-Darstellung, ASCII-Code eines Kleinbuchstabens.
+- **Wiederholungsquiz (Termin 2):** sechs Fragen in `quizacademy/termin_02.csv`: Wertebereich im Zweierkomplement, Bitmuster im Zweierkomplement lesen, Gültigkeit einer Subtraktion mit $C = 0$ in beiden Deutungen beurteilen, Vorzeichenerweiterung von 8 auf 16 Bit, gültige BCD-Darstellung, ASCII-Code eines Kleinbuchstabens.
 - **Einstiegsfrage:** Ein Drehgeber meldet seine Winkelposition 0 bis 7 über drei Schleifkontakte als Dualzahl. Die Welle dreht langsam von Position 3 (011) nach Position 4 (100). Welche Werte kann die Auswertung während dieses Übergangs lesen? (Die Annahme gleichzeitig schaltender Kontakte wird bewusst nicht vorgegeben.)
   - Auflösung: Alle drei Bits wechseln; je nach Schaltreihenfolge sind kurzzeitig beliebige andere Codewörter lesbar, etwa 111 (Position 7) oder 000. Beim Gray-Code ändert sich zwischen benachbarten Positionen genau ein Bit, sodass keine fremde Position entstehen kann.
   - Typische Fehlvorstellung: Mechanische Kontakte schalten gleichzeitig.
