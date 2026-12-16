@@ -414,6 +414,32 @@ Rechts davon folgt die erste Stufe: für jeden Minterm ein UND-Gatter mit drei E
 Diese Struktur heißt zweistufige UND-ODER-Schaltung; die NICHT-Gatter an den Eingängen zählt man dabei nicht als eigene Stufe. Ihr Vorteil: Jedes Eingangssignal durchläuft höchstens drei Gatter, nämlich NICHT, UND und ODER, gleichgültig wie groß die Funktion ist. Das ist für die Geschwindigkeit günstig, solange Gatter mit beliebig vielen Eingängen zur Verfügung stehen; reale Gatter haben nur wenige Eingänge, und ihre Verzögerungszeiten behandeln wir erst später. Ihr Nachteil zeigt sich bei vielen Einsen: Für jede Eins braucht man ein UND-Gatter mit $n$ Eingängen, und das ODER-Gatter braucht so viele Eingänge, wie es Einsen gibt. Einfache programmierbare Logikbausteine wie PAL (Programmable Array Logic) und GAL (Generic Array Logic), die Sie in Termin 13 kennenlernen, sind nach genau diesem Prinzip aufgebaut.
 :::
 
+## Perspektivwechsel: Wann wird abgelehnt?
+
+Statt „Wann ist der Antrag angenommen?“ fragen wir: „Wann ist er abgelehnt, und welche Abweichung rettet ihn?“
+
+| Zeile | $a\,b\,c$ | abgelehnt, weil | rettende Abweichung |
+|:-:|:-:|---|---|
+| 0 | 0 0 0 | keine Ja-Stimme | $a$ Ja oder $b$ Ja oder $c$ Ja |
+| 1 | 0 0 1 | nur $c$ stimmt Ja | $a$ Ja oder $b$ Ja oder $c$ Nein |
+| 2 | 0 1 0 | nur $b$ stimmt Ja | $a$ Ja oder $b$ Nein oder $c$ Ja |
+| 4 | 1 0 0 | nur $a$ stimmt Ja | $a$ Nein oder $b$ Ja oder $c$ Ja |
+
+- Innerhalb einer Zeile genügt eine Abweichung: ODER
+- Alle Ablehnungsfälle müssen ausgeschlossen sein: UND
+
+::: notes
+Die DNF beantwortet die Frage „Wann ist der Antrag angenommen?“ und zählt dafür alle Zeilen mit $y = 1$ auf. Das ist naheliegend, wird aber umständlich, wenn eine Tabelle fast nur Einsen enthält. Stellen Sie sich eine Funktion von vier Variablen vor, die in 15 der 16 Zeilen den Wert 1 hat und nur in Zeile 0 den Wert 0. Ihre DNF hätte 15 Minterme mit je vier Variablen. Viel einfacher ist die Beschreibung über die eine Null: Der Ausgang ist 1, außer wenn alle Eingänge 0 sind. Diesen Perspektivwechsel vollziehen wir jetzt am Mehrheitsentscheid.
+
+Wir fragen also: Wann wird der Antrag abgelehnt? Das ist in den Zeilen 0, 1, 2 und 4 der Fall, also bei keiner oder nur einer Ja-Stimme. Jede dieser Zeilen ist eine Stimmenkombination, die nicht eintreten darf. Betrachten wir Zeile 1: $a$ und $b$ stimmen mit Nein, $c$ mit Ja. Diese Kombination liegt nicht vor, sobald mindestens eine Person anders abstimmt als in Zeile 1: $a$ stimmt Ja, oder $b$ stimmt Ja, oder $c$ stimmt Nein. Eine einzige solche Abweichung genügt; die möglichen Abweichungen werden deshalb mit ODER verknüpft. Wir nennen diese Bedingung die rettende Abweichung von Zeile 1.
+
+Eine rettende Abweichung rettet allerdings nur vor ihrer eigenen Zeile. Stimmt gegenüber Zeile 0 nur $a$ zusätzlich mit Ja, liegt Zeile 4 vor, und der Antrag ist wieder abgelehnt. Angenommen ist er erst, wenn die Abstimmung keiner der vier Ablehnungszeilen entspricht, wenn also für jede Ablehnungszeile ihre rettende Abweichung vorliegt. Diese vier Bedingungen müssen gleichzeitig erfüllt sein und werden deshalb mit UND verknüpft. Zur Probe Zeile 5 mit $a = 1$, $b = 0$, $c = 1$: Sie weicht von den Zeilen 0, 1 und 2 in $a$ ab und von Zeile 4 in $c$. Alle vier Bedingungen sind erfüllt, der Antrag ist angenommen.
+
+Der Perspektivwechsel erklärt auch die Negationsregel, die beim Aufstellen der KNF am häufigsten verwechselt wird. Eine Variable, die in der Ablehnungszeile 0 ist, rettet mit dem Wert 1; eine Variable, die dort 1 ist, rettet mit dem Wert 0. Auf der nächsten Folie schreiben wir die rettenden Abweichungen als Formeln.
+
+*Moderation:* Fragen Sie nach der Besprechung von Zeile 1 nach der rettenden Abweichung für Zeile 4, bevor Sie auf die übrigen Tabellenzeilen verweisen.
+:::
+
 ## Maxterme
 
 Ein Maxterm ist eine ODER-Verknüpfung aller Variablen, die in genau einer Zeile den Wert 0 hat.
@@ -428,11 +454,11 @@ Regel: Ist die Variable in dieser Zeile 1, wird sie negiert; ist sie 0, bleibt s
 | 4 | 1 0 0 | $M_4 = \overline{a} \vee b \vee c$ |
 
 ::: notes
-Stellen Sie sich eine Funktion mit vier Eingängen vor, die in 15 der 16 Zeilen den Wert 1 hat und nur in Zeile 0 den Wert 0. Die DNF hätte 15 Minterme mit je vier Variablen. Viel einfacher ist die Beschreibung über die eine Null: Der Ausgang ist 1, außer wenn alle Eingänge 0 sind. Das zweite Verfahren nutzt genau diesen Perspektivwechsel und baut die Gleichung aus den Nullen auf.
+Die rettenden Abweichungen der vorigen Folie lassen sich unmittelbar als Gleichung schreiben. „$a$ Ja“ heißt $a$, „$c$ Nein“ heißt $\overline{c}$, und das „oder“ zwischen den Abweichungen ist die ODER-Verknüpfung. Für Zeile 1 erhält man so $a \vee b \vee \overline{c}$. Die Tabelle zeigt diese Ausdrücke für alle vier Zeilen mit $y = 0$.
 
-Dafür braucht man zu jeder Zeile mit $y = 0$ einen Ausdruck, der genau in dieser Zeile 0 ist und sonst 1. Das leistet eine ODER-Verknüpfung, in der jede Variable einmal vorkommt: Ein ODER ist nur dann 0, wenn alle Operanden 0 sind. Für Zeile 4 mit $a = 1$, $b = 0$, $c = 0$ müssen alle Operanden in dieser Zeile 0 liefern. $b$ und $c$ sind 0 und gehen unverändert ein; $a$ ist 1 und muss negiert werden. Der Ausdruck $\overline{a} \vee b \vee c$ ist also genau in Zeile 4 gleich 0.
+Jeder dieser Ausdrücke ist genau in seiner Zeile 0 und in allen anderen Zeilen 1. Das leistet eine ODER-Verknüpfung, in der jede Variable einmal vorkommt: Ein ODER ist nur dann 0, wenn alle Operanden 0 sind, wenn also keine einzige Abweichung vorliegt. Für Zeile 4 mit $a = 1$, $b = 0$, $c = 0$ müssen alle Operanden in dieser Zeile 0 liefern. $b$ und $c$ sind 0 und gehen unverändert ein; $a$ ist 1 und muss negiert werden. Der Ausdruck $\overline{a} \vee b \vee c$ ist also genau in Zeile 4 gleich 0.
 
-Einen solchen Ausdruck nennt man Maxterm, weil er von allen Funktionen, die nicht konstant 1 sind, die meisten Einsen hat: in allen Zeilen außer einer. In der Literatur heißt er auch Volldisjunktion. Wir bezeichnen ihn mit $M_i$, mit großem M und der Zeilennummer als Index. Achtung: Die Regel ist genau umgekehrt wie beim Minterm. Eine 1 in der Belegung wird zur negierten Variablen. Der Grund ist, dass der Maxterm in seiner Zeile 0 und nicht 1 werden soll. Nach De Morgan ist der Maxterm einer Zeile die Negation ihres Minterms: $M_4 = \overline{m_4} = \overline{a \wedge \overline{b} \wedge \overline{c}} = \overline{a} \vee b \vee c$.
+Einen solchen Ausdruck nennt man Maxterm, weil er von allen Funktionen, die nicht konstant 1 sind, die meisten Einsen hat: in allen Zeilen außer einer. In der Literatur heißt er auch Volldisjunktion. Wir bezeichnen ihn mit $M_i$, mit großem M und der Zeilennummer als Index. Achtung: Die Regel ist genau umgekehrt wie beim Minterm. Eine 1 in der Belegung wird zur negierten Variablen. Der Grund ist, dass der Maxterm in seiner Zeile 0 und nicht 1 werden soll; mit dem Perspektivwechsel gesagt: Die Abweichung von einer 1 ist eine 0. Nach De Morgan ist der Maxterm einer Zeile die Negation ihres Minterms: $M_4 = \overline{m_4} = \overline{a \wedge \overline{b} \wedge \overline{c}} = \overline{a} \vee b \vee c$.
 :::
 
 ## Konjunktive Normalform (KNF)
@@ -448,7 +474,7 @@ Die Maxterme aller Zeilen mit $y = 0$ werden mit UND verknüpft. Ein UND ist 0, 
 
 Diese Form heißt konjunktive Normalform, kurz KNF, weil die Terme durch UND, also Konjunktion, verbunden sind. Wie bei der DNF bezeichnet KNF im Kurs immer die Form aus Maxtermen. In der Literatur heißt sie auch kanonische oder vollständige KNF, abgekürzt KKNF, im Englischen *canonical product of sums*; die Kurzschreibweise $\prod M(0, 1, 2, 4)$ verwenden wir nicht, weil das Produktzeichen hier UND bedeuten würde. Ausdrücke, die eine UND-Verknüpfung von ODER-Termen sind, ohne dass jeder Term alle Variablen enthält, nennen wir konjunktive Form.
 
-Prüfen Sie die Gleichung an zwei Zeilen. In Zeile 4 ist $M_4 = \overline{1} \vee 0 \vee 0 = 0$, also $y = 0$. In Zeile 5 mit $a = 1$, $b = 0$, $c = 1$ ist $M_0 = 1$, $M_1 = 1 \vee 0 \vee 0 = 1$, $M_2 = 1$ und $M_4 = 0 \vee 0 \vee 1 = 1$; alle Maxterme sind 1, also $y = 1$. Die KNF beschreibt damit dieselbe Funktion wie die DNF von der vorigen Folie, nur von der anderen Seite her: Die DNF zählt auf, wann der Antrag angenommen ist, die KNF schließt aus, wann er abgelehnt ist.
+Prüfen Sie die Gleichung an zwei Zeilen. In Zeile 4 ist $M_4 = \overline{1} \vee 0 \vee 0 = 0$, also $y = 0$. In Zeile 5 mit $a = 1$, $b = 0$, $c = 1$ ist $M_0 = 1$, $M_1 = 1 \vee 0 \vee 0 = 1$, $M_2 = 1$ und $M_4 = 0 \vee 0 \vee 1 = 1$; alle Maxterme sind 1, also $y = 1$. Die KNF beschreibt damit dieselbe Funktion wie die DNF, nur von der anderen Seite her: Die DNF zählt auf, wann der Antrag angenommen ist, die KNF schließt mit ihren rettenden Abweichungen aus, wann er abgelehnt ist.
 :::
 
 ## KNF als Schaltung
