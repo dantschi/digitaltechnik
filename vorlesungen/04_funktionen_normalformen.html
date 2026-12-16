@@ -1060,6 +1060,67 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
           display:block!important;
       }</style></aside>
 </section>
+<section id="perspektivwechsel-wann-wird-abgelehnt" class="slide level2">
+<h2>Perspektivwechsel: Wann wird abgelehnt?</h2>
+<p>Statt „Wann ist der Antrag angenommen?“ fragen wir: „Wann ist er abgelehnt, und welche Abweichung rettet ihn?“</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Zeile</th>
+<th style="text-align: center;"><span class="math inline">\(a\,b\,c\)</span></th>
+<th>abgelehnt, weil</th>
+<th>rettende Abweichung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0 0 0</td>
+<td>keine Ja-Stimme</td>
+<td><span class="math inline">\(a\)</span> Ja oder <span class="math inline">\(b\)</span> Ja oder <span class="math inline">\(c\)</span> Ja</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0 0 1</td>
+<td>nur <span class="math inline">\(c\)</span> stimmt Ja</td>
+<td><span class="math inline">\(a\)</span> Ja oder <span class="math inline">\(b\)</span> Ja oder <span class="math inline">\(c\)</span> Nein</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0 1 0</td>
+<td>nur <span class="math inline">\(b\)</span> stimmt Ja</td>
+<td><span class="math inline">\(a\)</span> Ja oder <span class="math inline">\(b\)</span> Nein oder <span class="math inline">\(c\)</span> Ja</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1 0 0</td>
+<td>nur <span class="math inline">\(a\)</span> stimmt Ja</td>
+<td><span class="math inline">\(a\)</span> Nein oder <span class="math inline">\(b\)</span> Ja oder <span class="math inline">\(c\)</span> Ja</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Innerhalb einer Zeile genügt eine Abweichung: ODER</li>
+<li>Alle Ablehnungsfälle müssen ausgeschlossen sein: UND</li>
+</ul>
+<aside class="notes">
+<p>Die DNF beantwortet die Frage „Wann ist der Antrag angenommen?“ und zählt dafür alle Zeilen mit <span class="math inline">\(y = 1\)</span> auf. Das ist naheliegend, wird aber umständlich, wenn eine Tabelle fast nur Einsen enthält. Stellen Sie sich eine Funktion von vier Variablen vor, die in 15 der 16 Zeilen den Wert 1 hat und nur in Zeile 0 den Wert 0. Ihre DNF hätte 15 Minterme mit je vier Variablen. Viel einfacher ist die Beschreibung über die eine Null: Der Ausgang ist 1, außer wenn alle Eingänge 0 sind. Diesen Perspektivwechsel vollziehen wir jetzt am Mehrheitsentscheid.</p>
+<p>Wir fragen also: Wann wird der Antrag abgelehnt? Das ist in den Zeilen 0, 1, 2 und 4 der Fall, also bei keiner oder nur einer Ja-Stimme. Jede dieser Zeilen ist eine Stimmenkombination, die nicht eintreten darf. Betrachten wir Zeile 1: <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> stimmen mit Nein, <span class="math inline">\(c\)</span> mit Ja. Diese Kombination liegt nicht vor, sobald mindestens eine Person anders abstimmt als in Zeile 1: <span class="math inline">\(a\)</span> stimmt Ja, oder <span class="math inline">\(b\)</span> stimmt Ja, oder <span class="math inline">\(c\)</span> stimmt Nein. Eine einzige solche Abweichung genügt; die möglichen Abweichungen werden deshalb mit ODER verknüpft. Wir nennen diese Bedingung die rettende Abweichung von Zeile 1.</p>
+<p>Eine rettende Abweichung rettet allerdings nur vor ihrer eigenen Zeile. Stimmt gegenüber Zeile 0 nur <span class="math inline">\(a\)</span> zusätzlich mit Ja, liegt Zeile 4 vor, und der Antrag ist wieder abgelehnt. Angenommen ist er erst, wenn die Abstimmung keiner der vier Ablehnungszeilen entspricht, wenn also für jede Ablehnungszeile ihre rettende Abweichung vorliegt. Diese vier Bedingungen müssen gleichzeitig erfüllt sein und werden deshalb mit UND verknüpft. Zur Probe Zeile 5 mit <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 0\)</span>, <span class="math inline">\(c = 1\)</span>: Sie weicht von den Zeilen 0, 1 und 2 in <span class="math inline">\(a\)</span> ab und von Zeile 4 in <span class="math inline">\(c\)</span>. Alle vier Bedingungen sind erfüllt, der Antrag ist angenommen.</p>
+<p>Der Perspektivwechsel erklärt auch die Negationsregel, die beim Aufstellen der KNF am häufigsten verwechselt wird. Eine Variable, die in der Ablehnungszeile 0 ist, rettet mit dem Wert 1; eine Variable, die dort 1 ist, rettet mit dem Wert 0. Auf der nächsten Folie schreiben wir die rettenden Abweichungen als Formeln.</p>
+<p><em>Moderation:</em> Fragen Sie nach der Besprechung von Zeile 1 nach der rettenden Abweichung für Zeile 4, bevor Sie auf die übrigen Tabellenzeilen verweisen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="maxterme" class="slide level2">
 <h2>Maxterme</h2>
 <p>Ein Maxterm ist eine ODER-Verknüpfung aller Variablen, die in genau einer Zeile den Wert 0 hat.</p>
@@ -1096,9 +1157,9 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 </tbody>
 </table>
 <aside class="notes">
-<p>Stellen Sie sich eine Funktion mit vier Eingängen vor, die in 15 der 16 Zeilen den Wert 1 hat und nur in Zeile 0 den Wert 0. Die DNF hätte 15 Minterme mit je vier Variablen. Viel einfacher ist die Beschreibung über die eine Null: Der Ausgang ist 1, außer wenn alle Eingänge 0 sind. Das zweite Verfahren nutzt genau diesen Perspektivwechsel und baut die Gleichung aus den Nullen auf.</p>
-<p>Dafür braucht man zu jeder Zeile mit <span class="math inline">\(y = 0\)</span> einen Ausdruck, der genau in dieser Zeile 0 ist und sonst 1. Das leistet eine ODER-Verknüpfung, in der jede Variable einmal vorkommt: Ein ODER ist nur dann 0, wenn alle Operanden 0 sind. Für Zeile 4 mit <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 0\)</span>, <span class="math inline">\(c = 0\)</span> müssen alle Operanden in dieser Zeile 0 liefern. <span class="math inline">\(b\)</span> und <span class="math inline">\(c\)</span> sind 0 und gehen unverändert ein; <span class="math inline">\(a\)</span> ist 1 und muss negiert werden. Der Ausdruck <span class="math inline">\(\overline{a} \vee b \vee c\)</span> ist also genau in Zeile 4 gleich 0.</p>
-<p>Einen solchen Ausdruck nennt man Maxterm, weil er von allen Funktionen, die nicht konstant 1 sind, die meisten Einsen hat: in allen Zeilen außer einer. In der Literatur heißt er auch Volldisjunktion. Wir bezeichnen ihn mit <span class="math inline">\(M_i\)</span>, mit großem M und der Zeilennummer als Index. Achtung: Die Regel ist genau umgekehrt wie beim Minterm. Eine 1 in der Belegung wird zur negierten Variablen. Der Grund ist, dass der Maxterm in seiner Zeile 0 und nicht 1 werden soll. Nach De Morgan ist der Maxterm einer Zeile die Negation ihres Minterms: <span class="math inline">\(M_4 = \overline{m_4} = \overline{a \wedge \overline{b} \wedge \overline{c}} = \overline{a} \vee b \vee c\)</span>.</p>
+<p>Die rettenden Abweichungen der vorigen Folie lassen sich unmittelbar als Gleichung schreiben. „<span class="math inline">\(a\)</span> Ja“ heißt <span class="math inline">\(a\)</span>, „<span class="math inline">\(c\)</span> Nein“ heißt <span class="math inline">\(\overline{c}\)</span>, und das „oder“ zwischen den Abweichungen ist die ODER-Verknüpfung. Für Zeile 1 erhält man so <span class="math inline">\(a \vee b \vee \overline{c}\)</span>. Die Tabelle zeigt diese Ausdrücke für alle vier Zeilen mit <span class="math inline">\(y = 0\)</span>.</p>
+<p>Jeder dieser Ausdrücke ist genau in seiner Zeile 0 und in allen anderen Zeilen 1. Das leistet eine ODER-Verknüpfung, in der jede Variable einmal vorkommt: Ein ODER ist nur dann 0, wenn alle Operanden 0 sind, wenn also keine einzige Abweichung vorliegt. Für Zeile 4 mit <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 0\)</span>, <span class="math inline">\(c = 0\)</span> müssen alle Operanden in dieser Zeile 0 liefern. <span class="math inline">\(b\)</span> und <span class="math inline">\(c\)</span> sind 0 und gehen unverändert ein; <span class="math inline">\(a\)</span> ist 1 und muss negiert werden. Der Ausdruck <span class="math inline">\(\overline{a} \vee b \vee c\)</span> ist also genau in Zeile 4 gleich 0.</p>
+<p>Einen solchen Ausdruck nennt man Maxterm, weil er von allen Funktionen, die nicht konstant 1 sind, die meisten Einsen hat: in allen Zeilen außer einer. In der Literatur heißt er auch Volldisjunktion. Wir bezeichnen ihn mit <span class="math inline">\(M_i\)</span>, mit großem M und der Zeilennummer als Index. Achtung: Die Regel ist genau umgekehrt wie beim Minterm. Eine 1 in der Belegung wird zur negierten Variablen. Der Grund ist, dass der Maxterm in seiner Zeile 0 und nicht 1 werden soll; mit dem Perspektivwechsel gesagt: Die Abweichung von einer 1 ist eine 0. Nach De Morgan ist der Maxterm einer Zeile die Negation ihres Minterms: <span class="math inline">\(M_4 = \overline{m_4} = \overline{a \wedge \overline{b} \wedge \overline{c}} = \overline{a} \vee b \vee c\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1122,7 +1183,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Die Maxterme aller Zeilen mit <span class="math inline">\(y = 0\)</span> werden mit UND verknüpft. Ein UND ist 0, sobald einer seiner Operanden 0 ist. Jeder Maxterm ist genau in seiner Zeile 0, also ist die UND-Verknüpfung genau in den Zeilen mit <span class="math inline">\(y = 0\)</span> gleich 0 und in allen anderen Zeilen 1. Auch dieses Verfahren funktioniert für jede Wahrheitstabelle mit mindestens einer Null; nur die Konstante 1 hat keine KNF, sie lässt sich aber als <span class="math inline">\(a \vee \overline{a}\)</span> schreiben.</p>
 <p>Diese Form heißt konjunktive Normalform, kurz KNF, weil die Terme durch UND, also Konjunktion, verbunden sind. Wie bei der DNF bezeichnet KNF im Kurs immer die Form aus Maxtermen. In der Literatur heißt sie auch kanonische oder vollständige KNF, abgekürzt KKNF, im Englischen <em>canonical product of sums</em>; die Kurzschreibweise <span class="math inline">\(\prod M(0, 1, 2, 4)\)</span> verwenden wir nicht, weil das Produktzeichen hier UND bedeuten würde. Ausdrücke, die eine UND-Verknüpfung von ODER-Termen sind, ohne dass jeder Term alle Variablen enthält, nennen wir konjunktive Form.</p>
-<p>Prüfen Sie die Gleichung an zwei Zeilen. In Zeile 4 ist <span class="math inline">\(M_4 = \overline{1} \vee 0 \vee 0 = 0\)</span>, also <span class="math inline">\(y = 0\)</span>. In Zeile 5 mit <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 0\)</span>, <span class="math inline">\(c = 1\)</span> ist <span class="math inline">\(M_0 = 1\)</span>, <span class="math inline">\(M_1 = 1 \vee 0 \vee 0 = 1\)</span>, <span class="math inline">\(M_2 = 1\)</span> und <span class="math inline">\(M_4 = 0 \vee 0 \vee 1 = 1\)</span>; alle Maxterme sind 1, also <span class="math inline">\(y = 1\)</span>. Die KNF beschreibt damit dieselbe Funktion wie die DNF von der vorigen Folie, nur von der anderen Seite her: Die DNF zählt auf, wann der Antrag angenommen ist, die KNF schließt aus, wann er abgelehnt ist.</p>
+<p>Prüfen Sie die Gleichung an zwei Zeilen. In Zeile 4 ist <span class="math inline">\(M_4 = \overline{1} \vee 0 \vee 0 = 0\)</span>, also <span class="math inline">\(y = 0\)</span>. In Zeile 5 mit <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 0\)</span>, <span class="math inline">\(c = 1\)</span> ist <span class="math inline">\(M_0 = 1\)</span>, <span class="math inline">\(M_1 = 1 \vee 0 \vee 0 = 1\)</span>, <span class="math inline">\(M_2 = 1\)</span> und <span class="math inline">\(M_4 = 0 \vee 0 \vee 1 = 1\)</span>; alle Maxterme sind 1, also <span class="math inline">\(y = 1\)</span>. Die KNF beschreibt damit dieselbe Funktion wie die DNF, nur von der anderen Seite her: Die DNF zählt auf, wann der Antrag angenommen ist, die KNF schließt mit ihren rettenden Abweichungen aus, wann er abgelehnt ist.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
