@@ -99,7 +99,7 @@ Der Quiz-Skill enthält einen Formatvalidator für eine oder mehrere CSV-Dateien
 python3 .agents/skills/quiz-erstellen/scripts/validate_quiz.py quizacademy/datei.csv
 ```
 
-Dieser prüft das Dateiformat und die formalen Antwortbedingungen. Ob Fragen, Optionen und Erläuterungen fachlich richtig und didaktisch geeignet sind, wird gesondert geprüft. Die Skripttests laufen mit `python3 -m unittest discover -s tests -v`.
+Dieser prüft das Dateiformat, die formalen Antwortbedingungen und die Zeichengrenzen für die Antwortzeit aus [quizacademy/AGENTS.md](quizacademy/AGENTS.md#länge-und-bearbeitungszeit). Ob Fragen, Optionen und Erläuterungen fachlich richtig und didaktisch geeignet sind, wird gesondert geprüft. Die Skripttests laufen mit `python3 -m unittest discover -s tests -v`.
 
 Für größere Materialreviews gibt es eine [ausfüllbare Prüfpaket-Vorlage](.agents/skills/material-review/references/pruefpaket-vorlage.md). Das Paket grenzt Quellen, Lernziele, Voraussetzungen, Materialstand und Prüfaufträge ab. Wenn das KI-Tool neue Agenten ohne bisherigen Chatverlauf unterstützt, können Fachprüfung und Lernwegprüfung getrennt erfolgen; andernfalls benennt der Review diese Grenze. Paketvorbereitung ist noch keine ausgeführte Prüfung. Der [Review-Skill](.agents/skills/material-review/SKILL.md#optionales-review-mit-abgegrenztem-prüfpaket) beschreibt Ablauf und Zusammenführung.
 

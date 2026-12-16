@@ -133,6 +133,48 @@ class ValidateQuizTests(unittest.TestCase):
         self.assertIn(str(good), stdout.getvalue())
         self.assertIn(str(bad), stderr.getvalue())
 
+    def test_question_longer_than_limit_fails(self):
+        row = valid_question()
+        row[0] = "x" * (quiz.MAX_QUESTION + 1)
+        _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+        self.assertTrue(any("Fragetext hat" in e for e in errors))
+        row[0] = "x" * quiz.MAX_QUESTION
+        self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
+
+    def test_notation_hint_is_not_counted(self):
+        row = valid_question()
+        row[0] = f"{quiz.NOTATION_HINT} " + "x" * quiz.MAX_QUESTION
+        self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
+        row[0] = "Vorab: " + row[0]
+        _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+        self.assertTrue(any("Fragetext hat" in e for e in errors))
+
+    def test_option_and_total_limits_fail(self):
+        row = valid_question()
+        row[6] = "y" * (quiz.MAX_OPTION + 1)
+        _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+        self.assertTrue(any("Antwort 3 hat" in e for e in errors))
+        row = valid_question()
+        row[0] = "x" * quiz.MAX_QUESTION
+        row[2], row[4], row[6], row[8] = ("a" * 20, "b" * 20, "c" * 20, "d" * 21)
+        _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("zusammen 201 Zeichen", errors[0])
+
+    def test_explanation_length_is_not_limited(self):
+        row = valid_question()
+        row[10] = "Lange Erläuterung. " * 40
+        self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
+
+    def test_length_check_can_be_disabled(self):
+        row = valid_question()
+        row[0] = "x" * (quiz.MAX_TOTAL + 1)
+        path = self.write([quiz.HEADER, row])
+        self.assertEqual(quiz.validate_file(path, check_length=False), (1, []))
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(quiz.main([str(path)]), 1)
+            self.assertEqual(quiz.main(["--ohne-laengen", str(path)]), 0)
+
     def test_cli_valid_file_returns_zero(self):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(quiz.main([str(self.write())]), 0)
