@@ -688,7 +688,7 @@ Von den 16 möglichen Tetraden verwendet der BCD-Code nur zehn. Die sechs übrig
 
 Daraus folgt eine einfache Gültigkeitsprüfung. Man zerlegt das Bitmuster von rechts in Tetraden und prüft jede einzeln: Ist ihr Wert höchstens 9, also höchstens 1001, ist sie gültig. Das Muster $0100\,1001$ besteht aus den Tetraden 0100 und 1001, also den Ziffern 4 und 9; es stellt die Zahl 49 dar. Das Muster $0111\,1100$ enthält die Tetrade 1100 mit dem Wert 12; das ist keine Ziffer, das Muster ist keine gültige BCD-Darstellung. In hexadezimaler Schreibweise ist die Prüfung noch einfacher: Ein gültiger BCD-Wert enthält nur die Ziffern 0 bis 9, nie A bis F.
 
-Eine Schaltung, die BCD-Werte verarbeitet, etwa ein Decoder für eine Siebensegmentanzeige, muss für Pseudotetraden nichts Sinnvolles ausgeben. Im Entwurf darf man ihre Ausgabewerte deshalb frei wählen, um die Schaltung zu vereinfachen. Solche frei wählbaren Werte heißen Don't-Cares; Sie lernen sie in Termin 5 bei der Minimierung kennen. Bei der Addition von BCD-Zahlen können Pseudotetraden als Zwischenergebnis entstehen; wie man sie korrigiert, vertiefen wir in dieser Vorlesung nicht.
+Eine Schaltung, die BCD-Werte verarbeitet, etwa ein Decoder für eine 7-Segment-Anzeige, muss für Pseudotetraden nichts Sinnvolles ausgeben. Im Entwurf darf man ihre Ausgabewerte deshalb frei wählen, um die Schaltung zu vereinfachen. Solche frei wählbaren Werte heißen Don't-Cares; Sie lernen sie in Termin 5 bei der Minimierung kennen. Bei der Addition von BCD-Zahlen können Pseudotetraden als Zwischenergebnis entstehen; wie man sie korrigiert, vertiefen wir in dieser Vorlesung nicht.
 :::
 
 ## BCD oder Dualzahl?
@@ -706,7 +706,7 @@ Wann lohnt sich BCD, wann die Dualzahl? Die Tabelle stellt beide gegenüber. BCD
 
 Der Vorteil von BCD liegt bei der Ein- und Ausgabe. Soll ein Wert auf einer Ziffernanzeige erscheinen, muss eine Dualzahl erst durch fortgesetzte Division durch 10 in Ziffern zerlegt werden, wie beim Divisionsrestverfahren aus Termin 1. Bei BCD liegen die Ziffern bereits einzeln vor; jede Tetrade steuert direkt eine Stelle der Anzeige an. Für Schaltungen ohne Prozessor, etwa einen Zähler mit Ziffernanzeige, ist das ein großer Vorteil.
 
-BCD begegnet Ihnen deshalb vor allem dort, wo dezimal angezeigt oder eingegeben wird. Viele Uhrenbausteine (Echtzeituhren) liefern Stunden, Minuten und Sekunden als gepackte BCD-Werte; welche Darstellung ein Baustein verwendet, steht in seinem Datenblatt. Ein weiterer Anwendungsfall ist das kaufmännische Rechnen, bei dem dezimale Beträge exakt und ohne Umrechnungsfehler verarbeitet werden sollen. In Termin 7 steuern Sie mit BCD-Ziffern eine Siebensegmentanzeige an.
+BCD begegnet Ihnen deshalb vor allem dort, wo dezimal angezeigt oder eingegeben wird. Viele Uhrenbausteine (Echtzeituhren) liefern Stunden, Minuten und Sekunden als gepackte BCD-Werte; welche Darstellung ein Baustein verwendet, steht in seinem Datenblatt. Ein weiterer Anwendungsfall ist das kaufmännische Rechnen, bei dem dezimale Beträge exakt und ohne Umrechnungsfehler verarbeitet werden sollen. In Termin 7 steuern Sie mit BCD-Ziffern eine 7-Segment-Anzeige an.
 :::
 
 ## ASCII: 7 Bit für Zeichen

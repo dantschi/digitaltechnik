@@ -150,7 +150,7 @@ Diese Idee trägt den ganzen Abschnitt: Ein Multiplexer besteht aus Toren, von d
 ::: notes
 Mit zwei Steuereingängen lässt sich unter vier Dateneingängen auswählen. Die Steuereingänge $s_1$ und $s_0$ bilden zusammen eine Dualzahl mit den Stellenwerten 2 und 1; diese Zahl ist die Nummer des Dateneingangs, der an den Ausgang durchgeschaltet wird. Bei $s_1 s_0 = 10$ ist das der Eingang $d_2$. Allgemein wählen $n$ Steuereingänge unter $2^n$ Dateneingängen aus. Man spricht von einem $2^n$-zu-1-Multiplexer: Mit drei Steuereingängen erhält man einen 8-zu-1-Multiplexer, mit vier einen 16-zu-1-Multiplexer.
 
-Das Schaltzeichen ist ein Rechteck mit dem Kennzeichen MUX. Die Zahlen innen an den Dateneingängen nennen die Nummer des Eingangs, die Zahlen an den Steuereingängen deren Stellenwert. Die Norm IEC 60617 beschreibt diesen Zusammenhang mit einer eigenen Abhängigkeitsnotation: Die Steuereingänge tragen dort ein G mit dem Zahlenbereich der Dateneingänge, etwa „G 0/3“. Diese Notation finden Sie in Datenblättern und bei Fricke; wir verwenden die vereinfachte Darstellung mit Stellenwerten, die dieselbe Information enthält.
+Das Schaltzeichen ist ein Rechteck mit dem Kennzeichen MUX. Die Zahlen innen an den Dateneingängen nennen die Nummer des Eingangs, die Zahlen an den Steuereingängen deren Stellenwert. Die Norm IEC 60617 beschreibt diesen Zusammenhang mit einer eigenen Abhängigkeitsnotation: Die Steuereingänge tragen dort ein G mit dem Zahlenbereich der Dateneingänge, etwa „G 0/3“. Diese Notation kann Ihnen in Datenblättern begegnen, die Logiksymbole nach der Norm abbilden; wir verwenden die vereinfachte Darstellung mit Stellenwerten, die dieselbe Information enthält.
 
 Wie der Baustein innen aussieht, zeigt die Gleichung auf der nächsten Folie.
 :::

@@ -244,24 +244,28 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
 
 #### Termin 7 – Kombinatorische Schaltungskomponenten II
 
-- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 70 · Übungen 70 · Abschluss 15 min
-- **Voraussetzungen:** Termine 4 und 5
-- **Inhalte:** Multiplexer, Demultiplexer, Decoder/Encoder, 7-Segment-Ansteuerung
+- **Ablauf:** Quiz 15 · Einstiegsfrage 10 · Theorie 70 (Abschnitte 25/20/25) · Übungen 70 · Abschluss 15 min
+- **Materialien:** [Folien](vorlesungen/07_kombinatorische_komponenten_2.qmd), [Übungsblatt 7](labs/lab_07_kombinatorische_komponenten_2.qmd), [Quiz zu Termin 7](quizacademy/termin_07.csv) (Einsatz zu Beginn von Termin 8)
+- **Voraussetzungen:** Termine 2 (BCD, Pseudotetraden), 4 (Minterme, DNF, Monotonie) und 5 (KV-Diagramm mit Don't-Cares); Digital für das Selbststudium
+- **Inhalte:** Multiplexer (2-zu-1 aus Gattern, 4-zu-1, Multiplexerbaum), Demultiplexer, Multiplexer als Funktionsgenerator (Konstanten bzw. Restvariable an den Dateneingängen), Vertiefung Lookup-Tabelle; Decoder (Ausgänge = Minterme, Freigabeeingang, low-aktive Ausgänge, Decoder als Demultiplexer, Decoder mit ODER), Encoder und Prioritätsencoder mit Gültig-Ausgang; 7-Segment-Anzeige, BCD-zu-7-Segment-Decoder, Segmentfunktionen mit Pseudotetraden als Don't-Cares und ihre Folgen
 - **Lernziele:** Die Studierenden können
   - die Funktion von Multiplexer, Demultiplexer, Decoder und Encoder anhand von Wahrheitstabelle und Schaltung erklären;
   - eine gegebene Schaltfunktion mit einem Multiplexer realisieren;
   - die Ansteuerfunktion eines Segments einer 7-Segment-Anzeige mit Don't-Cares entwerfen.
 - **Wiederholungsquiz (Termin 6):** sechs Fragen in `quizacademy/termin_06.csv`: Eingangsbelegung eines Volladdierers mit $s = c_\mathrm{out} = 1$, Abhängigkeit der Ripple-Laufzeit von der Bitbreite, Ergebnis zweier kaskadierter Komparatoren, Schaltung für den Gleichheitstest, Herkunft der „+1“ bei der Subtraktion, Bedeutung von $C = 1$ nach $A + \overline{B} + 1$.
 - **Einstiegsfrage:** Eine Aufzuganzeige zeigt die Stockwerke 0–9 auf einer 7-Segment-Anzeige. Wie viele Eingangsleitungen braucht die Ansteuerung mindestens, und nach welcher Regel leuchtet das Segment unten links?
-  - Auflösung: Mindestens 4 Leitungen (BCD). Das Segment unten links leuchtet bei den Ziffern 0, 2, 6 und 8; die Codes 1010–1111 kommen nicht vor und sind Don't-Cares (Bezug zu Termin 5).
+  - Auflösung (1/2, am Ende von Abschnitt 2): Mindestens 4 Leitungen, weil 3 Bit nur 8 Zustände unterscheiden (BCD); 10 Leitungen (1-aus-10) und 7 Leitungen (je Segment) funktionieren ebenfalls, brauchen aber mehr Leitungen. Die Umsetzung leisten Encoder und Decoder bzw. ein Code-Umsetzer an der Anzeige.
+  - Auflösung (2/2, in Abschnitt 3): Segment e leuchtet bei den Ziffern 0, 2, 6 und 8; mit den Pseudotetraden 1010–1111 als Don't-Cares (Bezug zu Termin 5) ist $e = (\overline{x_2} \wedge \overline{x_0}) \vee (x_1 \wedge \overline{x_0}) = \overline{x_0} \wedge (\overline{x_2} \vee x_1)$: gerade Ziffer außer 4.
   - Typische Fehlvorstellung: Je Ziffer sei eine eigene Leitung nötig. Diese 1-aus-10-Codierung ist möglich, aber aufwendiger; die Umsetzung zwischen beiden Codes leisten Encoder und Decoder.
 - **Theorie mit eingestreuten Übungen:**
-  1. Multiplexer und Demultiplexer (25 min) → Übung: Multiplexer als Funktionsgenerator nutzen (25 min)
-  2. Decoder und Encoder (20 min) → Übung: Wahrheitstabelle und Schaltung eines 2-zu-4-Decoders aufstellen (20 min)
-  3. 7-Segment-Ansteuerung (25 min) → Übung: Ansteuerfunktion eines Segments mit Don't-Cares minimieren (25 min)
-- **Begriffe:** Fricke fasst Decoder und Encoder unter „Code-Umsetzer“ zusammen; diese Zuordnung bei der Einführung nennen.
-- **Literatur:** Fricke, „Multiplexer und Code-Umsetzer“ (S. 111–120); Gehrke/Winzker, „Schaltungsstrukturen“ (S. 171–200)
-- **Prüfungsbezug:** Realisierung einer Funktion mit Multiplexer als Klausuraufgabe.
+  1. Auswahl statt verbundener Ausgänge, 2-zu-1-Multiplexer aus Gattern, 4-zu-1-Multiplexer mit Minterm-Gleichung, Multiplexerbaum, Demultiplexer, Kurzcheck, Multiplexer als Funktionsgenerator am Mehrheitsentscheid (8-zu-1 und 4-zu-1), Vertiefung Lookup-Tabelle (nicht prüfungsrelevant, bei Zeitmangel überspringen) (25 min) → Übung A, Übungsblatt 7 Aufgabe 1: Funktion mit 8-zu-1- und 4-zu-1-Multiplexer realisieren, Zuordnung der Steuereingänge ohne Inverter begründen (18 + 7 min)
+  2. 1-aus-$n$-Code, 2-zu-4-Decoder als Tabelle und Schaltung, Freigabeeingang und low-aktive Ausgänge, Decoder als Demultiplexer, Decoder mit ODER, Encoder, Prioritätsencoder, Auflösung der Einstiegsfrage (1/2), Kurzcheck (20 min) → Übung B, Aufgabe 2: 2-zu-4-Decoder mit Freigabeeingang, Umbau auf low-aktive Ausgänge (14 + 6 min)
+  3. Segmente und Kursfestlegung, Segmenttabelle, BCD-zu-7-Segment-Decoder, Segment e im KV-Diagramm, Auflösung der Einstiegsfrage (2/2), Verhalten bei Pseudotetraden, Kurzcheck (25 min) → Übung C, Aufgabe 3: Segment f mit und ohne Don't-Cares minimieren, Werte für die Pseudotetraden (18 + 7 min)
+- **Selbststudium:** Übungsblatt 7, Aufgaben 4–6, etwa 1 h (prüfungsnah Segment a mit 8-zu-1- und 4-zu-1-Multiplexer, 3-zu-8-Decoder aus zwei 2-zu-4-Decodern und Gleichungen des Prioritätsencoders, Aufbau in Digital mit Testfällen)
+- **Fachliche Festlegungen:** Multiplexer mit Dateneingängen $d_i$ und Steuereingängen $s_{n-1} \dots s_0$, als Dualzahl gelesen; bei Variablen an den Steuereingängen kommt die zuerst genannte an den höchsten Stellenwert. Blockschaltzeichen vereinfacht mit Kennzeichen MUX, DEMUX bzw. X/Y und Stellenwerten an den Steuereingängen; die Abhängigkeitsnotation nach IEC 60617 (G) wird nur in den Notizen erläutert. Decoder mit Eingängen $x_{n-1} \dots x_0$, Ausgängen $y_i$ und Freigabeeingang $\mathit{EN}$, high-aktiv, wenn nichts anderes angegeben ist; low-aktive Signale mit Überstrich. In Eingangsspalten bedeutet „–“ einen beliebigen Wert, X bleibt nicht festgelegten Ausgangswerten vorbehalten. Prioritätsencoder: höchste Nummer gewinnt, Gültig-Ausgang $g$. 7-Segment-Anzeige mit Segmenten a–g wie in der Bibliothek von Digital, BCD-Eingänge $x_3 \dots x_0$ ($x_3$ = MSB), Segment leuchtet bei 1; Kursfestlegung: 6 mit a, 7 ohne f, 9 mit d. Pseudotetraden sind Don't-Cares, weil die Quelle nur BCD-Ziffern liefert; zu jeder minimierten Segmentfunktion werden die Werte für 1010–1111 angegeben. Alle Tabellen, Dateneingänge, minimalen Formen, Kosten, Gleichungen, Testfälle und Quizantworten sind mit `code/pruefung/termin07_rechenpruefung.py` durch vollständige Suche geprüft; die Abbildungen erzeugt und prüft `code/abbildungen/termin07_komponenten.py` (Gatterschaltungen über alle Belegungen, Blockschaltbilder als Netzliste, KV-Diagramme mit Kostenvergleich). Die Digital-Testfälle des Übungsblatts sind gegen die Funktionen geprüft, aber nicht in Digital ausgeführt.
+- **Begriffe:** Fricke fasst Decoder und Encoder unter „Code-Umsetzer“ zusammen; diese Zuordnung wird bei der Einführung genannt. In Digital heißen die Bauteile Dekoder, Prioritätsencoder und Siebensegmentanzeige.
+- **Literatur:** Fricke, „Multiplexer und Code-Umsetzer“ (S. 111–120); Gehrke/Winzker, „Schaltungsstrukturen“ (S. 171–200); Digital-Dokumentation v0.31 (`docu/Documentation_de.pdf`), Abschnitte 3.4 „Siebensegmentanzeige“, 6.5 „Splitter/Merger“ und 7 „Multiplexer“ sowie Anhang E „Bibliothek“ (Bausteine 7442, 7447, 7448, 74138)
+- **Prüfungsbezug:** Realisierung einer Funktion mit Multiplexer als Klausuraufgabe; Entwurf einer Segmentfunktion mit Don't-Cares als Entwurfsaufgabe (Annahme, keine Klausurbeispiele vorhanden).
 
 ### Kapitel 2: Sequenzielle Logik (Schaltwerke)
 
@@ -274,7 +278,7 @@ Die Inhalte und Übungsvorschläge stammen aus der Gliederung. Lernziele, Quizth
   - das Speicherverhalten eines RS-Latches aus NOR- bzw. NAND-Gattern in einem Zeitablaufdiagramm herleiten, einschließlich der kritischen Eingangskombination;
   - zustandsgesteuerte Latches und flankengesteuerte Flip-Flops unterscheiden und das Taktproblem erklären;
   - die Wirkung eines prellenden Tasters auf ein Speicherelement analysieren.
-- **Wiederholungsquiz (Termin 7):** Ausgang eines Multiplexers für gegebene Steuereingänge, Belegung der Dateneingänge für eine Funktion, aktive Ausgänge eines Decoders.
+- **Wiederholungsquiz (Termin 7):** sechs Fragen in `quizacademy/termin_07.csv`: Ausgang eines Multiplexers für gegebene Steuereingänge, Belegung eines Dateneingangs für eine Funktion, aktiver Ausgang eines Decoders mit low-aktiven Ausgängen, Ausgänge eines Demultiplexers, Ergebnis eines Prioritätsencoders, Begründung der Don't-Cares beim 7-Segment-Decoder.
 - **Einstiegsfrage:** Ein Taster soll eine Lampe einschalten, ein zweiter sie ausschalten. Nach dem Loslassen beider Taster soll die Lampe ihren Zustand behalten. Lässt sich das mit den bisherigen Gattern ohne Rückführung bauen?
   - Auflösung: Nein. Bei losgelassenen Tastern sind die Eingänge gleich, der Ausgang soll aber je nach Vorgeschichte 0 oder 1 sein. Ein Schaltnetz hängt nur von den aktuellen Eingängen ab; erst die Rückkopplung ermöglicht Speicher und damit ein Schaltwerk.
   - Typische Fehlvorstellung: Mit genügend Gattern lasse sich jede Funktion als Schaltnetz bauen.
