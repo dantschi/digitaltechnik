@@ -36,7 +36,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-80a80ce9f15038dce22644fc700942fa.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-fce2adffab6ea46866f61f6520ee039e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -1326,7 +1326,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Von den 16 möglichen Tetraden verwendet der BCD-Code nur zehn. Die sechs übrigen, 1010 bis 1111, entsprechen den Werten 10 bis 15 und damit keiner Dezimalziffer. Sie heißen Pseudotetraden. In einem korrekten BCD-Wert kommen sie nicht vor.</p>
 <p>Daraus folgt eine einfache Gültigkeitsprüfung. Man zerlegt das Bitmuster von rechts in Tetraden und prüft jede einzeln: Ist ihr Wert höchstens 9, also höchstens 1001, ist sie gültig. Das Muster <span class="math inline">\(0100\,1001\)</span> besteht aus den Tetraden 0100 und 1001, also den Ziffern 4 und 9; es stellt die Zahl 49 dar. Das Muster <span class="math inline">\(0111\,1100\)</span> enthält die Tetrade 1100 mit dem Wert 12; das ist keine Ziffer, das Muster ist keine gültige BCD-Darstellung. In hexadezimaler Schreibweise ist die Prüfung noch einfacher: Ein gültiger BCD-Wert enthält nur die Ziffern 0 bis 9, nie A bis F.</p>
-<p>Eine Schaltung, die BCD-Werte verarbeitet, etwa ein Decoder für eine Siebensegmentanzeige, muss für Pseudotetraden nichts Sinnvolles ausgeben. Im Entwurf darf man ihre Ausgabewerte deshalb frei wählen, um die Schaltung zu vereinfachen. Solche frei wählbaren Werte heißen Don’t-Cares; Sie lernen sie in Termin 5 bei der Minimierung kennen. Bei der Addition von BCD-Zahlen können Pseudotetraden als Zwischenergebnis entstehen; wie man sie korrigiert, vertiefen wir in dieser Vorlesung nicht.</p>
+<p>Eine Schaltung, die BCD-Werte verarbeitet, etwa ein Decoder für eine 7-Segment-Anzeige, muss für Pseudotetraden nichts Sinnvolles ausgeben. Im Entwurf darf man ihre Ausgabewerte deshalb frei wählen, um die Schaltung zu vereinfachen. Solche frei wählbaren Werte heißen Don’t-Cares; Sie lernen sie in Termin 5 bei der Minimierung kennen. Bei der Addition von BCD-Zahlen können Pseudotetraden als Zwischenergebnis entstehen; wie man sie korrigiert, vertiefen wir in dieser Vorlesung nicht.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1371,7 +1371,7 @@ Prof.&nbsp;Dr.-Ing. Daniel Klünder
 <aside class="notes">
 <p>Wann lohnt sich BCD, wann die Dualzahl? Die Tabelle stellt beide gegenüber. BCD ist weniger effizient: Mit 8 Bit lassen sich nur die Zahlen 0 bis 99 darstellen, als Dualzahl dagegen 0 bis 255. Von den 256 Mustern eines Bytes nutzt BCD nur 100. Auch das Rechnen ist aufwendiger, denn ein gewöhnliches Addierwerk liefert bei BCD-Zahlen manchmal Pseudotetraden oder falsche Ziffern, die anschließend korrigiert werden müssen.</p>
 <p>Der Vorteil von BCD liegt bei der Ein- und Ausgabe. Soll ein Wert auf einer Ziffernanzeige erscheinen, muss eine Dualzahl erst durch fortgesetzte Division durch 10 in Ziffern zerlegt werden, wie beim Divisionsrestverfahren aus Termin 1. Bei BCD liegen die Ziffern bereits einzeln vor; jede Tetrade steuert direkt eine Stelle der Anzeige an. Für Schaltungen ohne Prozessor, etwa einen Zähler mit Ziffernanzeige, ist das ein großer Vorteil.</p>
-<p>BCD begegnet Ihnen deshalb vor allem dort, wo dezimal angezeigt oder eingegeben wird. Viele Uhrenbausteine (Echtzeituhren) liefern Stunden, Minuten und Sekunden als gepackte BCD-Werte; welche Darstellung ein Baustein verwendet, steht in seinem Datenblatt. Ein weiterer Anwendungsfall ist das kaufmännische Rechnen, bei dem dezimale Beträge exakt und ohne Umrechnungsfehler verarbeitet werden sollen. In Termin 7 steuern Sie mit BCD-Ziffern eine Siebensegmentanzeige an.</p>
+<p>BCD begegnet Ihnen deshalb vor allem dort, wo dezimal angezeigt oder eingegeben wird. Viele Uhrenbausteine (Echtzeituhren) liefern Stunden, Minuten und Sekunden als gepackte BCD-Werte; welche Darstellung ein Baustein verwendet, steht in seinem Datenblatt. Ein weiterer Anwendungsfall ist das kaufmännische Rechnen, bei dem dezimale Beträge exakt und ohne Umrechnungsfehler verarbeitet werden sollen. In Termin 7 steuern Sie mit BCD-Ziffern eine 7-Segment-Anzeige an.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Digitaltechnik – Termin 7 · Kombinatorische Schaltungskomponenten II</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-fce2adffab6ea46866f61f6520ee039e.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 7 · Kombinatorische Schaltungskomponenten II</h1>
+  <p class="subtitle">Digitaltechnik · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="die-aufzuganzeige" class="slide level2">
+<h2>Die Aufzuganzeige</h2>
+<p>Aufzuganzeige für die Stockwerke 0 bis 9:</p>
+<ul>
+<li>Wie viele Leitungen führen mindestens von der Steuerung zur Anzeige?</li>
+<li>Nach welcher Regel leuchtet das Segment unten links (rot)?</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_7seg_e.svg" class="fig-small" alt="Eine Ziffer aus sieben länglichen Segmenten: a oben, b oben rechts, c unten rechts, d unten, e unten links, f oben links, g in der Mitte. Segment e unten links ist rot hervorgehoben."></p>
+<figcaption>7-Segment-Anzeige mit den Segmenten a bis g; Segment e unten links ist rot.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Zu Beginn des Termins haben Sie im Wiederholungsquiz Addierer und Komparatoren aufgefrischt. Heute lernen Sie weitere Bausteine kennen, die in fast jedem digitalen System vorkommen: Schaltungen, die zwischen Datenquellen auswählen, und Schaltungen, die eine Information von einem Code in einen anderen umsetzen. Die Einstiegsfrage führt zu beiden.</p>
+<p>Eine 7-Segment-Anzeige stellt eine Ziffer mit sieben länglichen Leuchtsegmenten dar. Die Segmente heißen a bis g, beginnend oben und im Uhrzeigersinn, das mittlere Segment heißt g. Jedes Segment ist eine eigene Leuchtdiode oder ein eigenes Flüssigkristallfeld und lässt sich einzeln ein- und ausschalten. Eine solche Anzeige kennen Sie aus Aufzügen, Küchengeräten und Messgeräten.</p>
+<p>Die erste Frage zielt auf die Zahl der Signalleitungen zwischen der Aufzugsteuerung und der Anzeigeeinheit, ohne die Versorgung; an der Anzeige darf eine Schaltung umsetzen. Die zweite Frage betrifft ein einzelnes Segment: Bei welchen Stockwerken leuchtet das rot markierte Segment e, und lässt sich das als Regel formulieren?</p>
+<p><em>Moderation (ca. 10 min):</em> Drei Minuten allein überlegen, dann zu zweit vergleichen. Sammeln Sie für die erste Frage Zahlen mit Begründung an der Tafel; erwartbar sind 10, 7 und 4. Für die zweite Frage genügt zunächst eine Liste der Ziffern. Lösen Sie nicht auf; die erste Frage beantworten wir am Ende des zweiten Abschnitts, die zweite im dritten.</p>
+<p>Zu erwarten ist die Vorstellung, man brauche je Ziffer eine eigene Leitung, also zehn. Das ist möglich, aber nicht die Mindestzahl. Andere schlagen sieben Leitungen vor, je eine für jedes Segment; dann muss die Aufzugsteuerung selbst wissen, welche Segmente zu welcher Ziffer gehören. Wer an Termin 1 und an den BCD-Code aus Termin 2 denkt, kommt auf vier Leitungen. Dann braucht man an der Anzeige eine Schaltung, die aus den vier Bits die sieben Segmentsignale erzeugt. Solche Umsetzer zwischen Codes sind ein Thema des heutigen Termins.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rückblick-was-wir-aus-termin-2-4-5-und-6-brauchen" class="slide level2">
+<h2>Rückblick: Was wir aus Termin 2, 4, 5 und 6 brauchen</h2>
+<ul>
+<li>BCD: Ziffern 0–9 als 4 Bit; 1010–1111 sind Pseudotetraden</li>
+<li>Minterm <span class="math inline">\(m_i\)</span>: UND aller Variablen, genau in Zeile <span class="math inline">\(i\)</span> gleich 1; DNF als ODER der Minterme</li>
+<li>KV-Diagramm mit Don’t-Cares (X); X nur mit Begründung aus der Anwendung</li>
+<li>Bausteine als Blöcke mit benannten Anschlüssen; Prüfen in Digital mit Testfällen</li>
+</ul>
+<aside class="notes">
+<p>Vor dem neuen Stoff sammeln wir, was heute gebraucht wird. Aus Termin 2 kennen Sie den BCD-Code: Jede Dezimalziffer wird einzeln mit vier Bit dargestellt, 0 als 0000 bis 9 als 1001. Die sechs Muster 1010 bis 1111 kommen als Ziffer nicht vor und heißen Pseudotetraden.</p>
+<p>Aus Termin 4 brauchen wir den Minterm. Ein Minterm ist eine UND-Verknüpfung aller Variablen, die genau in einer Zeile der Wahrheitstabelle den Wert 1 hat; eine Variable, die in dieser Zeile 0 ist, steht negiert. Die DNF ist die ODER-Verknüpfung der Minterme aller Zeilen mit dem Ausgangswert 1. Sie werden heute sehen, dass zwei Bausteine genau diese Minterme bilden: der Multiplexer und der Decoder.</p>
+<p>Aus Termin 5 brauchen wir das KV-Diagramm mit Don’t-Cares. Ein X steht für eine Eingangsbelegung, deren Ausgangswert nicht festgelegt ist, weil sie in der Anwendung nicht vorkommt oder ihr Ausgang keine Rolle spielt. Diese Begründung muss aus der Anwendung kommen. Im dritten Abschnitt liefern die Pseudotetraden solche X.</p>
+<p>Aus Termin 6 kennen Sie Bausteine als Blöcke, etwa den Volladdierer oder den 4-Bit-Komparator, und das Prüfen mit Testfällen in Digital. Heute kommen weitere Blöcke hinzu, und im Selbststudium setzen Sie die fertigen Bausteine von Digital ein.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-7-lernweg" class="slide level2">
+<h2>Termin 7: Lernweg</h2>
+<ol type="1">
+<li>Daten auswählen und verteilen: Multiplexer, Demultiplexer → Übung A</li>
+<li>Zwischen Codes umsetzen: Decoder, Encoder → Übung B</li>
+<li>7-Segment-Ansteuerung → Übung C</li>
+<li>Abschluss</li>
+</ol>
+<aside class="notes">
+<p>Der Termin hat drei Abschnitte. Im ersten Abschnitt geht es um Schaltungen, die unter mehreren Datenquellen eine auswählen, den Multiplexer, und um ihr Gegenstück, den Demultiplexer, der Daten auf eines von mehreren Zielen verteilt. Wir sehen außerdem, dass ein Multiplexer jede Schaltfunktion realisieren kann. In Übung A setzen Sie das für eine gegebene Funktion um.</p>
+<p>Im zweiten Abschnitt geht es um Schaltungen, die zwischen Codes umsetzen. Ein Decoder macht aus einer Dualzahl genau eine aktive Leitung, ein Encoder macht aus einer aktiven Leitung eine Dualzahl. In Übung B stellen Sie einen Decoder mit Freigabeeingang auf.</p>
+<p>Im dritten Abschnitt verbinden wir das mit dem KV-Diagramm aus Termin 5: Wir entwerfen die Ansteuerung einer 7-Segment-Anzeige aus einer BCD-Ziffer und nutzen die Pseudotetraden als Don’t-Cares. In Übung C minimieren Sie die Ansteuerfunktion eines Segments.</p>
+<p>Übung A ist Aufgabe 1 des Übungsblatts 7, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-7-lernziele" class="slide level2">
+<h2>Termin 7: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
+<ul>
+<li>die Funktion von Multiplexer, Demultiplexer, Decoder und Encoder anhand von Wahrheitstabelle und Schaltung erklären,</li>
+<li>eine gegebene Schaltfunktion mit einem Multiplexer realisieren,</li>
+<li>die Ansteuerfunktion eines Segments einer 7-Segment-Anzeige mit Don’t-Cares entwerfen.</li>
+</ul>
+<aside class="notes">
+<p>Das erste Lernziel betrifft vier Standardbausteine. Sie sollen für jeden angeben können, welche Ein- und Ausgänge er hat, was er für eine gegebene Belegung liefert und wie er aus Gattern aufgebaut ist. Dazu gehört, eine Wahrheitstabelle aufzustellen und eine Schaltung zu lesen.</p>
+<p>Das zweite Lernziel ist eine typische Klausuraufgabe: Eine Schaltfunktion ist gegeben, und Sie bestimmen, welche Signale an die Steuer- und Dateneingänge eines Multiplexers gehören. Dabei entscheiden Sie auch, welche Variablen an die Steuereingänge gelegt werden.</p>
+<p>Das dritte Lernziel verbindet den Entwurfsweg aus Termin 5 mit einer konkreten Anwendung. Sie stellen für ein Segment der Anzeige die Wertetabelle auf, begründen die Don’t-Cares und bestimmen mit dem KV-Diagramm die minimale disjunktive Form. Außerdem geben Sie an, was die fertige Schaltung für die Pseudotetraden liefert.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-1-daten-auswählen-und-verteilen" class="slide level2">
+<h2>Abschnitt 1: Daten auswählen und verteilen</h2>
+<p>Bisher: Schaltnetze berechnen aus ihren Eingängen ein Ergebnis.</p>
+<p>Frage dieses Abschnitts: Wie wählt eine Schaltung unter mehreren Datenquellen eine aus?</p>
+<aside class="notes">
+<p>Die Schaltnetze der bisherigen Termine berechnen aus ihren Eingängen ein Ergebnis: eine Summe, einen Vergleich, eine Mehrheit. In einem digitalen System gibt es aber oft mehrere Ergebnisse gleichzeitig, von denen nur eines weitergegeben werden soll, und manchmal ein Ergebnis, das an eines von mehreren Zielen gehen soll.</p>
+<p>In diesem Abschnitt lernen Sie den Baustein kennen, der unter mehreren Datenquellen eine auswählt, den Multiplexer. Wir leiten seine Gleichung her, bauen ihn aus Gattern auf und setzen größere Multiplexer aus kleineren zusammen. Danach kommt sein Gegenstück, der Demultiplexer. Zum Schluss sehen Sie, dass ein Multiplexer weit mehr kann als auswählen: Er realisiert jede Schaltfunktion, und zwar ohne Minimierung. In Übung A wenden Sie das auf eine gegebene Funktion an.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wozu-auswählen" class="slide level2">
+<h2>Wozu auswählen?</h2>
+<ul>
+<li>Ein Rechenwerk bildet Summe, Differenz und UND gleichzeitig; weitergegeben wird nur ein Ergebnis</li>
+<li>Ausgänge nicht einfach verbinden: Liefert einer 1 und der andere 0, ist der Pegel unbestimmt, und es fließt ein großer Querstrom</li>
+<li>Gesucht: Schaltung, die abhängig von Steuersignalen genau eine Quelle durchschaltet</li>
+</ul>
+<aside class="notes">
+<p>Ein Rechenwerk eines Prozessors berechnet oft mehrere Ergebnisse gleichzeitig, etwa die Summe, die Differenz und die bitweise UND-Verknüpfung zweier Operanden. Welche Operation gemeint ist, bestimmt der Befehl. Weitergegeben werden darf nur das Ergebnis dieser Operation, zum Beispiel in ein Register. Ähnlich ist es, wenn mehrere Sensoren über eine gemeinsame Leitung abgefragt werden.</p>
+<p>Naheliegend wäre, die Ausgänge der Teilschaltungen einfach miteinander zu verbinden. Das geht bei üblichen Gatterausgängen nicht. Ein Gatterausgang treibt seine Leitung aktiv auf hohen oder niedrigen Pegel. Liefert ein Ausgang 1 und ein anderer gleichzeitig 0, arbeiten beide gegeneinander. Die Spannung auf der Leitung liegt dann irgendwo dazwischen und lässt sich keinem logischen Wert zuordnen, und es fließt ein großer Strom, der die Bausteine erwärmt und schädigen kann. Wie man Ausgänge doch an eine gemeinsame Leitung anschließt, etwa mit Tri-State-Ausgängen, behandeln wir in Termin 15.</p>
+<p>Gesucht ist also eine Schaltung, die mehrere Eingänge besitzt und abhängig von Steuersignalen genau einen davon an ihren Ausgang weitergibt. Man kann sie mit einem Umschalter vergleichen, etwa der Quellenwahl an einem Verstärker oder einer Weiche, die mehrere Gleise auf eines führt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zu-1-multiplexer" class="slide level2">
+<h2>2-zu-1-Multiplexer</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(s\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(d_0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(d_1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[y = (\overline{s} \wedge d_0) \vee (s \wedge d_1)\]</span></p>
+<ul>
+<li>Steuereingang <span class="math inline">\(s\)</span> wählt aus, Dateneingänge <span class="math inline">\(d_0\)</span>, <span class="math inline">\(d_1\)</span> liefern den Wert</li>
+</ul>
+<aside class="notes">
+<p>Die einfachste Auswahlschaltung hat zwei Dateneingänge <span class="math inline">\(d_0\)</span> und <span class="math inline">\(d_1\)</span>, einen Steuereingang <span class="math inline">\(s\)</span> und einen Ausgang <span class="math inline">\(y\)</span>. Ist <span class="math inline">\(s = 0\)</span>, soll <span class="math inline">\(y\)</span> den Wert von <span class="math inline">\(d_0\)</span> haben, ist <span class="math inline">\(s = 1\)</span>, den Wert von <span class="math inline">\(d_1\)</span>. Diese Schaltung heißt Multiplexer, abgekürzt MUX, genauer 2-zu-1-Multiplexer. Der Steuereingang heißt auch Auswahleingang, im Englischen <em>select</em>; daher kommt die Bezeichnung <span class="math inline">\(s\)</span>.</p>
+<p>Die Tabelle ist eine verkürzte Wahrheitstabelle. In der Ausgangsspalte stehen keine Konstanten, sondern Variablennamen: Bei <span class="math inline">\(s = 0\)</span> ist <span class="math inline">\(y\)</span> gleich <span class="math inline">\(d_0\)</span>, gleichgültig, welchen Wert <span class="math inline">\(d_1\)</span> hat. Die vollständige Tabelle hätte acht Zeilen für die drei Eingänge <span class="math inline">\(s\)</span>, <span class="math inline">\(d_0\)</span> und <span class="math inline">\(d_1\)</span>; die verkürzte Form fasst jeweils vier davon zusammen.</p>
+<p>Die Gleichung folgt direkt aus der Tabelle. Der Term <span class="math inline">\(\overline{s} \wedge d_0\)</span> ist bei <span class="math inline">\(s = 0\)</span> gleich <span class="math inline">\(d_0\)</span> und bei <span class="math inline">\(s = 1\)</span> gleich 0. Der Term <span class="math inline">\(s \wedge d_1\)</span> ist bei <span class="math inline">\(s = 1\)</span> gleich <span class="math inline">\(d_1\)</span> und bei <span class="math inline">\(s = 0\)</span> gleich 0. Für jeden Wert von <span class="math inline">\(s\)</span> ist also genau ein Term wirksam, und die ODER-Verknüpfung liefert seinen Wert. Prüfen Sie das an einer Belegung: Mit <span class="math inline">\(s = 1\)</span>, <span class="math inline">\(d_0 = 1\)</span>, <span class="math inline">\(d_1 = 0\)</span> ist der erste Term <span class="math inline">\(0 \wedge 1 = 0\)</span>, der zweite <span class="math inline">\(1 \wedge 0 = 0\)</span>, also <span class="math inline">\(y = 0 = d_1\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zu-1-multiplexer-als-schaltung" class="slide level2">
+<h2>2-zu-1-Multiplexer als Schaltung</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_mux2.svg" alt="Schaltung mit den Eingängen d0, s und d1 links. Ein oberes UND-Gatter verknüpft d0 mit s, wobei der Eingang für s einen Negationskreis trägt; ein unteres UND-Gatter verknüpft s mit d1. Ein ODER-Gatter fasst beide Ausgänge zum Ausgang y zusammen. Die Leitung s verzweigt an einem Punkt zu beiden UND-Gattern."></p>
+<figcaption>2-zu-1-Multiplexer aus zwei UND-Gattern und einem ODER-Gatter.</figcaption>
+</figure>
+</div>
+<ul>
+<li>UND-Gatter als Tor: <span class="math inline">\(s \wedge d_1\)</span> lässt <span class="math inline">\(d_1\)</span> nur bei <span class="math inline">\(s = 1\)</span> durch</li>
+</ul>
+<aside class="notes">
+<p>Die Schaltung setzt die Gleichung unmittelbar um. Das obere UND-Gatter bildet <span class="math inline">\(\overline{s} \wedge d_0\)</span>; der Kreis an seinem Eingang für <span class="math inline">\(s\)</span> negiert dieses Signal, wie Sie es aus Termin 4 kennen. Das untere UND-Gatter bildet <span class="math inline">\(s \wedge d_1\)</span>. Das ODER-Gatter rechts fasst beide Terme zusammen.</p>
+<p>Ein UND-Gatter wirkt hier als Tor. Ein Eingang trägt das Datensignal, der andere ein Steuersignal. Ist das Steuersignal 1, erscheint das Datensignal am Ausgang; ist es 0, ist der Ausgang 0, gleichgültig, was am Dateneingang liegt. Weil <span class="math inline">\(s\)</span> und <span class="math inline">\(\overline{s}\)</span> nie gleichzeitig 1 sind, ist immer genau ein Tor offen. Das ODER-Gatter gibt dann den Wert des offenen Tors weiter, denn das andere liefert 0.</p>
+<p>Diese Idee trägt den ganzen Abschnitt: Ein Multiplexer besteht aus Toren, von denen die Steuereingänge genau eines öffnen, und einem ODER-Gatter, das die Tore zusammenführt. Im Stufenmodell aus Termin 6 durchläuft ein Datensignal zwei Gatter; ein Wechsel von <span class="math inline">\(s\)</span> durchläuft drei, wenn man den Negationskreis als eigenes NICHT-Gatter zählt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zu-1-multiplexer-1" class="slide level2">
+<h2>4-zu-1-Multiplexer</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_mux4.svg" alt="Rechteckiger Baustein mit dem Kennzeichen MUX. Links vier Dateneingänge d0 bis d3, innen mit 0 bis 3 nummeriert. Unten zwei Steuereingänge s1 und s0, innen mit ihren Stellenwerten 2 und 1 bezeichnet. Rechts der Ausgang y."></p>
+<figcaption>4-zu-1-Multiplexer als Baustein.</figcaption>
+</figure>
+</div>
+<ul>
+<li><span class="math inline">\(s_1\,s_0\)</span> als Dualzahl ist die Nummer des durchgeschalteten Dateneingangs</li>
+</ul>
+<aside class="notes">
+<p>Mit zwei Steuereingängen lässt sich unter vier Dateneingängen auswählen. Die Steuereingänge <span class="math inline">\(s_1\)</span> und <span class="math inline">\(s_0\)</span> bilden zusammen eine Dualzahl mit den Stellenwerten 2 und 1; diese Zahl ist die Nummer des Dateneingangs, der an den Ausgang durchgeschaltet wird. Bei <span class="math inline">\(s_1\,s_0 = 10\)</span> ist das der Eingang <span class="math inline">\(d_2\)</span>. Allgemein wählen <span class="math inline">\(n\)</span> Steuereingänge unter <span class="math inline">\(2^n\)</span> Dateneingängen aus. Man spricht von einem <span class="math inline">\(2^n\)</span>-zu-1-Multiplexer: Mit drei Steuereingängen erhält man einen 8-zu-1-Multiplexer, mit vier einen 16-zu-1-Multiplexer.</p>
+<p>Das Schaltzeichen ist ein Rechteck mit dem Kennzeichen MUX. Die Zahlen innen an den Dateneingängen nennen die Nummer des Eingangs, die Zahlen an den Steuereingängen deren Stellenwert. In Datenblättern, die Logiksymbole nach den Normen für Schaltzeichen abbilden, kann Ihnen für diesen Zusammenhang eine eigene Abhängigkeitsnotation begegnen: Die Steuereingänge tragen dort ein G mit dem Zahlenbereich der Dateneingänge, etwa „G 0/3“. Wir verwenden die vereinfachte Darstellung mit Stellenwerten, die dieselbe Information enthält.</p>
+<p>Wie der Baustein innen aussieht, zeigt die Gleichung auf der nächsten Folie.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="gleichung-des-4-zu-1-multiplexers" class="slide level2">
+<h2>Gleichung des 4-zu-1-Multiplexers</h2>
+<p><span class="math display">\[\begin{aligned} y = {} &amp; (\overline{s_1} \wedge \overline{s_0} \wedge d_0) \vee (\overline{s_1} \wedge s_0 \wedge d_1) \\ {} \vee {} &amp; (s_1 \wedge \overline{s_0} \wedge d_2) \vee (s_1 \wedge s_0 \wedge d_3) \end{aligned}\]</span></p>
+<ul>
+<li>Jeder Term: ein Minterm <span class="math inline">\(m_i\)</span> der Steuereingänge, UND-verknüpft mit <span class="math inline">\(d_i\)</span></li>
+<li>Für jede Belegung von <span class="math inline">\(s_1\,s_0\)</span> ist genau ein Minterm 1</li>
+<li>Kurz: <span class="math inline">\(y = d_i\)</span> mit <span class="math inline">\(i = 2\,s_1 + s_0\)</span></li>
+</ul>
+<aside class="notes">
+<p>Die Gleichung verallgemeinert die des 2-zu-1-Multiplexers. Jeder der vier Terme besteht aus einem Minterm der Steuereingänge und dem zugehörigen Dateneingang. Der erste Minterm <span class="math inline">\(\overline{s_1} \wedge \overline{s_0}\)</span> ist genau bei <span class="math inline">\(s_1\,s_0 = 00\)</span> gleich 1 und öffnet das Tor für <span class="math inline">\(d_0\)</span>; der letzte, <span class="math inline">\(s_1 \wedge s_0\)</span>, ist genau bei <span class="math inline">\(11\)</span> gleich 1 und öffnet das Tor für <span class="math inline">\(d_3\)</span>. Weil für jede Belegung der Steuereingänge genau ein Minterm 1 ist, ist immer genau ein Tor offen.</p>
+<p>Als Schaltung braucht der 4-zu-1-Multiplexer vier UND-Gatter mit je drei Eingängen, ein ODER-Gatter mit vier Eingängen und Negationen für die Steuereingänge. Allgemein enthält ein <span class="math inline">\(2^n\)</span>-zu-1-Multiplexer <span class="math inline">\(2^n\)</span> UND-Gatter mit je <span class="math inline">\(n + 1\)</span> Eingängen.</p>
+<p>Die Kurzform <span class="math inline">\(y = d_i\)</span> mit <span class="math inline">\(i = 2\,s_1 + s_0\)</span> beschreibt dasselbe. Hier bedeuten <span class="math inline">\(+\)</span> und die Multiplikation mit 2 gewöhnliche Rechenoperationen mit Zahlen: Die Steuereingänge werden als Dualzahl gelesen. Mit dieser Kurzform lassen sich Aufgaben zu Multiplexern meist am schnellsten lösen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="größere-multiplexer-aus-kleineren" class="slide level2">
+<h2>Größere Multiplexer aus kleineren</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_mux_baum.svg" class="fig-tall" alt="Drei Bausteine mit dem Kennzeichen MUX. Links oben ein 2-zu-1-Multiplexer für d0 und d1, links unten einer für d2 und d3; beide werden über ihren Steuereingang unten von s0 gesteuert, das an einem Punkt verzweigt. Rechts ein dritter 2-zu-1-Multiplexer, der zwischen den Ausgängen der beiden ersten wählt; sein Steuereingang ist s1. Sein Ausgang ist y."></p>
+<figcaption>4-zu-1-Multiplexer aus drei 2-zu-1-Multiplexern.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Ein Multiplexer mit vielen Eingängen wird in einer Stufe schnell unhandlich. Ein 16-zu-1-Multiplexer bräuchte nach der Gleichung der vorigen Folie 16 UND-Gatter mit je fünf Eingängen und ein ODER-Gatter mit 16 Eingängen. Reale Gatter haben aber nur wenige Eingänge, und Gatter mit vielen Eingängen schalten in der Regel langsamer.</p>
+<p>Deshalb setzt man große Multiplexer aus kleinen zusammen. Die Abbildung zeigt einen 4-zu-1-Multiplexer aus drei 2-zu-1-Multiplexern. Die beiden linken wählen mit dem niederwertigen Steuerbit <span class="math inline">\(s_0\)</span>: der obere zwischen <span class="math inline">\(d_0\)</span> und <span class="math inline">\(d_1\)</span>, der untere zwischen <span class="math inline">\(d_2\)</span> und <span class="math inline">\(d_3\)</span>. Der rechte wählt mit dem höherwertigen Steuerbit <span class="math inline">\(s_1\)</span> zwischen diesen beiden Zwischenergebnissen. Prüfen Sie das an einer Belegung: Bei <span class="math inline">\(s_1\,s_0 = 01\)</span> liefern die linken Multiplexer <span class="math inline">\(d_1\)</span> und <span class="math inline">\(d_3\)</span>, der rechte wählt mit <span class="math inline">\(s_1 = 0\)</span> den oberen, also <span class="math inline">\(d_1\)</span>. Das ist der Eingang mit der Nummer 1.</p>
+<p>Dieser Aufbau heißt Multiplexerbaum. Er braucht nur kleine Bausteine derselben Art. Sein Nachteil ist die größere Tiefe: Ein Datensignal durchläuft zwei Multiplexer statt einem, und nach dem Stufenmodell aus Termin 6 wächst die Laufzeit mit der Zahl der Stufen. Ein 16-zu-1-Multiplexer lässt sich ebenso aus fünf 4-zu-1-Multiplexern aufbauen, vier in der ersten und einer in der zweiten Stufe.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="demultiplexer" class="slide level2">
+<h2>Demultiplexer</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_demux4.svg" alt="Rechteckiger Baustein mit dem Kennzeichen DEMUX. Links ein Dateneingang d. Unten zwei Steuereingänge s1 und s0 mit den Stellenwerten 2 und 1. Rechts vier Ausgänge y0 bis y3, innen mit 0 bis 3 nummeriert."></p>
+<figcaption>1-zu-4-Demultiplexer als Baustein.</figcaption>
+</figure>
+</div>
+<ul>
+<li><span class="math inline">\(y_i = m_i(s_1, s_0) \wedge d\)</span>; nicht gewählte Ausgänge liefern 0</li>
+</ul>
+<aside class="notes">
+<p>Das Gegenstück zum Multiplexer ist der Demultiplexer, abgekürzt DEMUX. Er hat einen Dateneingang <span class="math inline">\(d\)</span>, Steuereingänge und mehrere Ausgänge. Die Steuereingänge wählen, als Dualzahl gelesen, einen Ausgang aus; dieser führt den Wert von <span class="math inline">\(d\)</span>. Alle anderen Ausgänge liefern 0. Der Multiplexer führt also viele Quellen auf eine Leitung, der Demultiplexer verteilt eine Leitung auf viele Ziele.</p>
+<p>Die Gleichungen sind für jeden Ausgang ein einziges Tor: <span class="math inline">\(y_0 = \overline{s_1} \wedge \overline{s_0} \wedge d\)</span>, <span class="math inline">\(y_1 = \overline{s_1} \wedge s_0 \wedge d\)</span>, <span class="math inline">\(y_2 = s_1 \wedge \overline{s_0} \wedge d\)</span> und <span class="math inline">\(y_3 = s_1 \wedge s_0 \wedge d\)</span>. Jeder Ausgang ist also ein Minterm der Steuereingänge, UND-verknüpft mit dem Datensignal. Ein ODER-Gatter braucht der Demultiplexer nicht.</p>
+<p>Multiplexer und Demultiplexer zusammen erlauben es, mehrere Signale nacheinander über eine einzige Leitung zu übertragen: Auf der Senderseite wählt ein Multiplexer nacheinander die Quellen, auf der Empfängerseite verteilt ein Demultiplexer mit denselben Steuersignalen auf die Ziele. Dieses Verfahren heißt Zeitmultiplex. Es setzt voraus, dass beide Seiten im Gleichtakt umschalten. In Digital lässt sich einstellen, welchen Wert die nicht gewählten Ausgänge des Demultiplexers haben; voreingestellt ist 0.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-multiplexer-und-demultiplexer" class="slide level2">
+<h2>Kurzcheck: Multiplexer und Demultiplexer</h2>
+<ul>
+<li>4-zu-1-MUX mit festen Eingängen <span class="math inline">\(d_0 = 1\)</span>, <span class="math inline">\(d_1 = 0\)</span>, <span class="math inline">\(d_2 = 0\)</span>, <span class="math inline">\(d_3 = 1\)</span>: Was liefert er bei <span class="math inline">\(s_1\,s_0 = 10\)</span>? Welche Funktion von <span class="math inline">\(s_1\)</span> und <span class="math inline">\(s_0\)</span> bildet er?</li>
+<li>1-zu-4-DEMUX: An <span class="math inline">\(d\)</span> liegt ein Blinksignal, <span class="math inline">\(s_1\,s_0 = 10\)</span>. Was tun die vier Ausgänge?</li>
+</ul>
+<aside class="notes">
+<p>Der Kurzcheck dauert etwa drei Minuten. Beim Multiplexer ist <span class="math inline">\(s_1\,s_0 = 10\)</span> die Dualzahl 2; durchgeschaltet wird <span class="math inline">\(d_2 = 0\)</span>, also <span class="math inline">\(y = 0\)</span>. Für die vier Belegungen der Steuereingänge liefert der Multiplexer der Reihe nach <span class="math inline">\(d_0\)</span> bis <span class="math inline">\(d_3\)</span>, also 1, 0, 0, 1. Der Ausgang ist 1, wenn <span class="math inline">\(s_1\)</span> und <span class="math inline">\(s_0\)</span> gleich sind: Das ist die Äquivalenz, das XNOR aus Termin 4, <span class="math inline">\(y = \overline{s_1 \oplus s_0}\)</span>. Mit festen Werten an den Dateneingängen hat der Multiplexer also eine Schaltfunktion seiner Steuereingänge gebildet. Diese Beobachtung nutzen wir auf der nächsten Folie.</p>
+<p>Beim Demultiplexer wählt <span class="math inline">\(s_1\,s_0 = 10\)</span> den Ausgang <span class="math inline">\(y_2\)</span>. Er führt das Blinksignal und blinkt im selben Takt. Die Ausgänge <span class="math inline">\(y_0\)</span>, <span class="math inline">\(y_1\)</span> und <span class="math inline">\(y_3\)</span> bleiben dauerhaft 0. Ein typischer Fehler ist die Vorstellung, die nicht gewählten Ausgänge behielten ihren letzten Wert oder führten das negierte Signal. Ein Demultiplexer ist ein Schaltnetz ohne Speicher: Jeder Ausgang hängt nur von den aktuellen Eingängen ab, und für einen nicht gewählten Ausgang ist der zugehörige Minterm 0.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="multiplexer-als-funktionsgenerator" class="slide level2">
+<h2>Multiplexer als Funktionsgenerator</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_mux8_mehrheit.svg" alt="Baustein MUX mit acht Dateneingängen 0 bis 7 links und drei Steuereingängen unten, an denen von links nach rechts a, b und c liegen (Stellenwerte 4, 2, 1). An den Dateneingängen liegen die festen Werte 0, 0, 0, 1, 0, 1, 1, 1, also die Spalte y der Wahrheitstabelle. Rechts der Ausgang y."></p>
+<figcaption>Mehrheitsentscheid mit einem 8-zu-1-Multiplexer.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Der Kurzcheck hat gezeigt: Ein Multiplexer mit festen Werten an den Dateneingängen bildet eine Schaltfunktion seiner Steuereingänge. Das lässt sich gezielt nutzen. Man legt die Variablen der Funktion an die Steuereingänge und an jeden Dateneingang den Funktionswert der Zeile, deren Nummer er trägt. Die Steuereingänge lesen die Belegung als Zeilennummer, und der Multiplexer gibt genau den Wert aus, der in dieser Zeile der Wahrheitstabelle steht.</p>
+<p>Die Abbildung zeigt das für den Mehrheitsentscheid aus Termin 4. Die Variablen <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> und <span class="math inline">\(c\)</span> liegen an den Steuereingängen mit den Stellenwerten 4, 2 und 1; <span class="math inline">\(a\)</span> ist also das MSB, wie in der Wahrheitstabelle. An den Dateneingängen 0 bis 7 liegt die Spalte <span class="math inline">\(y\)</span> der Tabelle: 0, 0, 0, 1, 0, 1, 1, 1. Bei <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 0\)</span>, <span class="math inline">\(c = 1\)</span> wählen die Steuereingänge den Eingang 5, und dort liegt eine 1: Zwei von drei Stimmen sind Ja.</p>
+<p>So lässt sich jede Funktion von <span class="math inline">\(n\)</span> Variablen mit einem <span class="math inline">\(2^n\)</span>-zu-1-Multiplexer realisieren, ohne Normalform und ohne Minimierung. Eine andere Funktion erfordert nur andere Konstanten. Die festen Werte erhält man, indem man den Eingang mit der Versorgungsspannung (1) oder mit Masse (0) verbindet; in Digital gibt es dafür das Bauteil Konstante. Der Nachteil: Der Multiplexer wächst mit <span class="math inline">\(2^n\)</span> Dateneingängen sehr schnell.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="eine-variable-an-die-dateneingänge" class="slide level2">
+<h2>Eine Variable an die Dateneingänge</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(a\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(b\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y\)</span> bei <span class="math inline">\(c = 0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y\)</span> bei <span class="math inline">\(c = 1\)</span></th>
+<th style="text-align: center;">Dateneingang</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(d_0 = 0\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(d_1 = c\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(d_2 = c\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(d_3 = 1\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Nur <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> an die Steuereingänge; je Zeilenpaar ist <span class="math inline">\(y\)</span> gleich <span class="math inline">\(0\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(c\)</span> oder <span class="math inline">\(\overline{c}\)</span></li>
+</ul>
+<aside class="notes">
+<p>Ein Multiplexer halber Größe genügt, wenn man an die Dateneingänge nicht nur Konstanten, sondern auch die letzte Variable legt. Die Variable, die nicht an einem Steuereingang liegt, nennen wir im Kurs Restvariable. Wir legen nur <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> an die Steuereingänge eines 4-zu-1-Multiplexers. Für jede Belegung von <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> bleiben in der Wahrheitstabelle zwei Zeilen übrig, die sich nur in <span class="math inline">\(c\)</span> unterscheiden. In der Tabelle stehen diese Zeilenpaare nebeneinander: Für <span class="math inline">\(a\,b = 01\)</span> sind es die Zeilen 2 und 3 mit <span class="math inline">\(y = 0\)</span> bei <span class="math inline">\(c = 0\)</span> und <span class="math inline">\(y = 1\)</span> bei <span class="math inline">\(c = 1\)</span>.</p>
+<p>In jedem Zeilenpaar gibt es nur vier Möglichkeiten. Ist <span class="math inline">\(y\)</span> in beiden Zeilen 0, gehört an den Dateneingang eine 0. Ist <span class="math inline">\(y\)</span> in beiden Zeilen 1, eine 1. Ist <span class="math inline">\(y\)</span> gleich <span class="math inline">\(c\)</span>, also 0 bei <span class="math inline">\(c = 0\)</span> und 1 bei <span class="math inline">\(c = 1\)</span>, gehört <span class="math inline">\(c\)</span> an den Eingang. Ist es umgekehrt, gehört <span class="math inline">\(\overline{c}\)</span> an den Eingang, wofür man einen Inverter braucht. Für den Mehrheitsentscheid ergibt sich <span class="math inline">\(d_0 = 0\)</span>, <span class="math inline">\(d_1 = c\)</span>, <span class="math inline">\(d_2 = c\)</span>, <span class="math inline">\(d_3 = 1\)</span>.</p>
+<p>Die Begründung liefert die Gleichung des Multiplexers: Für jede Belegung von <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> ist genau ein Minterm 1, und der Ausgang ist der zugehörige Dateneingang. Dieser muss also für beide Werte von <span class="math inline">\(c\)</span> den Funktionswert liefern. Man nennt diese Zerlegung einer Funktion nach den Werten einzelner Variablen auch Entwicklungssatz von Shannon. Welche Variablen man an die Steuereingänge legt, ist frei; die Dateneingänge hängen aber von dieser Wahl ab. Das untersuchen Sie in Übung A.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="mehrheitsentscheid-mit-4-zu-1-mux" class="slide level2">
+<h2>Mehrheitsentscheid mit 4-zu-1-MUX</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_mux4_mehrheit.svg" alt="Baustein MUX mit vier Dateneingängen 0 bis 3 links und zwei Steuereingängen unten, an denen a (Stellenwert 2) und b (Stellenwert 1) liegen. Dateneingang 0 liegt fest auf 0, Dateneingang 3 fest auf 1. Die Dateneingänge 1 und 2 sind beide mit c verbunden, das von links kommt und an einem Punkt verzweigt. Rechts der Ausgang y."></p>
+<figcaption>Mehrheitsentscheid mit einem 4-zu-1-Multiplexer.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Funktion von <span class="math inline">\(n\)</span> Variablen: <span class="math inline">\(2^{n-1}\)</span>-zu-1-Multiplexer, Restvariable (oder ihre Negation) an den Dateneingängen</li>
+</ul>
+<aside class="notes">
+<p>Die Abbildung setzt die Tabelle der vorigen Folie um. An den Steuereingängen liegen <span class="math inline">\(a\)</span> mit dem Stellenwert 2 und <span class="math inline">\(b\)</span> mit dem Stellenwert 1. Dateneingang 0 liegt fest auf 0: Stimmen <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> mit Nein, ist der Antrag unabhängig von <span class="math inline">\(c\)</span> abgelehnt. Dateneingang 3 liegt fest auf 1: Stimmen <span class="math inline">\(a\)</span> und <span class="math inline">\(b\)</span> mit Ja, ist er angenommen. Bei den Eingängen 1 und 2 hat genau eine der beiden Personen mit Ja gestimmt; dann entscheidet <span class="math inline">\(c\)</span>, und deshalb liegt dort <span class="math inline">\(c\)</span>.</p>
+<p>Prüfen Sie die Schaltung an einer Belegung: Bei <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 0\)</span>, <span class="math inline">\(c = 1\)</span> wählen die Steuereingänge den Eingang 2. Dort liegt <span class="math inline">\(c = 1\)</span>, also <span class="math inline">\(y = 1\)</span>; das stimmt mit Zeile 5 der Wahrheitstabelle überein.</p>
+<p>Allgemein realisiert ein <span class="math inline">\(2^{n-1}\)</span>-zu-1-Multiplexer jede Funktion von <span class="math inline">\(n\)</span> Variablen, wenn eine Variable an die Dateneingänge gelegt werden darf und zusätzlich ihre Negation zur Verfügung steht. Diese Aufgabe, eine gegebene Funktion mit einem Multiplexer zu realisieren, ist eine typische Klausuraufgabe. Gehen Sie dabei immer gleich vor: Zuordnung der Variablen zu den Steuereingängen festlegen, Wahrheitstabelle in Zeilenpaare gruppieren, je Paar einen der vier Fälle ablesen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vertiefung-lookup-tabellen" class="slide level2">
+<h2>Vertiefung: Lookup-Tabellen</h2>
+<ul>
+<li>FPGA (Field Programmable Gate Array): Baustein, dessen Logikfunktion nach der Herstellung festgelegt wird</li>
+<li>Grundelement: Lookup-Tabelle (LUT), ein Multiplexer mit Speicherzellen an den Dateneingängen</li>
+<li>Neue Funktion = neue Speicherinhalte, keine neue Verdrahtung</li>
+</ul>
+<aside class="notes">
+<p>Diese Folie ist eine Vertiefung und nicht prüfungsrelevant; bei Zeitmangel überspringen Sie sie. Sie zeigt, dass der Multiplexer als Funktionsgenerator keine bloße Übungsidee ist.</p>
+<p>Ein FPGA, ausgeschrieben Field Programmable Gate Array, ist ein Logikbaustein, dessen Funktion nicht bei der Herstellung, sondern erst später beim Anwender festgelegt wird. Sein Grundelement ist die Lookup-Tabelle, abgekürzt LUT, deutsch etwa Nachschlagetabelle. Eine LUT ist ein Multiplexer, dessen Dateneingänge nicht fest mit 0 oder 1 verdrahtet sind, sondern an Speicherzellen liegen. Die Eingänge der Logikfunktion liegen an den Steuereingängen. Beim Konfigurieren des FPGA wird die Spalte <span class="math inline">\(y\)</span> der Wahrheitstabelle in die Speicherzellen geschrieben, genau wie die Konstanten auf der Folie zum Funktionsgenerator.</p>
+<p>Eine LUT rechnet also nicht, sie schlägt den Funktionswert nach. Soll dieselbe LUT später eine andere Funktion bilden, schreibt man andere Werte in die Speicherzellen; an der Verdrahtung ändert sich nichts. Den Aufbau programmierbarer Logikbausteine und die Rolle der LUT in FPGAs behandeln wir in Termin 13.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-multiplexer-als-funktionsgenerator" class="slide level2">
+<h2>Übung A: Multiplexer als Funktionsgenerator</h2>
+<p><strong>Übungsblatt 7, Aufgabe 1</strong> · Bearbeitung 18 min · Besprechung 7 min</p>
+<p><span class="math inline">\(y = (\overline{a} \wedge c) \vee (b \wedge \overline{c})\)</span></p>
+<ol type="a">
+<li>Wahrheitstabelle</li>
+<li>8-zu-1-MUX mit <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> an den Steuereingängen</li>
+<li>4-zu-1-MUX mit <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> an den Steuereingängen</li>
+<li>4-zu-1-MUX mit <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> an den Steuereingängen</li>
+<li>Welche Zuordnung kommt ohne Inverter aus? Begründung</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzeln bearbeiten, nach Teil c) mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 4. In a) bis c) wenden Sie das Verfahren der letzten Folien an, in d) gruppieren Sie die Zeilen anders, und in e) begründen Sie eine Entwurfsentscheidung.</p>
+<p><em>Musterlösung:</em> a) Mit <span class="math inline">\(a\)</span> als MSB ist <span class="math inline">\(y = 1\)</span> in den Zeilen 1, 2, 3 und 6; die Spalte <span class="math inline">\(y\)</span> lautet 0, 1, 1, 1, 0, 0, 1, 0. b) Diese Spalte liegt an <span class="math inline">\(d_0\)</span> bis <span class="math inline">\(d_7\)</span>. c) Zeilenpaare nach <span class="math inline">\(a\,b\)</span>: 00 mit <span class="math inline">\(y = 0, 1\)</span> ergibt <span class="math inline">\(c\)</span>; 01 mit <span class="math inline">\(1, 1\)</span> ergibt 1; 10 mit <span class="math inline">\(0, 0\)</span> ergibt 0; 11 mit <span class="math inline">\(1, 0\)</span> ergibt <span class="math inline">\(\overline{c}\)</span>. Also <span class="math inline">\(d_0 = c\)</span>, <span class="math inline">\(d_1 = 1\)</span>, <span class="math inline">\(d_2 = 0\)</span>, <span class="math inline">\(d_3 = \overline{c}\)</span>. d) Mit <span class="math inline">\(b\)</span> am Stellenwert 2 und <span class="math inline">\(c\)</span> am Stellenwert 1 gehören die Zeilen zusammen, die sich nur in <span class="math inline">\(a\)</span> unterscheiden: <span class="math inline">\(b\,c = 00\)</span> sind die Zeilen 0 und 4 mit <span class="math inline">\(0, 0\)</span>; <span class="math inline">\(01\)</span> die Zeilen 1 und 5 mit <span class="math inline">\(1, 0\)</span>, also <span class="math inline">\(\overline{a}\)</span>; <span class="math inline">\(10\)</span> die Zeilen 2 und 6 mit <span class="math inline">\(1, 1\)</span>; <span class="math inline">\(11\)</span> die Zeilen 3 und 7 mit <span class="math inline">\(1, 0\)</span>. Also <span class="math inline">\(d_0 = 0\)</span>, <span class="math inline">\(d_1 = \overline{a}\)</span>, <span class="math inline">\(d_2 = 1\)</span>, <span class="math inline">\(d_3 = \overline{a}\)</span>. e) Mit <span class="math inline">\(a\)</span> und <span class="math inline">\(c\)</span> an den Steuereingängen ergibt sich <span class="math inline">\(d_0 = b\)</span>, <span class="math inline">\(d_1 = 1\)</span>, <span class="math inline">\(d_2 = b\)</span>, <span class="math inline">\(d_3 = 0\)</span>, ohne Inverter. Begründung: <span class="math inline">\(b\)</span> kommt in der Gleichung nur unnegiert vor. Hält man <span class="math inline">\(a\)</span> und <span class="math inline">\(c\)</span> fest, kann <span class="math inline">\(y\)</span> deshalb nur 0, 1 oder <span class="math inline">\(b\)</span> sein, nie <span class="math inline">\(\overline{b}\)</span>; das ist die Monotonie aus Termin 4. <span class="math inline">\(a\)</span> kommt dagegen negiert vor, <span class="math inline">\(c\)</span> in beiden Formen.</p>
+<p><em>Typische Fehler:</em> in c) und d) die Zeilenpaare falsch bilden, etwa in d) die Zeilen 0 und 1 zusammenfassen statt 0 und 4; in d) die Stellenwerte der Steuereingänge vertauschen, sodass <span class="math inline">\(d_1\)</span> und <span class="math inline">\(d_2\)</span> vertauscht sind; in e) nur probieren statt begründen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-2-zwischen-codes-umsetzen" class="slide level2">
+<h2>Abschnitt 2: Zwischen Codes umsetzen</h2>
+<p>Bisher: Steuereingänge als Dualzahl wählen einen Dateneingang oder Ausgang.</p>
+<p>Frage dieses Abschnitts: Wie wird aus einer Dualzahl eine einzelne aktive Leitung, und umgekehrt?</p>
+<aside class="notes">
+<p>Im ersten Abschnitt haben die Steuereingänge von Multiplexer und Demultiplexer eine Dualzahl gebildet, die einen Eingang bzw. einen Ausgang auswählt. Intern bilden beide Bausteine dafür die Minterme ihrer Steuereingänge: Für jede Belegung ist genau einer davon 1.</p>
+<p>Diesen Teil betrachten wir jetzt als eigenen Baustein. Ein Decoder macht aus einer Dualzahl genau eine aktive Leitung, ein Encoder umgekehrt aus einer aktiven Leitung eine Dualzahl. Beide setzen zwischen zwei Codes um. Wir leiten den Decoder aus seiner Wahrheitstabelle her, ergänzen einen Freigabeeingang, sehen, dass ein Decoder mit Freigabeeingang zugleich ein Demultiplexer ist, und realisieren mit Decoder und ODER-Gattern beliebige Funktionen. Beim Encoder stoßen wir auf ein Problem, wenn mehrere Eingänge gleichzeitig aktiv sind, und lösen es mit einer Rangfolge. Am Ende des Abschnitts beantworten wir die erste Einstiegsfrage. In Übung B stellen Sie einen Decoder mit Freigabeeingang auf.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vom-code-zur-leitung" class="slide level2">
+<h2>Vom Code zur Leitung</h2>
+<ul>
+<li>Ein Rechner wählt mit wenigen Adressleitungen einen von vielen Speicherbausteinen</li>
+<li>Am Baustein wird eine Auswahlleitung gebraucht, die nur für ihn 1 ist</li>
+<li>1-aus-<span class="math inline">\(n\)</span>-Code (engl. one-hot): <span class="math inline">\(n\)</span> Leitungen, genau eine ist 1</li>
+<li>Decoder: Dualzahl mit <span class="math inline">\(n\)</span> Bit → 1-aus-<span class="math inline">\(2^n\)</span>-Code; Encoder: umgekehrt</li>
+</ul>
+<aside class="notes">
+<p>Ein Rechner ist mit mehreren Speicherbausteinen verbunden. Über einen gemeinsamen Satz von Adressleitungen gibt er an, welche Speicherstelle gemeint ist. Mit <span class="math inline">\(n\)</span> Adressleitungen lassen sich <span class="math inline">\(2^n\)</span> Stellen unterscheiden; für jede Stelle eine eigene Leitung zu ziehen wäre bei Millionen von Speicherstellen unmöglich. Jeder Speicherbaustein braucht aber eine Auswahlleitung, die ihm sagt, dass gerade er gemeint ist. Liegen etwa vier Bausteine an einem Rechner, entscheiden zwei Adressbits, welcher angesprochen wird. Gebraucht wird eine Schaltung, die aus diesen zwei Bits vier Auswahlleitungen macht, von denen genau eine 1 ist.</p>
+<p>Ein Code mit <span class="math inline">\(n\)</span> Stellen, in dem genau eine Stelle 1 ist, heißt 1-aus-<span class="math inline">\(n\)</span>-Code, im Englischen <em>one-hot</em>. Eine Schaltung, die eine Dualzahl mit <span class="math inline">\(n\)</span> Bit in den 1-aus-<span class="math inline">\(2^n\)</span>-Code umsetzt, heißt Decoder. Die umgekehrte Schaltung, die aus dem 1-aus-<span class="math inline">\(2^n\)</span>-Code die Dualzahl bildet, heißt Encoder. Fricke fasst beide unter dem Oberbegriff Code-Umsetzer zusammen; das Kapitel heißt dort „Multiplexer und Code-Umsetzer“. In Digital heißt der Decoder Dekoder. Im Deutschen sind auch die Bezeichnungen Decodierer und Codierer gebräuchlich; im Kurs verwenden wir Decoder und Encoder.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zu-4-decoder" class="slide level2">
+<h2>2-zu-4-Decoder</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ausgang <span class="math inline">\(y_i\)</span> ist 1 genau bei der Eingangsbelegung <span class="math inline">\(i\)</span>: <span class="math inline">\(y_i = m_i(x_1, x_0)\)</span></li>
+</ul>
+<aside class="notes">
+<p>Der 2-zu-4-Decoder hat zwei Eingänge <span class="math inline">\(x_1\)</span> und <span class="math inline">\(x_0\)</span>, die zusammen eine Dualzahl von 0 bis 3 bilden, und vier Ausgänge <span class="math inline">\(y_0\)</span> bis <span class="math inline">\(y_3\)</span>. Der Ausgang mit der Nummer der Eingangszahl ist 1, alle anderen sind 0. In der Wahrheitstabelle steht deshalb in jeder Zeile genau eine Eins, und zwar auf der Diagonale.</p>
+<p>Jede Ausgangsspalte hat genau eine Eins. Nach Termin 4 ist eine solche Funktion ein Minterm: <span class="math inline">\(y_0 = \overline{x_1} \wedge \overline{x_0}\)</span>, <span class="math inline">\(y_1 = \overline{x_1} \wedge x_0\)</span>, <span class="math inline">\(y_2 = x_1 \wedge \overline{x_0}\)</span> und <span class="math inline">\(y_3 = x_1 \wedge x_0\)</span>. Ein Decoder bildet also alle Minterme seiner Eingänge gleichzeitig. Mit <span class="math inline">\(n\)</span> Eingängen hat er <span class="math inline">\(2^n\)</span> Ausgänge; man spricht vom <span class="math inline">\(n\)</span>-zu-<span class="math inline">\(2^n\)</span>-Decoder, etwa vom 3-zu-8-Decoder.</p>
+<p>Vergleichen Sie mit dem Demultiplexer des ersten Abschnitts: Dessen Ausgänge waren dieselben Minterme, zusätzlich UND-verknüpft mit dem Datensignal <span class="math inline">\(d\)</span>. Diesen Zusammenhang nutzen wir gleich.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zu-4-decoder-als-schaltung" class="slide level2">
+<h2>2-zu-4-Decoder als Schaltung</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_decoder2.svg" class="fig-tall" alt="Zwei Eingänge x1 und x0 kommen von oben als senkrechte Leitungen. Vier UND-Gatter untereinander erhalten jeweils x1 am oberen und x0 am unteren Eingang; Negationskreise an den Eingängen stehen dort, wo die Variable im zugehörigen Code 0 ist. Von oben nach unten: y0 mit beiden Eingängen negiert (Code 00), y1 mit negiertem x1 (Code 01), y2 mit negiertem x0 (Code 10), y3 ohne Negation (Code 11)."></p>
+<figcaption>2-zu-4-Decoder aus vier UND-Gattern.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Die Schaltung setzt die vier Minterme mit vier UND-Gattern um. Die Eingänge <span class="math inline">\(x_1\)</span> und <span class="math inline">\(x_0\)</span> laufen als senkrechte Leitungen nach unten; jedes UND-Gatter greift an beiden ab. Ein Negationskreis steht an einem Gattereingang genau dann, wenn die Variable im Code dieses Ausgangs 0 ist. Das ist die Regel für Minterme aus Termin 4: Eine 0 in der Belegung wird zur negierten Variablen. Am obersten Gatter für den Code 00 sind deshalb beide Eingänge negiert, am untersten für den Code 11 keiner.</p>
+<p>Kreuzungen ohne Punkt sind nicht verbunden; die Punkte markieren die Abzweigungen. Statt der Negationskreise an den Gattereingängen kann man auch je ein NICHT-Gatter für <span class="math inline">\(x_1\)</span> und <span class="math inline">\(x_0\)</span> vorsehen und die negierten Signale auf eigenen Leitungen führen, wie bei den Signalschienen der DNF in Termin 4. Die Funktion ist dieselbe.</p>
+<p>Ein <span class="math inline">\(n\)</span>-zu-<span class="math inline">\(2^n\)</span>-Decoder braucht <span class="math inline">\(2^n\)</span> UND-Gatter mit je <span class="math inline">\(n\)</span> Eingängen. Wie beim Multiplexer baut man große Decoder deshalb meist aus kleineren auf. Wie das mit einem Freigabeeingang gelingt, untersuchen Sie in Aufgabe 5.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="freigabeeingang-und-low-aktive-ausgänge" class="slide level2">
+<h2>Freigabeeingang und low-aktive Ausgänge</h2>
+<ul>
+<li>Freigabeeingang <span class="math inline">\(\mathit{EN}\)</span> (engl. enable): Bei <span class="math inline">\(\mathit{EN} = 0\)</span> ist kein Ausgang aktiv</li>
+<li>Low-aktiver Ausgang: aktiv ist der Wert 0, inaktiv der Wert 1; Name mit Überstrich, etwa <span class="math inline">\(\overline{y_2}\)</span></li>
+<li>Beispiel aus der Bausteinbibliothek von Digital: 74138, 3-zu-8-Decoder/Demultiplexer mit negierten Ausgängen</li>
+</ul>
+<aside class="notes">
+<p>Reale Decoder haben meist einen zusätzlichen Freigabeeingang, im Englischen <em>enable</em>, abgekürzt EN. Bei <span class="math inline">\(\mathit{EN} = 1\)</span> arbeitet der Decoder wie bisher; bei <span class="math inline">\(\mathit{EN} = 0\)</span> ist kein Ausgang aktiv, gleichgültig, welche Zahl an den Eingängen liegt. Damit lässt sich ein Decoder als Ganzes abschalten, etwa wenn eine Adresse zu keinem der angeschlossenen Bausteine gehört, und mehrere Decoder lassen sich zu einem größeren verbinden.</p>
+<p>Häufig sind die Ausgänge low-aktiv. Dann ist der ausgewählte Ausgang 0 und alle anderen sind 1. Man kennzeichnet das durch einen Überstrich über dem Namen: <span class="math inline">\(\overline{y_2}\)</span> ist das negierte <span class="math inline">\(y_2\)</span> und deshalb genau dann 0, wenn <span class="math inline">\(y_2\)</span> ausgewählt ist. Ein Grund für low-aktive Ausgänge ist, dass viele Auswahleingänge von Speicherbausteinen selbst low-aktiv sind. Ein weiterer liegt in der Schaltungstechnik: In CMOS-Technik ist ein NAND-Gatter einfacher aufgebaut als ein UND-Gatter, das ein NAND mit nachgeschaltetem Inverter ist; den CMOS-Inverter lernen Sie in Termin 14 kennen. Auch Freigabeeingänge sind häufig low-aktiv.</p>
+<p>Die Bausteinbibliothek von Digital enthält solche Decoder als Nachbildungen der klassischen 74er-Bausteinreihe. Der 74138 ist dort als 3-zu-8-Decoder/Demultiplexer mit negierten Ausgängen beschrieben. Welche Pegel ein konkreter Baustein erwartet und wie viele Freigabeeingänge er hat, steht in seinem Datenblatt; verlassen Sie sich nicht auf die Bezeichnung allein.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="decoder-als-demultiplexer" class="slide level2">
+<h2>Decoder als Demultiplexer</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Baustein</th>
+<th>Gleichung des Ausgangs <span class="math inline">\(y_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Decoder mit Freigabe</td>
+<td><span class="math inline">\(y_i = \mathit{EN} \wedge m_i(x_1, x_0)\)</span></td>
+</tr>
+<tr class="even">
+<td>Demultiplexer</td>
+<td><span class="math inline">\(y_i = d \wedge m_i(s_1, s_0)\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Freigabeeingang als Dateneingang, Codeeingänge als Steuereingänge: Der Decoder verteilt <span class="math inline">\(d\)</span></li>
+<li>Deshalb heißen viele Bausteine Decoder/Demultiplexer</li>
+</ul>
+<aside class="notes">
+<p>Ein Decoder mit Freigabeeingang bildet an jedem Ausgang das UND aus dem Freigabesignal und einem Minterm seiner Codeeingänge. Ein Demultiplexer bildet an jedem Ausgang das UND aus dem Datensignal und einem Minterm seiner Steuereingänge. Die Gleichungen sind bis auf die Namen der Eingänge gleich.</p>
+<p>Ein Decoder mit Freigabeeingang lässt sich deshalb ohne jede Änderung als Demultiplexer verwenden: Man schließt das Datensignal an den Freigabeeingang an und die Steuersignale an die Codeeingänge. Ist das Datensignal 1, wird der gewählte Ausgang aktiv; ist es 0, ist kein Ausgang aktiv, also auch der gewählte nicht. Genau das verlangt der Demultiplexer. Deshalb nennen viele Bausteine in ihrer Bezeichnung beides; in der Bausteinbibliothek von Digital heißen etwa der 74138, der 74139 und der 74154 „decoder/demultiplexer“.</p>
+<p>Bei low-aktiven Ausgängen ist zu beachten, dass der gewählte Ausgang dann das negierte Datensignal führt und die nicht gewählten Ausgänge 1 liefern. Für die Anwendung ist das gleichwertig, solange alle Beteiligten dieselbe Festlegung kennen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="decoder-und-oder-jede-funktion" class="slide level2">
+<h2>Decoder und ODER: jede Funktion</h2>
+<ul>
+<li>Ein 3-zu-8-Decoder liefert alle Minterme von <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span></li>
+<li>DNF = ODER der Minterme mit <span class="math inline">\(y = 1\)</span></li>
+<li>Mehrheitsentscheid: <span class="math inline">\(y = y_3 \vee y_5 \vee y_6 \vee y_7\)</span></li>
+<li>Mehrere Funktionen derselben Eingänge teilen sich einen Decoder</li>
+</ul>
+<aside class="notes">
+<p>Weil ein Decoder alle Minterme seiner Eingänge liefert, lässt sich mit ihm und einem ODER-Gatter jede Schaltfunktion realisieren: Man verknüpft die Ausgänge mit ODER, deren Zeilen in der Wahrheitstabelle eine 1 haben. Das ist genau die DNF aus Termin 4, nur dass der Decoder die Minterme bereits fertig liefert.</p>
+<p>Für den Mehrheitsentscheid sind das die Zeilen 3, 5, 6 und 7. Mit <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span> an den Eingängen eines 3-zu-8-Decoders, <span class="math inline">\(a\)</span> als MSB, ist <span class="math inline">\(y = y_3 \vee y_5 \vee y_6 \vee y_7\)</span>. Bei <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(b = 1\)</span>, <span class="math inline">\(c = 0\)</span> ist nur <span class="math inline">\(y_6 = 1\)</span>, und das ODER-Gatter liefert <span class="math inline">\(y = 1\)</span>.</p>
+<p>Im Vergleich zum Multiplexer lohnt sich dieser Weg besonders, wenn mehrere Funktionen derselben Eingänge gebraucht werden. Ein einziger Decoder liefert dann die Minterme für alle; jede Funktion braucht nur ein eigenes ODER-Gatter. Genau diese Situation liegt bei der 7-Segment-Anzeige im dritten Abschnitt vor: sieben Funktionen derselben vier Eingänge. In Termin 13 sehen Sie, dass ein Festwertspeicher (ROM) nach diesem Prinzip aufgebaut ist: ein Decoder für die Adresse und eine Matrix aus ODER-Verknüpfungen für die gespeicherten Daten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="encoder" class="slide level2">
+<h2>Encoder</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x_3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[y_1 = x_2 \vee x_3, \qquad y_0 = x_1 \vee x_3\]</span></p>
+<ul>
+<li>Gilt nur, wenn genau ein Eingang 1 ist</li>
+</ul>
+<aside class="notes">
+<p>Der Encoder setzt in die Gegenrichtung um: Am Eingang liegt ein 1-aus-4-Code, am Ausgang die Nummer der aktiven Leitung als Dualzahl. Ein Beispiel ist ein Tastenfeld mit vier Tasten, von denen jede eine Leitung auf 1 zieht; der Encoder liefert die Nummer der gedrückten Taste mit zwei Bit.</p>
+<p>Die Gleichungen lassen sich direkt ablesen. <span class="math inline">\(y_1\)</span> ist das Bit mit dem Stellenwert 2; es ist 1 bei den Nummern 2 und 3, also wenn <span class="math inline">\(x_2\)</span> oder <span class="math inline">\(x_3\)</span> aktiv ist. <span class="math inline">\(y_0\)</span> ist 1 bei den ungeraden Nummern 1 und 3. Der Encoder besteht also nur aus zwei ODER-Gattern. Auffällig ist, dass <span class="math inline">\(x_0\)</span> in keiner Gleichung vorkommt: Die Nummer 0 hat den Code 00, und dafür muss kein Ausgang 1 werden.</p>
+<p>Die Tabelle enthält nur vier der 16 Eingangsbelegungen, und die Gleichungen gelten nur, wenn genau ein Eingang 1 ist. Werden die Tasten 1 und 2 gleichzeitig gedrückt, liefert der Encoder <span class="math inline">\(y_1 = 1\)</span> und <span class="math inline">\(y_0 = 1\)</span>, also die Nummer 3, obwohl Taste 3 nicht gedrückt ist. Wird gar keine Taste gedrückt, liefert er 00, dasselbe wie bei Taste 0. Beide Probleme löst die nächste Folie.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="prioritätsencoder" class="slide level2">
+<h2>Prioritätsencoder</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x_3\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_0\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(g\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Der aktive Eingang mit der höchsten Nummer gewinnt; „–“ heißt: beliebiger Wert</li>
+<li>Gültig-Ausgang <span class="math inline">\(g\)</span>: 1, sobald mindestens ein Eingang aktiv ist</li>
+</ul>
+<aside class="notes">
+<p>Ein Prioritätsencoder legt eine Rangfolge fest: Sind mehrere Eingänge aktiv, liefert er die Nummer des Eingangs mit der höchsten Nummer. Die Tabelle beschreibt das mit fünf Zeilen. Ein Strich in einer Eingangsspalte bedeutet, dass der Wert dieses Eingangs beliebig ist und die Zeile für beide Werte gilt. Die erste Zeile steht also für alle acht Belegungen mit <span class="math inline">\(x_3 = 1\)</span>. Unterscheiden Sie diesen Strich vom X aus Termin 5: Das X steht für einen nicht festgelegten Ausgangswert, der Strich für einen Eingangswert, der den Ausgang nicht beeinflusst.</p>
+<p>Der zusätzliche Ausgang <span class="math inline">\(g\)</span>, im Kurs Gültig-Ausgang genannt, ist 1, sobald mindestens ein Eingang aktiv ist: <span class="math inline">\(g = x_0 \vee x_1 \vee x_2 \vee x_3\)</span>. Erst mit ihm lässt sich „Eingang 0 aktiv“ von „kein Eingang aktiv“ unterscheiden; in beiden Fällen ist <span class="math inline">\(y_1 y_0 = 00\)</span>. Im Prioritätsencoder von Digital heißt dieser Ausgang <em>any</em>, die Nummer <em>num</em>.</p>
+<p>Prioritätsencoder werden eingesetzt, wenn mehrere Anforderungen gleichzeitig eintreffen können und eine Rangfolge gilt, etwa bei Unterbrechungsanforderungen an einen Prozessor in der Mikrocomputertechnik. Die Gleichungen für <span class="math inline">\(y_1\)</span> und <span class="math inline">\(y_0\)</span> leiten Sie in Aufgabe 5 her.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zurück-zur-einstiegsfrage-12" class="slide level2">
+<h2>Zurück zur Einstiegsfrage (1/2)</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ansteuerung</th>
+<th style="text-align: center;">Leitungen</th>
+<th>Umsetzung nötig</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>eine Leitung je Stockwerk (1-aus-10)</td>
+<td style="text-align: center;">10</td>
+<td>Code-Umsetzer 1-aus-10 → Segmente</td>
+</tr>
+<tr class="even">
+<td>eine Leitung je Segment</td>
+<td style="text-align: center;">7</td>
+<td>keine; die Steuerung kennt die Muster</td>
+</tr>
+<tr class="odd">
+<td>BCD-Code</td>
+<td style="text-align: center;">4</td>
+<td>Code-Umsetzer BCD → Segmente</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Minimum: 4 Leitungen, weil 3 Bit nur 8 Stockwerke unterscheiden</li>
+</ul>
+<aside class="notes">
+<p>Jetzt lässt sich die erste Einstiegsfrage beantworten. Alle drei genannten Antworten beschreiben funktionierende Lösungen; sie unterscheiden sich in der Zahl der Leitungen und darin, wo umgesetzt wird.</p>
+<p>Mit einer Leitung je Stockwerk verwendet man einen 1-aus-10-Code. Das braucht zehn Leitungen. Mit einer Leitung je Segment braucht man sieben, und die Aufzugsteuerung muss selbst wissen, welche Segmente zu welcher Ziffer gehören. Die Mindestzahl ergibt sich aus Termin 1: Mit <span class="math inline">\(n\)</span> Leitungen lassen sich <span class="math inline">\(2^n\)</span> Zustände unterscheiden. Drei Leitungen reichen nur für 8 Stockwerke, vier für 16, also genügen vier. Naheliegend ist der BCD-Code, bei dem das Stockwerk als Dualzahl von 0000 bis 1001 übertragen wird. An der Anzeige setzt dann ein Code-Umsetzer die vier Bits in die sieben Segmentsignale um.</p>
+<p>Die Vorstellung, je Ziffer sei eine eigene Leitung nötig, ist damit präzisiert: Sie ist eine mögliche, aber nicht die sparsamste Lösung. Erfasst die Aufzugsteuerung das Stockwerk mit einem Sensor je Etage, liegt die Information zunächst im 1-aus-10-Code vor; ein Encoder macht daraus den BCD-Code für die Übertragung, und an der Anzeige setzt ein Code-Umsetzer in die Segmentsignale um, der BCD-zu-7-Segment-Decoder. Wie dieser Baustein aussieht und nach welcher Regel das Segment e leuchtet, klärt der dritte Abschnitt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-decoder-und-encoder" class="slide level2">
+<h2>Kurzcheck: Decoder und Encoder</h2>
+<ul>
+<li>3-zu-8-Decoder mit low-aktiven Ausgängen, freigegeben, Eingänge <span class="math inline">\(x_2\,x_1\,x_0 = 101\)</span>: Welche Ausgänge sind 0?</li>
+<li>Prioritätsencoder: <span class="math inline">\(x_2\)</span> und <span class="math inline">\(x_0\)</span> sind aktiv. Was liefern <span class="math inline">\(y_1 y_0\)</span> und <span class="math inline">\(g\)</span>?</li>
+</ul>
+<aside class="notes">
+<p>Der Kurzcheck dauert etwa zwei Minuten. Die Eingangszahl 101 ist dezimal 5. Bei low-aktiven Ausgängen ist der ausgewählte Ausgang 0, alle anderen sind 1. Also ist nur <span class="math inline">\(\overline{y_5} = 0\)</span>; die übrigen sieben Ausgänge sind 1. Ein typischer Fehler ist, bei low-aktiven Ausgängen alle Werte zu negieren und zu antworten, alle Ausgänge außer dem fünften seien 0.</p>
+<p>Beim Prioritätsencoder gewinnt der aktive Eingang mit der höchsten Nummer, hier <span class="math inline">\(x_2\)</span>. Er liefert <span class="math inline">\(y_1 y_0 = 10\)</span>, also die Nummer 2, und <span class="math inline">\(g = 1\)</span>, weil mindestens ein Eingang aktiv ist. Ein einfacher Encoder ohne Rangfolge hätte nach <span class="math inline">\(y_1 = x_2 \vee x_3\)</span> und <span class="math inline">\(y_0 = x_1 \vee x_3\)</span> ebenfalls 10 geliefert; hier wirkt sich die Rangfolge nicht aus, weil <span class="math inline">\(x_0\)</span> im Code 00 keinen Ausgang setzt. Bei <span class="math inline">\(x_2\)</span> und <span class="math inline">\(x_1\)</span> wäre das anders: Der einfache Encoder liefert 11, der Prioritätsencoder 10.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-decoder-mit-freigabeeingang" class="slide level2">
+<h2>Übung B: Decoder mit Freigabeeingang</h2>
+<p><strong>Übungsblatt 7, Aufgabe 2</strong> · Bearbeitung 14 min · Besprechung 6 min</p>
+<ol type="a">
+<li>Wahrheitstabelle eines 2-zu-4-Decoders mit Freigabeeingang <span class="math inline">\(\mathit{EN}\)</span></li>
+<li>Gleichungen und Schaltung aus UND-Gattern</li>
+<li>Freigabe und Ausgänge low-aktiv: Gatter, Ausgänge im gesperrten Zustand</li>
+<li>Decoder aus c) als Demultiplexer, <span class="math inline">\(d\)</span> am Freigabeeingang: Was führen die Ausgänge?</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzeln bearbeiten, nach Teil b) die Schaltung mit der Nachbarin oder dem Nachbarn vergleichen. In a) und b) erweitern Sie den Decoder der Folien um den Freigabeeingang; das ist Anwendung. In c) übertragen Sie die Festlegung für low-aktive Signale auf Eingang und Ausgänge, in d) analysieren Sie, was daraus für den Betrieb als Demultiplexer folgt.</p>
+<p><em>Musterlösung:</em> a) Bei <span class="math inline">\(\mathit{EN} = 0\)</span> sind alle Ausgänge 0; diese Zeile gilt für alle Werte von <span class="math inline">\(x_1\)</span> und <span class="math inline">\(x_0\)</span> und wird mit Strichen geschrieben. Bei <span class="math inline">\(\mathit{EN} = 1\)</span> folgt die Tabelle des 2-zu-4-Decoders. b) <span class="math inline">\(y_0 = \mathit{EN} \wedge \overline{x_1} \wedge \overline{x_0}\)</span>, <span class="math inline">\(y_1 = \mathit{EN} \wedge \overline{x_1} \wedge x_0\)</span>, <span class="math inline">\(y_2 = \mathit{EN} \wedge x_1 \wedge \overline{x_0}\)</span>, <span class="math inline">\(y_3 = \mathit{EN} \wedge x_1 \wedge x_0\)</span>: vier UND-Gatter mit je drei Eingängen, Negationskreise wie beim Decoder ohne Freigabe. c) Am Eingang liegt jetzt <span class="math inline">\(\overline{\mathit{EN}}\)</span>, freigegeben ist der Decoder bei <span class="math inline">\(\overline{\mathit{EN}} = 0\)</span>; ausgegeben wird <span class="math inline">\(\overline{y_i}\)</span>. Beispiel: <span class="math inline">\(\overline{y_2} = \overline{\overline{\overline{\mathit{EN}}} \wedge x_1 \wedge \overline{x_0}}\)</span>. Jedes UND-Gatter wird zum NAND-Gatter und erhält einen zusätzlichen Negationskreis am Freigabeeingang. Gesperrt (<span class="math inline">\(\overline{\mathit{EN}} = 1\)</span>) liefern alle Ausgänge 1, also ist keiner aktiv. d) Mit <span class="math inline">\(d\)</span> am Eingang <span class="math inline">\(\overline{\mathit{EN}}\)</span> führt der gewählte Ausgang <span class="math inline">\(\overline{y_i} = \overline{\overline{d} \wedge 1} = d\)</span>, also das Datensignal unverändert; die beiden Negationen heben sich auf. Die übrigen Ausgänge liefern 1, ihr inaktiver Wert.</p>
+<p><em>Typische Fehler:</em> in a) die Zeile <span class="math inline">\(\mathit{EN} = 0\)</span> vergessen oder ohne Striche viermal ausschreiben; in c) annehmen, im gesperrten Zustand seien die low-aktiven Ausgänge 0; in d) erwarten, die nicht gewählten Ausgänge lieferten wie beim high-aktiven Demultiplexer 0.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-3-7-segment-ansteuerung" class="slide level2">
+<h2>Abschnitt 3: 7-Segment-Ansteuerung</h2>
+<p>Bisher: Decoder setzen eine Dualzahl in einen 1-aus-<span class="math inline">\(n\)</span>-Code um.</p>
+<p>Frage dieses Abschnitts: Welche Schaltung macht aus einer BCD-Ziffer das Leuchtmuster der Anzeige?</p>
+<aside class="notes">
+<p>Der Decoder des zweiten Abschnitts setzt eine Dualzahl in einen 1-aus-<span class="math inline">\(n\)</span>-Code um. Die Aufzuganzeige verlangt einen anderen Code: Für jede Ziffer leuchtet eine bestimmte Auswahl von Segmenten, und dabei leuchten fast immer mehrere gleichzeitig.</p>
+<p>In diesem Abschnitt entwerfen wir den Code-Umsetzer vom BCD-Code in die sieben Segmentsignale. Zuerst legen wir fest, welche Segmente zu welcher Ziffer gehören. Dann betrachten wir jedes Segment als eigene Schaltfunktion der vier BCD-Bits und nutzen die Pseudotetraden als Don’t-Cares. Für das Segment e bestimmen wir die minimale Form und beantworten damit die zweite Einstiegsfrage. Danach fragen wir, was die Anzeige zeigt, wenn doch einmal eine Pseudotetrade ankommt. In Übung C minimieren Sie ein weiteres Segment.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-7-segment-anzeige" class="slide level2">
+<h2>Die 7-Segment-Anzeige</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_7seg_ziffern.svg" alt="Zehn Ziffern nebeneinander; leuchtende Segmente dunkel, dunkle Segmente hellgrau. Unter jeder Ziffer ihr Wert und ihr BCD-Code. Leuchtende Segmente je Ziffer: 0: a, b, c, d, e, f; 1: b, c; 2: a, b, d, e, g; 3: a, b, c, d, g; 4: b, c, f, g; 5: a, c, d, f, g; 6: a, c, d, e, f, g; 7: a, b, c; 8: a, b, c, d, e, f, g; 9: a, b, c, d, f, g."></p>
+<figcaption>Die Ziffern 0 bis 9 auf der 7-Segment-Anzeige.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Segmente a bis g wie auf der Einstiegsfolie; BCD-Eingänge <span class="math inline">\(x_3\,x_2\,x_1\,x_0\)</span>, <span class="math inline">\(x_3\)</span> = MSB</li>
+<li>Kursfestlegung: 6 mit Segment a, 7 ohne Segment f, 9 mit Segment d</li>
+</ul>
+<aside class="notes">
+<p>Die Abbildung zeigt die zehn Ziffern, darunter ihren BCD-Code. Die Segmentnamen a bis g sind dieselben wie auf der Einstiegsfolie; diese Zuordnung ist üblich und wird auch in Digital für die Siebensegmentanzeige verwendet. Die vier BCD-Bits nennen wir heute <span class="math inline">\(x_3\)</span> bis <span class="math inline">\(x_0\)</span>, mit <span class="math inline">\(x_3\)</span> als MSB. Ab hier bezeichnen die Buchstaben a bis g nur noch Segmente, keine Variablen. Beachten Sie, dass im ersten und zweiten Abschnitt <span class="math inline">\(d\)</span> der Dateneingang des Demultiplexers und <span class="math inline">\(g\)</span> der Gültig-Ausgang war; diese Bedeutungen gelten im dritten Abschnitt nicht.</p>
+<p>Für die meisten Ziffern ist das Leuchtmuster eindeutig. Bei drei Ziffern gibt es aber zwei übliche Varianten: Die 6 wird mit oder ohne das obere Segment a gezeigt, die 9 mit oder ohne das untere Segment d, und die 7 mit oder ohne Segment f oben links. Hersteller von Anzeigetreibern lösen das unterschiedlich. Im Kurs gilt: 6 mit a, 7 ohne f, 9 mit d.&nbsp;Diese Festlegung gehört in jede Aufgabenstellung, denn sie ändert die Wahrheitstabellen der Segmente a, d und f.</p>
+<p>Aus der Abbildung lässt sich für jedes Segment ablesen, bei welchen Ziffern es leuchtet. Die nächste Folie fasst das in einer Tabelle zusammen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="segmenttabelle" class="slide level2">
+<h2>Segmenttabelle</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Ziffer</th>
+<th style="text-align: center;"><span class="math inline">\(x_3\,x_2\,x_1\,x_0\)</span></th>
+<th style="text-align: center;">a</th>
+<th style="text-align: center;">b</th>
+<th style="text-align: center;">c</th>
+<th style="text-align: center;">d</th>
+<th style="text-align: center;">e</th>
+<th style="text-align: center;">f</th>
+<th style="text-align: center;">g</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0000</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0001</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0010</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0011</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0100</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0101</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0110</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0111</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">1000</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">1001</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Die Tabelle ist die Wahrheitstabelle des Code-Umsetzers für die zehn gültigen Eingangsbelegungen. Sie hat vier Eingangsspalten und sieben Ausgangsspalten; jede Ausgangsspalte ist eine eigene Schaltfunktion von <span class="math inline">\(x_3\)</span> bis <span class="math inline">\(x_0\)</span>. Eine 1 bedeutet, dass das Segment leuchtet. Wir nehmen dabei an, dass ein Segment bei einer 1 an seinem Eingang leuchtet, die Ausgänge des Umsetzers also high-aktiv sind. Bei Anzeigen, die low-aktiv angesteuert werden, sind alle Ausgänge zu negieren.</p>
+<p>Lesen Sie die Tabelle spaltenweise. Segment e hat Einsen in den Zeilen 0, 2, 6 und 8; das liefert bereits die Ziffernliste zur zweiten Einstiegsfrage. Segment c ist nur bei der Ziffer 2 dunkel, Segment g bei 0, 1 und 7. An der Zeile 8 sehen Sie die Probe: Bei der 8 leuchten alle Segmente.</p>
+<p>Die Zeilen 1010 bis 1111 fehlen in der Tabelle. Was in diesen Zeilen stehen soll, entscheiden wir auf der nächsten Folie. Prüfen Sie die Tabelle selbst an zwei Ziffern der Abbildung, etwa an der 4 und an der 7, bevor Sie in Übung C eine Spalte weiterverarbeiten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bcd-zu-7-segment-decoder" class="slide level2">
+<h2>BCD-zu-7-Segment-Decoder</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_7seg_decoder.svg" alt="Links vier Eingänge x3 bis x0 mit den Werten 0, 0, 1, 1 (BCD-Code der Ziffer 3) in Rot. Sie führen in einen Baustein mit der Aufschrift BCD/7-Segment. Rechts verlassen ihn sieben Leitungen a bis g mit den Werten 1, 1, 1, 1, 0, 0, 1 und führen zu einer 7-Segment-Anzeige, auf der die Segmente a, b, c, d und g leuchten: die Ziffer 3."></p>
+<figcaption>Code-Umsetzer von BCD auf sieben Segmente, Beispiel Ziffer 3.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Sieben Funktionen von <span class="math inline">\(x_3 \dots x_0\)</span>; Pseudotetraden aus einer BCD-Quelle → X</li>
+</ul>
+<aside class="notes">
+<p>Der Code-Umsetzer vom BCD-Code auf die Segmente heißt BCD-zu-7-Segment-Decoder. Der Name ist üblich, obwohl der Baustein keinen 1-aus-<span class="math inline">\(n\)</span>-Code erzeugt; im Sinne von Fricke ist er ein Code-Umsetzer. Die Abbildung zeigt ihn mit der Ziffer 3: Am Eingang liegt 0011, und die Segmente a, b, c, d und g leuchten.</p>
+<p>Der Umsetzer besteht aus sieben Schaltfunktionen derselben vier Eingänge, einer je Segment. Man kann sie auf zwei Arten realisieren. Entweder minimiert man jede Funktion einzeln oder gebündelt mit dem KV-Diagramm, wie in Termin 5. Oder man verwendet einen Decoder, der die Ziffern in den 1-aus-10-Code umsetzt, und für jedes Segment ein ODER-Gatter über die Ziffern, bei denen es leuchtet, wie im zweiten Abschnitt.</p>
+<p>Für die Minimierung sind die Pseudotetraden entscheidend. Wird die Anzeige von einer Quelle angesteuert, die nur gültige BCD-Ziffern liefert, etwa von der Aufzugsteuerung, kommen die Belegungen 1010 bis 1111 nie vor. Ihr Ausgangswert ist dann gleichgültig, und im KV-Diagramm stehen dort X. Diese Begründung aus der Anwendung ist die Voraussetzung aus Termin 5; kann die Quelle fehlerhafte Werte liefern, gilt sie nicht. Die Bausteinbibliothek von Digital enthält mit dem 7447 und dem 7448 zwei klassische BCD-zu-7-Segment-Decoder, den ersten mit low-aktiven, den zweiten mit high-aktiven Ausgängen. Vergleichen Sie Ihre Lösungen nicht ungeprüft mit ihnen: Nach dem Testfall des 7448 in Digital zeigt er die 6 ohne Segment a und die 9 ohne Segment d, weicht also von der Kursfestlegung ab, und er legt für die Pseudotetraden eigene Zeichen fest, statt sie als X zu behandeln; bei 1111 bleibt die Anzeige dunkel.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="segment-e-im-kv-diagramm" class="slide level2">
+<h2>Segment e im KV-Diagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t07_kv_segment_e.svg" alt="KV-Diagramm für vier Variablen, Zeilen x3 x2, Spalten x1 x0. Einsen in den Feldern 0, 2, 6 und 8, X in den Feldern 10 bis 15, sonst Nullen. Zwei Viererblöcke: Die vier Ecken 0, 2, 8 und 10 bilden den Term nicht x2 und nicht x0; die rechte Spalte mit 2, 6, 14 und 10 bildet den Term x1 und nicht x0. Beide Blöcke nutzen die X in den Feldern 10 und 14."></p>
+<figcaption>KV-Diagramm von Segment e mit Don’t-Cares.</figcaption>
+</figure>
+</div>
+<p><span class="math inline">\(e = (\overline{x_2} \wedge \overline{x_0}) \vee (x_1 \wedge \overline{x_0})\)</span></p>
+<aside class="notes">
+<p>Das KV-Diagramm von Segment e hat wie in Termin 5 die Zeilen <span class="math inline">\(x_3\,x_2\)</span> und die Spalten <span class="math inline">\(x_1\,x_0\)</span>; die kleine Zahl in jedem Feld ist die Zeilennummer und damit hier der BCD-Wert. Einsen stehen in den Feldern 0, 2, 6 und 8, X in den Feldern 10 bis 15, alle übrigen Felder sind 0.</p>
+<p>Die vier Ecken 0, 2, 8 und 10 bilden einen Viererblock; die Ecken sind über beide Ränder benachbart. In diesem Block sind <span class="math inline">\(x_2 = 0\)</span> und <span class="math inline">\(x_0 = 0\)</span> konstant, der Term lautet <span class="math inline">\(\overline{x_2} \wedge \overline{x_0}\)</span>. Er nutzt das X im Feld 10. Übrig bleibt die Eins im Feld 6. Sie liegt in der rechten Spalte, die mit 2, 6, 14 und 10 einen Viererblock bildet; konstant sind dort <span class="math inline">\(x_1 = 1\)</span> und <span class="math inline">\(x_0 = 0\)</span>, der Term lautet <span class="math inline">\(x_1 \wedge \overline{x_0}\)</span>. Beide Blöcke sind Kernprimimplikanten, weil nur der erste das Feld 0 und nur der zweite das Feld 6 überdeckt. Feld 8 liegt zusätzlich im Primimplikanten <span class="math inline">\(x_3 \wedge \overline{x_0}\)</span> (Felder 8, 10, 12, 14), der aber nicht gebraucht wird, weil der erste Block Feld 8 bereits überdeckt.</p>
+<p>Ohne Don’t-Cares, also mit Nullen in den Feldern 10 bis 15, wären nur Zweierblöcke möglich: <span class="math inline">\((\overline{x_2} \wedge \overline{x_1} \wedge \overline{x_0}) \vee (\overline{x_3} \wedge x_1 \wedge \overline{x_0})\)</span> mit sechs statt vier Variablen. Die X ersparen hier zwei Gattereingänge. Die fertige Schaltung liefert für jedes X einen festen Wert: In den Feldern 10 und 14 ist <span class="math inline">\(e = 1\)</span>, weil sie in den Blöcken liegen, in 11, 12, 13 und 15 ist <span class="math inline">\(e = 0\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zurück-zur-einstiegsfrage-22" class="slide level2">
+<h2>Zurück zur Einstiegsfrage (2/2)</h2>
+<ul>
+<li>Segment e leuchtet bei den Ziffern 0, 2, 6 und 8</li>
+<li><span class="math inline">\(e = \overline{x_0} \wedge (\overline{x_2} \vee x_1)\)</span>: gerade Ziffer, aber nicht 4</li>
+<li>Ansteuerung mit 4 Leitungen; die Regel ist eine Schaltfunktion mit Don’t-Cares</li>
+</ul>
+<aside class="notes">
+<p>Die zweite Einstiegsfrage lautete, nach welcher Regel das Segment unten links leuchtet. Die Liste der Ziffern 0, 2, 6 und 8 ist die Wahrheitstabelle; eine Regel ergibt sich aus der minimalen Form. Klammert man <span class="math inline">\(\overline{x_0}\)</span> mit dem Distributivgesetz aus, erhält man <span class="math inline">\(e = \overline{x_0} \wedge (\overline{x_2} \vee x_1)\)</span>. In Worten: <span class="math inline">\(x_0 = 0\)</span> heißt, die Ziffer ist gerade. Unter den geraden Ziffern 0, 2, 4, 6 und 8 fehlt nur die 4; sie ist die einzige mit <span class="math inline">\(x_2 = 1\)</span> und <span class="math inline">\(x_1 = 0\)</span>. Segment e leuchtet also bei jeder geraden Ziffer außer der 4.</p>
+<p>Diese Regel stimmt nur für gültige BCD-Ziffern. Für die Pseudotetraden 1010 und 1110, also die geraden Werte 10 und 14, leuchtet das Segment ebenfalls, weil die Schaltung dort die X als 1 verwendet. In der Anwendung kommen diese Werte nicht vor.</p>
+<p>Zusammen mit dem zweiten Abschnitt ist die Einstiegsfrage damit beantwortet. Die Aufzugsteuerung braucht mindestens vier Leitungen und überträgt das Stockwerk im BCD-Code. An der Anzeige setzt ein Code-Umsetzer aus sieben Schaltfunktionen die Bits in Segmentsignale um. Jede dieser Funktionen lässt sich mit dem KV-Diagramm und den Pseudotetraden als Don’t-Cares minimieren.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="was-zeigt-die-anzeige-bei-pseudotetraden" class="slide level2">
+<h2>Was zeigt die Anzeige bei Pseudotetraden?</h2>
+<ul>
+<li>Die minimierten Funktionen liefern für 1010–1111 ein festes, aber nicht spezifiziertes Muster</li>
+<li>Beispiel 1010 mit den minimalen Formen aller Segmente: a, b, d, e, f, g leuchten, kein gültiges Zeichen</li>
+<li>Kann die Quelle fehlerhafte Werte liefern: X nicht frei nutzen, sondern festlegen, etwa „alle Segmente aus“</li>
+</ul>
+<aside class="notes">
+<p>Die Don’t-Cares erlauben einfachere Schaltungen, haben aber eine Folge: Was die Anzeige bei einer Pseudotetrade zeigt, ergibt sich aus den bei der Minimierung gewählten Blöcken und ist nicht spezifiziert. Minimiert man alle sieben Segmente mit den X, leuchten bei der Eingabe 1010 die Segmente a, b, d, e, f und g. Das ergibt kein Zeichen, das der Anwender deuten könnte; die Anzeige zeigt ein unverständliches Muster, statt einen Fehler zu melden.</p>
+<p>Solange die Quelle garantiert nur gültige BCD-Ziffern liefert, ist das kein Problem. Kann sie dagegen fehlerhafte Werte liefern, etwa durch eine Störung auf der Leitung oder einen Fehler in der Steuerung, sind die Pseudotetraden keine Don’t-Cares mehr. Dann legt man ihren Ausgangswert in der Spezifikation fest, zum Beispiel „alle Segmente aus“ oder ein Fehlerzeichen wie „E“. Die Schaltung wird dadurch größer, verhält sich aber vorhersehbar.</p>
+<p>Diese Abwägung ist typisch für den Umgang mit Don’t-Cares: Sie sind eine Entwurfsentscheidung, die aus der Anwendung begründet werden muss. Schreiben Sie in Entwurfsaufgaben deshalb immer dazu, warum ein X zulässig ist und welchen Wert Ihre Schaltung dort liefert.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-segmente" class="slide level2">
+<h2>Kurzcheck: Segmente</h2>
+<ul>
+<li>Welche Segmente leuchten bei der Ziffer 4?</li>
+<li>Bei welchen Ziffern ist Segment c dunkel?</li>
+<li>Was folgt daraus für eine kurze Gleichung von c?</li>
+</ul>
+<aside class="notes">
+<p>Der Kurzcheck dauert etwa drei Minuten. Bei der Ziffer 4 leuchten die Segmente b, c, f und g; das lässt sich an der Abbildung oder der Segmenttabelle ablesen.</p>
+<p>Segment c ist nur bei der Ziffer 2 dunkel. Im KV-Diagramm steht also eine einzige Null im Feld 2, dazu die X in den Feldern 10 bis 15; alle anderen Felder sind 1. Hier hilft der Perspektivwechsel aus Termin 4, umgesetzt mit einem Block aus Nullen wie in Termin 5: Statt die vielen Einsen zu überdecken, beschreibt man die eine Null. Ihr Maxterm ist <span class="math inline">\(x_3 \vee x_2 \vee \overline{x_1} \vee x_0\)</span>; mit dem X im Feld 10 lässt sich <span class="math inline">\(x_3\)</span> weglassen, weil der Block aus Nullen dann die Felder 2 und 10 umfasst. Es bleibt <span class="math inline">\(c = x_2 \vee \overline{x_1} \vee x_0\)</span>: Segment c leuchtet, außer bei <span class="math inline">\(x_2 = 0\)</span>, <span class="math inline">\(x_1 = 1\)</span>, <span class="math inline">\(x_0 = 0\)</span>. Dieselbe Gleichung liefert auch die disjunktive Minimierung mit drei Achterblöcken <span class="math inline">\(x_2\)</span>, <span class="math inline">\(\overline{x_1}\)</span> und <span class="math inline">\(x_0\)</span>.</p>
+<p>Wer nur die Einsen betrachtet und Viererblöcke sucht, findet ebenfalls eine richtige Lösung, aber mehr Terme. Der Kurzcheck zeigt, dass ein Blick auf die Nullen manchmal schneller zur kurzen Gleichung führt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-c-segment-f-mit-dont-cares" class="slide level2">
+<h2>Übung C: Segment f mit Don’t-Cares</h2>
+<p><strong>Übungsblatt 7, Aufgabe 3</strong> · Bearbeitung 18 min · Besprechung 7 min</p>
+<ol type="a">
+<li>Wertetabelle von f für 0000–1111, Begründung der X</li>
+<li>KV-Diagramm mit X, minimale disjunktive Form</li>
+<li>Vergleich ohne X: minimale Form und Kosten</li>
+<li>Werte der Schaltung aus b) für 1010–1111</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzeln bearbeiten, nach Teil b) das KV-Diagramm mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 4. Der Entwurfsweg ist derselbe wie für Segment e; neu sind die Ziffernmenge und die Frage, wie viel die Don’t-Cares einsparen.</p>
+<p><em>Musterlösung:</em> a) Segment f leuchtet bei 0, 4, 5, 6, 8 und 9, ist dunkel bei 1, 2, 3 und 7 und hat X bei 1010 bis 1111. b) Die untere Hälfte des Diagramms mit den Feldern 8 bis 15 bildet einen Achterblock <span class="math inline">\(x_3\)</span>. Dazu kommen die Viererblöcke 4, 5, 12, 13 für <span class="math inline">\(x_2 \wedge \overline{x_1}\)</span>, 4, 6, 12, 14 für <span class="math inline">\(x_2 \wedge \overline{x_0}\)</span> und die linke Spalte 0, 4, 12, 8 für <span class="math inline">\(\overline{x_1} \wedge \overline{x_0}\)</span>. Alle vier sind Kernprimimplikanten: <span class="math inline">\(f = x_3 \vee (x_2 \wedge \overline{x_1}) \vee (x_2 \wedge \overline{x_0}) \vee (\overline{x_1} \wedge \overline{x_0})\)</span>, Kosten 4 Terme und 7 Variablen. c) Ohne X sind nur Zweierblöcke möglich, die minimale Form hat 4 Terme und 12 Variablen, etwa <span class="math inline">\((\overline{x_3} \wedge x_2 \wedge \overline{x_1}) \vee (\overline{x_3} \wedge x_2 \wedge \overline{x_0}) \vee (\overline{x_3} \wedge \overline{x_1} \wedge \overline{x_0}) \vee (x_3 \wedge \overline{x_2} \wedge \overline{x_1})\)</span>. d) Die Schaltung aus b) liefert für alle sechs Pseudotetraden <span class="math inline">\(f = 1\)</span>, weil der Achterblock <span class="math inline">\(x_3\)</span> sie überdeckt. Die X sind zulässig, wenn die Quelle nur gültige BCD-Ziffern liefert.</p>
+<p><em>Typische Fehler:</em> in a) die Ziffer 7 mit Segment f zählen, entgegen der Kursfestlegung; in b) den Achterblock übersehen und <span class="math inline">\(x_3 \wedge \overline{x_2} \wedge \overline{x_1}\)</span> schreiben; in d) annehmen, die X seien in der Schaltung „unbestimmt“. Die fertige Schaltung liefert für jede Belegung einen festen Wert.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bausteine-in-digital" class="slide level2">
+<h2>Bausteine in Digital</h2>
+<ul>
+<li>Multiplexer, Demultiplexer, Dekoder und Prioritätsencoder als fertige Bauteile</li>
+<li>Steuereingang „sel“ hat mehrere Bit: Splitter mit Eingangsaufteilung „1,1“ und Ausgangsaufteilung „2“; erster Eingang = Bit 0</li>
+<li>Siebensegmentanzeige mit den Eingängen a bis g</li>
+</ul>
+<aside class="notes">
+<p>Für das Selbststudium setzen Sie die fertigen Bausteine von Digital ein. Multiplexer, Demultiplexer, Dekoder und Prioritätsencoder sind in der Dokumentation von Digital in Kapitel 7 beschrieben. Bei allen bestimmt das Attribut „Anzahl der Auswahlbits“ die Größe: Ein Multiplexer mit zwei Auswahlbits ist ein 4-zu-1-Multiplexer.</p>
+<p>Der Steuereingang heißt in Digital <code>sel</code> und ist eine einzige Leitung, die mehrere Bit trägt, ein sogenannter Bus. Liegen Ihre Steuersignale als einzelne Eingänge vor, führen Sie sie mit dem Bauteil Splitter zusammen. Mit der Eingangsaufteilung „1,1“ hat der Splitter zwei Eingänge zu je einem Bit; der erste ist das Bit 0, also das niederwertige. Die Ausgangsaufteilung stellen Sie auf „2“, damit der Ausgang eine Leitung mit zwei Bit ist, die zum Eingang <code>sel</code> passt; die Voreinstellung des Splitters passt nicht dazu. Verbinden Sie deshalb das Signal mit dem Stellenwert 1 mit dem ersten Eingang des Splitters. Vertauschte Bits sind der häufigste Fehler beim Aufbau.</p>
+<p>Die Siebensegmentanzeige von Digital hat die Eingänge a bis g mit derselben Zuordnung wie auf unseren Folien und zusätzlich einen Eingang für den Dezimalpunkt. Damit können Sie Ihren Code-Umsetzer sichtbar prüfen. Für den Nachweis der Funktion verwenden Sie wie in Termin 6 einen Testfall. Die Testfälle der Aufgaben sind auf dem Übungsblatt angegeben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<ul>
+<li>MUX: <span class="math inline">\(n\)</span> Steuereingänge wählen einen von <span class="math inline">\(2^n\)</span> Dateneingängen</li>
+<li>Funktionsgenerator: Konstanten oder Restvariable an den Dateneingängen</li>
+<li>DEMUX: verteilt <span class="math inline">\(d\)</span> auf den gewählten Ausgang</li>
+<li>Decoder: Dualzahl → 1-aus-<span class="math inline">\(2^n\)</span>, Ausgänge = Minterme</li>
+<li>Encoder: 1-aus-<span class="math inline">\(n\)</span> → Dualzahl, mit Priorität und Gültig-Ausgang</li>
+<li>7-Segment-Decoder: sieben Funktionen mit Don’t-Cares</li>
+</ul>
+<aside class="notes">
+<p>Fassen wir zusammen. Ein Multiplexer schaltet einen von <span class="math inline">\(2^n\)</span> Dateneingängen auf seinen Ausgang; welcher es ist, bestimmen die <span class="math inline">\(n\)</span> Steuereingänge, als Dualzahl gelesen. Intern verknüpft er jeden Dateneingang mit einem Minterm der Steuereingänge. Legt man die Variablen einer Funktion an die Steuereingänge und die Spalte der Wahrheitstabelle an die Dateneingänge, realisiert er jede Funktion. Mit einem Multiplexer halber Größe gelingt das, wenn eine Variable an die Dateneingänge darf: Je Zeilenpaar steht dort 0, 1, die Variable oder ihre Negation.</p>
+<p>Der Demultiplexer verteilt ein Datensignal auf einen gewählten Ausgang. Der Decoder setzt eine Dualzahl in den 1-aus-<span class="math inline">\(2^n\)</span>-Code um und bildet dabei alle Minterme seiner Eingänge; mit einem Freigabeeingang ist er zugleich ein Demultiplexer, mit ODER-Gattern realisiert er beliebige Funktionen. Der Encoder setzt umgekehrt um. Weil mehrere Eingänge gleichzeitig aktiv sein können, braucht man in der Praxis einen Prioritätsencoder mit Gültig-Ausgang.</p>
+<p>Der BCD-zu-7-Segment-Decoder besteht aus sieben Schaltfunktionen der vier BCD-Bits. Die Pseudotetraden sind Don’t-Cares, wenn die Quelle nur gültige Ziffern liefert; die fertige Schaltung zeigt dort dann ein festes, aber nicht spezifiziertes Muster.</p>
+<p>Prüfen Sie sich anhand der Lernziele: Können Sie die vier Bausteine mit Wahrheitstabelle und Schaltung erklären, eine gegebene Funktion mit einem Multiplexer realisieren und die Ansteuerfunktion eines Segments mit Don’t-Cares minimieren?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-termin-8" class="slide level2">
+<h2>Selbststudium bis Termin 8</h2>
+<p>Übungsblatt 7, Aufgaben 4–6 (ca. 1 h, dazu ca. 1 h Nacharbeit):</p>
+<ul>
+<li>4 Prüfungsnah: Segment a mit einem 8-zu-1- und einem 4-zu-1-Multiplexer</li>
+<li>5 Decoder und Encoder: 3-zu-8-Decoder aus zwei 2-zu-4-Decodern, Prioritätsencoder herleiten</li>
+<li>6 Digital: Multiplexer aus Übung A und Segment a mit Testfall</li>
+</ul>
+<p>Formelsammlung: MUX-Gleichung, Regel 0 / 1 / Variable / Negation, Decoder = Minterme, Segmenttabelle</p>
+<aside class="notes">
+<p>Für das Selbststudium bis Termin 8 sind die Aufgaben 4 bis 6 des Übungsblatts 7 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Sie realisieren Segment a der Anzeige mit einem 8-zu-1-Multiplexer und nutzen dabei die Pseudotetraden; im zweiten Teil reicht ein 4-zu-1-Multiplexer, wenn an den Dateneingängen Funktionen zweier Variablen stehen dürfen. In Aufgabe 5 bauen Sie einen 3-zu-8-Decoder aus zwei Decodern der Übung B auf und leiten die Gleichungen des Prioritätsencoders her. In Aufgabe 6 prüfen Sie zwei Ihrer Lösungen in Digital mit Testfällen.</p>
+<p>Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie. Zu Beginn von Termin 8 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um die Gleichung des Multiplexers, die Regel für die Dateneingänge mit Restvariable, den Zusammenhang zwischen Decoder und Mintermen und die Segmenttabelle mit der Kursfestlegung für 6, 7 und 9. Zum Nachlesen eignen sich bei Fricke das Kapitel „Multiplexer und Code-Umsetzer“, bei Gehrke/Winzker das Kapitel „Schaltungsstrukturen“.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick-auf-termin-8" class="slide level2">
+<h2>Ausblick auf Termin 8</h2>
+<ul>
+<li>Kapitel 2: Schaltwerke, also Schaltungen mit Speicher</li>
+<li>Ein Taster schaltet eine Lampe ein, ein zweiter aus; nach dem Loslassen bleibt der Zustand. Geht das ohne Rückführung?</li>
+<li>RS-Latch, zustands- und flankengesteuerte Speicherelemente, prellende Taster</li>
+</ul>
+<aside class="notes">
+<p>Mit Termin 7 endet das erste Kapitel. Alle bisherigen Schaltungen waren Schaltnetze: Ihre Ausgänge hängen nur von den aktuellen Eingängen ab. Auch der Demultiplexer im Kurzcheck vergisst sofort, welcher Ausgang zuvor gewählt war.</p>
+<p>Termin 8 beginnt das zweite Kapitel mit Schaltungen, die sich etwas merken. Die Einstiegsfrage: Ein Taster soll eine Lampe einschalten, ein zweiter sie ausschalten, und nach dem Loslassen beider Taster soll die Lampe ihren Zustand behalten. Überlegen Sie bis dahin, ob sich das mit den bisherigen Gattern ohne Rückführung eines Ausgangs auf einen Eingang bauen lässt. Danach lernen Sie das RS-Latch kennen, unterscheiden zustands- und flankengesteuerte Speicherelemente und untersuchen, was ein prellender Taster an einem Speicherelement bewirkt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Kopiert");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Kopiert");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/digitaltechnik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img">
+<title>4-zu-1-Multiplexer aus drei 2-zu-1-Multiplexern</title>
+<desc>Drei Bausteine mit dem Kennzeichen MUX. Links oben ein 2-zu-1-Multiplexer für d0 und d1, links unten einer für d2 und d3; beide werden über ihren Steuereingang unten von s0 gesteuert, das an einem Punkt verzweigt. Rechts ein dritter 2-zu-1-Multiplexer, der zwischen den Ausgängen der beiden ersten wählt; sein Steuereingang ist s1. Sein Ausgang ist y.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+</style>
+<rect x="0" y="0" width="760" height="500" fill="#FFFFFF"/>
+<polyline class="wire" points="120.0,105.0 200.0,105.0"/>
+<polyline class="wire" points="120.0,145.0 200.0,145.0"/>
+<polyline class="wire" points="120.0,325.0 200.0,325.0"/>
+<polyline class="wire" points="120.0,365.0 200.0,365.0"/>
+<polyline class="wire" points="50.0,470.0 50.0,210.0 260.0,210.0 260.0,170.0"/>
+<polyline class="wire" points="50.0,440.0 260.0,440.0 260.0,390.0"/>
+<polyline class="wire" points="320.0,125.0 400.0,125.0 400.0,215.0 470.0,215.0"/>
+<polyline class="wire" points="320.0,345.0 400.0,345.0 400.0,255.0 470.0,255.0"/>
+<polyline class="wire" points="530.0,470.0 530.0,280.0"/>
+<polyline class="wire" points="590.0,235.0 680.0,235.0"/>
+<rect class="blk" x="200.0" y="30.0" width="120.0" height="140.0" rx="6"/>
+<rect class="blk" x="200.0" y="250.0" width="120.0" height="140.0" rx="6"/>
+<rect class="blk" x="470.0" y="140.0" width="120.0" height="140.0" rx="6"/>
+<circle class="dot" cx="50.0" cy="440.0" r="5"/>
+<text x="260.0" y="60.0" font-size="22" text-anchor="middle" font-weight="600">MUX</text>
+<text x="260.0" y="280.0" font-size="22" text-anchor="middle" font-weight="600">MUX</text>
+<text x="530.0" y="170.0" font-size="22" text-anchor="middle" font-weight="600">MUX</text>
+<text x="210.0" y="112.0" font-size="20" text-anchor="start" font-weight="normal">0</text>
+<text x="110.0" y="113.0" font-size="22" text-anchor="end" font-weight="600">d<tspan font-size="15" dy="6.6">0</tspan></text>
+<text x="210.0" y="152.0" font-size="20" text-anchor="start" font-weight="normal">1</text>
+<text x="110.0" y="153.0" font-size="22" text-anchor="end" font-weight="600">d<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="210.0" y="332.0" font-size="20" text-anchor="start" font-weight="normal">0</text>
+<text x="110.0" y="333.0" font-size="22" text-anchor="end" font-weight="600">d<tspan font-size="15" dy="6.6">2</tspan></text>
+<text x="210.0" y="372.0" font-size="20" text-anchor="start" font-weight="normal">1</text>
+<text x="110.0" y="373.0" font-size="22" text-anchor="end" font-weight="600">d<tspan font-size="15" dy="6.6">3</tspan></text>
+<text x="260.0" y="160.0" font-size="20" text-anchor="middle" font-weight="normal">s</text>
+<text x="260.0" y="380.0" font-size="20" text-anchor="middle" font-weight="normal">s</text>
+<text x="50.0" y="494.0" font-size="22" text-anchor="middle" font-weight="600">s<tspan font-size="15" dy="6.6">0</tspan></text>
+<text x="480.0" y="222.0" font-size="20" text-anchor="start" font-weight="normal">0</text>
+<text x="480.0" y="262.0" font-size="20" text-anchor="start" font-weight="normal">1</text>
+<text x="530.0" y="270.0" font-size="20" text-anchor="middle" font-weight="normal">s</text>
+<text x="530.0" y="496.0" font-size="22" text-anchor="middle" font-weight="600">s<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="690.0" y="243.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+</svg>
