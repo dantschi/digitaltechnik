@@ -602,7 +602,7 @@ Wer nur die Einsen betrachtet und Viererblöcke sucht, findet ebenfalls eine ric
 
 **Übungsblatt 7, Aufgabe 3** · Bearbeitung 18 min · Besprechung 7 min
 
-a) Wertetabelle von Segment f für 0000–1111, Begründung der X
+a) Wertetabelle von f für 0000–1111, Begründung der X
 b) KV-Diagramm mit X, minimale disjunktive Form
 c) Vergleich ohne X: minimale Form und Kosten
 d) Werte der Schaltung aus b) für 1010–1111
@@ -618,7 +618,7 @@ d) Werte der Schaltung aus b) für 1010–1111
 ## Bausteine in Digital
 
 - Multiplexer, Demultiplexer, Dekoder und Prioritätsencoder als fertige Bauteile
-- Steuereingang `sel` hat mehrere Bit: Splitter mit Eingangsaufteilung `1,1` und Ausgangsaufteilung `2`; erster Eingang = Bit 0
+- Steuereingang „sel“ hat mehrere Bit: Splitter mit Eingangsaufteilung „1,1“ und Ausgangsaufteilung „2“; erster Eingang = Bit 0
 - Siebensegmentanzeige mit den Eingängen a bis g
 
 ::: notes
