@@ -130,6 +130,13 @@ for a, b in product((0, 1), repeat=2):
 check("XOR 4 NAND Spalten u, v",
       [(nand(a, nand(a, b)), nand(b, nand(a, b))) for a, b in product((0, 1), repeat=2)],
       [(1, 1), (1, 0), (0, 1), (1, 1)])
+# Herleitung in den Notizen: negierte Variable erweitern, gemeinsamen Teilausdruck bilden
+gleich("XOR-Herleitung Schritt 2: a UND NICHT b = a UND (NICHT a ODER NICHT b)",
+       lambda a, b: a & nicht(b), lambda a, b: a & (nicht(a) | nicht(b)), 2)
+gleich("XOR-Herleitung Schritt 2: NICHT a UND b = (NICHT a ODER NICHT b) UND b",
+       lambda a, b: nicht(a) & b, lambda a, b: (nicht(a) | nicht(b)) & b, 2)
+gleich("XOR-Herleitung Schritt 3: (a UND x) ODER (x UND b) mit x = NAND(a, b)",
+       lambda a, b: (a & nand(a, b)) | (nand(a, b) & b), lambda a, b: a ^ b, 2)
 
 # Monotonie: UND, ODER (auch mit Konstanten) monoton, NICHT nicht
 def monoton(f, n: int) -> bool:
