@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560" role="img">
+<title>Mehrheitsentscheid mit einem 8-zu-1-Multiplexer</title>
+<desc>Baustein MUX mit acht Dateneingängen 0 bis 7 links und drei Steuereingängen unten, an denen von links nach rechts a, b und c liegen (Stellenwerte 4, 2, 1). An den Dateneingängen liegen die festen Werte 0, 0, 0, 1, 0, 1, 1, 1, also die Spalte y der Wahrheitstabelle. Rechts der Ausgang y.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+</style>
+<rect x="0" y="0" width="560" height="560" fill="#FFFFFF"/>
+<polyline class="wire" points="120.0,90.0 200.0,90.0"/>
+<polyline class="wire" points="120.0,138.0 200.0,138.0"/>
+<polyline class="wire" points="120.0,186.0 200.0,186.0"/>
+<polyline class="wire" points="120.0,234.0 200.0,234.0"/>
+<polyline class="wire" points="120.0,282.0 200.0,282.0"/>
+<polyline class="wire" points="120.0,330.0 200.0,330.0"/>
+<polyline class="wire" points="120.0,378.0 200.0,378.0"/>
+<polyline class="wire" points="120.0,426.0 200.0,426.0"/>
+<polyline class="wire" points="235.0,520.0 235.0,470.0"/>
+<polyline class="wire" points="285.0,520.0 285.0,470.0"/>
+<polyline class="wire" points="335.0,520.0 335.0,470.0"/>
+<polyline class="wire" points="370.0,250.0 470.0,250.0"/>
+<rect class="blk" x="200.0" y="30.0" width="170.0" height="440.0" rx="6"/>
+<text x="285.0" y="60.0" font-size="24" text-anchor="middle" font-weight="600">MUX</text>
+<text x="210.0" y="97.0" font-size="20" text-anchor="start" font-weight="normal">0</text>
+<text style="fill: #E2001A" x="108.0" y="98.0" font-size="22" text-anchor="end" font-weight="600">0</text>
+<text x="210.0" y="145.0" font-size="20" text-anchor="start" font-weight="normal">1</text>
+<text style="fill: #E2001A" x="108.0" y="146.0" font-size="22" text-anchor="end" font-weight="600">0</text>
+<text x="210.0" y="193.0" font-size="20" text-anchor="start" font-weight="normal">2</text>
+<text style="fill: #E2001A" x="108.0" y="194.0" font-size="22" text-anchor="end" font-weight="600">0</text>
+<text x="210.0" y="241.0" font-size="20" text-anchor="start" font-weight="normal">3</text>
+<text style="fill: #E2001A" x="108.0" y="242.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="210.0" y="289.0" font-size="20" text-anchor="start" font-weight="normal">4</text>
+<text style="fill: #E2001A" x="108.0" y="290.0" font-size="22" text-anchor="end" font-weight="600">0</text>
+<text x="210.0" y="337.0" font-size="20" text-anchor="start" font-weight="normal">5</text>
+<text style="fill: #E2001A" x="108.0" y="338.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="210.0" y="385.0" font-size="20" text-anchor="start" font-weight="normal">6</text>
+<text style="fill: #E2001A" x="108.0" y="386.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="210.0" y="433.0" font-size="20" text-anchor="start" font-weight="normal">7</text>
+<text style="fill: #E2001A" x="108.0" y="434.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="235.0" y="460.0" font-size="20" text-anchor="middle" font-weight="normal">4</text>
+<text x="235.0" y="546.0" font-size="22" text-anchor="middle" font-weight="600">a</text>
+<text x="285.0" y="460.0" font-size="20" text-anchor="middle" font-weight="normal">2</text>
+<text x="285.0" y="546.0" font-size="22" text-anchor="middle" font-weight="600">b</text>
+<text x="335.0" y="460.0" font-size="20" text-anchor="middle" font-weight="normal">1</text>
+<text x="335.0" y="546.0" font-size="22" text-anchor="middle" font-weight="600">c</text>
+<text x="480.0" y="258.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text style="fill: #656D76" x="80.0" y="22.0" font-size="18" text-anchor="middle" font-weight="normal">Spalte y</text>
+</svg>
