@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 760 640" role="img">
 <title>3-zu-8-Decoder aus zwei 2-zu-4-Decodern</title>
-<desc>Zwei Bausteine mit dem Kennzeichen X/Y übereinander, jeder mit den Eingängen x1 und x0, einem Freigabeeingang EN und vier Ausgängen. Die Eingänge x1 und x0 sind mit beiden Bausteinen verbunden. x2 führt direkt auf EN des unteren Bausteins und über ein NICHT-Gatter auf EN des oberen. Der obere Baustein liefert die Ausgänge y0 bis y3, der untere y4 bis y7.</desc>
+<desc>Zwei Bausteine mit der Aufschrift Decoder übereinander, jeder mit den Eingängen x1 und x0, einem Freigabeeingang EN und vier Ausgängen. Die Eingänge x1 und x0 sind mit beiden Bausteinen verbunden. x2 führt direkt auf EN des unteren Bausteins und über ein NICHT-Gatter auf EN des oberen. Der obere Baustein liefert die Ausgänge y0 bis y3, der untere y4 bis y7.</desc>
 <style>
   text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
   .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
@@ -37,8 +37,8 @@
 <circle class="dot" cx="180.0" cy="130.0" r="5"/>
 <circle class="dot" cx="140.0" cy="180.0" r="5"/>
 <circle class="dot" cx="100.0" cy="550.0" r="5"/>
-<text x="415.0" y="70.0" font-size="22" text-anchor="middle" font-weight="600">X/Y</text>
-<text x="415.0" y="380.0" font-size="22" text-anchor="middle" font-weight="600">X/Y</text>
+<text x="415.0" y="70.0" font-size="22" text-anchor="middle" font-weight="600">Decoder</text>
+<text x="415.0" y="380.0" font-size="22" text-anchor="middle" font-weight="600">Decoder</text>
 <text x="490.0" y="127.0" font-size="20" text-anchor="end" font-weight="normal">0</text>
 <text x="610.0" y="128.0" font-size="22" text-anchor="start" font-weight="600">y<tspan font-size="15" dy="6.6">0</tspan></text>
 <text x="490.0" y="172.0" font-size="20" text-anchor="end" font-weight="normal">1</text>

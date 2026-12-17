@@ -28,7 +28,7 @@ Eingangsbelegungen). Blockschaltbilder prüft check_geometry aus termin06_addier
 (orthogonale Leitungen, keine Leitung durch einen Block, Anschlüsse auf dem Blockrand);
 ihre Funktion wird zusätzlich als Netzliste über alle Eingangsbelegungen simuliert.
 Multiplexer, Demultiplexer und Decoder sind als vereinfachte Blöcke mit dem
-Kennzeichen MUX, DEMUX bzw. X/Y gezeichnet; die Abhängigkeitsnotation der Norm
+Kennzeichen MUX und DEMUX bzw. der Aufschrift Decoder gezeichnet; die Abhängigkeitsnotation der Norm
 (etwa „G 0/3“ an den Steuereingängen) ist weggelassen und in den Notizen erläutert.
 Die KV-Diagramme prüft das Werkzeug aus termin05_kv.py (zulässige Blöcke, minimale
 Kosten). Die Segmentbelegung der Ziffern ist die Kursfestlegung SEGMENTE; die
@@ -405,12 +405,12 @@ def sieben_segment_decoder() -> str:
 
 def decoder_3zu8() -> BlockFig:
     f = BlockFig(760, 640, "3-zu-8-Decoder aus zwei 2-zu-4-Decodern",
-                 "Zwei Bausteine mit dem Kennzeichen X/Y übereinander, jeder mit den Eingängen x1 und x0, einem "
+                 "Zwei Bausteine mit der Aufschrift Decoder übereinander, jeder mit den Eingängen x1 und x0, einem "
                  "Freigabeeingang EN und vier Ausgängen. Die Eingänge x1 und x0 sind mit beiden Bausteinen verbunden. "
                  "x2 führt direkt auf EN des unteren Bausteins und über ein NICHT-Gatter auf EN des oberen. Der obere "
                  "Baustein liefert die Ausgänge y0 bis y3, der untere y4 bis y7.")
-    top = block(f, "D0", 330, 40, 170, 240, "X/Y", 22)
-    bot = block(f, "D1", 330, 350, 170, 240, "X/Y", 22)
+    top = block(f, "D0", 330, 40, 170, 240, "Decoder", 22)
+    bot = block(f, "D1", 330, 350, 170, 240, "Decoder", 22)
     for b, off in ((top, 0), (bot, 4)):
         for i in range(4):
             pin_out(f, b, b.y + 80 + 45 * i, 600, str(i), name("y", str(i + off)))

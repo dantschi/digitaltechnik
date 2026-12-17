@@ -10,8 +10,8 @@ sowie alle Werte aus Folien, Übungsblatt 7 und Quiz zu Termin 7 durch vollstän
 Durchprobieren der Eingangsbelegungen. Minimale disjunktive Formen werden durch
 Aufzählen aller Überdeckungen aus Primimplikanten bestimmt (Kostenmaß des Kurses:
 zuerst Anzahl der Terme, dann Anzahl der Variablen). Die Testfälle für Digital im
-Übungsblatt werden aus dem Text gelesen und gegen die Funktionen geprüft; Digital
-selbst wird nicht ausgeführt.
+Übungsblatt werden aus dem Text gelesen und gegen die Funktionen geprüft; die Ausführung
+in Digital übernimmt code/pruefung/termin07_digital_tests.py.
 
 Kursfestlegungen: Variablen in der genannten Reihenfolge, erste Variable = MSB;
 7-Segment-Anzeige mit 6 mit Segment a, 7 ohne Segment f, 9 mit Segment d; BCD-Eingänge
@@ -258,7 +258,18 @@ for en, x1, x0 in product((0, 1), repeat=3):
     soll = [int(en and (2 * x1 + x0) == k) for k in range(4)]
     gl = [int(en and not x1 and not x0), int(en and not x1 and x0), int(en and x1 and not x0), int(en and x1 and x0)]
     check(f"A2 b) EN={en} x={x1}{x0}", gl, soll)
-check("A2 c) low-aktiv bei EN = 0", [1 - y for y in decoder((0, 0), 4, 0)], [1, 1, 1, 1])
+def decoder_low(en_n, x1, x0) -> list[int]:
+    """Low-aktive Freigabe und low-aktive Ausgänge: NAND mit Negationskreis am Freigabeeingang."""
+    return [int(not ((not en_n) and m)) for m in decoder((x1, x0), 4)]
+
+
+check("A2 c) gesperrt: alle Ausgänge 1", [decoder_low(1, x1, x0) for x1, x0 in product((0, 1), repeat=2)],
+      [[1, 1, 1, 1]] * 4)
+check("A2 c) freigegeben: nur gewählter Ausgang 0", all(
+    decoder_low(0, x1, x0) == [1 - y for y in decoder((x1, x0), 4)] for x1, x0 in product((0, 1), repeat=2)), True)
+check("A2 d) d am EN-Eingang: gewählter Ausgang = d, übrige 1", all(
+    decoder_low(d, x1, x0) == [d if k == 2 * x1 + x0 else 1 for k in range(4)]
+    for d, x1, x0 in product((0, 1), repeat=3)), True)
 
 # Aufgabe 3
 check("A3 a) Segment f", einsen("f"), {0, 4, 5, 6, 8, 9})
@@ -321,7 +332,11 @@ check("A6 b) 4-zu-1-Lösung besteht", all(
 # ===========================================================================
 quiz = list(csv.reader(QUIZ.open(encoding="utf-8"), delimiter=";"))[1:]
 richtig = [r[2 + 2 * [r[k] for k in (3, 5, 7, 9)].index("correct")] for r in quiz]
-check("Quiz 1", f"{mux((1, 0), [0, 1, 0, 1])} (Eingang d2)", richtig[0])
+check("Quiz 1: d = c, ¬c, ¬c, c ist a XOR b XOR c",
+      all(mux((a, b), [c, 1 - c, 1 - c, c]) == a ^ b ^ c for a, b, c in product((0, 1), repeat=3)), True)
+check("Quiz 1 Antwort", richtig[0], "a ⊕ b ⊕ c")
+check("Quiz 1 Distraktor Mehrheit braucht 0, c, c, 1",
+      any(mux((a, b), [c, 1 - c, 1 - c, c]) != mehrheit(a, b, c) for a, b, c in product((0, 1), repeat=3)), True)
 quiz2 = {3, 4, 5}
 quiz2_d = [{(0, 0): "0", (1, 1): "1", (0, 1): "c", (1, 0): "¬c"}[
     tuple(int(4 * a + 2 * b + c in quiz2) for c in (0, 1))] for a, b in product((0, 1), repeat=2)]
@@ -331,9 +346,11 @@ check("Quiz 3", [i for i, y in enumerate(decoder((1, 1, 0), 8)) if y == 1], [6])
 check("Quiz 3 Antwort", richtig[2], "nur Ausgang 6")
 check("Quiz 4", demux((1, 1), 0, 4), [0, 0, 0, 0])
 check("Quiz 4 Antwort", richtig[3], "alle vier sind 0")
-check("Quiz 5", prio(0, 1, 1, 0), (1, 0, 1))
-check("Quiz 5 Antwort", richtig[4], "y1 y0 = 10, g = 1")
-check("Quiz 5 Distraktor einfacher Encoder", encoder_einfach(0, 1, 1, 0), (1, 1))
+check("Quiz 5: Belegungen mit 01 und g = 1", sorted(format(i, "04b") for i in range(16)
+                                                if prio(*bits(i, 4)) == (0, 1, 1)), ["0010", "0011"])
+check("Quiz 5 Antwort", richtig[4], "0011")
+check("Quiz 5 Distraktoren", [prio(*bits(int(z, 2), 4))[:2] for z in ("0110", "0001", "1010")],
+      [(1, 0), (0, 0), (1, 1)])
 check("Quiz 6 Antwort", richtig[5], "Die Quelle liefert nur BCD-Ziffern.")
 
 if FEHLER:
