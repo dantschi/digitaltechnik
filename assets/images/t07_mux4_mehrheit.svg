@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="420" viewBox="0 0 560 420" role="img">
+<title>Mehrheitsentscheid mit einem 4-zu-1-Multiplexer</title>
+<desc>Baustein MUX mit vier Dateneingängen 0 bis 3 links und zwei Steuereingängen unten, an denen a (Stellenwert 2) und b (Stellenwert 1) liegen. Dateneingang 0 liegt fest auf 0, Dateneingang 3 fest auf 1. Die Dateneingänge 1 und 2 sind beide mit c verbunden, das von links kommt und an einem Punkt verzweigt. Rechts der Ausgang y.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+</style>
+<rect x="0" y="0" width="560" height="420" fill="#FFFFFF"/>
+<polyline class="wire" points="150.0,100.0 230.0,100.0"/>
+<polyline class="wire" points="60.0,200.0 230.0,200.0"/>
+<polyline class="wire" points="160.0,200.0 160.0,150.0 230.0,150.0"/>
+<polyline class="wire" points="150.0,250.0 230.0,250.0"/>
+<polyline class="wire" points="285.0,370.0 285.0,310.0"/>
+<polyline class="wire" points="335.0,370.0 335.0,310.0"/>
+<polyline class="wire" points="390.0,175.0 480.0,175.0"/>
+<rect class="blk" x="230.0" y="40.0" width="160.0" height="270.0" rx="6"/>
+<circle class="dot" cx="160.0" cy="200.0" r="5"/>
+<text x="310.0" y="70.0" font-size="24" text-anchor="middle" font-weight="600">MUX</text>
+<text x="240.0" y="107.0" font-size="20" text-anchor="start" font-weight="normal">0</text>
+<text style="fill: #E2001A" x="138.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">0</text>
+<text x="240.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1</text>
+<text x="240.0" y="207.0" font-size="20" text-anchor="start" font-weight="normal">2</text>
+<text x="48.0" y="208.0" font-size="22" text-anchor="end" font-weight="600">c</text>
+<text x="240.0" y="257.0" font-size="20" text-anchor="start" font-weight="normal">3</text>
+<text style="fill: #E2001A" x="138.0" y="258.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="285.0" y="300.0" font-size="20" text-anchor="middle" font-weight="normal">2</text>
+<text x="285.0" y="396.0" font-size="22" text-anchor="middle" font-weight="600">a</text>
+<text x="335.0" y="300.0" font-size="20" text-anchor="middle" font-weight="normal">1</text>
+<text x="335.0" y="396.0" font-size="22" text-anchor="middle" font-weight="600">b</text>
+<text x="490.0" y="183.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+</svg>

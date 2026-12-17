@@ -1,0 +1,301 @@
+---
+title: "Übungsblatt 7: Kombinatorische Schaltungskomponenten II"
+subtitle: "Digitaltechnik (T4EIT1010)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 7 „Kombinatorische Schaltungskomponenten II“. Sie üben, die Funktion von Multiplexer, Demultiplexer, Decoder und Encoder anhand von Wahrheitstabelle und Schaltung zu erklären, eine gegebene Schaltfunktion mit einem Multiplexer zu realisieren und die Ansteuerfunktion eines Segments einer 7-Segment-Anzeige mit Don't-Cares zu entwerfen.
+
+- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4–6** sind für das Selbststudium bis Termin 8 vorgesehen (zusammen etwa 1 Stunde).
+
+Hilfsmittel wie in der Klausur: kein Taschenrechner; für Aufgabe 6 Digital in Version 0.31. Es gelten folgende Festlegungen:
+
+- Schaltalgebra: $\overline{a}$ (NICHT), $a \wedge b$ (UND), $a \vee b$ (ODER), $a \oplus b$ (Exklusiv-Oder); Vorrang NICHT vor UND vor ODER. Das Zeichen $+$ bezeichnet ausschließlich die Addition von Zahlen.
+- Wahrheitstabellen: Die erste Variable ist das MSB; die Zeilennummer ist die Belegung, als Dualzahl gelesen. KV-Diagramme und Kostenmaß (zuerst Anzahl der Terme, dann Anzahl der Variablen) wie in Übungsblatt 5.
+- Multiplexer: Dateneingänge $d_0, d_1, \dots$, Steuereingänge mit Stellenwerten; die Steuereingänge, als Dualzahl gelesen, geben die Nummer des durchgeschalteten Dateneingangs an. Werden Variablen an die Steuereingänge gelegt, kommt die zuerst genannte an den höchsten Stellenwert.
+- Decoder: Eingänge $x_{n-1} \dots x_0$, Ausgänge $y_0 \dots y_{2^n - 1}$; Ausgänge und Freigabeeingang $\mathit{EN}$ sind high-aktiv, wenn nichts anderes angegeben ist. Ein Strich „–“ in einer Eingangsspalte heißt: Die Zeile gilt für beide Werte dieses Eingangs.
+- 7-Segment-Anzeige: Segmente a bis g wie in der Abbildung, BCD-Eingänge $x_3\,x_2\,x_1\,x_0$ mit $x_3$ als MSB; ein Segment leuchtet bei 1. Kursfestlegung: 6 mit Segment a, 7 ohne Segment f, 9 mit Segment d. Die ansteuernde Quelle liefert nur gültige BCD-Ziffern.
+
+![Die Ziffern 0 bis 9 auf der 7-Segment-Anzeige.](../assets/images/t07_7seg_ziffern.svg){width=100% fig-alt="Zehn Ziffern nebeneinander; leuchtende Segmente dunkel, dunkle Segmente hellgrau. Unter jeder Ziffer ihr Wert und ihr BCD-Code. Leuchtende Segmente je Ziffer: 0: a, b, c, d, e, f; 1: b, c; 2: a, b, d, e, g; 3: a, b, c, d, g; 4: b, c, f, g; 5: a, c, d, f, g; 6: a, c, d, e, f, g; 7: a, b, c; 8: a, b, c, d, e, f, g; 9: a, b, c, d, f, g."}
+
+![Segmentnamen der 7-Segment-Anzeige.](../assets/images/t07_7seg_e.svg){width=22% fig-alt="Eine Ziffer aus sieben Segmenten: a oben, b oben rechts, c unten rechts, d unten, e unten links (rot hervorgehoben), f oben links, g in der Mitte."}
+
+## Aufgabe 1: Multiplexer als Funktionsgenerator (Übung A)
+
+Gegeben ist die Schaltfunktion
+$$y = (\overline{a} \wedge c) \vee (b \wedge \overline{c}).$$
+
+a) Stellen Sie die Wahrheitstabelle von $y$ mit der Variablenreihenfolge $a, b, c$ auf.
+
+b) Realisieren Sie $y$ mit einem 8-zu-1-Multiplexer; $a$, $b$ und $c$ liegen an den Steuereingängen mit den Stellenwerten 4, 2 und 1. Geben Sie die Werte an den Dateneingängen $d_0$ bis $d_7$ an.
+
+c) Realisieren Sie $y$ mit einem 4-zu-1-Multiplexer; $a$ liegt am Steuereingang mit dem Stellenwert 2, $b$ am Stellenwert 1. An die Dateneingänge dürfen $0$, $1$, $c$ und $\overline{c}$ angeschlossen werden.
+
+d) Wiederholen Sie c) mit $b$ am Stellenwert 2 und $c$ am Stellenwert 1; an die Dateneingänge dürfen $0$, $1$, $a$ und $\overline{a}$ angeschlossen werden.
+
+e) Welche Zuordnung zweier Variablen zu den Steuereingängen kommt ohne Inverter aus? Geben Sie die Dateneingänge an und begründen Sie mit der Gleichung von $y$, warum gerade diese Zuordnung keinen Inverter braucht.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a) Für jede Zeile werden die beiden Terme ausgewertet:
+
+| Zeile | $a$ | $b$ | $c$ | $\overline{a} \wedge c$ | $b \wedge \overline{c}$ | $y$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 2 | 0 | 1 | 0 | 0 | 1 | 1 |
+| 3 | 0 | 1 | 1 | 1 | 0 | 1 |
+| 4 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 5 | 1 | 0 | 1 | 0 | 0 | 0 |
+| 6 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 7 | 1 | 1 | 1 | 0 | 0 | 0 |
+
+b) Die Steuereingänge lesen die Belegung als Zeilennummer; an den Dateneingang $d_i$ gehört der Wert von $y$ in Zeile $i$: $d_0 \dots d_7 = 0, 1, 1, 1, 0, 0, 1, 0$.
+
+c) Je Belegung von $a\,b$ bleibt ein Zeilenpaar, das sich nur in $c$ unterscheidet:
+
+| $a\,b$ | Zeilen | $y$ bei $c = 0$, $c = 1$ | Dateneingang |
+|:-:|:-:|:-:|:-:|
+| 00 | 0, 1 | 0, 1 | $d_0 = c$ |
+| 01 | 2, 3 | 1, 1 | $d_1 = 1$ |
+| 10 | 4, 5 | 0, 0 | $d_2 = 0$ |
+| 11 | 6, 7 | 1, 0 | $d_3 = \overline{c}$ |
+
+d) Jetzt gehören die Zeilen zusammen, die sich nur in $a$ unterscheiden, also jeweils Zeile $i$ und Zeile $i + 4$:
+
+| $b\,c$ | Zeilen | $y$ bei $a = 0$, $a = 1$ | Dateneingang |
+|:-:|:-:|:-:|:-:|
+| 00 | 0, 4 | 0, 0 | $d_0 = 0$ |
+| 01 | 1, 5 | 1, 0 | $d_1 = \overline{a}$ |
+| 10 | 2, 6 | 1, 1 | $d_2 = 1$ |
+| 11 | 3, 7 | 1, 0 | $d_3 = \overline{a}$ |
+
+e) Mit $a$ am Stellenwert 2 und $c$ am Stellenwert 1 gehören die Zeilen zusammen, die sich nur in $b$ unterscheiden: $a\,c = 00$ mit den Zeilen 0 und 2 ergibt 0, 1, also $d_0 = b$; $01$ mit den Zeilen 1 und 3 ergibt $d_1 = 1$; $10$ mit den Zeilen 4 und 6 ergibt $d_2 = b$; $11$ mit den Zeilen 5 und 7 ergibt $d_3 = 0$. Kein Dateneingang braucht $\overline{b}$. Mit $c$ am Stellenwert 2 und $a$ am Stellenwert 1 vertauschen sich nur $d_1$ und $d_2$; auch das kommt ohne Inverter aus.
+
+Begründung: $b$ kommt in der Gleichung nur unnegiert vor. Hält man $a$ und $c$ fest, wird $y$ deshalb entweder konstant oder gleich $b$; $\overline{b}$ kann nicht entstehen, weil ein Wechsel von $b$ von 0 auf 1 den Ausgang nie von 1 auf 0 ändert (Monotonie aus Termin 4). $a$ kommt dagegen nur negiert vor, $c$ in beiden Formen; an den Dateneingängen erscheint deshalb $\overline{a}$ bzw. $\overline{c}$, wie c) und d) zeigen.
+
+*Typische Fehler:* in c) und d) Zeilenpaare falsch bilden, etwa in d) die Zeilen 0 und 1 statt 0 und 4; die Stellenwerte der Steuereingänge vertauschen, sodass $d_1$ und $d_2$ vertauscht sind; in e) nur durch Probieren antworten, ohne zu begründen.
+:::
+
+## Aufgabe 2: Decoder mit Freigabeeingang (Übung B)
+
+Ein 2-zu-4-Decoder hat die Eingänge $x_1$, $x_0$, den Freigabeeingang $\mathit{EN}$ und die Ausgänge $y_0$ bis $y_3$. Bei $\mathit{EN} = 0$ soll kein Ausgang aktiv sein.
+
+a) Stellen Sie die Wahrheitstabelle auf. Fassen Sie dabei Zeilen, deren Ausgänge nicht von $x_1$ und $x_0$ abhängen, mit Strichen zusammen.
+
+b) Geben Sie die Gleichungen der vier Ausgänge an und zeichnen Sie die Schaltung aus UND-Gattern. Negationskreise an Gattereingängen sind erlaubt.
+
+c) Freigabeeingang und Ausgänge sollen low-aktiv werden: Der Decoder ist bei $\overline{\mathit{EN}} = 0$ freigegeben, der ausgewählte Ausgang ist 0, alle anderen sind 1. Geben Sie die Gleichung von $\overline{y_2}$ an. Welche Gatter ersetzen die UND-Gatter? Welche Werte liefern die vier Ausgänge, wenn der Decoder gesperrt ist?
+
+d) Der Decoder aus c) soll als 1-zu-4-Demultiplexer arbeiten: $x_1$ und $x_0$ sind die Steuereingänge, das Datensignal $d$ liegt am Eingang $\overline{\mathit{EN}}$. Was liefern der gewählte Ausgang und die übrigen drei Ausgänge für $d = 0$ und für $d = 1$? Vergleichen Sie mit dem Demultiplexer der Vorlesung.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) Bei $\mathit{EN} = 0$ sind alle Ausgänge 0, gleichgültig, welche Werte $x_1$ und $x_0$ haben; diese vier Belegungen fasst eine Zeile mit Strichen zusammen:
+
+| $\mathit{EN}$ | $x_1$ | $x_0$ | $y_0$ | $y_1$ | $y_2$ | $y_3$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | – | – | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+b) Jeder Ausgang ist der zugehörige Minterm von $x_1$, $x_0$, UND-verknüpft mit $\mathit{EN}$:
+$$y_0 = \mathit{EN} \wedge \overline{x_1} \wedge \overline{x_0}, \quad y_1 = \mathit{EN} \wedge \overline{x_1} \wedge x_0, \quad y_2 = \mathit{EN} \wedge x_1 \wedge \overline{x_0}, \quad y_3 = \mathit{EN} \wedge x_1 \wedge x_0$$
+
+![2-zu-4-Decoder mit Freigabeeingang.](../assets/images/t07_lab_a2_decoder_en.svg){width=55% fig-alt="Drei Eingänge EN, x1 und x0 kommen von oben als senkrechte Leitungen. Vier UND-Gatter mit je drei Eingängen untereinander erhalten EN, x1 und x0; Negationskreise stehen an den Eingängen x1 bzw. x0, wenn die Variable im zugehörigen Code 0 ist. Ausgänge von oben nach unten y0 bis y3."}
+
+c) Low-aktiv heißt: Ausgegeben wird $\overline{y_i}$ statt $y_i$, und am Eingang liegt $\overline{\mathit{EN}}$; intern gilt weiter $\mathit{EN} = \overline{\overline{\mathit{EN}}}$. Damit ist
+$$\overline{y_2} = \overline{\overline{\overline{\mathit{EN}}} \wedge x_1 \wedge \overline{x_0}}.$$
+Jedes UND-Gatter wird zu einem NAND-Gatter mit denselben Eingängen und Negationskreisen wie in b) und einem zusätzlichen Negationskreis am Freigabeeingang. Gesperrt ist der Decoder bei $\overline{\mathit{EN}} = 1$; dann ist ein Eingang jedes NAND-Gatters 0, und alle vier Ausgänge liefern 1. Das ist richtig, denn bei low-aktiven Ausgängen bedeutet 1 „nicht aktiv“; ein gesperrter Decoder soll keinen angeschlossenen Baustein auswählen.
+
+d) Am Freigabeeingang liegt $d$. Für den gewählten Ausgang ist der Minterm von $x_1$, $x_0$ gleich 1, also $\overline{y_i} = \overline{\overline{d} \wedge 1} = d$: Er führt das Datensignal unverändert, bei $d = 0$ den Wert 0, bei $d = 1$ den Wert 1. Die beiden Negationen am Eingang und am Ausgang heben sich auf. Die übrigen Ausgänge liefern für beide Werte von $d$ den Wert 1, weil ihr Minterm 0 ist. Beim Demultiplexer der Vorlesung führt der gewählte Ausgang ebenfalls $d$, die übrigen liefern dort aber 0. Mit low-aktiven Signalen sind die nicht gewählten Ausgänge also 1, ihr inaktiver Wert.
+
+*Typische Fehler:* in a) die Zeile $\mathit{EN} = 0$ vergessen oder ohne Striche viermal ausschreiben, ohne das zu begründen; in b) $\mathit{EN}$ nur an einem Gatter anschließen; in c) annehmen, im gesperrten Zustand seien die low-aktiven Ausgänge 0, das würde alle Bausteine zugleich auswählen; in d) erwarten, der gewählte Ausgang führe $\overline{d}$ oder die übrigen Ausgänge seien 0.
+:::
+
+## Aufgabe 3: Segment f mit Don't-Cares (Übung C)
+
+Entwerfen Sie die Ansteuerfunktion für das Segment f (oben links) eines BCD-zu-7-Segment-Decoders.
+
+a) Stellen Sie die Wertetabelle von f für alle 16 Belegungen $x_3\,x_2\,x_1\,x_0$ auf. Begründen Sie, warum in den Zeilen 1010 bis 1111 ein X stehen darf.
+
+b) Bestimmen Sie mit dem KV-Diagramm (Zeilen $x_3\,x_2$, Spalten $x_1\,x_0$) die minimale disjunktive Form von f. Geben Sie die Kosten an.
+
+c) Bestimmen Sie zum Vergleich die minimale disjunktive Form ohne Don't-Cares, also mit f = 0 in den Zeilen 1010 bis 1111. Wie viele Variablen sparen die Don't-Cares?
+
+d) Welche Werte liefert Ihre Schaltung aus b) für die Eingaben 1010 bis 1111?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Segment f leuchtet bei den Ziffern 0, 4, 5, 6, 8 und 9 und ist dunkel bei 1, 2, 3 und 7 (die 7 nach Kursfestlegung ohne Segment f):
+
+| $x_3\,x_2\,x_1\,x_0$ | 0000 | 0001 | 0010 | 0011 | 0100 | 0101 | 0110 | 0111 | 1000 | 1001 | 1010–1111 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| f | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 0 | 1 | 1 | X |
+
+Die Belegungen 1010 bis 1111 sind Pseudotetraden. Die Quelle liefert nur gültige BCD-Ziffern; diese Eingaben kommen also nicht vor, und ihr Ausgangswert ist gleichgültig.
+
+b) und c) Die KV-Diagramme mit und ohne X:
+
+![KV-Diagramme von Segment f mit und ohne Don't-Cares.](../assets/images/t07_lab_a3_kv.svg){width=95% fig-alt="Zwei KV-Diagramme für vier Variablen, Zeilen x3 x2, Spalten x1 x0, mit Einsen in den Feldern 0, 4, 5, 6, 8 und 9. Links mit X in den Feldern 10 bis 15 und vier Blöcken: der Achterblock der unteren beiden Zeilen für x3, der Viererblock 4, 5, 12, 13 für x2 und nicht x1, der Viererblock 4, 6, 12, 14 für x2 und nicht x0 und der Viererblock aus der linken Spalte für nicht x1 und nicht x0. Rechts ohne X und mit vier Zweierblöcken: 4 und 5, 4 und 6, 0 und 4, 8 und 9."}
+
+b) Mit X bilden die unteren beiden Zeilen (Felder 8 bis 15) einen Achterblock $x_3$, der die Einsen 8 und 9 überdeckt. Für die Einsen 4, 5 und 6 gibt es die Viererblöcke 4, 5, 12, 13 ($x_2 \wedge \overline{x_1}$) und 4, 6, 12, 14 ($x_2 \wedge \overline{x_0}$), für die Eins 0 die linke Spalte 0, 4, 12, 8 ($\overline{x_1} \wedge \overline{x_0}$). Alle vier Blöcke sind Kernprimimplikanten: Nur $x_3$ überdeckt 9, nur $x_2 \wedge \overline{x_1}$ überdeckt 5, nur $x_2 \wedge \overline{x_0}$ überdeckt 6, nur $\overline{x_1} \wedge \overline{x_0}$ überdeckt 0.
+$$f = x_3 \vee (x_2 \wedge \overline{x_1}) \vee (x_2 \wedge \overline{x_0}) \vee (\overline{x_1} \wedge \overline{x_0})$$
+Kosten: 4 Terme, 7 Variablen.
+
+c) Ohne X sind nur Zweierblöcke möglich. Eine minimale Form ist
+$$f = (\overline{x_3} \wedge x_2 \wedge \overline{x_1}) \vee (\overline{x_3} \wedge x_2 \wedge \overline{x_0}) \vee (\overline{x_3} \wedge \overline{x_1} \wedge \overline{x_0}) \vee (x_3 \wedge \overline{x_2} \wedge \overline{x_1})$$
+mit 4 Termen und 12 Variablen. Gleich teuer ist die Variante, in der der dritte Term durch $\overline{x_2} \wedge \overline{x_1} \wedge \overline{x_0}$ (Felder 0 und 8) ersetzt wird. Die Don't-Cares sparen 5 Variablen, also 5 Gattereingänge; aus vier UND-Gattern mit drei Eingängen werden drei mit zwei Eingängen, und der Term $x_3$ braucht gar kein UND-Gatter.
+
+d) Der Achterblock $x_3$ überdeckt alle sechs Pseudotetraden; die Schaltung aus b) liefert dort f = 1. Die X sind in der fertigen Schaltung also nicht „offen“, sondern haben feste Werte, die sich aus den gewählten Blöcken ergeben.
+
+*Typische Fehler:* in a) die 7 mit Segment f zählen; in b) den Achterblock übersehen und nur $x_3 \wedge \overline{x_2} \wedge \overline{x_1}$ für die Felder 8 und 9 nehmen; Blöcke über die Pseudotetraden hinaus nur aus X bilden, die keine Eins überdecken; in d) antworten, die Schaltung liefere dort „X“.
+:::
+
+## Aufgabe 4: Prüfungsnah: Segment a mit Multiplexern
+
+Segment a (oben) leuchtet bei den Ziffern 0, 2, 3, 5, 6, 7, 8 und 9.
+
+a) Realisieren Sie Segment a mit einem 8-zu-1-Multiplexer; $x_3$, $x_2$ und $x_1$ liegen an den Steuereingängen mit den Stellenwerten 4, 2 und 1. An die Dateneingänge dürfen $0$, $1$, $x_0$ und $\overline{x_0}$ angeschlossen werden. Nutzen Sie die Pseudotetraden und geben Sie an, welchen Wert Sie für sie gewählt haben.
+
+b) Jetzt steht nur ein 4-zu-1-Multiplexer zur Verfügung; $x_3$ liegt am Stellenwert 2, $x_2$ am Stellenwert 1. An die Dateneingänge dürfen beliebige Schaltfunktionen von $x_1$ und $x_0$ angeschlossen werden. Bestimmen Sie diese Funktionen möglichst einfach.
+
+c) Welchen Wert liefert Ihre Schaltung aus a) für die Eingabe 1100? Begründen Sie mit Ihrer Wahl der Dateneingänge.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Je Belegung von $x_3\,x_2\,x_1$ bleibt ein Ziffernpaar, das sich nur in $x_0$ unterscheidet:
+
+| $x_3\,x_2\,x_1$ | Ziffern | a bei $x_0 = 0$, $x_0 = 1$ | Dateneingang |
+|:-:|:-:|:-:|:-:|
+| 000 | 0, 1 | 1, 0 | $d_0 = \overline{x_0}$ |
+| 001 | 2, 3 | 1, 1 | $d_1 = 1$ |
+| 010 | 4, 5 | 0, 1 | $d_2 = x_0$ |
+| 011 | 6, 7 | 1, 1 | $d_3 = 1$ |
+| 100 | 8, 9 | 1, 1 | $d_4 = 1$ |
+| 101 | 10, 11 | X, X | $d_5$ beliebig, hier 1 |
+| 110 | 12, 13 | X, X | $d_6$ beliebig, hier 1 |
+| 111 | 14, 15 | X, X | $d_7$ beliebig, hier 1 |
+
+Für $d_5$ bis $d_7$ ist jede der vier Möglichkeiten zulässig. Die Wahl 1 erspart nichts, ist aber einfach zu verdrahten und stimmt mit der minimalen disjunktiven Form $a = x_3 \vee x_1 \vee (x_2 \wedge x_0) \vee (\overline{x_2} \wedge \overline{x_0})$ überein, die für alle Pseudotetraden 1 liefert.
+
+b) Für jede Belegung von $x_3\,x_2$ bleibt ein Block von vier Zeilen, in dem $x_1$ und $x_0$ alle Werte durchlaufen:
+
+| $x_3\,x_2$ | Ziffern | a für $x_1\,x_0 = 00, 01, 10, 11$ | Dateneingang |
+|:-:|:-:|:-:|:-:|
+| 00 | 0–3 | 1, 0, 1, 1 | $d_0 = x_1 \vee \overline{x_0}$ |
+| 01 | 4–7 | 0, 1, 1, 1 | $d_1 = x_1 \vee x_0$ |
+| 10 | 8, 9, 10, 11 | 1, 1, X, X | $d_2 = 1$ |
+| 11 | 12–15 | X, X, X, X | $d_3$ beliebig, etwa 1 |
+
+$d_0$ ist nur bei $x_1\,x_0 = 01$ gleich 0; das ist eine einzige ODER-Verknüpfung, $x_1 \vee \overline{x_0}$. Ebenso ist $d_1$ nur bei 00 gleich 0, also $x_1 \vee x_0$. Mit den X wird $d_2$ zur Konstanten 1. Zusätzlich zum Multiplexer braucht man zwei ODER-Gatter, eines mit Negationskreis an $x_0$.
+
+c) Bei 1100 lesen die Steuereingänge $x_3\,x_2\,x_1 = 110$, also die Nummer 6. Mit $d_6 = 1$ liefert die Schaltung a = 1. Wer $d_6 = 0$ gewählt hat, erhält a = 0; beides ist zulässig, solange die Quelle keine Pseudotetraden liefert.
+
+*Typische Fehler:* in a) die Ziffernpaare nach $x_3$ statt nach $x_0$ bilden; beim Zuordnen ein Ziffernpaar verrutschen, etwa 2 und 3 statt 0 und 1 zu $x_3\,x_2\,x_1 = 000$; in b) die Dateneingänge als Funktionen von $x_3$ und $x_2$ statt von $x_1$ und $x_0$ angeben; in c) antworten, der Wert sei unbestimmt, obwohl die Schaltung fest verdrahtet ist.
+:::
+
+## Aufgabe 5: Decoder und Encoder
+
+a) Bauen Sie aus zwei 2-zu-4-Decodern mit Freigabeeingang (Aufgabe 2) und einem NICHT-Gatter einen 3-zu-8-Decoder mit den Eingängen $x_2\,x_1\,x_0$ und den Ausgängen $y_0$ bis $y_7$. Zeichnen Sie das Blockschaltbild und begründen Sie, warum immer genau ein Ausgang aktiv ist.
+
+b) Der 3-zu-8-Decoder aus a) soll selbst einen Freigabeeingang $\mathit{EN}$ erhalten. Welche Signale liegen dann an den Freigabeeingängen der beiden 2-zu-4-Decoder?
+
+c) Leiten Sie für den Prioritätsencoder mit den Eingängen $x_3$ bis $x_0$ aus der Tabelle auf der Folie „Prioritätsencoder“ einfache Gleichungen für $y_1$, $y_0$ und den Gültig-Ausgang $g$ her.
+
+d) Die Eingänge $x_2$ und $x_1$ sind gleichzeitig aktiv. Was liefert ein einfacher Encoder mit $y_1 = x_2 \vee x_3$ und $y_0 = x_1 \vee x_3$, was der Prioritätsencoder aus c)?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) $x_1$ und $x_0$ liegen an beiden Decodern. $x_2$ entscheidet, welcher Decoder freigegeben ist: Der obere Decoder liefert $y_0$ bis $y_3$ und erhält $\overline{x_2}$ über das NICHT-Gatter, der untere liefert $y_4$ bis $y_7$ und erhält $x_2$ direkt.
+
+![3-zu-8-Decoder aus zwei 2-zu-4-Decodern.](../assets/images/t07_lab_a5_3zu8.svg){width=70% fig-alt="Zwei Bausteine mit der Aufschrift Decoder übereinander, jeder mit den Eingängen x1 und x0, einem Freigabeeingang EN und vier Ausgängen. Die Eingänge x1 und x0 sind mit beiden Bausteinen verbunden. x2 führt direkt auf EN des unteren Bausteins und über ein NICHT-Gatter auf EN des oberen. Der obere Baustein liefert die Ausgänge y0 bis y3, der untere y4 bis y7."}
+
+Begründung: Für jeden Wert von $x_2$ ist genau einer der beiden Decoder freigegeben, weil $x_2$ und $\overline{x_2}$ nie gleichzeitig 1 sind. Der freigegebene Decoder aktiviert genau einen seiner vier Ausgänge, nämlich den mit der Nummer $x_1\,x_0$; der gesperrte aktiviert keinen. Der aktive Ausgang hat damit die Nummer $4\,x_2 + 2\,x_1 + x_0$.
+
+b) Der obere Decoder darf nur arbeiten, wenn der Gesamtdecoder freigegeben ist und $x_2 = 0$ gilt, der untere bei Freigabe und $x_2 = 1$:
+$$\mathit{EN}_\text{oben} = \mathit{EN} \wedge \overline{x_2}, \qquad \mathit{EN}_\text{unten} = \mathit{EN} \wedge x_2$$
+Das NICHT-Gatter wird durch zwei UND-Gatter ersetzt, eines davon mit Negationskreis am Eingang $x_2$.
+
+c) $y_1$ ist 1, wenn der höchste aktive Eingang die Nummer 2 oder 3 hat, also wenn $x_3$ oder $x_2$ aktiv ist: $y_1 = x_3 \vee x_2$. $y_0$ ist 1, wenn der höchste aktive Eingang die Nummer 3 oder 1 hat: $y_0 = x_3 \vee (\overline{x_3} \wedge \overline{x_2} \wedge x_1)$. Mit $x \vee (\overline{x} \wedge z) = x \vee z$ (Distributivgesetz, dann $x \vee \overline{x} = 1$) vereinfacht sich das zu
+$$y_0 = x_3 \vee (\overline{x_2} \wedge x_1).$$
+Der Gültig-Ausgang ist $g = x_3 \vee x_2 \vee x_1 \vee x_0$. Probe an den Tabellenzeilen: $x_3 = 1$ liefert 11; $x_3 = 0$, $x_2 = 1$ liefert $y_1 = 1$, $y_0 = 0$; nur $x_1$ liefert 01; nur $x_0$ liefert 00 mit $g = 1$; kein Eingang liefert 00 mit $g = 0$.
+
+d) Der einfache Encoder liefert $y_1 = 1$ und $y_0 = 1$, also die Nummer 3, obwohl Eingang 3 nicht aktiv ist. Der Prioritätsencoder liefert $y_1 = 1$, $y_0 = x_3 \vee (\overline{x_2} \wedge x_1) = 0$, also die Nummer 2 des höchsten aktiven Eingangs, und $g = 1$.
+
+*Typische Fehler:* in a) $x_2$ an beide Freigabeeingänge ohne Negation legen, sodass beide Decoder gleichzeitig arbeiten; in b) $\mathit{EN}$ nur an einen der beiden Decoder führen; in c) $y_0 = x_3 \vee x_1$ schreiben und damit die Rangfolge gegenüber $x_2$ verletzen.
+:::
+
+## Aufgabe 6: Multiplexer und Segment a in Digital
+
+a) Bauen Sie Ihre Lösung aus Aufgabe 1 c) in Digital mit dem Bauteil Multiplexer auf (Anzahl der Auswahlbits 2). Die Eingänge heißen `a`, `b`, `c`, der Ausgang `y`. Führen Sie `a` und `b` mit einem Splitter zum Steuereingang `sel` zusammen: Eingangsaufteilung `1,1`, Ausgangsaufteilung `2`; der erste Eingang des Splitters ist das Bit 0. Prüfen Sie die Schaltung mit dem Testfall:
+
+```text
+a b c y
+0 0 0 0
+0 0 1 1
+0 1 0 1
+0 1 1 1
+1 0 0 0
+1 0 1 0
+1 1 0 1
+1 1 1 0
+```
+
+b) Bauen Sie Ihre Lösung aus Aufgabe 4 b) mit den Eingängen `x3`, `x2`, `x1`, `x0` und dem Ausgang `sa` (Segment a) auf. Verbinden Sie `sa` zusätzlich mit dem Eingang a einer Siebensegmentanzeige und beobachten Sie das Segment für die Ziffern 0 bis 9. Prüfen Sie mit dem Testfall:
+
+```text
+x3 x2 x1 x0 sa
+0 0 0 0 1
+0 0 0 1 0
+0 0 1 0 1
+0 0 1 1 1
+0 1 0 0 0
+0 1 0 1 1
+0 1 1 0 1
+0 1 1 1 1
+1 0 0 0 1
+1 0 0 1 1
+```
+
+c) Warum enthält der Testfall in b) nur zehn Zeilen? Was würde eine Prüfung über alle 16 Belegungen nachweisen, was nicht?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+a) Der Splitter (Eingangsaufteilung `1,1`, Ausgangsaufteilung `2`) erhält `b` an seinem ersten Eingang (Bit 0, Stellenwert 1) und `a` an seinem zweiten (Bit 1, Stellenwert 2); sein Ausgang führt zu `sel`. An die Dateneingänge des Multiplexers kommen wie in Aufgabe 1 c): `in_0` an `c`, `in_1` an eine Konstante 1, `in_2` an eine Konstante 0, `in_3` an ein NICHT-Gatter mit dem Eingang `c`. Der Testfall ist die Wahrheitstabelle aus Aufgabe 1 a) und muss bestehen. Sind `a` und `b` am Splitter vertauscht, meldet der Test Fehler in den vier Zeilen mit $a \neq b$, weil dann $d_1$ und $d_2$ vertauscht wirken.
+
+b) Der Splitter, eingestellt wie in a), erhält `x2` am ersten und `x3` am zweiten Eingang. An `in_0` liegt ein ODER-Gatter mit den Eingängen `x1` und dem negierten `x0`, an `in_1` ein ODER-Gatter mit `x1` und `x0`, an `in_2` und `in_3` je eine Konstante 1. Der Testfall enthält die Spalte a der Segmenttabelle für die Ziffern 0 bis 9 und muss bestehen.
+
+c) Die Zeilen 1010 bis 1111 sind Don't-Cares: Ihre Ausgangswerte sind nicht spezifiziert, also gibt es keinen erwarteten Wert, gegen den man prüfen könnte. Der Testfall weist nach, dass die Schaltung für alle gültigen Eingaben die Spezifikation erfüllt. Eine Prüfung über alle 16 Belegungen würde zusätzlich die gewählten Werte für die Pseudotetraden festschreiben; das ist nur sinnvoll, wenn diese Werte spezifiziert sind, etwa „alle Segmente aus“. Über das Verhalten einer realen Anzeige, etwa Helligkeit oder Zeitverhalten, sagt keiner der beiden Tests etwas.
+
+*Typische Fehler:* die Ausgangsaufteilung des Splitters nicht auf `2` stellen, dann meldet Digital unpassende Bitbreiten; die Bits am Splitter vertauschen; die Bezeichnungen im Testfall weichen von den Anschlussnamen ab (`a` statt `sa` kollidiert mit dem Eingang `a` aus Teil a, wenn beide Schaltungen in einer Datei liegen); Konstanten als Eingänge anlegen statt mit dem Bauteil Konstante.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
+|---|---|---|---|
+| 1 | Funktion mit Multiplexer realisieren | Tabelle aus einer Gleichung; Zeilenpaare für eine andere Steuerzuordnung neu bilden (nicht benachbarte Zeilen); Zuordnung ohne Inverter finden und mit der Monotonie begründen | Anwendung bis Analyse, 18 min + 7 min Besprechung |
+| 2 | Funktion des Decoders erklären | Freigabeeingang in Tabelle und Gleichungen einbauen (Anwendung der Folien); Festlegung für low-aktive Signale auf Eingang, Gatter und Sperrzustand übertragen; Betrieb als Demultiplexer mit doppelter Negation analysieren | Anwendung bis Analyse, 14 min + 6 min |
+| 3 | Segmentfunktion mit Don't-Cares entwerfen | Wertetabelle aus der Anzeige und der Kursfestlegung; Don't-Cares aus der Anwendung begründen; Einsparung beziffern; Werte der fertigen Schaltung für X angeben | Anwendung, 18 min + 7 min |
+| 4 | Funktion mit Multiplexer realisieren | Ohne Zwischenhilfen: Restvariable mit Pseudotetraden kombinieren; Dateneingänge als Funktionen zweier Variablen bestimmen; Folge der eigenen X-Wahl benennen | prüfungsnah (Annahme), ca. 25 min |
+| 5 | Decoder und Encoder erklären | Größeren Decoder aus kleineren zusammensetzen und begründen; Freigabe weiterreichen; Gleichungen des Prioritätsencoders aus der Rangfolge herleiten und vereinfachen | Transfer, ca. 20 min |
+| 6 | Realisierungen prüfen | Splitter-Bitreihenfolge anwenden; Testfall auf spezifizierte Zeilen beschränken und begründen | Anwendung, ca. 15 min |
+
+Summe Selbststudium (Aufgaben 4–6): etwa 60 min; Aufgabe 6 setzt die Aufgaben 1 c) und 4 b) voraus. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 4 als prüfungsnah stützt sich auf den Prüfungsbezug im Kursplan (Realisierung einer Funktion mit Multiplexer) und ist eine Annahme. Alle Wahrheitstabellen, Dateneingänge, minimalen Formen, Kosten, Gleichungen und Testfälle werden mit dem Skript `code/pruefung/termin07_rechenpruefung.py` durch vollständiges Durchprobieren nachgerechnet; die Schaltungen und KV-Diagramme erzeugt und prüft `code/abbildungen/termin07_komponenten.py`. Die Testfälle für Digital wurden mit der Kommandozeilenfunktion von Digital 0.31 an den Musterlösungen der Aufgabe 6 ausgeführt, mit Gegenproben für vertauschte Splitter-Bits, die Voreinstellung des Splitters und vertauschte Dateneingänge (`code/pruefung/termin07_digital_tests.py`, benötigt eine lokale Digital-Installation). Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
+:::

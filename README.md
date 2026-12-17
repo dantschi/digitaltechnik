@@ -28,7 +28,7 @@ Jeder Termin umfasst 4 UE. Pro Termin: Folien (Reveal.js) und Handout-PDF in der
 | 4 | Logische Funktionen & Normalformen | Wahrheitstabelle, DNF, KNF, Gatter, NAND/NOR-Universalität | [Folien](vorlesungen/04_funktionen_normalformen.html) · [Handout](vorlesungen/04_funktionen_normalformen-handout.pdf) | [Blatt](labs/lab_04_funktionen_normalformen.pdf) · [Lösung](labs/lab_04_funktionen_normalformen-musterloesung.pdf) |
 | 5 | Systematische Vereinfachung | KV-Diagramm bis 4 Variablen, Primimplikanten, Don't-Cares, Bündelminimierung | [Folien](vorlesungen/05_systematische_vereinfachung.html) · [Handout](vorlesungen/05_systematische_vereinfachung-handout.pdf) | [Blatt](labs/lab_05_systematische_vereinfachung.pdf) · [Lösung](labs/lab_05_systematische_vereinfachung-musterloesung.pdf) |
 | 6 | Kombinatorische Schaltungskomponenten I | Halb- und Volladdierer, Ripple-Carry-Addierer, Laufzeit, Komparator, Einstieg in Digital | [Folien](vorlesungen/06_kombinatorische_komponenten_1.html) · [Handout](vorlesungen/06_kombinatorische_komponenten_1-handout.pdf) | [Blatt](labs/lab_06_kombinatorische_komponenten_1.pdf) · [Lösung](labs/lab_06_kombinatorische_komponenten_1-musterloesung.pdf) |
-| 7 | Kombinatorische Schaltungskomponenten II | Multiplexer, Demultiplexer, Decoder/Encoder, 7-Segment-Ansteuerung | — | — |
+| 7 | Kombinatorische Schaltungskomponenten II | Multiplexer, Demultiplexer, Decoder/Encoder, 7-Segment-Ansteuerung | [Folien](vorlesungen/07_kombinatorische_komponenten_2.html) · [Handout](vorlesungen/07_kombinatorische_komponenten_2-handout.pdf) | [Blatt](labs/lab_07_kombinatorische_komponenten_2.pdf) · [Lösung](labs/lab_07_kombinatorische_komponenten_2-musterloesung.pdf) |
 
 ### Kapitel 2: Sequenzielle Logik (Schaltwerke) (Termine 8–12)
 

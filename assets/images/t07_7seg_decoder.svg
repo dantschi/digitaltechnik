@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470" role="img">
+<title>BCD-zu-7-Segment-Decoder mit Anzeige</title>
+<desc>Links vier Eingänge x3 bis x0 mit den Werten 0, 0, 1, 1 (BCD-Code der Ziffer 3) in Rot. Sie führen in einen Baustein mit der Aufschrift BCD/7-Segment. Rechts verlassen ihn sieben Leitungen a bis g mit den Werten 1, 1, 1, 1, 0, 0, 1 und führen zu einer 7-Segment-Anzeige, auf der die Segmente a, b, c, d und g leuchten: die Ziffer 3.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+</style>
+<rect x="0" y="0" width="940" height="470" fill="#FFFFFF"/>
+<polyline class="wire" points="90.0,130.0 200.0,130.0"/>
+<polyline class="wire" points="90.0,200.0 200.0,200.0"/>
+<polyline class="wire" points="90.0,270.0 200.0,270.0"/>
+<polyline class="wire" points="90.0,340.0 200.0,340.0"/>
+<polyline class="wire" points="400.0,80.0 640.0,80.0"/>
+<polyline class="wire" points="400.0,132.0 640.0,132.0"/>
+<polyline class="wire" points="400.0,184.0 640.0,184.0"/>
+<polyline class="wire" points="400.0,236.0 640.0,236.0"/>
+<polyline class="wire" points="400.0,288.0 640.0,288.0"/>
+<polyline class="wire" points="400.0,340.0 640.0,340.0"/>
+<polyline class="wire" points="400.0,392.0 640.0,392.0"/>
+<rect class="blk" x="200.0" y="40.0" width="200.0" height="390.0" rx="6"/>
+<rect class="blk" x="640.0" y="40.0" width="260.0" height="390.0" rx="6"/>
+<text x="285.0" y="230.0" font-size="24" text-anchor="middle" font-weight="600">BCD /</text>
+<text x="285.0" y="262.0" font-size="24" text-anchor="middle" font-weight="600">7-Segment</text>
+<text x="80.0" y="138.0" font-size="22" text-anchor="end" font-weight="600">x<tspan font-size="15" dy="6.6">3</tspan></text>
+<text style="fill: #E2001A" x="150.0" y="120.0" font-size="22" text-anchor="middle" font-weight="600">0</text>
+<text x="80.0" y="208.0" font-size="22" text-anchor="end" font-weight="600">x<tspan font-size="15" dy="6.6">2</tspan></text>
+<text style="fill: #E2001A" x="150.0" y="190.0" font-size="22" text-anchor="middle" font-weight="600">0</text>
+<text x="80.0" y="278.0" font-size="22" text-anchor="end" font-weight="600">x<tspan font-size="15" dy="6.6">1</tspan></text>
+<text style="fill: #E2001A" x="150.0" y="260.0" font-size="22" text-anchor="middle" font-weight="600">1</text>
+<text x="80.0" y="348.0" font-size="22" text-anchor="end" font-weight="600">x<tspan font-size="15" dy="6.6">0</tspan></text>
+<text style="fill: #E2001A" x="150.0" y="330.0" font-size="22" text-anchor="middle" font-weight="600">1</text>
+<text x="388.0" y="88.0" font-size="22" text-anchor="end" font-weight="normal">a</text>
+<text style="fill: #E2001A" x="626.0" y="72.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="388.0" y="140.0" font-size="22" text-anchor="end" font-weight="normal">b</text>
+<text style="fill: #E2001A" x="626.0" y="124.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="388.0" y="192.0" font-size="22" text-anchor="end" font-weight="normal">c</text>
+<text style="fill: #E2001A" x="626.0" y="176.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="388.0" y="244.0" font-size="22" text-anchor="end" font-weight="normal">d</text>
+<text style="fill: #E2001A" x="626.0" y="228.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="388.0" y="296.0" font-size="22" text-anchor="end" font-weight="normal">e</text>
+<text style="fill: #E2001A" x="626.0" y="280.0" font-size="22" text-anchor="end" font-weight="600">0</text>
+<text x="388.0" y="348.0" font-size="22" text-anchor="end" font-weight="normal">f</text>
+<text style="fill: #E2001A" x="626.0" y="332.0" font-size="22" text-anchor="end" font-weight="600">0</text>
+<text x="388.0" y="400.0" font-size="22" text-anchor="end" font-weight="normal">g</text>
+<text style="fill: #E2001A" x="626.0" y="384.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<polygon points="720.0,97.0 732.0,85.0 828.0,85.0 840.0,97.0 828.0,109.0 732.0,109.0" fill="#1D1D1F"/>
+<polygon points="720.0,225.0 732.0,213.0 828.0,213.0 840.0,225.0 828.0,237.0 732.0,237.0" fill="#1D1D1F"/>
+<polygon points="720.0,353.0 732.0,341.0 828.0,341.0 840.0,353.0 828.0,365.0 732.0,365.0" fill="#1D1D1F"/>
+<polygon points="717.0,100.0 729.0,112.0 729.0,210.0 717.0,222.0 705.0,210.0 705.0,112.0" fill="#E8E8ED"/>
+<polygon points="843.0,100.0 855.0,112.0 855.0,210.0 843.0,222.0 831.0,210.0 831.0,112.0" fill="#1D1D1F"/>
+<polygon points="717.0,228.0 729.0,240.0 729.0,338.0 717.0,350.0 705.0,338.0 705.0,240.0" fill="#E8E8ED"/>
+<polygon points="843.0,228.0 855.0,240.0 855.0,338.0 843.0,350.0 831.0,338.0 831.0,240.0" fill="#1D1D1F"/>
+</svg>

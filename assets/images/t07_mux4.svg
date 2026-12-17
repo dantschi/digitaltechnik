@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="400" viewBox="0 0 540 400" role="img">
+<title>4-zu-1-Multiplexer</title>
+<desc>Rechteckiger Baustein mit dem Kennzeichen MUX. Links vier Dateneingänge d0 bis d3, innen mit 0 bis 3 nummeriert. Unten zwei Steuereingänge s1 und s0, innen mit ihren Stellenwerten 2 und 1 bezeichnet. Rechts der Ausgang y.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+</style>
+<rect x="0" y="0" width="540" height="400" fill="#FFFFFF"/>
+<polyline class="wire" points="90.0,100.0 190.0,100.0"/>
+<polyline class="wire" points="90.0,150.0 190.0,150.0"/>
+<polyline class="wire" points="90.0,200.0 190.0,200.0"/>
+<polyline class="wire" points="90.0,250.0 190.0,250.0"/>
+<polyline class="wire" points="245.0,360.0 245.0,310.0"/>
+<polyline class="wire" points="295.0,360.0 295.0,310.0"/>
+<polyline class="wire" points="350.0,175.0 440.0,175.0"/>
+<rect class="blk" x="190.0" y="40.0" width="160.0" height="270.0" rx="6"/>
+<text x="270.0" y="70.0" font-size="24" text-anchor="middle" font-weight="600">MUX</text>
+<text x="200.0" y="107.0" font-size="20" text-anchor="start" font-weight="normal">0</text>
+<text x="80.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">d<tspan font-size="15" dy="6.6">0</tspan></text>
+<text x="200.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1</text>
+<text x="80.0" y="158.0" font-size="22" text-anchor="end" font-weight="600">d<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="200.0" y="207.0" font-size="20" text-anchor="start" font-weight="normal">2</text>
+<text x="80.0" y="208.0" font-size="22" text-anchor="end" font-weight="600">d<tspan font-size="15" dy="6.6">2</tspan></text>
+<text x="200.0" y="257.0" font-size="20" text-anchor="start" font-weight="normal">3</text>
+<text x="80.0" y="258.0" font-size="22" text-anchor="end" font-weight="600">d<tspan font-size="15" dy="6.6">3</tspan></text>
+<text x="245.0" y="300.0" font-size="20" text-anchor="middle" font-weight="normal">2</text>
+<text x="245.0" y="386.0" font-size="22" text-anchor="middle" font-weight="600">s<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="295.0" y="300.0" font-size="20" text-anchor="middle" font-weight="normal">1</text>
+<text x="295.0" y="386.0" font-size="22" text-anchor="middle" font-weight="600">s<tspan font-size="15" dy="6.6">0</tspan></text>
+<text x="450.0" y="183.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+</svg>

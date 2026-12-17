@@ -1,0 +1,677 @@
+---
+title: "Termin 7 · Kombinatorische Schaltungskomponenten II"
+subtitle: "Digitaltechnik · DHBW Stuttgart"
+author: "Prof. Dr.-Ing. Daniel Klünder"
+# Vortrag:  quarto preview vorlesungen/07_kombinatorische_komponenten_2.qmd
+#           (Notizen nur mit Taste S)
+# Handout:  quarto render vorlesungen/07_kombinatorische_komponenten_2.qmd --profile handout --to pdf
+# Abbildungen: python3 code/abbildungen/termin07_komponenten.py
+# Rechenprüfung: python3 code/pruefung/termin07_rechenpruefung.py
+# Vor den Folien: Wiederholungsquiz zu Termin 6 in QuizAcademy (quizacademy/termin_06.csv)
+format: revealjs
+---
+
+## Die Aufzuganzeige
+
+Aufzuganzeige für die Stockwerke 0 bis 9:
+
+- Wie viele Leitungen führen mindestens von der Steuerung zur Anzeige?
+- Nach welcher Regel leuchtet das Segment unten links (rot)?
+
+![7-Segment-Anzeige mit den Segmenten a bis g; Segment e unten links ist rot.](../assets/images/t07_7seg_e.svg){.fig-small fig-alt="Eine Ziffer aus sieben länglichen Segmenten: a oben, b oben rechts, c unten rechts, d unten, e unten links, f oben links, g in der Mitte. Segment e unten links ist rot hervorgehoben."}
+
+::: notes
+Zu Beginn des Termins haben Sie im Wiederholungsquiz Addierer und Komparatoren aufgefrischt. Heute lernen Sie weitere Bausteine kennen, die in fast jedem digitalen System vorkommen: Schaltungen, die zwischen Datenquellen auswählen, und Schaltungen, die eine Information von einem Code in einen anderen umsetzen. Die Einstiegsfrage führt zu beiden.
+
+Eine 7-Segment-Anzeige stellt eine Ziffer mit sieben länglichen Leuchtsegmenten dar. Die Segmente heißen a bis g, beginnend oben und im Uhrzeigersinn, das mittlere Segment heißt g. Jedes Segment ist eine eigene Leuchtdiode oder ein eigenes Flüssigkristallfeld und lässt sich einzeln ein- und ausschalten. Eine solche Anzeige kennen Sie aus Aufzügen, Küchengeräten und Messgeräten.
+
+Die erste Frage zielt auf die Zahl der Signalleitungen zwischen der Aufzugsteuerung und der Anzeigeeinheit, ohne die Versorgung; an der Anzeige darf eine Schaltung umsetzen. Die zweite Frage betrifft ein einzelnes Segment: Bei welchen Stockwerken leuchtet das rot markierte Segment e, und lässt sich das als Regel formulieren?
+
+*Moderation (ca. 10 min):* Drei Minuten allein überlegen, dann zu zweit vergleichen. Sammeln Sie für die erste Frage Zahlen mit Begründung an der Tafel; erwartbar sind 10, 7 und 4. Für die zweite Frage genügt zunächst eine Liste der Ziffern. Lösen Sie nicht auf; die erste Frage beantworten wir am Ende des zweiten Abschnitts, die zweite im dritten.
+
+Zu erwarten ist die Vorstellung, man brauche je Ziffer eine eigene Leitung, also zehn. Das ist möglich, aber nicht die Mindestzahl. Andere schlagen sieben Leitungen vor, je eine für jedes Segment; dann muss die Aufzugsteuerung selbst wissen, welche Segmente zu welcher Ziffer gehören. Wer an Termin 1 und an den BCD-Code aus Termin 2 denkt, kommt auf vier Leitungen. Dann braucht man an der Anzeige eine Schaltung, die aus den vier Bits die sieben Segmentsignale erzeugt. Solche Umsetzer zwischen Codes sind ein Thema des heutigen Termins.
+:::
+
+## Rückblick: Was wir aus Termin 2, 4, 5 und 6 brauchen
+
+- BCD: Ziffern 0–9 als 4 Bit; 1010–1111 sind Pseudotetraden
+- Minterm $m_i$: UND aller Variablen, genau in Zeile $i$ gleich 1; DNF als ODER der Minterme
+- KV-Diagramm mit Don't-Cares (X); X nur mit Begründung aus der Anwendung
+- Bausteine als Blöcke mit benannten Anschlüssen; Prüfen in Digital mit Testfällen
+
+::: notes
+Vor dem neuen Stoff sammeln wir, was heute gebraucht wird. Aus Termin 2 kennen Sie den BCD-Code: Jede Dezimalziffer wird einzeln mit vier Bit dargestellt, 0 als 0000 bis 9 als 1001. Die sechs Muster 1010 bis 1111 kommen als Ziffer nicht vor und heißen Pseudotetraden.
+
+Aus Termin 4 brauchen wir den Minterm. Ein Minterm ist eine UND-Verknüpfung aller Variablen, die genau in einer Zeile der Wahrheitstabelle den Wert 1 hat; eine Variable, die in dieser Zeile 0 ist, steht negiert. Die DNF ist die ODER-Verknüpfung der Minterme aller Zeilen mit dem Ausgangswert 1. Sie werden heute sehen, dass zwei Bausteine genau diese Minterme bilden: der Multiplexer und der Decoder.
+
+Aus Termin 5 brauchen wir das KV-Diagramm mit Don't-Cares. Ein X steht für eine Eingangsbelegung, deren Ausgangswert nicht festgelegt ist, weil sie in der Anwendung nicht vorkommt oder ihr Ausgang keine Rolle spielt. Diese Begründung muss aus der Anwendung kommen. Im dritten Abschnitt liefern die Pseudotetraden solche X.
+
+Aus Termin 6 kennen Sie Bausteine als Blöcke, etwa den Volladdierer oder den 4-Bit-Komparator, und das Prüfen mit Testfällen in Digital. Heute kommen weitere Blöcke hinzu, und im Selbststudium setzen Sie die fertigen Bausteine von Digital ein.
+:::
+
+## Termin 7: Lernweg
+
+1. Daten auswählen und verteilen: Multiplexer, Demultiplexer → Übung A
+2. Zwischen Codes umsetzen: Decoder, Encoder → Übung B
+3. 7-Segment-Ansteuerung → Übung C
+4. Abschluss
+
+::: notes
+Der Termin hat drei Abschnitte. Im ersten Abschnitt geht es um Schaltungen, die unter mehreren Datenquellen eine auswählen, den Multiplexer, und um ihr Gegenstück, den Demultiplexer, der Daten auf eines von mehreren Zielen verteilt. Wir sehen außerdem, dass ein Multiplexer jede Schaltfunktion realisieren kann. In Übung A setzen Sie das für eine gegebene Funktion um.
+
+Im zweiten Abschnitt geht es um Schaltungen, die zwischen Codes umsetzen. Ein Decoder macht aus einer Dualzahl genau eine aktive Leitung, ein Encoder macht aus einer aktiven Leitung eine Dualzahl. In Übung B stellen Sie einen Decoder mit Freigabeeingang auf.
+
+Im dritten Abschnitt verbinden wir das mit dem KV-Diagramm aus Termin 5: Wir entwerfen die Ansteuerung einer 7-Segment-Anzeige aus einer BCD-Ziffer und nutzen die Pseudotetraden als Don't-Cares. In Übung C minimieren Sie die Ansteuerfunktion eines Segments.
+
+Übung A ist Aufgabe 1 des Übungsblatts 7, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.
+:::
+
+## Termin 7: Lernziele
+
+Am Ende dieses Termins können Sie
+
+- die Funktion von Multiplexer, Demultiplexer, Decoder und Encoder anhand von Wahrheitstabelle und Schaltung erklären,
+- eine gegebene Schaltfunktion mit einem Multiplexer realisieren,
+- die Ansteuerfunktion eines Segments einer 7-Segment-Anzeige mit Don't-Cares entwerfen.
+
+::: notes
+Das erste Lernziel betrifft vier Standardbausteine. Sie sollen für jeden angeben können, welche Ein- und Ausgänge er hat, was er für eine gegebene Belegung liefert und wie er aus Gattern aufgebaut ist. Dazu gehört, eine Wahrheitstabelle aufzustellen und eine Schaltung zu lesen.
+
+Das zweite Lernziel ist eine typische Klausuraufgabe: Eine Schaltfunktion ist gegeben, und Sie bestimmen, welche Signale an die Steuer- und Dateneingänge eines Multiplexers gehören. Dabei entscheiden Sie auch, welche Variablen an die Steuereingänge gelegt werden.
+
+Das dritte Lernziel verbindet den Entwurfsweg aus Termin 5 mit einer konkreten Anwendung. Sie stellen für ein Segment der Anzeige die Wertetabelle auf, begründen die Don't-Cares und bestimmen mit dem KV-Diagramm die minimale disjunktive Form. Außerdem geben Sie an, was die fertige Schaltung für die Pseudotetraden liefert.
+:::
+
+## Abschnitt 1: Daten auswählen und verteilen
+
+Bisher: Schaltnetze berechnen aus ihren Eingängen ein Ergebnis.
+
+Frage dieses Abschnitts: Wie wählt eine Schaltung unter mehreren Datenquellen eine aus?
+
+::: notes
+Die Schaltnetze der bisherigen Termine berechnen aus ihren Eingängen ein Ergebnis: eine Summe, einen Vergleich, eine Mehrheit. In einem digitalen System gibt es aber oft mehrere Ergebnisse gleichzeitig, von denen nur eines weitergegeben werden soll, und manchmal ein Ergebnis, das an eines von mehreren Zielen gehen soll.
+
+In diesem Abschnitt lernen Sie den Baustein kennen, der unter mehreren Datenquellen eine auswählt, den Multiplexer. Wir leiten seine Gleichung her, bauen ihn aus Gattern auf und setzen größere Multiplexer aus kleineren zusammen. Danach kommt sein Gegenstück, der Demultiplexer. Zum Schluss sehen Sie, dass ein Multiplexer weit mehr kann als auswählen: Er realisiert jede Schaltfunktion, und zwar ohne Minimierung. In Übung A wenden Sie das auf eine gegebene Funktion an.
+:::
+
+## Wozu auswählen?
+
+- Ein Rechenwerk bildet Summe, Differenz und UND gleichzeitig; weitergegeben wird nur ein Ergebnis
+- Ausgänge nicht einfach verbinden: Liefert einer 1 und der andere 0, ist der Pegel unbestimmt, und es fließt ein großer Querstrom
+- Gesucht: Schaltung, die abhängig von Steuersignalen genau eine Quelle durchschaltet
+
+::: notes
+Ein Rechenwerk eines Prozessors berechnet oft mehrere Ergebnisse gleichzeitig, etwa die Summe, die Differenz und die bitweise UND-Verknüpfung zweier Operanden. Welche Operation gemeint ist, bestimmt der Befehl. Weitergegeben werden darf nur das Ergebnis dieser Operation, zum Beispiel in ein Register. Ähnlich ist es, wenn mehrere Sensoren über eine gemeinsame Leitung abgefragt werden.
+
+Naheliegend wäre, die Ausgänge der Teilschaltungen einfach miteinander zu verbinden. Das geht bei üblichen Gatterausgängen nicht. Ein Gatterausgang treibt seine Leitung aktiv auf hohen oder niedrigen Pegel. Liefert ein Ausgang 1 und ein anderer gleichzeitig 0, arbeiten beide gegeneinander. Die Spannung auf der Leitung liegt dann irgendwo dazwischen und lässt sich keinem logischen Wert zuordnen, und es fließt ein großer Strom, der die Bausteine erwärmt und schädigen kann. Wie man Ausgänge doch an eine gemeinsame Leitung anschließt, etwa mit Tri-State-Ausgängen, behandeln wir in Termin 15.
+
+Gesucht ist also eine Schaltung, die mehrere Eingänge besitzt und abhängig von Steuersignalen genau einen davon an ihren Ausgang weitergibt. Man kann sie mit einem Umschalter vergleichen, etwa der Quellenwahl an einem Verstärker oder einer Weiche, die mehrere Gleise auf eines führt.
+:::
+
+## 2-zu-1-Multiplexer
+
+| $s$ | $y$ |
+|:-:|:-:|
+| 0 | $d_0$ |
+| 1 | $d_1$ |
+
+$$y = (\overline{s} \wedge d_0) \vee (s \wedge d_1)$$
+
+- Steuereingang $s$ wählt aus, Dateneingänge $d_0$, $d_1$ liefern den Wert
+
+::: notes
+Die einfachste Auswahlschaltung hat zwei Dateneingänge $d_0$ und $d_1$, einen Steuereingang $s$ und einen Ausgang $y$. Ist $s = 0$, soll $y$ den Wert von $d_0$ haben, ist $s = 1$, den Wert von $d_1$. Diese Schaltung heißt Multiplexer, abgekürzt MUX, genauer 2-zu-1-Multiplexer. Der Steuereingang heißt auch Auswahleingang, im Englischen *select*; daher kommt die Bezeichnung $s$.
+
+Die Tabelle ist eine verkürzte Wahrheitstabelle. In der Ausgangsspalte stehen keine Konstanten, sondern Variablennamen: Bei $s = 0$ ist $y$ gleich $d_0$, gleichgültig, welchen Wert $d_1$ hat. Die vollständige Tabelle hätte acht Zeilen für die drei Eingänge $s$, $d_0$ und $d_1$; die verkürzte Form fasst jeweils vier davon zusammen.
+
+Die Gleichung folgt direkt aus der Tabelle. Der Term $\overline{s} \wedge d_0$ ist bei $s = 0$ gleich $d_0$ und bei $s = 1$ gleich 0. Der Term $s \wedge d_1$ ist bei $s = 1$ gleich $d_1$ und bei $s = 0$ gleich 0. Für jeden Wert von $s$ ist also genau ein Term wirksam, und die ODER-Verknüpfung liefert seinen Wert. Prüfen Sie das an einer Belegung: Mit $s = 1$, $d_0 = 1$, $d_1 = 0$ ist der erste Term $0 \wedge 1 = 0$, der zweite $1 \wedge 0 = 0$, also $y = 0 = d_1$.
+:::
+
+## 2-zu-1-Multiplexer als Schaltung
+
+![2-zu-1-Multiplexer aus zwei UND-Gattern und einem ODER-Gatter.](../assets/images/t07_mux2.svg){fig-alt="Schaltung mit den Eingängen d0, s und d1 links. Ein oberes UND-Gatter verknüpft d0 mit s, wobei der Eingang für s einen Negationskreis trägt; ein unteres UND-Gatter verknüpft s mit d1. Ein ODER-Gatter fasst beide Ausgänge zum Ausgang y zusammen. Die Leitung s verzweigt an einem Punkt zu beiden UND-Gattern."}
+
+- UND-Gatter als Tor: $s \wedge d_1$ lässt $d_1$ nur bei $s = 1$ durch
+
+::: notes
+Die Schaltung setzt die Gleichung unmittelbar um. Das obere UND-Gatter bildet $\overline{s} \wedge d_0$; der Kreis an seinem Eingang für $s$ negiert dieses Signal, wie Sie es aus Termin 4 kennen. Das untere UND-Gatter bildet $s \wedge d_1$. Das ODER-Gatter rechts fasst beide Terme zusammen.
+
+Ein UND-Gatter wirkt hier als Tor. Ein Eingang trägt das Datensignal, der andere ein Steuersignal. Ist das Steuersignal 1, erscheint das Datensignal am Ausgang; ist es 0, ist der Ausgang 0, gleichgültig, was am Dateneingang liegt. Weil $s$ und $\overline{s}$ nie gleichzeitig 1 sind, ist immer genau ein Tor offen. Das ODER-Gatter gibt dann den Wert des offenen Tors weiter, denn das andere liefert 0.
+
+Diese Idee trägt den ganzen Abschnitt: Ein Multiplexer besteht aus Toren, von denen die Steuereingänge genau eines öffnen, und einem ODER-Gatter, das die Tore zusammenführt. Im Stufenmodell aus Termin 6 durchläuft ein Datensignal zwei Gatter; ein Wechsel von $s$ durchläuft drei, wenn man den Negationskreis als eigenes NICHT-Gatter zählt.
+:::
+
+## 4-zu-1-Multiplexer
+
+![4-zu-1-Multiplexer als Baustein.](../assets/images/t07_mux4.svg){fig-alt="Rechteckiger Baustein mit dem Kennzeichen MUX. Links vier Dateneingänge d0 bis d3, innen mit 0 bis 3 nummeriert. Unten zwei Steuereingänge s1 und s0, innen mit ihren Stellenwerten 2 und 1 bezeichnet. Rechts der Ausgang y."}
+
+- $s_1\,s_0$ als Dualzahl ist die Nummer des durchgeschalteten Dateneingangs
+
+::: notes
+Mit zwei Steuereingängen lässt sich unter vier Dateneingängen auswählen. Die Steuereingänge $s_1$ und $s_0$ bilden zusammen eine Dualzahl mit den Stellenwerten 2 und 1; diese Zahl ist die Nummer des Dateneingangs, der an den Ausgang durchgeschaltet wird. Bei $s_1\,s_0 = 10$ ist das der Eingang $d_2$. Allgemein wählen $n$ Steuereingänge unter $2^n$ Dateneingängen aus. Man spricht von einem $2^n$-zu-1-Multiplexer: Mit drei Steuereingängen erhält man einen 8-zu-1-Multiplexer, mit vier einen 16-zu-1-Multiplexer.
+
+Das Schaltzeichen ist ein Rechteck mit dem Kennzeichen MUX. Die Zahlen innen an den Dateneingängen nennen die Nummer des Eingangs, die Zahlen an den Steuereingängen deren Stellenwert. In Datenblättern, die Logiksymbole nach den Normen für Schaltzeichen abbilden, kann Ihnen für diesen Zusammenhang eine eigene Abhängigkeitsnotation begegnen: Die Steuereingänge tragen dort ein G mit dem Zahlenbereich der Dateneingänge, etwa „G 0/3“. Wir verwenden die vereinfachte Darstellung mit Stellenwerten, die dieselbe Information enthält.
+
+Wie der Baustein innen aussieht, zeigt die Gleichung auf der nächsten Folie.
+:::
+
+## Gleichung des 4-zu-1-Multiplexers
+
+$$\begin{aligned} y = {} & (\overline{s_1} \wedge \overline{s_0} \wedge d_0) \vee (\overline{s_1} \wedge s_0 \wedge d_1) \\ {} \vee {} & (s_1 \wedge \overline{s_0} \wedge d_2) \vee (s_1 \wedge s_0 \wedge d_3) \end{aligned}$$
+
+- Jeder Term: ein Minterm $m_i$ der Steuereingänge, UND-verknüpft mit $d_i$
+- Für jede Belegung von $s_1\,s_0$ ist genau ein Minterm 1
+- Kurz: $y = d_i$ mit $i = 2\,s_1 + s_0$
+
+::: notes
+Die Gleichung verallgemeinert die des 2-zu-1-Multiplexers. Jeder der vier Terme besteht aus einem Minterm der Steuereingänge und dem zugehörigen Dateneingang. Der erste Minterm $\overline{s_1} \wedge \overline{s_0}$ ist genau bei $s_1\,s_0 = 00$ gleich 1 und öffnet das Tor für $d_0$; der letzte, $s_1 \wedge s_0$, ist genau bei $11$ gleich 1 und öffnet das Tor für $d_3$. Weil für jede Belegung der Steuereingänge genau ein Minterm 1 ist, ist immer genau ein Tor offen.
+
+Als Schaltung braucht der 4-zu-1-Multiplexer vier UND-Gatter mit je drei Eingängen, ein ODER-Gatter mit vier Eingängen und Negationen für die Steuereingänge. Allgemein enthält ein $2^n$-zu-1-Multiplexer $2^n$ UND-Gatter mit je $n + 1$ Eingängen.
+
+Die Kurzform $y = d_i$ mit $i = 2\,s_1 + s_0$ beschreibt dasselbe. Hier bedeuten $+$ und die Multiplikation mit 2 gewöhnliche Rechenoperationen mit Zahlen: Die Steuereingänge werden als Dualzahl gelesen. Mit dieser Kurzform lassen sich Aufgaben zu Multiplexern meist am schnellsten lösen.
+:::
+
+## Größere Multiplexer aus kleineren
+
+![4-zu-1-Multiplexer aus drei 2-zu-1-Multiplexern.](../assets/images/t07_mux_baum.svg){.fig-tall fig-alt="Drei Bausteine mit dem Kennzeichen MUX. Links oben ein 2-zu-1-Multiplexer für d0 und d1, links unten einer für d2 und d3; beide werden über ihren Steuereingang unten von s0 gesteuert, das an einem Punkt verzweigt. Rechts ein dritter 2-zu-1-Multiplexer, der zwischen den Ausgängen der beiden ersten wählt; sein Steuereingang ist s1. Sein Ausgang ist y."}
+
+::: notes
+Ein Multiplexer mit vielen Eingängen wird in einer Stufe schnell unhandlich. Ein 16-zu-1-Multiplexer bräuchte nach der Gleichung der vorigen Folie 16 UND-Gatter mit je fünf Eingängen und ein ODER-Gatter mit 16 Eingängen. Reale Gatter haben aber nur wenige Eingänge, und Gatter mit vielen Eingängen schalten in der Regel langsamer.
+
+Deshalb setzt man große Multiplexer aus kleinen zusammen. Die Abbildung zeigt einen 4-zu-1-Multiplexer aus drei 2-zu-1-Multiplexern. Die beiden linken wählen mit dem niederwertigen Steuerbit $s_0$: der obere zwischen $d_0$ und $d_1$, der untere zwischen $d_2$ und $d_3$. Der rechte wählt mit dem höherwertigen Steuerbit $s_1$ zwischen diesen beiden Zwischenergebnissen. Prüfen Sie das an einer Belegung: Bei $s_1\,s_0 = 01$ liefern die linken Multiplexer $d_1$ und $d_3$, der rechte wählt mit $s_1 = 0$ den oberen, also $d_1$. Das ist der Eingang mit der Nummer 1.
+
+Dieser Aufbau heißt Multiplexerbaum. Er braucht nur kleine Bausteine derselben Art. Sein Nachteil ist die größere Tiefe: Ein Datensignal durchläuft zwei Multiplexer statt einem, und nach dem Stufenmodell aus Termin 6 wächst die Laufzeit mit der Zahl der Stufen. Ein 16-zu-1-Multiplexer lässt sich ebenso aus fünf 4-zu-1-Multiplexern aufbauen, vier in der ersten und einer in der zweiten Stufe.
+:::
+
+## Demultiplexer
+
+![1-zu-4-Demultiplexer als Baustein.](../assets/images/t07_demux4.svg){fig-alt="Rechteckiger Baustein mit dem Kennzeichen DEMUX. Links ein Dateneingang d. Unten zwei Steuereingänge s1 und s0 mit den Stellenwerten 2 und 1. Rechts vier Ausgänge y0 bis y3, innen mit 0 bis 3 nummeriert."}
+
+- $y_i = m_i(s_1, s_0) \wedge d$; nicht gewählte Ausgänge liefern 0
+
+::: notes
+Das Gegenstück zum Multiplexer ist der Demultiplexer, abgekürzt DEMUX. Er hat einen Dateneingang $d$, Steuereingänge und mehrere Ausgänge. Die Steuereingänge wählen, als Dualzahl gelesen, einen Ausgang aus; dieser führt den Wert von $d$. Alle anderen Ausgänge liefern 0. Der Multiplexer führt also viele Quellen auf eine Leitung, der Demultiplexer verteilt eine Leitung auf viele Ziele.
+
+Die Gleichungen sind für jeden Ausgang ein einziges Tor: $y_0 = \overline{s_1} \wedge \overline{s_0} \wedge d$, $y_1 = \overline{s_1} \wedge s_0 \wedge d$, $y_2 = s_1 \wedge \overline{s_0} \wedge d$ und $y_3 = s_1 \wedge s_0 \wedge d$. Jeder Ausgang ist also ein Minterm der Steuereingänge, UND-verknüpft mit dem Datensignal. Ein ODER-Gatter braucht der Demultiplexer nicht.
+
+Multiplexer und Demultiplexer zusammen erlauben es, mehrere Signale nacheinander über eine einzige Leitung zu übertragen: Auf der Senderseite wählt ein Multiplexer nacheinander die Quellen, auf der Empfängerseite verteilt ein Demultiplexer mit denselben Steuersignalen auf die Ziele. Dieses Verfahren heißt Zeitmultiplex. Es setzt voraus, dass beide Seiten im Gleichtakt umschalten. In Digital lässt sich einstellen, welchen Wert die nicht gewählten Ausgänge des Demultiplexers haben; voreingestellt ist 0.
+:::
+
+## Kurzcheck: Multiplexer und Demultiplexer
+
+- 4-zu-1-MUX mit festen Eingängen $d_0 = 1$, $d_1 = 0$, $d_2 = 0$, $d_3 = 1$: Was liefert er bei $s_1\,s_0 = 10$? Welche Funktion von $s_1$ und $s_0$ bildet er?
+- 1-zu-4-DEMUX: An $d$ liegt ein Blinksignal, $s_1\,s_0 = 10$. Was tun die vier Ausgänge?
+
+::: notes
+Der Kurzcheck dauert etwa drei Minuten. Beim Multiplexer ist $s_1\,s_0 = 10$ die Dualzahl 2; durchgeschaltet wird $d_2 = 0$, also $y = 0$. Für die vier Belegungen der Steuereingänge liefert der Multiplexer der Reihe nach $d_0$ bis $d_3$, also 1, 0, 0, 1. Der Ausgang ist 1, wenn $s_1$ und $s_0$ gleich sind: Das ist die Äquivalenz, das XNOR aus Termin 4, $y = \overline{s_1 \oplus s_0}$. Mit festen Werten an den Dateneingängen hat der Multiplexer also eine Schaltfunktion seiner Steuereingänge gebildet. Diese Beobachtung nutzen wir auf der nächsten Folie.
+
+Beim Demultiplexer wählt $s_1\,s_0 = 10$ den Ausgang $y_2$. Er führt das Blinksignal und blinkt im selben Takt. Die Ausgänge $y_0$, $y_1$ und $y_3$ bleiben dauerhaft 0. Ein typischer Fehler ist die Vorstellung, die nicht gewählten Ausgänge behielten ihren letzten Wert oder führten das negierte Signal. Ein Demultiplexer ist ein Schaltnetz ohne Speicher: Jeder Ausgang hängt nur von den aktuellen Eingängen ab, und für einen nicht gewählten Ausgang ist der zugehörige Minterm 0.
+:::
+
+## Multiplexer als Funktionsgenerator
+
+![Mehrheitsentscheid mit einem 8-zu-1-Multiplexer.](../assets/images/t07_mux8_mehrheit.svg){fig-alt="Baustein MUX mit acht Dateneingängen 0 bis 7 links und drei Steuereingängen unten, an denen von links nach rechts a, b und c liegen (Stellenwerte 4, 2, 1). An den Dateneingängen liegen die festen Werte 0, 0, 0, 1, 0, 1, 1, 1, also die Spalte y der Wahrheitstabelle. Rechts der Ausgang y."}
+
+::: notes
+Der Kurzcheck hat gezeigt: Ein Multiplexer mit festen Werten an den Dateneingängen bildet eine Schaltfunktion seiner Steuereingänge. Das lässt sich gezielt nutzen. Man legt die Variablen der Funktion an die Steuereingänge und an jeden Dateneingang den Funktionswert der Zeile, deren Nummer er trägt. Die Steuereingänge lesen die Belegung als Zeilennummer, und der Multiplexer gibt genau den Wert aus, der in dieser Zeile der Wahrheitstabelle steht.
+
+Die Abbildung zeigt das für den Mehrheitsentscheid aus Termin 4. Die Variablen $a$, $b$ und $c$ liegen an den Steuereingängen mit den Stellenwerten 4, 2 und 1; $a$ ist also das MSB, wie in der Wahrheitstabelle. An den Dateneingängen 0 bis 7 liegt die Spalte $y$ der Tabelle: 0, 0, 0, 1, 0, 1, 1, 1. Bei $a = 1$, $b = 0$, $c = 1$ wählen die Steuereingänge den Eingang 5, und dort liegt eine 1: Zwei von drei Stimmen sind Ja.
+
+So lässt sich jede Funktion von $n$ Variablen mit einem $2^n$-zu-1-Multiplexer realisieren, ohne Normalform und ohne Minimierung. Eine andere Funktion erfordert nur andere Konstanten. Die festen Werte erhält man, indem man den Eingang mit der Versorgungsspannung (1) oder mit Masse (0) verbindet; in Digital gibt es dafür das Bauteil Konstante. Der Nachteil: Der Multiplexer wächst mit $2^n$ Dateneingängen sehr schnell.
+:::
+
+## Eine Variable an die Dateneingänge
+
+| $a$ | $b$ | $y$ bei $c = 0$ | $y$ bei $c = 1$ | Dateneingang |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | $d_0 = 0$ |
+| 0 | 1 | 0 | 1 | $d_1 = c$ |
+| 1 | 0 | 0 | 1 | $d_2 = c$ |
+| 1 | 1 | 1 | 1 | $d_3 = 1$ |
+
+- Nur $a$, $b$ an die Steuereingänge; je Zeilenpaar ist $y$ gleich $0$, $1$, $c$ oder $\overline{c}$
+
+::: notes
+Ein Multiplexer halber Größe genügt, wenn man an die Dateneingänge nicht nur Konstanten, sondern auch die letzte Variable legt. Die Variable, die nicht an einem Steuereingang liegt, nennen wir im Kurs Restvariable. Wir legen nur $a$ und $b$ an die Steuereingänge eines 4-zu-1-Multiplexers. Für jede Belegung von $a$ und $b$ bleiben in der Wahrheitstabelle zwei Zeilen übrig, die sich nur in $c$ unterscheiden. In der Tabelle stehen diese Zeilenpaare nebeneinander: Für $a\,b = 01$ sind es die Zeilen 2 und 3 mit $y = 0$ bei $c = 0$ und $y = 1$ bei $c = 1$.
+
+In jedem Zeilenpaar gibt es nur vier Möglichkeiten. Ist $y$ in beiden Zeilen 0, gehört an den Dateneingang eine 0. Ist $y$ in beiden Zeilen 1, eine 1. Ist $y$ gleich $c$, also 0 bei $c = 0$ und 1 bei $c = 1$, gehört $c$ an den Eingang. Ist es umgekehrt, gehört $\overline{c}$ an den Eingang, wofür man einen Inverter braucht. Für den Mehrheitsentscheid ergibt sich $d_0 = 0$, $d_1 = c$, $d_2 = c$, $d_3 = 1$.
+
+Die Begründung liefert die Gleichung des Multiplexers: Für jede Belegung von $a$ und $b$ ist genau ein Minterm 1, und der Ausgang ist der zugehörige Dateneingang. Dieser muss also für beide Werte von $c$ den Funktionswert liefern. Man nennt diese Zerlegung einer Funktion nach den Werten einzelner Variablen auch Entwicklungssatz von Shannon. Welche Variablen man an die Steuereingänge legt, ist frei; die Dateneingänge hängen aber von dieser Wahl ab. Das untersuchen Sie in Übung A.
+:::
+
+## Mehrheitsentscheid mit 4-zu-1-MUX
+
+![Mehrheitsentscheid mit einem 4-zu-1-Multiplexer.](../assets/images/t07_mux4_mehrheit.svg){fig-alt="Baustein MUX mit vier Dateneingängen 0 bis 3 links und zwei Steuereingängen unten, an denen a (Stellenwert 2) und b (Stellenwert 1) liegen. Dateneingang 0 liegt fest auf 0, Dateneingang 3 fest auf 1. Die Dateneingänge 1 und 2 sind beide mit c verbunden, das von links kommt und an einem Punkt verzweigt. Rechts der Ausgang y."}
+
+- Funktion von $n$ Variablen: $2^{n-1}$-zu-1-Multiplexer, Restvariable (oder ihre Negation) an den Dateneingängen
+
+::: notes
+Die Abbildung setzt die Tabelle der vorigen Folie um. An den Steuereingängen liegen $a$ mit dem Stellenwert 2 und $b$ mit dem Stellenwert 1. Dateneingang 0 liegt fest auf 0: Stimmen $a$ und $b$ mit Nein, ist der Antrag unabhängig von $c$ abgelehnt. Dateneingang 3 liegt fest auf 1: Stimmen $a$ und $b$ mit Ja, ist er angenommen. Bei den Eingängen 1 und 2 hat genau eine der beiden Personen mit Ja gestimmt; dann entscheidet $c$, und deshalb liegt dort $c$.
+
+Prüfen Sie die Schaltung an einer Belegung: Bei $a = 1$, $b = 0$, $c = 1$ wählen die Steuereingänge den Eingang 2. Dort liegt $c = 1$, also $y = 1$; das stimmt mit Zeile 5 der Wahrheitstabelle überein.
+
+Allgemein realisiert ein $2^{n-1}$-zu-1-Multiplexer jede Funktion von $n$ Variablen, wenn eine Variable an die Dateneingänge gelegt werden darf und zusätzlich ihre Negation zur Verfügung steht. Diese Aufgabe, eine gegebene Funktion mit einem Multiplexer zu realisieren, ist eine typische Klausuraufgabe. Gehen Sie dabei immer gleich vor: Zuordnung der Variablen zu den Steuereingängen festlegen, Wahrheitstabelle in Zeilenpaare gruppieren, je Paar einen der vier Fälle ablesen.
+:::
+
+## Vertiefung: Lookup-Tabellen
+
+- FPGA (Field Programmable Gate Array): Baustein, dessen Logikfunktion nach der Herstellung festgelegt wird
+- Grundelement: Lookup-Tabelle (LUT), ein Multiplexer mit Speicherzellen an den Dateneingängen
+- Neue Funktion = neue Speicherinhalte, keine neue Verdrahtung
+
+::: notes
+Diese Folie ist eine Vertiefung und nicht prüfungsrelevant; bei Zeitmangel überspringen Sie sie. Sie zeigt, dass der Multiplexer als Funktionsgenerator keine bloße Übungsidee ist.
+
+Ein FPGA, ausgeschrieben Field Programmable Gate Array, ist ein Logikbaustein, dessen Funktion nicht bei der Herstellung, sondern erst später beim Anwender festgelegt wird. Sein Grundelement ist die Lookup-Tabelle, abgekürzt LUT, deutsch etwa Nachschlagetabelle. Eine LUT ist ein Multiplexer, dessen Dateneingänge nicht fest mit 0 oder 1 verdrahtet sind, sondern an Speicherzellen liegen. Die Eingänge der Logikfunktion liegen an den Steuereingängen. Beim Konfigurieren des FPGA wird die Spalte $y$ der Wahrheitstabelle in die Speicherzellen geschrieben, genau wie die Konstanten auf der Folie zum Funktionsgenerator.
+
+Eine LUT rechnet also nicht, sie schlägt den Funktionswert nach. Soll dieselbe LUT später eine andere Funktion bilden, schreibt man andere Werte in die Speicherzellen; an der Verdrahtung ändert sich nichts. Den Aufbau programmierbarer Logikbausteine und die Rolle der LUT in FPGAs behandeln wir in Termin 13.
+:::
+
+## Übung A: Multiplexer als Funktionsgenerator
+
+**Übungsblatt 7, Aufgabe 1** · Bearbeitung 18 min · Besprechung 7 min
+
+$y = (\overline{a} \wedge c) \vee (b \wedge \overline{c})$
+
+a) Wahrheitstabelle
+b) 8-zu-1-MUX mit $a$, $b$, $c$ an den Steuereingängen
+c) 4-zu-1-MUX mit $a$, $b$ an den Steuereingängen
+d) 4-zu-1-MUX mit $b$, $c$ an den Steuereingängen
+e) Welche Zuordnung kommt ohne Inverter aus? Begründung
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, nach Teil c) mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 4. In a) bis c) wenden Sie das Verfahren der letzten Folien an, in d) gruppieren Sie die Zeilen anders, und in e) begründen Sie eine Entwurfsentscheidung.
+
+*Musterlösung:* a) Mit $a$ als MSB ist $y = 1$ in den Zeilen 1, 2, 3 und 6; die Spalte $y$ lautet 0, 1, 1, 1, 0, 0, 1, 0. b) Diese Spalte liegt an $d_0$ bis $d_7$. c) Zeilenpaare nach $a\,b$: 00 mit $y = 0, 1$ ergibt $c$; 01 mit $1, 1$ ergibt 1; 10 mit $0, 0$ ergibt 0; 11 mit $1, 0$ ergibt $\overline{c}$. Also $d_0 = c$, $d_1 = 1$, $d_2 = 0$, $d_3 = \overline{c}$. d) Mit $b$ am Stellenwert 2 und $c$ am Stellenwert 1 gehören die Zeilen zusammen, die sich nur in $a$ unterscheiden: $b\,c = 00$ sind die Zeilen 0 und 4 mit $0, 0$; $01$ die Zeilen 1 und 5 mit $1, 0$, also $\overline{a}$; $10$ die Zeilen 2 und 6 mit $1, 1$; $11$ die Zeilen 3 und 7 mit $1, 0$. Also $d_0 = 0$, $d_1 = \overline{a}$, $d_2 = 1$, $d_3 = \overline{a}$. e) Mit $a$ und $c$ an den Steuereingängen ergibt sich $d_0 = b$, $d_1 = 1$, $d_2 = b$, $d_3 = 0$, ohne Inverter. Begründung: $b$ kommt in der Gleichung nur unnegiert vor. Hält man $a$ und $c$ fest, kann $y$ deshalb nur 0, 1 oder $b$ sein, nie $\overline{b}$; das ist die Monotonie aus Termin 4. $a$ kommt dagegen negiert vor, $c$ in beiden Formen.
+
+*Typische Fehler:* in c) und d) die Zeilenpaare falsch bilden, etwa in d) die Zeilen 0 und 1 zusammenfassen statt 0 und 4; in d) die Stellenwerte der Steuereingänge vertauschen, sodass $d_1$ und $d_2$ vertauscht sind; in e) nur probieren statt begründen.
+:::
+
+## Abschnitt 2: Zwischen Codes umsetzen
+
+Bisher: Steuereingänge als Dualzahl wählen einen Dateneingang oder Ausgang.
+
+Frage dieses Abschnitts: Wie wird aus einer Dualzahl eine einzelne aktive Leitung, und umgekehrt?
+
+::: notes
+Im ersten Abschnitt haben die Steuereingänge von Multiplexer und Demultiplexer eine Dualzahl gebildet, die einen Eingang bzw. einen Ausgang auswählt. Intern bilden beide Bausteine dafür die Minterme ihrer Steuereingänge: Für jede Belegung ist genau einer davon 1.
+
+Diesen Teil betrachten wir jetzt als eigenen Baustein. Ein Decoder macht aus einer Dualzahl genau eine aktive Leitung, ein Encoder umgekehrt aus einer aktiven Leitung eine Dualzahl. Beide setzen zwischen zwei Codes um. Wir leiten den Decoder aus seiner Wahrheitstabelle her, ergänzen einen Freigabeeingang, sehen, dass ein Decoder mit Freigabeeingang zugleich ein Demultiplexer ist, und realisieren mit Decoder und ODER-Gattern beliebige Funktionen. Beim Encoder stoßen wir auf ein Problem, wenn mehrere Eingänge gleichzeitig aktiv sind, und lösen es mit einer Rangfolge. Am Ende des Abschnitts beantworten wir die erste Einstiegsfrage. In Übung B stellen Sie einen Decoder mit Freigabeeingang auf.
+:::
+
+## Vom Code zur Leitung
+
+- Ein Rechner wählt mit wenigen Adressleitungen einen von vielen Speicherbausteinen
+- Am Baustein wird eine Auswahlleitung gebraucht, die nur für ihn 1 ist
+- 1-aus-$n$-Code (engl. one-hot): $n$ Leitungen, genau eine ist 1
+- Decoder: Dualzahl mit $n$ Bit → 1-aus-$2^n$-Code; Encoder: umgekehrt
+
+::: notes
+Ein Rechner ist mit mehreren Speicherbausteinen verbunden. Über einen gemeinsamen Satz von Adressleitungen gibt er an, welche Speicherstelle gemeint ist. Mit $n$ Adressleitungen lassen sich $2^n$ Stellen unterscheiden; für jede Stelle eine eigene Leitung zu ziehen wäre bei Millionen von Speicherstellen unmöglich. Jeder Speicherbaustein braucht aber eine Auswahlleitung, die ihm sagt, dass gerade er gemeint ist. Liegen etwa vier Bausteine an einem Rechner, entscheiden zwei Adressbits, welcher angesprochen wird. Gebraucht wird eine Schaltung, die aus diesen zwei Bits vier Auswahlleitungen macht, von denen genau eine 1 ist.
+
+Ein Code mit $n$ Stellen, in dem genau eine Stelle 1 ist, heißt 1-aus-$n$-Code, im Englischen *one-hot*. Eine Schaltung, die eine Dualzahl mit $n$ Bit in den 1-aus-$2^n$-Code umsetzt, heißt Decoder. Die umgekehrte Schaltung, die aus dem 1-aus-$2^n$-Code die Dualzahl bildet, heißt Encoder. Fricke fasst beide unter dem Oberbegriff Code-Umsetzer zusammen; das Kapitel heißt dort „Multiplexer und Code-Umsetzer“. In Digital heißt der Decoder Dekoder. Im Deutschen sind auch die Bezeichnungen Decodierer und Codierer gebräuchlich; im Kurs verwenden wir Decoder und Encoder.
+:::
+
+## 2-zu-4-Decoder
+
+| $x_1$ | $x_0$ | $y_0$ | $y_1$ | $y_2$ | $y_3$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 1 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 1 |
+
+- Ausgang $y_i$ ist 1 genau bei der Eingangsbelegung $i$: $y_i = m_i(x_1, x_0)$
+
+::: notes
+Der 2-zu-4-Decoder hat zwei Eingänge $x_1$ und $x_0$, die zusammen eine Dualzahl von 0 bis 3 bilden, und vier Ausgänge $y_0$ bis $y_3$. Der Ausgang mit der Nummer der Eingangszahl ist 1, alle anderen sind 0. In der Wahrheitstabelle steht deshalb in jeder Zeile genau eine Eins, und zwar auf der Diagonale.
+
+Jede Ausgangsspalte hat genau eine Eins. Nach Termin 4 ist eine solche Funktion ein Minterm: $y_0 = \overline{x_1} \wedge \overline{x_0}$, $y_1 = \overline{x_1} \wedge x_0$, $y_2 = x_1 \wedge \overline{x_0}$ und $y_3 = x_1 \wedge x_0$. Ein Decoder bildet also alle Minterme seiner Eingänge gleichzeitig. Mit $n$ Eingängen hat er $2^n$ Ausgänge; man spricht vom $n$-zu-$2^n$-Decoder, etwa vom 3-zu-8-Decoder.
+
+Vergleichen Sie mit dem Demultiplexer des ersten Abschnitts: Dessen Ausgänge waren dieselben Minterme, zusätzlich UND-verknüpft mit dem Datensignal $d$. Diesen Zusammenhang nutzen wir gleich.
+:::
+
+## 2-zu-4-Decoder als Schaltung
+
+![2-zu-4-Decoder aus vier UND-Gattern.](../assets/images/t07_decoder2.svg){.fig-tall fig-alt="Zwei Eingänge x1 und x0 kommen von oben als senkrechte Leitungen. Vier UND-Gatter untereinander erhalten jeweils x1 am oberen und x0 am unteren Eingang; Negationskreise an den Eingängen stehen dort, wo die Variable im zugehörigen Code 0 ist. Von oben nach unten: y0 mit beiden Eingängen negiert (Code 00), y1 mit negiertem x1 (Code 01), y2 mit negiertem x0 (Code 10), y3 ohne Negation (Code 11)."}
+
+::: notes
+Die Schaltung setzt die vier Minterme mit vier UND-Gattern um. Die Eingänge $x_1$ und $x_0$ laufen als senkrechte Leitungen nach unten; jedes UND-Gatter greift an beiden ab. Ein Negationskreis steht an einem Gattereingang genau dann, wenn die Variable im Code dieses Ausgangs 0 ist. Das ist die Regel für Minterme aus Termin 4: Eine 0 in der Belegung wird zur negierten Variablen. Am obersten Gatter für den Code 00 sind deshalb beide Eingänge negiert, am untersten für den Code 11 keiner.
+
+Kreuzungen ohne Punkt sind nicht verbunden; die Punkte markieren die Abzweigungen. Statt der Negationskreise an den Gattereingängen kann man auch je ein NICHT-Gatter für $x_1$ und $x_0$ vorsehen und die negierten Signale auf eigenen Leitungen führen, wie bei den Signalschienen der DNF in Termin 4. Die Funktion ist dieselbe.
+
+Ein $n$-zu-$2^n$-Decoder braucht $2^n$ UND-Gatter mit je $n$ Eingängen. Wie beim Multiplexer baut man große Decoder deshalb meist aus kleineren auf. Wie das mit einem Freigabeeingang gelingt, untersuchen Sie in Aufgabe 5.
+:::
+
+## Freigabeeingang und low-aktive Ausgänge
+
+- Freigabeeingang $\mathit{EN}$ (engl. enable): Bei $\mathit{EN} = 0$ ist kein Ausgang aktiv
+- Low-aktiver Ausgang: aktiv ist der Wert 0, inaktiv der Wert 1; Name mit Überstrich, etwa $\overline{y_2}$
+- Beispiel aus der Bausteinbibliothek von Digital: 74138, 3-zu-8-Decoder/Demultiplexer mit negierten Ausgängen
+
+::: notes
+Reale Decoder haben meist einen zusätzlichen Freigabeeingang, im Englischen *enable*, abgekürzt EN. Bei $\mathit{EN} = 1$ arbeitet der Decoder wie bisher; bei $\mathit{EN} = 0$ ist kein Ausgang aktiv, gleichgültig, welche Zahl an den Eingängen liegt. Damit lässt sich ein Decoder als Ganzes abschalten, etwa wenn eine Adresse zu keinem der angeschlossenen Bausteine gehört, und mehrere Decoder lassen sich zu einem größeren verbinden.
+
+Häufig sind die Ausgänge low-aktiv. Dann ist der ausgewählte Ausgang 0 und alle anderen sind 1. Man kennzeichnet das durch einen Überstrich über dem Namen: $\overline{y_2}$ ist das negierte $y_2$ und deshalb genau dann 0, wenn $y_2$ ausgewählt ist. Ein Grund für low-aktive Ausgänge ist, dass viele Auswahleingänge von Speicherbausteinen selbst low-aktiv sind. Ein weiterer liegt in der Schaltungstechnik: In CMOS-Technik ist ein NAND-Gatter einfacher aufgebaut als ein UND-Gatter, das ein NAND mit nachgeschaltetem Inverter ist; den CMOS-Inverter lernen Sie in Termin 14 kennen. Auch Freigabeeingänge sind häufig low-aktiv.
+
+Die Bausteinbibliothek von Digital enthält solche Decoder als Nachbildungen der klassischen 74er-Bausteinreihe. Der 74138 ist dort als 3-zu-8-Decoder/Demultiplexer mit negierten Ausgängen beschrieben. Welche Pegel ein konkreter Baustein erwartet und wie viele Freigabeeingänge er hat, steht in seinem Datenblatt; verlassen Sie sich nicht auf die Bezeichnung allein.
+:::
+
+## Decoder als Demultiplexer
+
+| Baustein | Gleichung des Ausgangs $y_i$ |
+|---|---|
+| Decoder mit Freigabe | $y_i = \mathit{EN} \wedge m_i(x_1, x_0)$ |
+| Demultiplexer | $y_i = d \wedge m_i(s_1, s_0)$ |
+
+- Freigabeeingang als Dateneingang, Codeeingänge als Steuereingänge: Der Decoder verteilt $d$
+- Deshalb heißen viele Bausteine Decoder/Demultiplexer
+
+::: notes
+Ein Decoder mit Freigabeeingang bildet an jedem Ausgang das UND aus dem Freigabesignal und einem Minterm seiner Codeeingänge. Ein Demultiplexer bildet an jedem Ausgang das UND aus dem Datensignal und einem Minterm seiner Steuereingänge. Die Gleichungen sind bis auf die Namen der Eingänge gleich.
+
+Ein Decoder mit Freigabeeingang lässt sich deshalb ohne jede Änderung als Demultiplexer verwenden: Man schließt das Datensignal an den Freigabeeingang an und die Steuersignale an die Codeeingänge. Ist das Datensignal 1, wird der gewählte Ausgang aktiv; ist es 0, ist kein Ausgang aktiv, also auch der gewählte nicht. Genau das verlangt der Demultiplexer. Deshalb nennen viele Bausteine in ihrer Bezeichnung beides; in der Bausteinbibliothek von Digital heißen etwa der 74138, der 74139 und der 74154 „decoder/demultiplexer“.
+
+Bei low-aktiven Ausgängen ist zu beachten, dass der gewählte Ausgang dann das negierte Datensignal führt und die nicht gewählten Ausgänge 1 liefern. Für die Anwendung ist das gleichwertig, solange alle Beteiligten dieselbe Festlegung kennen.
+:::
+
+## Decoder und ODER: jede Funktion
+
+- Ein 3-zu-8-Decoder liefert alle Minterme von $a$, $b$, $c$
+- DNF = ODER der Minterme mit $y = 1$
+- Mehrheitsentscheid: $y = y_3 \vee y_5 \vee y_6 \vee y_7$
+- Mehrere Funktionen derselben Eingänge teilen sich einen Decoder
+
+::: notes
+Weil ein Decoder alle Minterme seiner Eingänge liefert, lässt sich mit ihm und einem ODER-Gatter jede Schaltfunktion realisieren: Man verknüpft die Ausgänge mit ODER, deren Zeilen in der Wahrheitstabelle eine 1 haben. Das ist genau die DNF aus Termin 4, nur dass der Decoder die Minterme bereits fertig liefert.
+
+Für den Mehrheitsentscheid sind das die Zeilen 3, 5, 6 und 7. Mit $a$, $b$, $c$ an den Eingängen eines 3-zu-8-Decoders, $a$ als MSB, ist $y = y_3 \vee y_5 \vee y_6 \vee y_7$. Bei $a = 1$, $b = 1$, $c = 0$ ist nur $y_6 = 1$, und das ODER-Gatter liefert $y = 1$.
+
+Im Vergleich zum Multiplexer lohnt sich dieser Weg besonders, wenn mehrere Funktionen derselben Eingänge gebraucht werden. Ein einziger Decoder liefert dann die Minterme für alle; jede Funktion braucht nur ein eigenes ODER-Gatter. Genau diese Situation liegt bei der 7-Segment-Anzeige im dritten Abschnitt vor: sieben Funktionen derselben vier Eingänge. In Termin 13 sehen Sie, dass ein Festwertspeicher (ROM) nach diesem Prinzip aufgebaut ist: ein Decoder für die Adresse und eine Matrix aus ODER-Verknüpfungen für die gespeicherten Daten.
+:::
+
+## Encoder
+
+| $x_3$ | $x_2$ | $x_1$ | $x_0$ | $y_1$ | $y_0$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 1 |
+
+$$y_1 = x_2 \vee x_3, \qquad y_0 = x_1 \vee x_3$$
+
+- Gilt nur, wenn genau ein Eingang 1 ist
+
+::: notes
+Der Encoder setzt in die Gegenrichtung um: Am Eingang liegt ein 1-aus-4-Code, am Ausgang die Nummer der aktiven Leitung als Dualzahl. Ein Beispiel ist ein Tastenfeld mit vier Tasten, von denen jede eine Leitung auf 1 zieht; der Encoder liefert die Nummer der gedrückten Taste mit zwei Bit.
+
+Die Gleichungen lassen sich direkt ablesen. $y_1$ ist das Bit mit dem Stellenwert 2; es ist 1 bei den Nummern 2 und 3, also wenn $x_2$ oder $x_3$ aktiv ist. $y_0$ ist 1 bei den ungeraden Nummern 1 und 3. Der Encoder besteht also nur aus zwei ODER-Gattern. Auffällig ist, dass $x_0$ in keiner Gleichung vorkommt: Die Nummer 0 hat den Code 00, und dafür muss kein Ausgang 1 werden.
+
+Die Tabelle enthält nur vier der 16 Eingangsbelegungen, und die Gleichungen gelten nur, wenn genau ein Eingang 1 ist. Werden die Tasten 1 und 2 gleichzeitig gedrückt, liefert der Encoder $y_1 = 1$ und $y_0 = 1$, also die Nummer 3, obwohl Taste 3 nicht gedrückt ist. Wird gar keine Taste gedrückt, liefert er 00, dasselbe wie bei Taste 0. Beide Probleme löst die nächste Folie.
+:::
+
+## Prioritätsencoder
+
+| $x_3$ | $x_2$ | $x_1$ | $x_0$ | $y_1$ | $y_0$ | $g$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | – | – | – | 1 | 1 | 1 |
+| 0 | 1 | – | – | 1 | 0 | 1 |
+| 0 | 0 | 1 | – | 0 | 1 | 1 |
+| 0 | 0 | 0 | 1 | 0 | 0 | 1 |
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+- Der aktive Eingang mit der höchsten Nummer gewinnt; „–“ heißt: beliebiger Wert
+- Gültig-Ausgang $g$: 1, sobald mindestens ein Eingang aktiv ist
+
+::: notes
+Ein Prioritätsencoder legt eine Rangfolge fest: Sind mehrere Eingänge aktiv, liefert er die Nummer des Eingangs mit der höchsten Nummer. Die Tabelle beschreibt das mit fünf Zeilen. Ein Strich in einer Eingangsspalte bedeutet, dass der Wert dieses Eingangs beliebig ist und die Zeile für beide Werte gilt. Die erste Zeile steht also für alle acht Belegungen mit $x_3 = 1$. Unterscheiden Sie diesen Strich vom X aus Termin 5: Das X steht für einen nicht festgelegten Ausgangswert, der Strich für einen Eingangswert, der den Ausgang nicht beeinflusst.
+
+Der zusätzliche Ausgang $g$, im Kurs Gültig-Ausgang genannt, ist 1, sobald mindestens ein Eingang aktiv ist: $g = x_0 \vee x_1 \vee x_2 \vee x_3$. Erst mit ihm lässt sich „Eingang 0 aktiv“ von „kein Eingang aktiv“ unterscheiden; in beiden Fällen ist $y_1 y_0 = 00$. Im Prioritätsencoder von Digital heißt dieser Ausgang *any*, die Nummer *num*.
+
+Prioritätsencoder werden eingesetzt, wenn mehrere Anforderungen gleichzeitig eintreffen können und eine Rangfolge gilt, etwa bei Unterbrechungsanforderungen an einen Prozessor in der Mikrocomputertechnik. Die Gleichungen für $y_1$ und $y_0$ leiten Sie in Aufgabe 5 her.
+:::
+
+## Zurück zur Einstiegsfrage (1/2)
+
+| Ansteuerung | Leitungen | Umsetzung nötig |
+|---|:-:|---|
+| eine Leitung je Stockwerk (1-aus-10) | 10 | Code-Umsetzer 1-aus-10 → Segmente |
+| eine Leitung je Segment | 7 | keine; die Steuerung kennt die Muster |
+| BCD-Code | 4 | Code-Umsetzer BCD → Segmente |
+
+- Minimum: 4 Leitungen, weil 3 Bit nur 8 Stockwerke unterscheiden
+
+::: notes
+Jetzt lässt sich die erste Einstiegsfrage beantworten. Alle drei genannten Antworten beschreiben funktionierende Lösungen; sie unterscheiden sich in der Zahl der Leitungen und darin, wo umgesetzt wird.
+
+Mit einer Leitung je Stockwerk verwendet man einen 1-aus-10-Code. Das braucht zehn Leitungen. Mit einer Leitung je Segment braucht man sieben, und die Aufzugsteuerung muss selbst wissen, welche Segmente zu welcher Ziffer gehören. Die Mindestzahl ergibt sich aus Termin 1: Mit $n$ Leitungen lassen sich $2^n$ Zustände unterscheiden. Drei Leitungen reichen nur für 8 Stockwerke, vier für 16, also genügen vier. Naheliegend ist der BCD-Code, bei dem das Stockwerk als Dualzahl von 0000 bis 1001 übertragen wird. An der Anzeige setzt dann ein Code-Umsetzer die vier Bits in die sieben Segmentsignale um.
+
+Die Vorstellung, je Ziffer sei eine eigene Leitung nötig, ist damit präzisiert: Sie ist eine mögliche, aber nicht die sparsamste Lösung. Erfasst die Aufzugsteuerung das Stockwerk mit einem Sensor je Etage, liegt die Information zunächst im 1-aus-10-Code vor; ein Encoder macht daraus den BCD-Code für die Übertragung, und an der Anzeige setzt ein Code-Umsetzer in die Segmentsignale um, der BCD-zu-7-Segment-Decoder. Wie dieser Baustein aussieht und nach welcher Regel das Segment e leuchtet, klärt der dritte Abschnitt.
+:::
+
+## Kurzcheck: Decoder und Encoder
+
+- 3-zu-8-Decoder mit low-aktiven Ausgängen, freigegeben, Eingänge $x_2\,x_1\,x_0 = 101$: Welche Ausgänge sind 0?
+- Prioritätsencoder: $x_2$ und $x_0$ sind aktiv. Was liefern $y_1 y_0$ und $g$?
+
+::: notes
+Der Kurzcheck dauert etwa zwei Minuten. Die Eingangszahl 101 ist dezimal 5. Bei low-aktiven Ausgängen ist der ausgewählte Ausgang 0, alle anderen sind 1. Also ist nur $\overline{y_5} = 0$; die übrigen sieben Ausgänge sind 1. Ein typischer Fehler ist, bei low-aktiven Ausgängen alle Werte zu negieren und zu antworten, alle Ausgänge außer dem fünften seien 0.
+
+Beim Prioritätsencoder gewinnt der aktive Eingang mit der höchsten Nummer, hier $x_2$. Er liefert $y_1 y_0 = 10$, also die Nummer 2, und $g = 1$, weil mindestens ein Eingang aktiv ist. Ein einfacher Encoder ohne Rangfolge hätte nach $y_1 = x_2 \vee x_3$ und $y_0 = x_1 \vee x_3$ ebenfalls 10 geliefert; hier wirkt sich die Rangfolge nicht aus, weil $x_0$ im Code 00 keinen Ausgang setzt. Bei $x_2$ und $x_1$ wäre das anders: Der einfache Encoder liefert 11, der Prioritätsencoder 10.
+:::
+
+## Übung B: Decoder mit Freigabeeingang
+
+**Übungsblatt 7, Aufgabe 2** · Bearbeitung 14 min · Besprechung 6 min
+
+a) Wahrheitstabelle eines 2-zu-4-Decoders mit Freigabeeingang $\mathit{EN}$
+b) Gleichungen und Schaltung aus UND-Gattern
+c) Freigabe und Ausgänge low-aktiv: Gatter, Ausgänge im gesperrten Zustand
+d) Decoder aus c) als Demultiplexer, $d$ am Freigabeeingang: Was führen die Ausgänge?
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, nach Teil b) die Schaltung mit der Nachbarin oder dem Nachbarn vergleichen. In a) und b) erweitern Sie den Decoder der Folien um den Freigabeeingang; das ist Anwendung. In c) übertragen Sie die Festlegung für low-aktive Signale auf Eingang und Ausgänge, in d) analysieren Sie, was daraus für den Betrieb als Demultiplexer folgt.
+
+*Musterlösung:* a) Bei $\mathit{EN} = 0$ sind alle Ausgänge 0; diese Zeile gilt für alle Werte von $x_1$ und $x_0$ und wird mit Strichen geschrieben. Bei $\mathit{EN} = 1$ folgt die Tabelle des 2-zu-4-Decoders. b) $y_0 = \mathit{EN} \wedge \overline{x_1} \wedge \overline{x_0}$, $y_1 = \mathit{EN} \wedge \overline{x_1} \wedge x_0$, $y_2 = \mathit{EN} \wedge x_1 \wedge \overline{x_0}$, $y_3 = \mathit{EN} \wedge x_1 \wedge x_0$: vier UND-Gatter mit je drei Eingängen, Negationskreise wie beim Decoder ohne Freigabe. c) Am Eingang liegt jetzt $\overline{\mathit{EN}}$, freigegeben ist der Decoder bei $\overline{\mathit{EN}} = 0$; ausgegeben wird $\overline{y_i}$. Beispiel: $\overline{y_2} = \overline{\overline{\overline{\mathit{EN}}} \wedge x_1 \wedge \overline{x_0}}$. Jedes UND-Gatter wird zum NAND-Gatter und erhält einen zusätzlichen Negationskreis am Freigabeeingang. Gesperrt ($\overline{\mathit{EN}} = 1$) liefern alle Ausgänge 1, also ist keiner aktiv. d) Mit $d$ am Eingang $\overline{\mathit{EN}}$ führt der gewählte Ausgang $\overline{y_i} = \overline{\overline{d} \wedge 1} = d$, also das Datensignal unverändert; die beiden Negationen heben sich auf. Die übrigen Ausgänge liefern 1, ihr inaktiver Wert.
+
+*Typische Fehler:* in a) die Zeile $\mathit{EN} = 0$ vergessen oder ohne Striche viermal ausschreiben; in c) annehmen, im gesperrten Zustand seien die low-aktiven Ausgänge 0; in d) erwarten, die nicht gewählten Ausgänge lieferten wie beim high-aktiven Demultiplexer 0.
+:::
+
+## Abschnitt 3: 7-Segment-Ansteuerung
+
+Bisher: Decoder setzen eine Dualzahl in einen 1-aus-$n$-Code um.
+
+Frage dieses Abschnitts: Welche Schaltung macht aus einer BCD-Ziffer das Leuchtmuster der Anzeige?
+
+::: notes
+Der Decoder des zweiten Abschnitts setzt eine Dualzahl in einen 1-aus-$n$-Code um. Die Aufzuganzeige verlangt einen anderen Code: Für jede Ziffer leuchtet eine bestimmte Auswahl von Segmenten, und dabei leuchten fast immer mehrere gleichzeitig.
+
+In diesem Abschnitt entwerfen wir den Code-Umsetzer vom BCD-Code in die sieben Segmentsignale. Zuerst legen wir fest, welche Segmente zu welcher Ziffer gehören. Dann betrachten wir jedes Segment als eigene Schaltfunktion der vier BCD-Bits und nutzen die Pseudotetraden als Don't-Cares. Für das Segment e bestimmen wir die minimale Form und beantworten damit die zweite Einstiegsfrage. Danach fragen wir, was die Anzeige zeigt, wenn doch einmal eine Pseudotetrade ankommt. In Übung C minimieren Sie ein weiteres Segment.
+:::
+
+## Die 7-Segment-Anzeige
+
+![Die Ziffern 0 bis 9 auf der 7-Segment-Anzeige.](../assets/images/t07_7seg_ziffern.svg){fig-alt="Zehn Ziffern nebeneinander; leuchtende Segmente dunkel, dunkle Segmente hellgrau. Unter jeder Ziffer ihr Wert und ihr BCD-Code. Leuchtende Segmente je Ziffer: 0: a, b, c, d, e, f; 1: b, c; 2: a, b, d, e, g; 3: a, b, c, d, g; 4: b, c, f, g; 5: a, c, d, f, g; 6: a, c, d, e, f, g; 7: a, b, c; 8: a, b, c, d, e, f, g; 9: a, b, c, d, f, g."}
+
+- Segmente a bis g wie auf der Einstiegsfolie; BCD-Eingänge $x_3\,x_2\,x_1\,x_0$, $x_3$ = MSB
+- Kursfestlegung: 6 mit Segment a, 7 ohne Segment f, 9 mit Segment d
+
+::: notes
+Die Abbildung zeigt die zehn Ziffern, darunter ihren BCD-Code. Die Segmentnamen a bis g sind dieselben wie auf der Einstiegsfolie; diese Zuordnung ist üblich und wird auch in Digital für die Siebensegmentanzeige verwendet. Die vier BCD-Bits nennen wir heute $x_3$ bis $x_0$, mit $x_3$ als MSB. Ab hier bezeichnen die Buchstaben a bis g nur noch Segmente, keine Variablen. Beachten Sie, dass im ersten und zweiten Abschnitt $d$ der Dateneingang des Demultiplexers und $g$ der Gültig-Ausgang war; diese Bedeutungen gelten im dritten Abschnitt nicht.
+
+Für die meisten Ziffern ist das Leuchtmuster eindeutig. Bei drei Ziffern gibt es aber zwei übliche Varianten: Die 6 wird mit oder ohne das obere Segment a gezeigt, die 9 mit oder ohne das untere Segment d, und die 7 mit oder ohne Segment f oben links. Hersteller von Anzeigetreibern lösen das unterschiedlich. Im Kurs gilt: 6 mit a, 7 ohne f, 9 mit d. Diese Festlegung gehört in jede Aufgabenstellung, denn sie ändert die Wahrheitstabellen der Segmente a, d und f.
+
+Aus der Abbildung lässt sich für jedes Segment ablesen, bei welchen Ziffern es leuchtet. Die nächste Folie fasst das in einer Tabelle zusammen.
+:::
+
+## Segmenttabelle
+
+| Ziffer | $x_3\,x_2\,x_1\,x_0$ | a | b | c | d | e | f | g |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0000 | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
+| 1 | 0001 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 2 | 0010 | 1 | 1 | 0 | 1 | 1 | 0 | 1 |
+| 3 | 0011 | 1 | 1 | 1 | 1 | 0 | 0 | 1 |
+| 4 | 0100 | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+| 5 | 0101 | 1 | 0 | 1 | 1 | 0 | 1 | 1 |
+| 6 | 0110 | 1 | 0 | 1 | 1 | 1 | 1 | 1 |
+| 7 | 0111 | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 8 | 1000 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 9 | 1001 | 1 | 1 | 1 | 1 | 0 | 1 | 1 |
+
+::: notes
+Die Tabelle ist die Wahrheitstabelle des Code-Umsetzers für die zehn gültigen Eingangsbelegungen. Sie hat vier Eingangsspalten und sieben Ausgangsspalten; jede Ausgangsspalte ist eine eigene Schaltfunktion von $x_3$ bis $x_0$. Eine 1 bedeutet, dass das Segment leuchtet. Wir nehmen dabei an, dass ein Segment bei einer 1 an seinem Eingang leuchtet, die Ausgänge des Umsetzers also high-aktiv sind. Bei Anzeigen, die low-aktiv angesteuert werden, sind alle Ausgänge zu negieren.
+
+Lesen Sie die Tabelle spaltenweise. Segment e hat Einsen in den Zeilen 0, 2, 6 und 8; das liefert bereits die Ziffernliste zur zweiten Einstiegsfrage. Segment c ist nur bei der Ziffer 2 dunkel, Segment g bei 0, 1 und 7. An der Zeile 8 sehen Sie die Probe: Bei der 8 leuchten alle Segmente.
+
+Die Zeilen 1010 bis 1111 fehlen in der Tabelle. Was in diesen Zeilen stehen soll, entscheiden wir auf der nächsten Folie. Prüfen Sie die Tabelle selbst an zwei Ziffern der Abbildung, etwa an der 4 und an der 7, bevor Sie in Übung C eine Spalte weiterverarbeiten.
+:::
+
+## BCD-zu-7-Segment-Decoder
+
+![Code-Umsetzer von BCD auf sieben Segmente, Beispiel Ziffer 3.](../assets/images/t07_7seg_decoder.svg){fig-alt="Links vier Eingänge x3 bis x0 mit den Werten 0, 0, 1, 1 (BCD-Code der Ziffer 3) in Rot. Sie führen in einen Baustein mit der Aufschrift BCD/7-Segment. Rechts verlassen ihn sieben Leitungen a bis g mit den Werten 1, 1, 1, 1, 0, 0, 1 und führen zu einer 7-Segment-Anzeige, auf der die Segmente a, b, c, d und g leuchten: die Ziffer 3."}
+
+- Sieben Funktionen von $x_3 \dots x_0$; Pseudotetraden aus einer BCD-Quelle → X
+
+::: notes
+Der Code-Umsetzer vom BCD-Code auf die Segmente heißt BCD-zu-7-Segment-Decoder. Der Name ist üblich, obwohl der Baustein keinen 1-aus-$n$-Code erzeugt; im Sinne von Fricke ist er ein Code-Umsetzer. Die Abbildung zeigt ihn mit der Ziffer 3: Am Eingang liegt 0011, und die Segmente a, b, c, d und g leuchten.
+
+Der Umsetzer besteht aus sieben Schaltfunktionen derselben vier Eingänge, einer je Segment. Man kann sie auf zwei Arten realisieren. Entweder minimiert man jede Funktion einzeln oder gebündelt mit dem KV-Diagramm, wie in Termin 5. Oder man verwendet einen Decoder, der die Ziffern in den 1-aus-10-Code umsetzt, und für jedes Segment ein ODER-Gatter über die Ziffern, bei denen es leuchtet, wie im zweiten Abschnitt.
+
+Für die Minimierung sind die Pseudotetraden entscheidend. Wird die Anzeige von einer Quelle angesteuert, die nur gültige BCD-Ziffern liefert, etwa von der Aufzugsteuerung, kommen die Belegungen 1010 bis 1111 nie vor. Ihr Ausgangswert ist dann gleichgültig, und im KV-Diagramm stehen dort X. Diese Begründung aus der Anwendung ist die Voraussetzung aus Termin 5; kann die Quelle fehlerhafte Werte liefern, gilt sie nicht. Die Bausteinbibliothek von Digital enthält mit dem 7447 und dem 7448 zwei klassische BCD-zu-7-Segment-Decoder, den ersten mit low-aktiven, den zweiten mit high-aktiven Ausgängen. Vergleichen Sie Ihre Lösungen nicht ungeprüft mit ihnen: Nach dem Testfall des 7448 in Digital zeigt er die 6 ohne Segment a und die 9 ohne Segment d, weicht also von der Kursfestlegung ab, und er legt für die Pseudotetraden eigene Zeichen fest, statt sie als X zu behandeln; bei 1111 bleibt die Anzeige dunkel.
+:::
+
+## Segment e im KV-Diagramm
+
+![KV-Diagramm von Segment e mit Don't-Cares.](../assets/images/t07_kv_segment_e.svg){fig-alt="KV-Diagramm für vier Variablen, Zeilen x3 x2, Spalten x1 x0. Einsen in den Feldern 0, 2, 6 und 8, X in den Feldern 10 bis 15, sonst Nullen. Zwei Viererblöcke: Die vier Ecken 0, 2, 8 und 10 bilden den Term nicht x2 und nicht x0; die rechte Spalte mit 2, 6, 14 und 10 bildet den Term x1 und nicht x0. Beide Blöcke nutzen die X in den Feldern 10 und 14."}
+
+$e = (\overline{x_2} \wedge \overline{x_0}) \vee (x_1 \wedge \overline{x_0})$
+
+::: notes
+Das KV-Diagramm von Segment e hat wie in Termin 5 die Zeilen $x_3\,x_2$ und die Spalten $x_1\,x_0$; die kleine Zahl in jedem Feld ist die Zeilennummer und damit hier der BCD-Wert. Einsen stehen in den Feldern 0, 2, 6 und 8, X in den Feldern 10 bis 15, alle übrigen Felder sind 0.
+
+Die vier Ecken 0, 2, 8 und 10 bilden einen Viererblock; die Ecken sind über beide Ränder benachbart. In diesem Block sind $x_2 = 0$ und $x_0 = 0$ konstant, der Term lautet $\overline{x_2} \wedge \overline{x_0}$. Er nutzt das X im Feld 10. Übrig bleibt die Eins im Feld 6. Sie liegt in der rechten Spalte, die mit 2, 6, 14 und 10 einen Viererblock bildet; konstant sind dort $x_1 = 1$ und $x_0 = 0$, der Term lautet $x_1 \wedge \overline{x_0}$. Beide Blöcke sind Kernprimimplikanten, weil nur der erste das Feld 0 und nur der zweite das Feld 6 überdeckt. Feld 8 liegt zusätzlich im Primimplikanten $x_3 \wedge \overline{x_0}$ (Felder 8, 10, 12, 14), der aber nicht gebraucht wird, weil der erste Block Feld 8 bereits überdeckt.
+
+Ohne Don't-Cares, also mit Nullen in den Feldern 10 bis 15, wären nur Zweierblöcke möglich: $(\overline{x_2} \wedge \overline{x_1} \wedge \overline{x_0}) \vee (\overline{x_3} \wedge x_1 \wedge \overline{x_0})$ mit sechs statt vier Variablen. Die X ersparen hier zwei Gattereingänge. Die fertige Schaltung liefert für jedes X einen festen Wert: In den Feldern 10 und 14 ist $e = 1$, weil sie in den Blöcken liegen, in 11, 12, 13 und 15 ist $e = 0$.
+:::
+
+## Zurück zur Einstiegsfrage (2/2)
+
+- Segment e leuchtet bei den Ziffern 0, 2, 6 und 8
+- $e = \overline{x_0} \wedge (\overline{x_2} \vee x_1)$: gerade Ziffer, aber nicht 4
+- Ansteuerung mit 4 Leitungen; die Regel ist eine Schaltfunktion mit Don't-Cares
+
+::: notes
+Die zweite Einstiegsfrage lautete, nach welcher Regel das Segment unten links leuchtet. Die Liste der Ziffern 0, 2, 6 und 8 ist die Wahrheitstabelle; eine Regel ergibt sich aus der minimalen Form. Klammert man $\overline{x_0}$ mit dem Distributivgesetz aus, erhält man $e = \overline{x_0} \wedge (\overline{x_2} \vee x_1)$. In Worten: $x_0 = 0$ heißt, die Ziffer ist gerade. Unter den geraden Ziffern 0, 2, 4, 6 und 8 fehlt nur die 4; sie ist die einzige mit $x_2 = 1$ und $x_1 = 0$. Segment e leuchtet also bei jeder geraden Ziffer außer der 4.
+
+Diese Regel stimmt nur für gültige BCD-Ziffern. Für die Pseudotetraden 1010 und 1110, also die geraden Werte 10 und 14, leuchtet das Segment ebenfalls, weil die Schaltung dort die X als 1 verwendet. In der Anwendung kommen diese Werte nicht vor.
+
+Zusammen mit dem zweiten Abschnitt ist die Einstiegsfrage damit beantwortet. Die Aufzugsteuerung braucht mindestens vier Leitungen und überträgt das Stockwerk im BCD-Code. An der Anzeige setzt ein Code-Umsetzer aus sieben Schaltfunktionen die Bits in Segmentsignale um. Jede dieser Funktionen lässt sich mit dem KV-Diagramm und den Pseudotetraden als Don't-Cares minimieren.
+:::
+
+## Was zeigt die Anzeige bei Pseudotetraden?
+
+- Die minimierten Funktionen liefern für 1010–1111 ein festes, aber nicht spezifiziertes Muster
+- Beispiel 1010 mit den minimalen Formen aller Segmente: a, b, d, e, f, g leuchten, kein gültiges Zeichen
+- Kann die Quelle fehlerhafte Werte liefern: X nicht frei nutzen, sondern festlegen, etwa „alle Segmente aus“
+
+::: notes
+Die Don't-Cares erlauben einfachere Schaltungen, haben aber eine Folge: Was die Anzeige bei einer Pseudotetrade zeigt, ergibt sich aus den bei der Minimierung gewählten Blöcken und ist nicht spezifiziert. Minimiert man alle sieben Segmente mit den X, leuchten bei der Eingabe 1010 die Segmente a, b, d, e, f und g. Das ergibt kein Zeichen, das der Anwender deuten könnte; die Anzeige zeigt ein unverständliches Muster, statt einen Fehler zu melden.
+
+Solange die Quelle garantiert nur gültige BCD-Ziffern liefert, ist das kein Problem. Kann sie dagegen fehlerhafte Werte liefern, etwa durch eine Störung auf der Leitung oder einen Fehler in der Steuerung, sind die Pseudotetraden keine Don't-Cares mehr. Dann legt man ihren Ausgangswert in der Spezifikation fest, zum Beispiel „alle Segmente aus“ oder ein Fehlerzeichen wie „E“. Die Schaltung wird dadurch größer, verhält sich aber vorhersehbar.
+
+Diese Abwägung ist typisch für den Umgang mit Don't-Cares: Sie sind eine Entwurfsentscheidung, die aus der Anwendung begründet werden muss. Schreiben Sie in Entwurfsaufgaben deshalb immer dazu, warum ein X zulässig ist und welchen Wert Ihre Schaltung dort liefert.
+:::
+
+## Kurzcheck: Segmente
+
+- Welche Segmente leuchten bei der Ziffer 4?
+- Bei welchen Ziffern ist Segment c dunkel?
+- Was folgt daraus für eine kurze Gleichung von c?
+
+::: notes
+Der Kurzcheck dauert etwa drei Minuten. Bei der Ziffer 4 leuchten die Segmente b, c, f und g; das lässt sich an der Abbildung oder der Segmenttabelle ablesen.
+
+Segment c ist nur bei der Ziffer 2 dunkel. Im KV-Diagramm steht also eine einzige Null im Feld 2, dazu die X in den Feldern 10 bis 15; alle anderen Felder sind 1. Hier hilft der Perspektivwechsel aus Termin 4, umgesetzt mit einem Block aus Nullen wie in Termin 5: Statt die vielen Einsen zu überdecken, beschreibt man die eine Null. Ihr Maxterm ist $x_3 \vee x_2 \vee \overline{x_1} \vee x_0$; mit dem X im Feld 10 lässt sich $x_3$ weglassen, weil der Block aus Nullen dann die Felder 2 und 10 umfasst. Es bleibt $c = x_2 \vee \overline{x_1} \vee x_0$: Segment c leuchtet, außer bei $x_2 = 0$, $x_1 = 1$, $x_0 = 0$. Dieselbe Gleichung liefert auch die disjunktive Minimierung mit drei Achterblöcken $x_2$, $\overline{x_1}$ und $x_0$.
+
+Wer nur die Einsen betrachtet und Viererblöcke sucht, findet ebenfalls eine richtige Lösung, aber mehr Terme. Der Kurzcheck zeigt, dass ein Blick auf die Nullen manchmal schneller zur kurzen Gleichung führt.
+:::
+
+## Übung C: Segment f mit Don't-Cares
+
+**Übungsblatt 7, Aufgabe 3** · Bearbeitung 18 min · Besprechung 7 min
+
+a) Wertetabelle von f für 0000–1111, Begründung der X
+b) KV-Diagramm mit X, minimale disjunktive Form
+c) Vergleich ohne X: minimale Form und Kosten
+d) Werte der Schaltung aus b) für 1010–1111
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, nach Teil b) das KV-Diagramm mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 4. Der Entwurfsweg ist derselbe wie für Segment e; neu sind die Ziffernmenge und die Frage, wie viel die Don't-Cares einsparen.
+
+*Musterlösung:* a) Segment f leuchtet bei 0, 4, 5, 6, 8 und 9, ist dunkel bei 1, 2, 3 und 7 und hat X bei 1010 bis 1111. b) Die untere Hälfte des Diagramms mit den Feldern 8 bis 15 bildet einen Achterblock $x_3$. Dazu kommen die Viererblöcke 4, 5, 12, 13 für $x_2 \wedge \overline{x_1}$, 4, 6, 12, 14 für $x_2 \wedge \overline{x_0}$ und die linke Spalte 0, 4, 12, 8 für $\overline{x_1} \wedge \overline{x_0}$. Alle vier sind Kernprimimplikanten: $f = x_3 \vee (x_2 \wedge \overline{x_1}) \vee (x_2 \wedge \overline{x_0}) \vee (\overline{x_1} \wedge \overline{x_0})$, Kosten 4 Terme und 7 Variablen. c) Ohne X sind nur Zweierblöcke möglich, die minimale Form hat 4 Terme und 12 Variablen, etwa $(\overline{x_3} \wedge x_2 \wedge \overline{x_1}) \vee (\overline{x_3} \wedge x_2 \wedge \overline{x_0}) \vee (\overline{x_3} \wedge \overline{x_1} \wedge \overline{x_0}) \vee (x_3 \wedge \overline{x_2} \wedge \overline{x_1})$. d) Die Schaltung aus b) liefert für alle sechs Pseudotetraden $f = 1$, weil der Achterblock $x_3$ sie überdeckt. Die X sind zulässig, wenn die Quelle nur gültige BCD-Ziffern liefert.
+
+*Typische Fehler:* in a) die Ziffer 7 mit Segment f zählen, entgegen der Kursfestlegung; in b) den Achterblock übersehen und $x_3 \wedge \overline{x_2} \wedge \overline{x_1}$ schreiben; in d) annehmen, die X seien in der Schaltung „unbestimmt“. Die fertige Schaltung liefert für jede Belegung einen festen Wert.
+:::
+
+## Bausteine in Digital
+
+- Multiplexer, Demultiplexer, Dekoder und Prioritätsencoder als fertige Bauteile
+- Steuereingang „sel“ hat mehrere Bit: Splitter mit Eingangsaufteilung „1,1“ und Ausgangsaufteilung „2“; erster Eingang = Bit 0
+- Siebensegmentanzeige mit den Eingängen a bis g
+
+::: notes
+Für das Selbststudium setzen Sie die fertigen Bausteine von Digital ein. Multiplexer, Demultiplexer, Dekoder und Prioritätsencoder sind in der Dokumentation von Digital in Kapitel 7 beschrieben. Bei allen bestimmt das Attribut „Anzahl der Auswahlbits“ die Größe: Ein Multiplexer mit zwei Auswahlbits ist ein 4-zu-1-Multiplexer.
+
+Der Steuereingang heißt in Digital `sel` und ist eine einzige Leitung, die mehrere Bit trägt, ein sogenannter Bus. Liegen Ihre Steuersignale als einzelne Eingänge vor, führen Sie sie mit dem Bauteil Splitter zusammen. Mit der Eingangsaufteilung „1,1“ hat der Splitter zwei Eingänge zu je einem Bit; der erste ist das Bit 0, also das niederwertige. Die Ausgangsaufteilung stellen Sie auf „2“, damit der Ausgang eine Leitung mit zwei Bit ist, die zum Eingang `sel` passt; die Voreinstellung des Splitters passt nicht dazu. Verbinden Sie deshalb das Signal mit dem Stellenwert 1 mit dem ersten Eingang des Splitters. Vertauschte Bits sind der häufigste Fehler beim Aufbau.
+
+Die Siebensegmentanzeige von Digital hat die Eingänge a bis g mit derselben Zuordnung wie auf unseren Folien und zusätzlich einen Eingang für den Dezimalpunkt. Damit können Sie Ihren Code-Umsetzer sichtbar prüfen. Für den Nachweis der Funktion verwenden Sie wie in Termin 6 einen Testfall. Die Testfälle der Aufgaben sind auf dem Übungsblatt angegeben.
+:::
+
+## Zusammenfassung
+
+- MUX: $n$ Steuereingänge wählen einen von $2^n$ Dateneingängen
+- Funktionsgenerator: Konstanten oder Restvariable an den Dateneingängen
+- DEMUX: verteilt $d$ auf den gewählten Ausgang
+- Decoder: Dualzahl → 1-aus-$2^n$, Ausgänge = Minterme
+- Encoder: 1-aus-$n$ → Dualzahl, mit Priorität und Gültig-Ausgang
+- 7-Segment-Decoder: sieben Funktionen mit Don't-Cares
+
+::: notes
+Fassen wir zusammen. Ein Multiplexer schaltet einen von $2^n$ Dateneingängen auf seinen Ausgang; welcher es ist, bestimmen die $n$ Steuereingänge, als Dualzahl gelesen. Intern verknüpft er jeden Dateneingang mit einem Minterm der Steuereingänge. Legt man die Variablen einer Funktion an die Steuereingänge und die Spalte der Wahrheitstabelle an die Dateneingänge, realisiert er jede Funktion. Mit einem Multiplexer halber Größe gelingt das, wenn eine Variable an die Dateneingänge darf: Je Zeilenpaar steht dort 0, 1, die Variable oder ihre Negation.
+
+Der Demultiplexer verteilt ein Datensignal auf einen gewählten Ausgang. Der Decoder setzt eine Dualzahl in den 1-aus-$2^n$-Code um und bildet dabei alle Minterme seiner Eingänge; mit einem Freigabeeingang ist er zugleich ein Demultiplexer, mit ODER-Gattern realisiert er beliebige Funktionen. Der Encoder setzt umgekehrt um. Weil mehrere Eingänge gleichzeitig aktiv sein können, braucht man in der Praxis einen Prioritätsencoder mit Gültig-Ausgang.
+
+Der BCD-zu-7-Segment-Decoder besteht aus sieben Schaltfunktionen der vier BCD-Bits. Die Pseudotetraden sind Don't-Cares, wenn die Quelle nur gültige Ziffern liefert; die fertige Schaltung zeigt dort dann ein festes, aber nicht spezifiziertes Muster.
+
+Prüfen Sie sich anhand der Lernziele: Können Sie die vier Bausteine mit Wahrheitstabelle und Schaltung erklären, eine gegebene Funktion mit einem Multiplexer realisieren und die Ansteuerfunktion eines Segments mit Don't-Cares minimieren?
+:::
+
+## Selbststudium bis Termin 8
+
+Übungsblatt 7, Aufgaben 4–6 (ca. 1 h, dazu ca. 1 h Nacharbeit):
+
+- 4 Prüfungsnah: Segment a mit einem 8-zu-1- und einem 4-zu-1-Multiplexer
+- 5 Decoder und Encoder: 3-zu-8-Decoder aus zwei 2-zu-4-Decodern, Prioritätsencoder herleiten
+- 6 Digital: Multiplexer aus Übung A und Segment a mit Testfall
+
+Formelsammlung: MUX-Gleichung, Regel 0 / 1 / Variable / Negation, Decoder = Minterme, Segmenttabelle
+
+::: notes
+Für das Selbststudium bis Termin 8 sind die Aufgaben 4 bis 6 des Übungsblatts 7 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Sie realisieren Segment a der Anzeige mit einem 8-zu-1-Multiplexer und nutzen dabei die Pseudotetraden; im zweiten Teil reicht ein 4-zu-1-Multiplexer, wenn an den Dateneingängen Funktionen zweier Variablen stehen dürfen. In Aufgabe 5 bauen Sie einen 3-zu-8-Decoder aus zwei Decodern der Übung B auf und leiten die Gleichungen des Prioritätsencoders her. In Aufgabe 6 prüfen Sie zwei Ihrer Lösungen in Digital mit Testfällen.
+
+Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie. Zu Beginn von Termin 8 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um die Gleichung des Multiplexers, die Regel für die Dateneingänge mit Restvariable, den Zusammenhang zwischen Decoder und Mintermen und die Segmenttabelle mit der Kursfestlegung für 6, 7 und 9. Zum Nachlesen eignen sich bei Fricke das Kapitel „Multiplexer und Code-Umsetzer“, bei Gehrke/Winzker das Kapitel „Schaltungsstrukturen“.
+:::
+
+## Ausblick auf Termin 8
+
+- Kapitel 2: Schaltwerke, also Schaltungen mit Speicher
+- Ein Taster schaltet eine Lampe ein, ein zweiter aus; nach dem Loslassen bleibt der Zustand. Geht das ohne Rückführung?
+- RS-Latch, zustands- und flankengesteuerte Speicherelemente, prellende Taster
+
+::: notes
+Mit Termin 7 endet das erste Kapitel. Alle bisherigen Schaltungen waren Schaltnetze: Ihre Ausgänge hängen nur von den aktuellen Eingängen ab. Auch der Demultiplexer im Kurzcheck vergisst sofort, welcher Ausgang zuvor gewählt war.
+
+Termin 8 beginnt das zweite Kapitel mit Schaltungen, die sich etwas merken. Die Einstiegsfrage: Ein Taster soll eine Lampe einschalten, ein zweiter sie ausschalten, und nach dem Loslassen beider Taster soll die Lampe ihren Zustand behalten. Überlegen Sie bis dahin, ob sich das mit den bisherigen Gattern ohne Rückführung eines Ausgangs auf einen Eingang bauen lässt. Danach lernen Sie das RS-Latch kennen, unterscheiden zustands- und flankengesteuerte Speicherelemente und untersuchen, was ein prellender Taster an einem Speicherelement bewirkt.
+:::

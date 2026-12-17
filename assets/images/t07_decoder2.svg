@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="490" viewBox="0 0 620 490" role="img">
+<title>2-zu-4-Decoder aus Gattern</title>
+<desc>Zwei Eingänge x1 und x0 kommen von oben als senkrechte Leitungen. Vier UND-Gatter untereinander erhalten jeweils x1 am oberen und x0 am unteren Eingang; Negationskreise an den Eingängen stehen dort, wo die Variable im zugehörigen Code 0 ist. Von oben nach unten: y0 mit beiden Eingängen negiert (Code 00), y1 mit negiertem x1 (Code 01), y2 mit negiertem x0 (Code 10), y3 ohne Negation (Code 11). Punkte markieren die Abzweigungen; die Leitungen von x0 kreuzen die senkrechte Leitung von x1 ohne Verbindung.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="620" height="490" fill="#FFFFFF"/>
+<polyline class="wire" points="190.0,42.0 190.0,390.0 290.0,390.0"/>
+<polyline class="wire" points="130.0,42.0 130.0,430.0 290.0,430.0"/>
+<polyline class="wire" points="190.0,90.0 278.0,90.0"/>
+<polyline class="wire" points="130.0,130.0 278.0,130.0"/>
+<polyline class="wire" points="190.0,190.0 278.0,190.0"/>
+<polyline class="wire" points="130.0,230.0 290.0,230.0"/>
+<polyline class="wire" points="190.0,290.0 290.0,290.0"/>
+<polyline class="wire" points="130.0,330.0 278.0,330.0"/>
+<polyline class="wire" points="350.0,110.0 430.0,110.0"/>
+<polyline class="wire" points="350.0,210.0 430.0,210.0"/>
+<polyline class="wire" points="350.0,310.0 430.0,310.0"/>
+<polyline class="wire" points="350.0,410.0 430.0,410.0"/>
+<rect class="gate" x="290.0" y="70.0" width="60" height="80.0"/>
+<text x="320.0" y="119.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="284.0" cy="90.0" r="6"/>
+<circle class="neg" cx="284.0" cy="130.0" r="6"/>
+<rect class="gate" x="290.0" y="170.0" width="60" height="80.0"/>
+<text x="320.0" y="219.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="284.0" cy="190.0" r="6"/>
+<rect class="gate" x="290.0" y="270.0" width="60" height="80.0"/>
+<text x="320.0" y="319.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="neg" cx="284.0" cy="330.0" r="6"/>
+<rect class="gate" x="290.0" y="370.0" width="60" height="80.0"/>
+<text x="320.0" y="419.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="dot" cx="190.0" cy="90.0" r="5"/>
+<circle class="dot" cx="130.0" cy="130.0" r="5"/>
+<circle class="dot" cx="190.0" cy="190.0" r="5"/>
+<circle class="dot" cx="130.0" cy="230.0" r="5"/>
+<circle class="dot" cx="190.0" cy="290.0" r="5"/>
+<circle class="dot" cx="130.0" cy="330.0" r="5"/>
+<text x="442.0" y="118.0" font-size="22" text-anchor="start" font-weight="600">y<tspan font-size="15" dy="6.6">0</tspan></text>
+<text style="fill: #656D76" x="482.0" y="118.0" font-size="19" text-anchor="start" font-weight="normal">(Code 00)</text>
+<text x="442.0" y="218.0" font-size="22" text-anchor="start" font-weight="600">y<tspan font-size="15" dy="6.6">1</tspan></text>
+<text style="fill: #656D76" x="482.0" y="218.0" font-size="19" text-anchor="start" font-weight="normal">(Code 01)</text>
+<text x="442.0" y="318.0" font-size="22" text-anchor="start" font-weight="600">y<tspan font-size="15" dy="6.6">2</tspan></text>
+<text style="fill: #656D76" x="482.0" y="318.0" font-size="19" text-anchor="start" font-weight="normal">(Code 10)</text>
+<text x="442.0" y="418.0" font-size="22" text-anchor="start" font-weight="600">y<tspan font-size="15" dy="6.6">3</tspan></text>
+<text style="fill: #656D76" x="482.0" y="418.0" font-size="19" text-anchor="start" font-weight="normal">(Code 11)</text>
+<text x="190.0" y="32.0" font-size="22" text-anchor="middle" font-weight="600">x<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="130.0" y="32.0" font-size="22" text-anchor="middle" font-weight="600">x<tspan font-size="15" dy="6.6">0</tspan></text>
+</svg>
