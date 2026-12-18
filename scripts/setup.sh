@@ -36,7 +36,9 @@ mkdir -p "$toolchain_dir/downloads"
 download() {
   local url="$1" file="$2" digest="$3"
   if [[ ! -f "$file" ]]; then
-    curl --fail --location --silent --show-error --retry 3 --connect-timeout 15 --max-time 600 "$url" -o "$file.partial"
+    # Wiederholungen mit Pause überbrücken kurze Ausfälle eines Servers (etwa Zeitüberschreitung beim TLS-Aufbau).
+    curl --fail --location --silent --show-error --retry 6 --retry-delay 10 --retry-connrefused \
+      --connect-timeout 15 --max-time 600 "$url" -o "$file.partial"
     mv "$file.partial" "$file"
   fi
   printf '%s  %s\n' "$digest" "$file" | sha256sum --check --status || {

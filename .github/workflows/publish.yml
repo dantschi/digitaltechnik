@@ -40,6 +40,15 @@ jobs:
       - name: Install system dependencies
         run: bash scripts/setup.sh --system-deps
 
+      # Heruntergeladene Archive zwischenspeichern, damit ein kurzer Ausfall eines
+      # Download-Servers den Build nicht abbricht. setup.sh prüft jede Datei weiterhin
+      # gegen ihre SHA-256-Prüfsumme aus scripts/toolchain.env.
+      - name: Cache toolchain downloads
+        uses: actions/cache@v4
+        with:
+          path: .tools/downloads
+          key: toolchain-downloads-${{ runner.os }}-${{ hashFiles('scripts/toolchain.env') }}
+
       - name: Set up pinned toolchain
         run: bash scripts/setup.sh
 
@@ -78,6 +87,15 @@ jobs:
         with:
           name: course-materials
           path: _site/
+
+      # Heruntergeladene Archive zwischenspeichern, damit ein kurzer Ausfall eines
+      # Download-Servers den Build nicht abbricht. setup.sh prüft jede Datei weiterhin
+      # gegen ihre SHA-256-Prüfsumme aus scripts/toolchain.env.
+      - name: Cache toolchain downloads
+        uses: actions/cache@v4
+        with:
+          path: .tools/downloads
+          key: toolchain-downloads-${{ runner.os }}-${{ hashFiles('scripts/toolchain.env') }}
 
       # Für das Veröffentlichen der fertigen Dateien genügen Quarto und Git.
       - name: Set up pinned Quarto
