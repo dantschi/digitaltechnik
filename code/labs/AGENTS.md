@@ -4,11 +4,11 @@ Diese Regeln ergänzen die [Projektregeln](../../AGENTS.md) und die jeweils pass
 
 ## Aufbau und Lernziel
 
-- Ordne jedes Projekt über dieselbe Blattkennung zu: `code/labs/lab_NN_thema/` gehört zu `labs/lab_NN_thema.qmd`. Verwende `README.md`, `lab.json`, `starter/`, `solution/` und `tests/` gemäß [technischer Anleitung](../../TEMPLATE.md#programmieraufgaben-mit-startcode).
+- Ordne jedes Projekt über dieselbe Blattkennung zu: `code/labs/lab_NN_thema/` gehört zu `labs/lab_NN_thema.qmd`. Verwende `README.md`, `lab.json`, `starter/`, `solution/` und optional `tests/` gemäß [technischer Anleitung](../../TEMPLATE.md#programmieraufgaben-mit-startcode). Ob Studierende öffentliche Tests erhalten oder ihre Ergebnisse an erwarteten Ausgaben im Aufgabenblatt kontrollieren, legt der Kurs fest.
 - Halte Aufgabenstellung, nummerierte TODOs, vorgegebene Schnittstellen und Tests konsistent. Beschreibe in der aufgabenspezifischen README Einrichtung, genaue Befehle, erlaubte Änderungen, erwartete Ergebnisse und den Ausgangszustand. Berücksichtige Bearbeitungszeit und Vorkenntnisse.
 - Beabsichtigt unvollständiger Startcode ist für seinen Lehrzweck korrekt. TODOs dürfen offen bleiben und sind bei Review, Build oder allgemeiner Fehlerbehebung nicht eigenmächtig zu lösen. Eine ausdrücklich beauftragte Bearbeitung der Übungsaufgabe darf sie dagegen ausfüllen.
 - Startcode muss standardmäßig übersetzbar bzw. importierbar sein. Noch fehlende Funktionen dürfen klar gekennzeichnete Fehler auslösen. Sind Übersetzungsfehler selbst Teil des Lernziels, dokumentiere und prüfe genau diesen abweichenden Ausgangszustand.
-- Referenzlösung und Startcode verwenden dieselben Schnittstellen. Die Referenzlösung muss die Aufgabenstellung erfüllen und die vorgesehenen Tests erfolgreich bestehen. Die PDF-Musterlösung muss mit ihr übereinstimmen.
+- Referenzlösung und Startcode verwenden dieselben Schnittstellen. Die Referenzlösung muss die Aufgabenstellung erfüllen, die vorgesehenen Tests erfolgreich bestehen und die im Aufgabenblatt angegebenen erwarteten Ausgaben erzeugen. Die PDF-Musterlösung muss mit ihr übereinstimmen.
 
 ## Werkzeug- und Testvertrag
 
@@ -19,6 +19,6 @@ Diese Regeln ergänzen die [Projektregeln](../../AGENTS.md) und die jeweils pass
 
 ## Studierendenpaket
 
-- `student_files` ist die ausdrückliche Liste der auszuliefernden Dateien. Sie enthält die Anleitung, den Startcode, erforderliche Projektdaten und freigegebene Tests. Nimm keine Referenzlösung, internen Tests, Zugangsdaten, Caches oder Buildreste in diese Liste auf.
+- `student_files` ist die ausdrückliche Liste der auszuliefernden Dateien. Sie enthält die Anleitung, den Startcode, erforderliche Projektdaten und gegebenenfalls freigegebene Tests. Nimm keine Referenzlösung, internen Tests, Zugangsdaten, Caches oder Buildreste in diese Liste auf.
 - Erzeuge das ZIP über den gemeinsamen Build und prüfe die tatsächlich entpackte Datei nochmals mit dem Startervertrag. Alle benötigten Projektdateien müssen enthalten sein; das Paket darf keine Dateien aus dem ursprünglichen Checkout benötigen.
 - Das Quarto-Profil `solution` steuert die PDF-Ausgabe. Es verbirgt weder Quellcode noch Referenzlösungen im Git-Repository. In einem öffentlichen Repository ist auch `solution/` öffentlich lesbar; vertrauliche oder später freizugebende Lösungen benötigen eine dafür geeignete getrennte Ablage.

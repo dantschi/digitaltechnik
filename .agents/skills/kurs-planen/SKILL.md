@@ -13,7 +13,7 @@ Der Auftrag umfasst Kursrahmen und Planung; konkrete Einheiten oder Übungsblät
 Vor Beginn lesen:
 
 - [Gemeinsame Arbeitsweise](../references/arbeitsweise.md) und [Projektregeln](../../../AGENTS.md)
-- [Kursstartseite](../../../README.md), [Projektkonfiguration](../../../_quarto.yml)
+- [Kursstartseite](../../../README.md), [Kursplan](../../../KURSPLAN.md), [Projektkonfiguration](../../../_quarto.yml)
   und [Einrichtungsanleitung](../../../TEMPLATE.md)
 - Einschlägige Abschnitte der [Fachregeln](../../../FACHREGELN.md)
 - [Kursglossar](../../../GLOSSAR.md) mit bereits eingeführten Begriffen
@@ -25,7 +25,7 @@ Zuerst bereits dokumentierte Vorgaben und die vorhandene Kursstruktur auswerten.
 Für eine belastbare Planung werden insbesondere benötigt:
 
 - Modulname/-kürzel, Semester/Studienrichtung und vorausgesetzte Kenntnisse
-- Verfügbare Präsenz- und Selbstlernzeit, Terminstruktur und Prüfungsform
+- Verfügbare Präsenz- und Selbstlernzeit, Selbststudium je Übungsblatt, Terminstruktur und Prüfungsform; bei Quizzen die Antwortzeit je Frage
 - Fachschwerpunkte, verbindliche Lernziele, Literatur und Werkzeuge
 - Inhaltlich nötige Sprache/Standard, Plattform/Architektur, Toolchain und Zeitmodell
 
@@ -42,7 +42,8 @@ Wenn eine solche Umstrukturierung bereits beauftragt ist, sie vollständig ausar
 
 1. **Ausgangslage erfassen.** Kurskontext, vorhandene Lernziele und Inhalte mit tatsächlichen Vorgaben abgleichen.
    Fachliche Lücken, Doppelungen und Abhängigkeiten erfassen; bestehende Nutzeränderungen berücksichtigen.
-2. **Kursrahmen dokumentieren.** In `README.md` den Abschnitt „Kursrahmen und Lernziele“ anlegen oder pflegen.
+2. **Kursrahmen dokumentieren.** In `README.md` den Abschnitt „Kursrahmen und Lernziele“ als knappe Übersicht für Studierende pflegen;
+   Grundlagen der Planung mit Quellen, Zeitbudget und Abdeckung des Modulhandbuchs in `KURSPLAN.md` ausarbeiten.
    Verbindliche Vorgaben, didaktische Entscheidungen und offene Annahmen unterscheidbar halten.
    Offene Template-Platzhalter nicht mit erfundenen Kursdaten füllen.
 3. **Lernziele formulieren.** Wenige überprüfbare Ziele für das Modul und die einzelnen Einheiten entwickeln.
@@ -61,8 +62,9 @@ Wenn eine solche Umstrukturierung bereits beauftragt ist, sie vollständig ausar
 5. **Zeitbudget prüfen.** Erklärung, aktive Bearbeitung, Fragen, Besprechung und Selbststudium berücksichtigen.
    Geplante Zeiten summieren und mit den vorhandenen Stunden abgleichen.
    Bei Überlastung begründete Prioritäten und mögliche Kürzungen benennen; keine zusätzliche Lehrzeit voraussetzen.
-6. **Kursdokumentation pflegen.** Die Planung passend in die vorhandene README-Struktur integrieren.
-   Eine separate Planungsdatei nur anlegen, wenn sie angefordert ist oder für den Umfang sinnvoll ist; von README verlinken.
+6. **Kursdokumentation pflegen.** Die ausführliche Planung in der vorhandenen Gliederung von `KURSPLAN.md` festhalten,
+   die studierendenseitige Kurzfassung in der README-Kursübersicht. Kursbezogene Abweichungen von allgemeinen Regeln
+   in den Abschnitt „Kursspezifische Festlegungen“ eintragen, nicht in `AGENTS.md`, Bereichsregeln oder Skills.
    Modulbezüge und Titel in `_quarto.yml` konsistent halten; den README-Include in `index.qmd` erhalten.
    Technische Template-Dokumentation und Theme nicht für Kursinhalte umgestalten.
 7. **Materialstatus kenntlich machen.** Bereits vorhandene Quellen und echte Ausgabepfade prüfen.
@@ -82,7 +84,7 @@ Wenn eine solche Umstrukturierung bereits beauftragt ist, sie vollständig ausar
 
 ## Ergebnisse
 
-- Zentraler Kursrahmen mit nachvollziehbaren Quellen, Annahmen und offenen Angaben
+- Kursrahmen in `README.md` und ausführliche Planung in `KURSPLAN.md` mit nachvollziehbaren Quellen, Annahmen und offenen Angaben
 - Zeitlich stimmige Einheitenplanung mit messbaren Lernzielen und passenden Übungen/Verständnisprüfungen
 - Konsistente README-Kursübersicht und erforderliche Modulbezüge in der Konfiguration
 - Kurzer Bericht über Entscheidungen, tatsächliche Prüfungen und noch benötigte Kursinformationen

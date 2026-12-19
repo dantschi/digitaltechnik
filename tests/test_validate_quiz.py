@@ -7,6 +7,7 @@ import io
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,13 +142,18 @@ class ValidateQuizTests(unittest.TestCase):
         row[0] = "x" * quiz.MAX_QUESTION
         self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
 
-    def test_notation_hint_is_not_counted(self):
+    def test_fixed_notation_hint_is_not_counted_when_configured(self):
+        hint = "¬ steht für den Überstrich."
         row = valid_question()
-        row[0] = f"{quiz.NOTATION_HINT} " + "x" * quiz.MAX_QUESTION
-        self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
-        row[0] = "Vorab: " + row[0]
-        _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
-        self.assertTrue(any("Fragetext hat" in e for e in errors))
+        row[0] = f"{hint} " + "x" * quiz.MAX_QUESTION
+        with mock.patch.object(quiz, "FIXED_NOTATION_HINTS", ()):
+            _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+        self.assertTrue(any("Fragetext hat" in e for e in errors), "ohne Konfiguration zählt der Hinweis mit")
+        with mock.patch.object(quiz, "FIXED_NOTATION_HINTS", (hint,)):
+            self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
+            row[0] = "Vorab: " + row[0]
+            _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+            self.assertTrue(any("Fragetext hat" in e for e in errors), "nur ein Hinweis am Anfang entfällt")
 
     def test_option_and_total_limits_fail(self):
         row = valid_question()
@@ -156,14 +162,72 @@ class ValidateQuizTests(unittest.TestCase):
         self.assertTrue(any("Antwort 3 hat" in e for e in errors))
         row = valid_question()
         row[0] = "x" * quiz.MAX_QUESTION
-        row[2], row[4], row[6], row[8] = ("a" * 20, "b" * 20, "c" * 20, "d" * 21)
+        rest = quiz.MAX_TOTAL - quiz.MAX_QUESTION + 1
+        parts = [rest // 4 + (1 if i < rest % 4 else 0) for i in range(4)]
+        self.assertLessEqual(max(parts), quiz.MAX_OPTION)
+        row[2], row[4], row[6], row[8] = ("a" * parts[0], "b" * parts[1], "c" * parts[2], "d" * parts[3])
         _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
         self.assertEqual(len(errors), 1)
-        self.assertIn("zusammen 201 Zeichen", errors[0])
+        self.assertIn(f"zusammen {quiz.MAX_TOTAL + 1} Zeichen", errors[0])
+
+    def test_limits_default_to_course_constants(self):
+        # Kurse dürfen die Standardwerte ändern; Limits() und CLI folgen ihnen.
+        self.assertEqual(tuple(quiz.Limits()), (quiz.MAX_QUESTION, quiz.MAX_OPTION, quiz.MAX_TOTAL))
+        self.assertTrue(all(value > 0 for value in quiz.Limits()))
+
+    @mock.patch.multiple(quiz, MAX_QUESTION=120, MAX_OPTION=60, MAX_TOTAL=300)
+    def test_custom_limits_via_argument_and_cli(self):
+        row = valid_question()
+        row[0] = "x" * 100
+        row[2] = "y" * 50
+        path = self.write([quiz.HEADER, row])
+        self.assertEqual(quiz.validate_file(path), (1, []))
+        _, errors = quiz.validate_file(path, limits=quiz.Limits(120, 45, 200))
+        self.assertTrue(any("Antwort 1 hat 50" in e for e in errors))
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(quiz.main([str(path)]), 0)
+            self.assertEqual(quiz.main(["--max-option", "45", str(path)]), 1)
+            self.assertEqual(quiz.main(["--max-frage", "99", str(path)]), 1)
+            self.assertEqual(quiz.main(["--max-gesamt", "150", str(path)]), 1)
+            with self.assertRaises(SystemExit):
+                quiz.main(["--max-gesamt", "0", str(path)])
+
+    def test_trailing_notation_hint_is_not_counted_when_configured(self):
+        hint = "(␣ steht für ein Leerzeichen)"
+        row = valid_question()
+        row[0] = "x" * quiz.MAX_QUESTION + " " + hint
+        with mock.patch.object(quiz, "FIXED_NOTATION_HINTS", ()):
+            _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+        self.assertTrue(any("Fragetext hat" in e for e in errors))
+        with mock.patch.object(quiz, "FIXED_NOTATION_HINTS", (hint,)):
+            self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
+
+    def test_significant_whitespace_must_be_visible(self):
+        for index, value in [(4, "|  -2.5|"), (6, "-2.5 "), (2, " Antwort"), (0, "Frage\tmit Tab?"), (10, "Zwei  Leerzeichen")]:
+            with self.subTest(index=index, value=value):
+                row = valid_question()
+                row[index] = value
+                _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+                self.assertTrue(any("Leerzeichen" in e and "␣" in e for e in errors))
+        row = valid_question()
+        row[0] = "Ausgabe? (␣ steht für ein Leerzeichen)"
+        row[4] = "|␣␣-2.5|"
+        self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
+
+    def test_double_pipe_must_be_replaced(self):
+        for index in [0, 2, 10]:
+            with self.subTest(index=index):
+                row = valid_question()
+                row[index] = "Wert von a || b?"
+                _, errors = quiz.validate_file(self.write([quiz.HEADER, row]))
+                self.assertTrue(any("||" in e and "‖" in e for e in errors))
+        row = valid_question()
+        row[0] = "Wert von a ‖ b? (‖ steht für das logische ODER)"
+        self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
 
     def test_explanation_length_is_not_limited(self):
         row = valid_question()
-        row[10] = "Lange Erläuterung. " * 40
+        row[10] = ("Lange Erläuterung. " * 40).strip()
         self.assertEqual(quiz.validate_file(self.write([quiz.HEADER, row])), (1, []))
 
     def test_length_check_can_be_disabled(self):

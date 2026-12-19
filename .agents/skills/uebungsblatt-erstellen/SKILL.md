@@ -48,8 +48,9 @@ Bereits beauftragte Änderungen direkt ausarbeiten; das Blatt nicht an einer Zwi
 3. **Aufgaben formulieren.** Voraussetzungen, benötigte Hilfsmittel, Eingaben und erwartete Arbeitsergebnisse angeben.
    Relevante Randbedingungen, Darstellungen und Bewertungskriterien verständlich beschreiben.
    Aufgaben müssen mit den bereitgestellten Informationen lösbar sein.
-   Den Umfang der Aufgaben für das Selbststudium an der Festlegung im Kursplan ausrichten (in diesem Kurs etwa 1 h je Übungsblatt zusätzlich zu den Präsenzübungen); keine zusätzlichen Vertiefungsaufgaben darüber hinaus.
-   Keinen Platz für Lösungen der Studierenden vorsehen (keine Abschnitte wie „Ihre Lösung“, Leerzeilen oder Freiflächen); die Studierenden lösen auf eigenen Blättern.
+   Den Umfang der Aufgaben für das Selbststudium an dem im Kursrahmen festgelegten Selbststudium je Übungsblatt ausrichten; darüber hinaus keine zusätzlichen Vertiefungsaufgaben aufnehmen.
+   Ist kein Umfang festgelegt, die geschätzte Bearbeitungszeit als Annahme kennzeichnen und eine Festlegung im Kursrahmen vorschlagen.
+   Keinen Platz für Lösungen der Studierenden vorsehen (keine Abschnitte wie „Ihre Lösung“ oder „Ihre Antwort“, keine Leerzeilen, Freiflächen oder `\vspace`); die Studierenden lösen auf eigenen Blättern bzw. in eigenen Notizen.
    Tabellen, Diagramme oder Vorlagen, die als Teil der Aufgabe ergänzt werden sollen, bleiben zulässig.
    Für Transfer bekanntes Wissen auf eine neue Situation, einen Ablauf, eine Fehlerdiagnose, eine Begründung oder veränderte Annahmen anwenden lassen;
    bloße Folienparaphrasen und Zahlenwechsel als Wiederholung einordnen.
@@ -85,9 +86,9 @@ Bereits beauftragte Änderungen direkt ausarbeiten; das Blatt nicht an einer Zwi
    Fehlende Einrichtung anhand der technischen Anleitung herstellen; Renderfehler beheben.
 8. **Lösungstrennung kontrollieren.** Beide frisch erzeugten PDFs öffnen und ihren Text/Inhalt vergleichen.
    Prüfen, dass Lösungen und Lösungskennzeichnungen nur in der Musterlösung erscheinen.
-   Zusätzlich Aufgaben, Abbildungen, Formeln, Arbeitsraum und Seitenumbrüche auf Vollständigkeit und Lesbarkeit prüfen.
+   Zusätzlich Aufgaben, Abbildungen, Formeln, Codeblöcke und Seitenumbrüche auf Vollständigkeit und Lesbarkeit prüfen.
    Eine bloße Existenzprüfung oder Suche nach dem Wort „Musterlösung“ reicht nicht aus.
-9. **Einbindung und Abschluss.** Bei Bedarf Kursübersicht auf die beiden vorgesehenen Ausgabepfade ergänzen.
+9. **Einbindung und Abschluss.** Bei Bedarf die passende Tabelle der Kursübersicht ergänzen: Übungsblätter unter „Vorlesung mit Übungen“, Laboranleitungen in der Labortabelle, jeweils mit beiden vorgesehenen Ausgabepfaden.
    `python3 scripts/build-materials.py all` als vollständigen Projektcheck ausführen.
    Änderungen, tatsächliche Prüfungen und verbleibende Grenzen knapp berichten.
 
@@ -103,19 +104,21 @@ Bereits beauftragte Änderungen direkt ausarbeiten; das Blatt nicht an einer Zwi
 
 1. Lege `code/labs/lab_NN_thema/` passend zur Blattkennung an. Lies bei vorhandenen
    Projekten zuerst README, Manifest und Code; erhalte Struktur und Schnittstellen.
-2. Entwickle Aufgabenstellung, öffentliche Tests und Referenzlösung gemeinsam.
+2. Entwickle Aufgabenstellung, öffentliche Tests bzw. erwartete Ausgaben und Referenzlösung gemeinsam.
+   Öffentliche Tests unter `tests/` sind optional; ohne sie nennt das Blatt erwartete
+   Ausgaben für konkrete Eingaben einschließlich Randfällen, und die Referenzlösung muss sie erzeugen.
    Prüfe die Referenzlösung einschließlich relevanter Randfälle und leite daraus
    den Startcode mit klar zugeordneten TODOs wie `TODO: Aufgabe 1` ab.
    Der Startcode ist standardmäßig importierbar bzw. übersetzbar, aber fachlich noch unvollständig.
 3. Schreibe eine Anleitung, die auch außerhalb des Checkouts im entpackten Paket
    funktioniert. Benenne Sprache/Version, Startbefehle, zu bearbeitende Dateien,
-   Lernziele und erwartete anfängliche Testergebnisse.
+   Lernziele und erwartete anfängliche Testergebnisse bzw. Ausgaben.
 4. Pflege `lab.json` nach den Paketkonventionen: Laufzeitprüfung, ausdrückliche
    `student_files` und `solution_files` sowie benannte Befehle mit getrennten
    Erwartungen für `starter` und `solution`. Nicht erfolgreiche Startertests
    benötigen zusätzlich zum Rückgabecode ein exakt passendes JSON-Testprotokoll.
    Ein unerwarteter Fehler darf nicht durch einen allgemeinen Fehlerstatus kaschiert werden.
-5. Verlinke im Blatt dasselbe Startcode-ZIP wie in der Kursübersicht:
+5. Verlinke im Blatt dasselbe Startcode-ZIP wie in der Labortabelle der Kursübersicht:
    `_site/labs/lab_NN_thema-startcode.zip` ist der öffentliche Build-Pfad.
    Aus einer `.qmd` direkt unter `labs/` lautet der relative Link `lab_NN_thema-startcode.zip`.
 6. Baue mit `python3 scripts/build-materials.py labs` bzw. abschließend `all`.

@@ -65,7 +65,7 @@ python3 .agents/skills/quiz-erstellen/scripts/validate_quiz.py quizacademy/datei
 ```
 
 Ersetze den Beispielpfad durch die tatsächlich geprüften Dateien. Ein erfolgreicher
-Validatorlauf belegt Format und Zeichengrenzen, nicht die fachliche Eindeutigkeit der Antworten.
+Validatorlauf belegt Format, darstellbare Leer- und Sonderzeichen sowie Zeichengrenzen, nicht die fachliche Eindeutigkeit der Antworten.
 
 ## Frische Ausgaben kontrollieren
 

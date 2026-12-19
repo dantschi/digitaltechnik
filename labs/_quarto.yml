@@ -17,3 +17,16 @@ format:
       - left=25mm
       - right=25mm
       - bottom=25mm
+    include-in-header:
+      - text: |
+          % Codeblöcke: Zeilenumbruch mit Fortsetzungspfeil statt Abschneiden am Rand (fvextra,
+          % siehe TEXLIVE_EXTRA_PACKAGES) und etwas kleinere Schrift. Highlighting erfasst Blöcke
+          % mit Sprachangabe einschließlich text (nur definiert, wenn das Dokument solche Blöcke
+          % enthält), verbatim die Blöcke ohne Sprachangabe.
+          \usepackage{fvextra}
+          \AtBeginDocument{%
+            \ifcsname Highlighting\endcsname
+              \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,fontsize=\small}%
+            \fi
+            \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,fontsize=\small}%
+          }
