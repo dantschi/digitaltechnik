@@ -141,8 +141,9 @@ def _manifest(path: Path) -> dict:
         _error(context, f"invalid runtime.output_pattern: {exc}")
     student = _files(document["student_files"], "student", f"{context} student_files")
     _files(document["solution_files"], "solution", f"{context} solution_files")
-    if "README.md" not in student or not any(p.startswith("starter/") for p in student) or not any(p.startswith("tests/") for p in student):
-        _error(context, "student_files must include README.md and files below starter/ and tests/")
+    # Public tests below tests/ are optional: a course may instead state expected outputs in the sheet.
+    if "README.md" not in student or not any(p.startswith("starter/") for p in student):
+        _error(context, "student_files must include README.md and files below starter/")
     checks = document["checks"]
     if not isinstance(checks, list) or not checks:
         _error(context, "checks must be a nonempty array")

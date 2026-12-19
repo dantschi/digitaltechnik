@@ -275,6 +275,7 @@ raise SystemExit(bool(failures))
             lambda d: d["checks"][0]["starter"].update(json=[]),
             lambda d: d["student_files"].append("starter/SEARCH.py"),
             lambda d: d["student_files"].remove("README.md"),
+            lambda d: d.update(student_files=["README.md", "tests/check.py"]),
             lambda d: d.update(solution_files=["starter/search.py"]),
         ]
         for mutate in mutations:
@@ -284,6 +285,17 @@ raise SystemExit(bool(failures))
                 self.save_manifest(document)
                 with self.assertRaises(programming.ProgrammingLabError):
                     self.build()
+
+    def test_public_tests_are_optional(self):
+        self.fixture()
+        (self.lab / "tests/check.py").unlink()
+        self.document["student_files"] = ["README.md", "starter/search.py"]
+        self.document["checks"] = [self.document["checks"][0]]
+        self.save_manifest(self.document)
+        packages = self.build()
+        archive = next(iter(packages.values()))
+        with zipfile.ZipFile(archive) as bundle:
+            self.assertEqual(sorted(bundle.namelist()), [f"{self.lab_id}/README.md", f"{self.lab_id}/starter/search.py"])
 
     def test_duplicate_json_keys_and_case_colliding_outputs_are_rejected(self):
         self.fixture()

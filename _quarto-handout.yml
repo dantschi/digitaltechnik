@@ -1,12 +1,12 @@
 # =============================================================================
 # Profil „handout“ — Studierenden-Skript als PDF (Hochformat)
 # Aufruf:
-#   quarto render vorlesungen/01_einfuehrung_zahlensysteme.qmd --profile handout --to pdf
+#   quarto render vorlesungen/<NN_thema>.qmd --profile handout --to pdf
 # Ausgabe:
-#   _handout/vorlesungen/01_einfuehrung_zahlensysteme.pdf
+#   _handout/vorlesungen/<NN_thema>.pdf
 #
 # Optional HTML-Handout:
-#   quarto render vorlesungen/01_einfuehrung_zahlensysteme.qmd --profile handout --to revealjs
+#   quarto render vorlesungen/<NN_thema>.qmd --profile handout --to revealjs
 # =============================================================================
 
 project:
@@ -70,6 +70,17 @@ format:
           \AtBeginDocument{%
             \color{softblack}%
             \renewcommand{\normalsize}{\fontsize{11}{14}\selectfont\color{softblack}}%
+          }
+          % Codeblöcke: Zeilenumbruch mit Fortsetzungspfeil statt Abschneiden am Rand (fvextra,
+          % siehe TEXLIVE_EXTRA_PACKAGES) und etwas kleinere Schrift. Highlighting erfasst Blöcke
+          % mit Sprachangabe einschließlich text (nur definiert, wenn das Dokument solche Blöcke
+          % enthält), verbatim die Blöcke ohne Sprachangabe.
+          \usepackage{fvextra}
+          \AtBeginDocument{%
+            \ifcsname Highlighting\endcsname
+              \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},breaklines,fontsize=\small}%
+            \fi
+            \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,fontsize=\small}%
           }
           \usepackage{sectsty}
           \allsectionsfont{\color{softblack}\bfseries}

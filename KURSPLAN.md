@@ -462,6 +462,17 @@ Laut Modulhandbuch wird das Modul mit einer benoteten Klausur von 120 min geprü
 
 Die Übungen in Präsenz und auf den Übungsblättern verlangen dieselben offenen Lösungswege wie die Klausur; innerhalb jeder Übungsfolge nehmen die Hilfen ab. Die Quizfragen dienen der Wiederholung und Begriffssicherung und ersetzen diese Aufgaben nicht. Das Simulationswerkzeug steht in der Klausur nicht zur Verfügung; Simulationsübungen ergänzen deshalb die Lösung von Hand, ersetzen sie aber nicht. Eine Probeklausur ist vorgesehen (Besprechung in Termin 15).
 
+## Kursspezifische Festlegungen
+
+Diese Festlegungen weichen von den allgemeinen Regeln in [AGENTS.md](AGENTS.md), [FACHREGELN.md](FACHREGELN.md), den Bereichsregeln und den Skills ab oder schärfen sie für diesen Kurs. Sie stehen hier, damit die allgemeinen Regeldateien dem Template entsprechen und spätere Template-Aktualisierungen ohne Konflikte übernommen werden können. Fachliche Korrektheit, Quellenbelege und die Trennung von Lösungen gelten unabhängig davon.
+
+| Bereich | Festlegung | Begründung und Herkunft |
+|---------|------------|-------------------------|
+| Folienlayout | Folien sind in diesem Kurs einspaltig. Zweispaltige Layouts (`:::: {.columns}`) werden nicht verwendet. Was nicht gemeinsam lesbar auf eine Folie passt, wird auf aufeinanderfolgende Folien verteilt; Diagramme und Tabellen nutzen die volle Breite. | Schmale Spalten sind auf dem Beamer schlecht lesbar; bisher in `AGENTS.md`, Abschnitt „Platzknappheit & Layout“ |
+| Schreibweise der Schaltalgebra | Logische Verknüpfungen in Formeln verbindlich mit $\wedge$ (UND), $\vee$ (ODER), Überstrich $\overline{a}$ (NICHT) und $\oplus$ (Exklusiv-Oder). $\cdot$, $+$ und bloßes Nebeneinanderschreiben wie $ab$ bleiben der arithmetischen Multiplikation und Addition vorbehalten, etwa bei Stellenwerten, Bitpositionen oder Generatorpolynomen. Vorrang NICHT vor UND vor ODER. | Unterscheidung von Arithmetik ($1 \vee 1 = 1$, aber $1 + 1 = 2$); bisher als Pflicht in `FACHREGELN.md`, dort jetzt als Empfehlung |
+| Quiz | Antwortzeit 30 s je Frage. Obergrenzen 120 Zeichen für die Frage, 45 je Antwortoption und 200 für Frage und Optionen zusammen; der feste Hinweis „¬ steht für den Überstrich.“ zählt nicht mit. Im Validator als `MAX_OPTION = 45`, `MAX_TOTAL = 200` und `FIXED_NOTATION_HINTS` eingetragen. | Etwa 10 s Lesezeit, ein Drittel der Antwortzeit; strenger als der Template-Standard 120/60/300; bisher in `quizacademy/AGENTS.md` |
+| Übungsblätter | Aufgaben für das Selbststudium umfassen etwa 1 h je Übungsblatt zusätzlich zu den Präsenzübungen; keine zusätzlichen Vertiefungsaufgaben darüber hinaus. | Siehe [Selbststudium](#selbststudium-90-h-laut-modulhandbuch); bisher im Skill `uebungsblatt-erstellen` |
+
 ## Begriffe
 
 Die im Kurs bevorzugten Bezeichnungen und ihre Synonyme stehen im [Kursglossar](GLOSSAR.md). Gliederung, Modulhandbuch und zentrale Literatur verwenden teilweise unterschiedliche Bezeichnungen für dasselbe Konzept, etwa „Zeitablaufdiagramm“, „Impulsdiagramm“ und „Timing-Diagramm“ (Termine 8 und 9 bzw. Anpassungshinweise der Gliederung), „Störabstand“ (Gliederung) und „Störspannungsabstand“ (Modulhandbuch) oder „Schaltnetz“ (Fricke) und „kombinatorische Schaltung“ (Gehrke/Winzker). Das Glossar ordnet diese Bezeichnungen einander zu.

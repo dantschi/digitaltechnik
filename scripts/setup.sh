@@ -36,7 +36,7 @@ mkdir -p "$toolchain_dir/downloads"
 download() {
   local url="$1" file="$2" digest="$3"
   if [[ ! -f "$file" ]]; then
-    # Wiederholungen mit Pause überbrücken kurze Ausfälle eines Servers (etwa Zeitüberschreitung beim TLS-Aufbau).
+    # Retries with a pause bridge short server outages (for example TLS handshake timeouts).
     curl --fail --location --silent --show-error --retry 6 --retry-delay 10 --retry-connrefused \
       --connect-timeout 15 --max-time 600 "$url" -o "$file.partial"
     mv "$file.partial" "$file"
@@ -102,13 +102,16 @@ if [[ ! -f "$rsvg_dir/.installed-sha256" ]] || [[ "$(cat "$rsvg_dir/.installed-s
   mv "$stage" "$rsvg_dir"
 fi
 source "$repo_dir/scripts/activate.sh"
-tlpdb="$toolchain_dir/texlive-$TEXLIVE_VERSION/tlpkg/texlive.tlpdb"
+# A marker per package and checksum makes a changed pin reinstall the package.
+tex_dir="$toolchain_dir/texlive-$TEXLIVE_VERSION"
 for entry in $TEXLIVE_EXTRA_PACKAGES; do
-  package="${entry%%:*}"
-  grep -qx "name $package" "$tlpdb" && continue
+  package="${entry%%:*}" digest="${entry#*:}"
+  [[ ! -f "$tex_dir/.extra-$package-$digest" ]] || continue
   archive="$toolchain_dir/downloads/tlnet-${TEXLIVE_EXTRA_SNAPSHOT//\//-}-$package.tar.xz"
-  download "https://www.texlive.info/tlnet-archive/$TEXLIVE_EXTRA_SNAPSHOT/tlnet/archive/$package.tar.xz" "$archive" "${entry#*:}"
-  tlmgr install --no-depends --file "$archive"
+  download "https://www.texlive.info/tlnet-archive/$TEXLIVE_EXTRA_SNAPSHOT/tlnet/archive/$package.tar.xz" "$archive" "$digest"
+  tlmgr install --reinstall --no-depends --file "$archive"
+  rm -f "$tex_dir/.extra-$package-"*
+  touch "$tex_dir/.extra-$package-$digest"
 done
 quarto --version
 node --version
@@ -116,7 +119,7 @@ node --version
 lualatex --version | head -1
 rsvg-convert --version
 for package in tcolorbox.sty sectsty.sty needspace.sty adjustbox.sty texgyreheros-regular.otf \
-  luatexbase.sty selnolig.sty hyph-de-1996.pat.txt ngerman.ldf; do
+  luatexbase.sty selnolig.sty hyph-de-1996.pat.txt ngerman.ldf fvextra.sty; do
   kpsewhich "$package" >/dev/null || { echo "Missing package in pinned TeX bundle: $package" >&2; exit 1; }
 done
 echo 'Toolchain ready. Run: source scripts/activate.sh'
