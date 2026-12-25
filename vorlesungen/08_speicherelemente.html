@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-contrib/livefigures-0.8.0/livefigures.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Digitaltechnik – Termin 8 · Speicherelemente (Flip-Flops I)</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-fce2adffab6ea46866f61f6520ee039e.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 8 · Speicherelemente (Flip-Flops I)</h1>
+  <p class="subtitle">Digitaltechnik · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="zwei-taster-eine-lampe" class="slide level2">
+<h2>Zwei Taster, eine Lampe</h2>
+<p>Eine Lampe mit zwei Tastern:</p>
+<ul>
+<li>Kurzer Druck auf EIN: Die Lampe leuchtet, auch nach dem Loslassen.</li>
+<li>Kurzer Druck auf AUS: Die Lampe ist aus, auch nach dem Loslassen.</li>
+</ul>
+<p>Lässt sich diese Steuerung als Schaltnetz aus UND-, ODER- und NICHT-Gattern bauen, dessen Ausgang nur von den aktuellen Tasterstellungen abhängt? Begründen Sie.</p>
+<aside class="notes">
+<p>Zu Beginn des Termins haben Sie im Wiederholungsquiz Multiplexer, Decoder und Encoder aufgefrischt. Mit Termin 8 beginnt das zweite Kapitel der Vorlesung. Die Einstiegsfrage zeigt, warum wir dafür etwas grundsätzlich Neues brauchen.</p>
+<p>Die Situation kennen Sie von Maschinen mit Start- und Stopptaster oder vom Aufzugruf: Ein Taster ist ein Schalter, der nur so lange schließt, wie man ihn drückt. Die Lampe soll aber nach einem kurzen Druck dauerhaft leuchten, bis jemand den anderen Taster drückt. Die Eingänge der Steuerung sind die beiden Tastersignale EIN und AUS, jeweils 1 im gedrückten Zustand; der Ausgang ist das Lampensignal. Gefragt ist, ob sich das als Schaltnetz mit den Gattern aus den Terminen 4 bis 7 bauen lässt, also so, dass der Ausgang nur von den aktuellen Tasterstellungen abhängt.</p>
+<p><em>Moderation (ca. 10 min):</em> Drei Minuten allein überlegen, dann zu zweit vergleichen. Bitten Sie um einen Lösungsvorschlag oder um eine Begründung, warum es nicht geht. Hilfreich ist die Anregung, eine Wahrheitstabelle mit den Eingängen EIN und AUS aufzustellen und die Zeile für „beide losgelassen“ auszufüllen. Lösen Sie noch nicht auf; wir kommen nach dem RS-Latch im ersten Abschnitt darauf zurück.</p>
+<p>Zu erwarten ist die Vorstellung, man könne mit genügend Gattern jede gewünschte Funktion als Schaltnetz bauen; schließlich hat der Multiplexer in Termin 7 jede Schaltfunktion realisiert. Andere schlagen vor, die Taster durch einen Schalter mit Rastung zu ersetzen, wie bei der Treppenhausschaltung aus Termin 4; das umgeht die Frage, statt sie zu beantworten, denn ein rastender Schalter speichert seine Stellung mechanisch. Wer die Wahrheitstabelle aufstellt, stößt auf das Problem: Für EIN = AUS = 0 soll die Lampe manchmal leuchten und manchmal nicht. Genau dieser Widerspruch ist der Kern des heutigen Termins.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rückblick-was-wir-aus-termin-4-6-und-7-brauchen" class="slide level2">
+<h2>Rückblick: Was wir aus Termin 4, 6 und 7 brauchen</h2>
+<ul>
+<li>NOR: Ausgang 1 genau dann, wenn alle Eingänge 0 sind; dominierender Wert 1</li>
+<li>NAND: Ausgang 0 genau dann, wenn alle Eingänge 1 sind; dominierender Wert 0</li>
+<li>Stufenmodell: Jedes Gatter reagiert um die Gatterlaufzeit <span class="math inline">\(t_\mathrm{G}\)</span> verzögert; Zeitablaufdiagramm</li>
+<li>Low-aktiv: Signal wirkt bei 0, Name mit Überstrich, etwa <span class="math inline">\(\overline{\mathit{EN}}\)</span></li>
+</ul>
+<aside class="notes">
+<p>Vor dem neuen Stoff sammeln wir, was heute gebraucht wird. Aus Termin 4 kennen Sie NOR und NAND. Ein NOR-Gatter liefert 1 genau dann, wenn alle Eingänge 0 sind. Eine einzige 1 an einem Eingang legt den Ausgang auf 0 fest; deshalb heißt 1 der dominierende Wert des NOR-Gatters. Beim NAND-Gatter ist es umgekehrt: Der Ausgang ist 0 genau dann, wenn alle Eingänge 1 sind, und eine einzige 0 legt ihn auf 1 fest. Heute kommt eine weitere Sichtweise hinzu: Liegt an einem Eingang eines NOR-Gatters 0, wirkt es für den anderen Eingang wie ein Inverter. Beim NAND-Gatter gilt das, wenn ein Eingang 1 ist.</p>
+<p>Aus Termin 6 brauchen wir das Stufenmodell. Jedes Gatter reagiert auf eine Änderung seiner Eingänge erst nach der Gatterlaufzeit <span class="math inline">\(t_\mathrm{G}\)</span>; im Modell haben alle Gatter dieselbe Laufzeit, Leitungen keine. Den Verlauf der Signale über der Zeit haben Sie dort in einem Diagramm verfolgt, das Zeitablaufdiagramm heißt; in der Literatur finden Sie auch Impulsdiagramm oder Timing-Diagramm. Heute wird es zum wichtigsten Werkzeug, weil die Ausgänge der neuen Schaltungen von der Vorgeschichte abhängen.</p>
+<p>Aus Termin 7 kennen Sie low-aktive Signale. Ein low-aktives Signal löst seine Wirkung bei 0 aus; im Namen steht dann ein Überstrich, etwa <span class="math inline">\(\overline{\mathit{EN}}\)</span> für einen low-aktiven Freigabeeingang. Diese Schreibweise brauchen wir für das RS-Latch aus NAND-Gattern.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-8-lernweg" class="slide level2">
+<h2>Termin 8: Lernweg</h2>
+<ol type="1">
+<li>Rückkopplung und RS-Latch → Übung A</li>
+<li>Takt, zustands- und flankengesteuerte Speicherelemente → Übung B</li>
+<li>Prellende Taster entprellen → Übung C</li>
+<li>Abschluss</li>
+</ol>
+<aside class="notes">
+<p>Der Termin hat drei Abschnitte. Im ersten Abschnitt führen wir einen Ausgang auf einen Eingang zurück und erhalten so das einfachste Speicherelement, das RS-Latch. Wir bauen es aus NOR- und aus NAND-Gattern, beschreiben es mit einer Funktionstabelle und verfolgen es im Zeitablaufdiagramm, auch bei der kritischen Eingangskombination. In Übung A vervollständigen Sie ein solches Diagramm.</p>
+<p>Im zweiten Abschnitt kommt der Takt hinzu. Ein getaktetes Latch reagiert nur, solange der Takt 1 ist; das D-Latch speichert ein Datenbit. Wir sehen, warum diese Zustandssteuerung in Ketten von Speicherelementen nicht genügt, und lernen als Abhilfe das flankengesteuerte Flip-Flop kennen. In Übung B bestimmen Sie die Ausgänge getakteter Speicherelemente.</p>
+<p>Im dritten Abschnitt geht es um eine praktische Anwendung des RS-Latches: Mechanische Taster prellen, sie schließen und öffnen beim Betätigen mehrmals. Ein RS-Latch macht daraus ein sauberes Signal. In Übung C analysieren Sie das an einem Zeitablaufdiagramm.</p>
+<p>Übung A ist Aufgabe 1 des Übungsblatts 8, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.</p>
+<p>Zum Titel: Die Gliederung des Kurses fasst die Termine 8 und 9 unter „Flip-Flops“ zusammen. Im Kurs unterscheiden wir genauer: Speicherelemente, die auf Pegel reagieren, heißen Latches; Flip-Flop heißt nur ein Speicherelement, das an einer Taktflanke übernimmt. Heute lernen Sie vor allem Latches kennen und das Flip-Flop über sein Verhalten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-8-lernziele" class="slide level2">
+<h2>Termin 8: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
+<ul>
+<li>das Speicherverhalten eines RS-Latches aus NOR- bzw. NAND-Gattern in einem Zeitablaufdiagramm herleiten, einschließlich der kritischen Eingangskombination,</li>
+<li>zustandsgesteuerte Latches und flankengesteuerte Flip-Flops unterscheiden und das Taktproblem erklären,</li>
+<li>die Wirkung eines prellenden Tasters auf ein Speicherelement analysieren.</li>
+</ul>
+<aside class="notes">
+<p>Das erste Lernziel ist das Kernstück des Termins. Sie sollen für eine gegebene Eingangsfolge den Ausgang eines RS-Latches Intervall für Intervall bestimmen und begründen können, warum er sich ändert oder seinen Wert behält. Dazu gehört die Eingangskombination, bei der beide Eingänge zugleich aktiv sind: Sie sollen angeben können, was dann an den Ausgängen anliegt und wann der Zustand danach unbestimmt ist. Das Vervollständigen von Zeitablaufdiagrammen ist eine typische Klausuraufgabe.</p>
+<p>Das zweite Lernziel betrifft die beiden Arten, wie ein Takt auf ein Speicherelement wirken kann. Ein Latch reagiert während der ganzen Zeit, in der der Takt 1 ist, ein Flip-Flop nur im Augenblick der Taktflanke. Sie sollen diesen Unterschied in einem Zeitablaufdiagramm erkennen und erklären können, warum zustandsgesteuerte Elemente in Ketten Probleme bereiten.</p>
+<p>Das dritte Lernziel verbindet den Stoff mit einer praktischen Erfahrung, die Sie spätestens im Labor oder bei Mikrocontroller-Projekten machen: Ein Tastendruck erzeugt nicht einen sauberen Pegelwechsel, sondern mehrere. Sie sollen angeben können, was ein Speicherelement daraus macht, und begründen, warum die Schaltung mit Wechseltaster und RS-Latch das Prellen unterdrückt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-1-rückkopplung-und-rs-latch" class="slide level2">
+<h2>Abschnitt 1: Rückkopplung und RS-Latch</h2>
+<p>Bisher: Schaltnetze, deren Ausgänge nur von den aktuellen Eingängen abhängen.</p>
+<p>Frage dieses Abschnitts: Wie kann sich eine Schaltung etwas merken?</p>
+<aside class="notes">
+<p>Alle Schaltungen der bisherigen Termine waren Schaltnetze. Ihre Ausgänge hängen, sobald die Laufzeiten abgeklungen sind, nur von den aktuellen Eingängen ab. Ein Schaltnetz vergisst deshalb sofort, welche Eingänge vorher anlagen.</p>
+<p>In diesem Abschnitt führen wir einen Ausgang auf einen Eingang zurück. Wir sehen zuerst an Invertern, was eine solche Rückkopplung bewirken kann: Sie kann eine Schaltung zum Schwingen bringen oder einen Wert festhalten. Aus zwei rückgekoppelten NOR-Gattern entsteht dann das RS-Latch, das einfachste Speicherelement. Wir beschreiben es mit einer Funktionstabelle und einer Gleichung, verfolgen es im Zeitablaufdiagramm, beantworten damit die Einstiegsfrage und untersuchen die kritische Eingangskombination. Zum Schluss bauen wir das Latch aus NAND-Gattern. In Übung A vervollständigen Sie ein Zeitablaufdiagramm.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="schaltnetz-und-schaltwerk" class="slide level2">
+<h2>Schaltnetz und Schaltwerk</h2>
+<ul>
+<li>Schaltnetz: Gleiche Eingänge liefern nach Abklingen der Laufzeiten stets gleiche Ausgänge</li>
+<li>Schaltwerk: Die Ausgänge hängen zusätzlich vom gespeicherten Zustand und damit von der Vorgeschichte ab</li>
+<li>Speicher entsteht durch Rückkopplung: Ein Ausgang wirkt auf einen Eingang derselben Schaltung zurück</li>
+<li>Ohne Schaltwerke kein Zähler, kein Register, kein Prozessor</li>
+</ul>
+<aside class="notes">
+<p>Ein Schaltnetz ist eine Funktion im mathematischen Sinn: Zu jeder Eingangsbelegung gehört genau eine Ausgangsbelegung. Das gilt, sobald alle Signale ihre endgültigen Werte erreicht haben; während der Laufzeiten können sich die Ausgänge kurzzeitig anders verhalten, wie Sie in Termin 6 am Ripple-Carry-Addierer gesehen haben.</p>
+<p>Ein Schaltwerk enthält zusätzlich Speicher. Seine Ausgänge hängen von den aktuellen Eingängen und vom gespeicherten Zustand ab. Dieser Zustand ist das Ergebnis früherer Eingänge, also der Vorgeschichte. Dieselbe Eingangsbelegung kann deshalb zu verschiedenen Zeiten verschiedene Ausgänge liefern. Die Begriffe stehen so in der Kursliteratur: Fricke spricht im Kapitel „Asynchrone Schaltwerke“ und im folgenden Kapitel „Synchrone Schaltwerke“ von Schaltwerken, Gehrke/Winzker nennen sie im Kapitel „Sequenzielle Schaltungen“ sequenzielle Schaltungen; kombinatorische Schaltung ist dort das Gegenstück zum Schaltnetz.</p>
+<p>Gespeichert wird in der Digitaltechnik durch Rückkopplung, auch Rückführung genannt: Ein Ausgang wird auf einen Eingang derselben Schaltung zurückgeführt. Der Ausgang beeinflusst so seine eigene Ursache. Ohne diese Möglichkeit gäbe es keine Zähler, keine Register, die Zwischenergebnisse halten, und keine Prozessoren, die Befehl für Befehl abarbeiten. Diese Bausteine behandeln wir in den folgenden Terminen; heute geht es um das einzelne gespeicherte Bit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="inverter-mit-rückführung" class="slide level2">
+<h2>Inverter mit Rückführung</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t08_rueckkopplung.svg" class="fig-small" alt="Links ein NICHT-Gatter, dessen Ausgang y auf den eigenen Eingang zurückgeführt ist. Rechts zwei NICHT-Gatter im Ring: der Ausgang Q des ersten führt auf das zweite, dessen Ausgang Q quer auf das erste zurückgeführt ist."></p>
+<figcaption>Links ein Inverter mit Rückführung, rechts zwei Inverter im Ring.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Ein Inverter: <span class="math inline">\(y = \overline{y}\)</span> hat keine Lösung, die Schaltung schwingt</li>
+<li>Zwei Inverter: <span class="math inline">\(Q = 0\)</span> und <span class="math inline">\(Q = 1\)</span> sind beide stabil, der Ring hält seinen Wert</li>
+</ul>
+<aside class="notes">
+<p>Bevor wir ein Speicherelement bauen, betrachten wir die einfachsten Rückkopplungen. Links ist der Ausgang eines Inverters auf seinen eigenen Eingang zurückgeführt. Im Gleichgewicht müsste <span class="math inline">\(y = \overline{y}\)</span> gelten, und das erfüllt weder 0 noch 1. Im Stufenmodell sieht man, was stattdessen passiert: Ist <span class="math inline">\(y = 0\)</span>, liefert der Inverter nach <span class="math inline">\(t_\mathrm{G}\)</span> den Wert 1; diese 1 liegt dann am Eingang und erzeugt nach einer weiteren Gatterlaufzeit eine 0, und so fort. Der Ausgang wechselt alle <span class="math inline">\(t_\mathrm{G}\)</span>, die Schaltung schwingt mit der Periodendauer <span class="math inline">\(2\,t_\mathrm{G}\)</span>. Eine reale Schaltung kann dabei auch zwischen den Logikpegeln hängen bleiben. In der Praxis baut man solche Ringoszillatoren absichtlich aus einer ungeraden Zahl von Invertern, etwa um Gatterlaufzeiten zu messen.</p>
+<p>Rechts sind zwei Inverter im Ring verbunden. Ist <span class="math inline">\(Q = 0\)</span>, liefert der zweite Inverter <span class="math inline">\(\overline{Q} = 1\)</span>, und der erste macht daraus wieder <span class="math inline">\(Q = 0\)</span>: Der Zustand bestätigt sich selbst. Dasselbe gilt für <span class="math inline">\(Q = 1\)</span>. Die Schaltung hat also zwei stabile Zustände; man nennt sie bistabil. Sie speichert ein Bit, und zwar so lange, wie sie mit Spannung versorgt wird.</p>
+<p>Es fehlt aber noch etwas Entscheidendes: Der Ring hat keinen Eingang. Man kann den gespeicherten Wert nicht ändern und weiß beim Einschalten nicht, welcher Zustand sich einstellt. Auf der nächsten Folie ersetzen wir die Inverter deshalb durch Gatter mit einem zusätzlichen Eingang.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vom-inverterring-zum-rs-latch" class="slide level2">
+<h2>Vom Inverterring zum RS-Latch</h2>
+<ul>
+<li>NOR mit einem Eingang auf 0 wirkt als Inverter: <span class="math inline">\(\overline{0 \vee x} = \overline{x}\)</span></li>
+<li>NOR mit einem Eingang auf 1 liefert 0, gleich was am anderen Eingang liegt</li>
+<li>Zwei NOR im Ring: Zusatzeingänge auf 0 → der Ring speichert</li>
+<li>Ein Zusatzeingang auf 1 → er erzwingt einen Zustand</li>
+</ul>
+<aside class="notes">
+<p>Wir ersetzen jeden Inverter des Rings durch ein NOR-Gatter mit zwei Eingängen. Ein Eingang jedes Gatters gehört weiter zum Ring, der andere wird zu einem Eingang der Schaltung. Liegt an diesem Zusatzeingang 0, verhält sich das NOR-Gatter wie ein Inverter, denn <span class="math inline">\(\overline{0 \vee x} = \overline{x}\)</span>. Sind beide Zusatzeingänge 0, haben wir also wieder den Inverterring, und der gespeicherte Wert bleibt erhalten.</p>
+<p>Liegt an einem Zusatzeingang 1, liefert dieses NOR-Gatter 0, unabhängig vom Ring, denn 1 ist sein dominierender Wert. Damit lässt sich der Zustand von außen erzwingen. Welcher Zusatzeingang welchen Zustand erzwingt, hängt davon ab, an welchem Gatter er liegt. Der Eingang am Gatter, dessen Ausgang <span class="math inline">\(Q\)</span> heißt, legt <span class="math inline">\(Q\)</span> auf 0, er setzt das Latch also zurück; er heißt R für engl. reset. Der Eingang am anderen Gatter legt <span class="math inline">\(\overline{Q}\)</span> auf 0 und damit über den Ring <span class="math inline">\(Q\)</span> auf 1; er setzt das Latch und heißt S für engl. set.</p>
+<p>Damit haben wir ein Speicherelement mit zwei Eingängen gebaut: Einer setzt es, einer setzt es zurück, und solange beide 0 sind, bleibt der Wert erhalten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rs-latch-aus-nor-gattern" class="slide level2">
+<h2>RS-Latch aus NOR-Gattern</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t08_rs_nor.svg" class="fig-small" alt="Zwei NOR-Gatter übereinander. Das obere erhält R und den zurückgeführten Ausgang des unteren Gatters, sein Ausgang ist Q. Das untere erhält den zurückgeführten Ausgang Q und S, sein Ausgang ist Q quer. Die beiden Rückführungen kreuzen sich ohne Verbindung."></p>
+<figcaption>RS-Latch aus zwei kreuzgekoppelten NOR-Gattern.</figcaption>
+</figure>
+</div>
+<ul>
+<li><span class="math inline">\(S = 1\)</span> setzt: <span class="math inline">\(Q = 1\)</span></li>
+<li><span class="math inline">\(R = 1\)</span> setzt zurück: <span class="math inline">\(Q = 0\)</span></li>
+<li><span class="math inline">\(S = R = 0\)</span>: Das Latch speichert den letzten Wert</li>
+</ul>
+<aside class="notes">
+<p>Das ist die übliche Darstellung des RS-Latches aus NOR-Gattern. Die beiden Gatter sind über Kreuz gekoppelt: Der Ausgang des oberen Gatters führt an einen Eingang des unteren und umgekehrt. Die beiden Rückführungen kreuzen sich in der Zeichnung; an der Kreuzung ist kein Verbindungspunkt, die Leitungen sind also nicht verbunden.</p>
+<p>Das obere Gatter liefert <span class="math inline">\(Q = \overline{R \vee \overline{Q}}\)</span>, das untere <span class="math inline">\(\overline{Q} = \overline{S \vee Q}\)</span>. Mit <span class="math inline">\(S = 1\)</span> wird der untere Ausgang 0; das obere Gatter sieht dann <span class="math inline">\(R = 0\)</span> und <span class="math inline">\(\overline{Q} = 0\)</span> und liefert <span class="math inline">\(Q = 1\)</span>. Mit <span class="math inline">\(R = 1\)</span> wird <span class="math inline">\(Q = 0\)</span> und darüber <span class="math inline">\(\overline{Q} = 1\)</span>. Sind beide Eingänge 0, arbeiten beide Gatter als Inverter und halten den Zustand.</p>
+<p>Zur Benennung: Im Kurs heißt dieses Speicherelement RS-Latch. Viele Bücher sprechen vom RS-Flipflop, in englischsprachiger Literatur ist auch SR-Latch üblich, und in Digital heißt das Bauteil „RS-FlipFlop“. Wir reservieren die Bezeichnung Flip-Flop für Speicherelemente, die nur an einer Taktflanke reagieren; das sehen Sie im zweiten Abschnitt. Der zweite Ausgang heißt <span class="math inline">\(\overline{Q}\)</span>, weil er normalerweise den negierten Wert von <span class="math inline">\(Q\)</span> liefert. „Normalerweise“ ist hier wichtig: Bei einer Eingangsbelegung stimmt das nicht, dazu gleich mehr.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="funktionstabelle-und-folgezustand" class="slide level2">
+<h2>Funktionstabelle und Folgezustand</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(S\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(R\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(Q^+\)</span></th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(Q\)</span></td>
+<td>Speichern</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td>Rücksetzen</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td>Setzen</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td>kritisch: auch <span class="math inline">\(\overline{Q} = 0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(Q\)</span>: aktueller Zustand, <span class="math inline">\(Q^+\)</span>: Folgezustand nach Abklingen der Laufzeiten</p>
+<aside class="notes">
+<p>Weil der Ausgang eines Speicherelements von seinem bisherigen Wert abhängt, beschreiben wir es mit einer Funktionstabelle, die neben den Eingängen auch den aktuellen Zustand <span class="math inline">\(Q\)</span> enthält. <span class="math inline">\(Q^+\)</span> bezeichnet den Folgezustand, also den Wert von <span class="math inline">\(Q\)</span>, der sich nach Anlegen der Eingänge und Abklingen der Laufzeiten einstellt. In der Literatur finden Sie dafür auch <span class="math inline">\(Q_{n+1}\)</span> oder <span class="math inline">\(Q^{n+1}\)</span> für den Folgezustand und <span class="math inline">\(Q_n\)</span> bzw. <span class="math inline">\(Q^n\)</span> für den aktuellen Zustand; gemeint ist dasselbe.</p>
+<p>Die erste Zeile ist das Speichern: Mit <span class="math inline">\(S = R = 0\)</span> bleibt der Zustand erhalten, <span class="math inline">\(Q^+ = Q\)</span>. Diese Zeile unterscheidet ein Speicherelement von einem Schaltnetz; in ihr steht kein fester Wert, sondern der alte Zustand. Die zweite und die dritte Zeile sind Rücksetzen und Setzen. Bemerkenswert ist, dass Setzen und Rücksetzen keinen Unterschied machen, wenn das Latch schon im gewünschten Zustand ist: Ein Setzimpuls auf ein gesetztes Latch ändert nichts.</p>
+<p>Die letzte Zeile beschreibt, was das NOR-Latch tatsächlich tut, wenn beide Eingänge 1 sind: Beide NOR-Gatter sehen eine 1 und liefern 0. Dann ist <span class="math inline">\(Q = 0\)</span>, aber auch <span class="math inline">\(\overline{Q} = 0\)</span>; der zweite Ausgang ist nicht mehr die Negation des ersten. Diese Eingangskombination heißt im Kurs kritisch. Häufig wird sie auch als verboten oder unzulässig bezeichnet. Warum sie problematisch ist, untersuchen wir nach dem Zeitablaufdiagramm genauer.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-rückführung-aufgeschnitten" class="slide level2">
+<h2>Die Rückführung aufgeschnitten</h2>
+<p>Schneidet man die Rückführung auf, bleibt ein Schaltnetz mit den Eingängen <span class="math inline">\(S\)</span>, <span class="math inline">\(R\)</span>, <span class="math inline">\(Q\)</span> und dem Ausgang <span class="math inline">\(Q^+\)</span>:</p>
+<p><span class="math display">\[Q^+ = \overline{R} \wedge (S \vee Q) = \overline{R \vee \overline{S \vee Q}}\]</span></p>
+<ul>
+<li>Der innere Term <span class="math inline">\(\overline{S \vee Q}\)</span> ist das untere NOR-Gatter, sein Ausgang <span class="math inline">\(\overline{Q}\)</span></li>
+<li>Die Rückführung macht aus <span class="math inline">\(Q^+\)</span> nach der Laufzeit wieder <span class="math inline">\(Q\)</span></li>
+</ul>
+<aside class="notes">
+<p>Eine nützliche Sichtweise auf jedes Schaltwerk: Man denkt sich die Rückführung aufgeschnitten. Dann bleibt ein gewöhnliches Schaltnetz, dessen Eingänge die äußeren Eingänge und der zurückgeführte alte Zustand sind. Es berechnet den Folgezustand <span class="math inline">\(Q^+\)</span>. Die Rückführung sorgt dafür, dass dieser Folgezustand nach der Laufzeit zum neuen aktuellen Zustand wird.</p>
+<p>Die Gleichung können Sie mit den Mitteln aus Termin 5 aus der Funktionstabelle gewinnen. Die Tabelle hat acht Zeilen für <span class="math inline">\(S\)</span>, <span class="math inline">\(R\)</span> und <span class="math inline">\(Q\)</span>. Fasst man die Nullen zu Blöcken zusammen, erhält man die konjunktive Form <span class="math inline">\(Q^+ = \overline{R} \wedge (S \vee Q)\)</span>: <span class="math inline">\(Q^+\)</span> ist 1, wenn nicht zurückgesetzt wird und entweder gesetzt wird oder schon 1 gespeichert ist. Mit der doppelten Negation und De Morgan aus Termin 3 wird daraus <span class="math inline">\(\overline{R \vee \overline{S \vee Q}}\)</span>, also ein NOR-Gatter, dessen einer Eingang wieder ein NOR-Gatter ist. Genau das ist die Schaltung von der vorletzten Folie; das innere NOR-Gatter liefert <span class="math inline">\(\overline{Q}\)</span>. Die Gleichung beschreibt auch die kritischen Zeilen richtig, also <span class="math inline">\(S = R = 1\)</span> mit <span class="math inline">\(Q = 0\)</span> und mit <span class="math inline">\(Q = 1\)</span>: Dort ergibt sie 0.</p>
+<p>Betrachtet man diese beiden Zeilen als Don’t-Cares, ist die disjunktive Form <span class="math inline">\(Q^+ = S \vee (\overline{R} \wedge Q)\)</span> ebenso minimal. Sie liefert dort 1 statt 0; in den übrigen sechs Zeilen stimmen beide Formen überein. Diese zweite Form werden wir beim NAND-Latch wiederfinden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="setzen-im-stufenmodell" class="slide level2">
+<h2>Setzen im Stufenmodell</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-b77f6504.svg" class="livefigure"></p>
+<figcaption>NOR-RS-Latch mit <span class="math inline">\(Q = 0\)</span> und <span class="math inline">\(R = 0\)</span>; zum Zeitpunkt 0 wird <span class="math inline">\(S = 1\)</span>.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Wie schnell setzt das Latch? Das Diagramm zeigt den Vorgang im Stufenmodell aus Termin 6; die Zahlen an der Zeitachse sind Vielfache der Gatterlaufzeit <span class="math inline">\(t_\mathrm{G}\)</span>. Vor dem Zeitpunkt 0 speichert das Latch <span class="math inline">\(Q = 0\)</span>, also ist <span class="math inline">\(\overline{Q} = 1\)</span>; <span class="math inline">\(R\)</span> bleibt die ganze Zeit 0.</p>
+<p>Zum Zeitpunkt 0 wird <span class="math inline">\(S = 1\)</span>. Das untere NOR-Gatter, das <span class="math inline">\(S\)</span> und <span class="math inline">\(Q\)</span> verknüpft, reagiert nach einer Gatterlaufzeit: <span class="math inline">\(\overline{Q}\)</span> fällt bei <span class="math inline">\(t_\mathrm{G}\)</span> auf 0. Erst jetzt sieht das obere Gatter an beiden Eingängen 0 und liefert nach einer weiteren Gatterlaufzeit <span class="math inline">\(Q = 1\)</span>, also bei <span class="math inline">\(2\,t_\mathrm{G}\)</span>. Von da an hält das untere Gatter <span class="math inline">\(\overline{Q} = 0\)</span> auch ohne <span class="math inline">\(S\)</span>, denn es sieht jetzt <span class="math inline">\(Q = 1\)</span>. Wird <span class="math inline">\(S\)</span> zum Zeitpunkt 4 wieder 0, ändert sich nichts mehr: Das Latch hat sich den Setzimpuls gemerkt.</p>
+<p>Zwei Beobachtungen sind wichtig. Erstens sind zwischen <span class="math inline">\(t_\mathrm{G}\)</span> und <span class="math inline">\(2\,t_\mathrm{G}\)</span> beide Ausgänge kurz 0; während des Umschaltens ist <span class="math inline">\(\overline{Q}\)</span> also nicht die Negation von <span class="math inline">\(Q\)</span>. Zweitens muss der Setzimpuls lange genug anliegen. Im Stufenmodell braucht er mindestens <span class="math inline">\(2\,t_\mathrm{G}\)</span>, damit die Rückführung den neuen Zustand übernommen hat. Was bei einem kürzeren Impuls geschieht, fragt der Kurzcheck.</p>
+<p>Auf den folgenden Folien vernachlässigen wir die Gatterlaufzeiten wieder, wie bei Zeitablaufdiagrammen von Speicherelementen üblich: Ein Ausgang ändert sich im Diagramm gleichzeitig mit dem Eingang, der die Änderung auslöst. Das ist eine Vereinfachung; die Reihenfolge der Ursachen bleibt trotzdem erkennbar.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rs-latch-im-zeitablaufdiagramm" class="slide level2">
+<h2>RS-Latch im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-3f53b10b.svg" class="livefigure"></p>
+<figcaption>NOR-RS-Latch, Anfangszustand <span class="math inline">\(Q = 0\)</span>, Gatterlaufzeiten vernachlässigt.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>So sieht ein typisches Zeitablaufdiagramm eines RS-Latches aus. Die Zeitachse ist in Intervalle eingeteilt, in denen die Eingänge konstant sind; die Länge der Intervalle hat keine Bedeutung. Vorgegeben sind der Anfangszustand <span class="math inline">\(Q = 0\)</span> und die Eingänge <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span>. Ohne Anfangszustand ließe sich der Ausgang in den ersten Intervallen nicht bestimmen; deshalb gehört er zu jeder solchen Aufgabe.</p>
+<p>Gehen wir die Intervalle durch. In Intervall 1 sind beide Eingänge 0, das Latch speichert den Anfangszustand 0. In Intervall 2 setzt <span class="math inline">\(S = 1\)</span> das Latch, <span class="math inline">\(Q\)</span> wird 1. In Intervall 3 speichert es diese 1. In Intervall 4 kommt ein weiterer Setzimpuls; da das Latch schon gesetzt ist, ändert sich nichts. Intervall 5 speichert. In Intervall 6 setzt <span class="math inline">\(R = 1\)</span> das Latch zurück. In den Intervallen 7 und 8 bleibt <span class="math inline">\(Q = 0\)</span>, auch während des zweiten Rücksetzimpulses in Intervall 8. In Intervall 9 setzt <span class="math inline">\(S\)</span> wieder, und Intervall 10 speichert die 1. <span class="math inline">\(\overline{Q}\)</span> ist in allen Intervallen die Negation von <span class="math inline">\(Q\)</span>, weil <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> nie gleichzeitig 1 sind.</p>
+<p>Achten Sie auf die Intervalle 1, 7 und 10: Dort sind beide Eingänge 0, aber <span class="math inline">\(Q\)</span> ist einmal 0 und einmal 1. Ob das Latch 0 oder 1 liefert, hängt allein davon ab, welcher Eingang zuletzt aktiv war. Genau diese Abhängigkeit von der Vorgeschichte unterscheidet ein Schaltwerk von einem Schaltnetz.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zurück-zur-einstiegsfrage" class="slide level2">
+<h2>Zurück zur Einstiegsfrage</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Vorgeschichte</th>
+<th style="text-align: center;">EIN</th>
+<th style="text-align: center;">AUS</th>
+<th style="text-align: center;">Lampe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>zuletzt EIN gedrückt</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">an</td>
+</tr>
+<tr class="even">
+<td>zuletzt AUS gedrückt</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">aus</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ein Schaltnetz kann das nicht: Gleiche Eingänge, verschiedene Ausgänge</li>
+<li>Mit Rückkopplung geht es: RS-Latch mit EIN an <span class="math inline">\(S\)</span> und AUS an <span class="math inline">\(R\)</span>, Lampe an <span class="math inline">\(Q\)</span></li>
+</ul>
+<aside class="notes">
+<p>Jetzt können wir die Einstiegsfrage beantworten. Stellt man die gewünschte Wahrheitstabelle auf, braucht die Zeile EIN = AUS = 0 zwei verschiedene Einträge: Wurde zuletzt EIN gedrückt, soll die Lampe leuchten, wurde zuletzt AUS gedrückt, soll sie aus sein. Ein Schaltnetz ordnet jeder Eingangsbelegung genau einen Ausgangswert zu; daran ändern auch viele Gatter nichts. Die Vorstellung, mit genügend Gattern lasse sich jede gewünschte Funktion bauen, stimmt nur für Funktionen im mathematischen Sinn, und das gewünschte Verhalten ist keine Funktion der aktuellen Eingänge.</p>
+<p>Die Lösung ist ein Speicher, und den haben wir gerade gebaut. Der Taster EIN kommt an den Setzeingang, der Taster AUS an den Rücksetzeingang, die Lampe an den Ausgang <span class="math inline">\(Q\)</span>. Die Funktionstabelle des RS-Latches ist genau die gewünschte Steuerung: Drücken von EIN setzt, Drücken von AUS setzt zurück, und sind beide losgelassen, bleibt der Zustand erhalten.</p>
+<p>Eine Frage bleibt offen, und sie führt zur nächsten Folie: Was geschieht, wenn jemand beide Taster gleichzeitig drückt? Beim NOR-Latch ist die Lampe dann aus, weil <span class="math inline">\(Q = 0\)</span> ist. Spannend wird es beim Loslassen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-kritische-eingangskombination" class="slide level2">
+<h2>Die kritische Eingangskombination</h2>
+<ul>
+<li><span class="math inline">\(S = R = 1\)</span>: Beim NOR-Latch sind beide Ausgänge 0, <span class="math inline">\(\overline{Q}\)</span> ist nicht die Negation von <span class="math inline">\(Q\)</span></li>
+<li>Wird zuerst einer der Eingänge 0, entscheidet der andere: Der Zustand ist bestimmt</li>
+<li>Werden beide gleichzeitig 0, ist der Folgezustand nicht vorhersagbar</li>
+<li>Deshalb: <span class="math inline">\(S = R = 1\)</span> vermeiden oder durch die Ansteuerung ausschließen</li>
+</ul>
+<aside class="notes">
+<p>Die Eingangskombination <span class="math inline">\(S = R = 1\)</span> schadet der Schaltung nicht; beide Gatter liefern einfach 0. Sie verursacht aber zwei Probleme. Das erste ist logisch: Eine Schaltung, die den Ausgang <span class="math inline">\(\overline{Q}\)</span> verwendet, verlässt sich darauf, dass er die Negation von <span class="math inline">\(Q\)</span> ist. Das stimmt während der kritischen Kombination nicht.</p>
+<p>Das zweite Problem entsteht beim Verlassen der Kombination. Wird zuerst <span class="math inline">\(R\)</span> zu 0, während <span class="math inline">\(S\)</span> noch 1 ist, liegt kurzzeitig ein reines Setzen an, und das Latch ist danach gesetzt. Wird zuerst <span class="math inline">\(S\)</span> zu 0, ist es danach zurückgesetzt. Der zuletzt aktive Eingang entscheidet also; der Zustand ist bestimmt. Werden dagegen beide Eingänge gleichzeitig 0, sehen beide NOR-Gatter zugleich nur noch Nullen und wollen beide auf 1 schalten. Welches Gatter gewinnt, hängt von winzigen Unterschieden der Laufzeiten ab, die von Fertigung, Temperatur und Versorgungsspannung abhängen. Der Folgezustand ist deshalb nicht vorhersagbar. Die nächste Folie zeigt, wie das im Stufenmodell aussieht.</p>
+<p>Für den Entwurf folgt daraus: Die Ansteuerung eines RS-Latches muss <span class="math inline">\(S = R = 1\)</span> vermeiden oder zumindest sicherstellen, dass die Kombination nicht durch gleichzeitiges Loslassen beider Eingänge verlassen wird. Im Selbststudium sehen Sie in Aufgabe 4, wie ein einzelnes Gatter einem der beiden Eingänge Vorrang gibt. Im zweiten Abschnitt lernen Sie mit dem D-Latch ein Speicherelement kennen, bei dem die kritische Kombination gar nicht auftreten kann.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="gleichzeitiges-verlassen-im-stufenmodell" class="slide level2">
+<h2>Gleichzeitiges Verlassen im Stufenmodell</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-d4b498d6.svg" class="livefigure"></p>
+<figcaption>NOR-RS-Latch mit <span class="math inline">\(Q = 1\)</span>; <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> werden zum Zeitpunkt 0 gemeinsam 1 und zum Zeitpunkt 3 gemeinsam 0.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das Diagramm zeigt die kritische Kombination im Stufenmodell, also mit exakt gleichen Gatterlaufzeiten. Vor dem Zeitpunkt 0 speichert das Latch <span class="math inline">\(Q = 1\)</span>. Zum Zeitpunkt 0 werden <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> gemeinsam 1. Das obere Gatter sieht <span class="math inline">\(R = 1\)</span> und liefert nach <span class="math inline">\(t_\mathrm{G}\)</span> den Wert <span class="math inline">\(Q = 0\)</span>; <span class="math inline">\(\overline{Q}\)</span> war schon 0 und bleibt es, weil das untere Gatter <span class="math inline">\(S = 1\)</span> sieht. Ab dem Zeitpunkt 1 sind beide Ausgänge 0.</p>
+<p>Zum Zeitpunkt 3 werden <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> gemeinsam 0. Jetzt sieht jedes Gatter an beiden Eingängen 0, und beide schalten nach <span class="math inline">\(t_\mathrm{G}\)</span> auf 1. Dann sieht jedes Gatter eine 1 vom anderen und schaltet zurück auf 0. Im Stufenmodell wechseln beide Ausgänge deshalb immer weiter gemeinsam, das Latch schwingt mit der Periodendauer <span class="math inline">\(2\,t_\mathrm{G}\)</span>.</p>
+<p>In einer realen Schaltung sind die beiden Gatter nie exakt gleich schnell. Das schnellere Gatter gewinnt nach einigen Wechseln oder sofort, und das Latch landet in einem der beiden stabilen Zustände. Welcher es ist, lässt sich aus dem Schaltplan nicht vorhersagen. Die unterste Zeile zeigt deshalb, wie wir das Ergebnis für eine reale Schaltung eintragen: ab dem Verlassen der kritischen Kombination schraffiert, also unbestimmt. Das Stufenmodell ist hier also gerade wegen seiner Idealisierung aufschlussreich: Es zeigt, dass die Logik allein den Folgezustand nicht festlegt. Im ungünstigen Fall bleibt eine reale Schaltung eine Zeit lang zwischen den Logikpegeln hängen; dieses Verhalten heißt Metastabilität und ist Thema in Termin 9. Diese schraffierte Darstellung verwenden Sie auch in Übung A.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-rs-latch" class="slide level2">
+<h2>Kurzcheck: RS-Latch</h2>
+<ul>
+<li>NOR-RS-Latch, Anfangszustand <span class="math inline">\(Q = 0\)</span>. Eingangsfolge <span class="math inline">\(S\,R\)</span>: 10, 00, 11, 01, 00. Wie lauten <span class="math inline">\(Q\)</span> und <span class="math inline">\(\overline{Q}\)</span> nach jedem Schritt?</li>
+<li>Im Stufenmodell liegt <span class="math inline">\(S = 1\)</span> nur für <span class="math inline">\(1\,t_\mathrm{G}\)</span> an, <span class="math inline">\(R = 0\)</span>. Warum ist das Latch danach nicht sicher gesetzt?</li>
+</ul>
+<aside class="notes">
+<p>Der Kurzcheck dauert etwa vier Minuten. Erste Frage: Mit <span class="math inline">\(S\,R = 10\)</span> wird gesetzt, <span class="math inline">\(Q = 1\)</span> und <span class="math inline">\(\overline{Q} = 0\)</span>. Mit 00 wird gespeichert, es bleibt bei 1 und 0. Mit 11 liegt die kritische Kombination an, beide Ausgänge sind 0. Mit 01 wird <span class="math inline">\(S\)</span> allein zu 0, <span class="math inline">\(R\)</span> bleibt 1: Das ist ein reines Rücksetzen, also <span class="math inline">\(Q = 0\)</span> und <span class="math inline">\(\overline{Q} = 1\)</span>. Mit 00 wird gespeichert, es bleibt bei 0 und 1. Der Zustand ist am Ende bestimmt, obwohl die kritische Kombination vorkam, weil sie über 01 verlassen wurde und nicht durch gleichzeitiges Loslassen. Ein typischer Fehler ist, nach jeder kritischen Kombination „unbestimmt“ einzutragen.</p>
+<p>Zweite Frage: Nach <span class="math inline">\(1\,t_\mathrm{G}\)</span> hat erst das untere Gatter reagiert, <span class="math inline">\(\overline{Q}\)</span> ist 0, aber <span class="math inline">\(Q\)</span> ist noch 0. Genau jetzt wird <span class="math inline">\(S\)</span> wieder 0. Beide Gatter sehen dann an beiden Eingängen 0 und wollen gleichzeitig auf 1 schalten; das ist dieselbe Lage wie beim gleichzeitigen Verlassen der kritischen Kombination. Im Stufenmodell schwingt das Latch, real ist der Folgezustand nicht vorhersagbar. Ein Setz- oder Rücksetzimpuls muss deshalb mindestens so lange anliegen, bis die Rückführung den neuen Zustand hält, im Stufenmodell <span class="math inline">\(2\,t_\mathrm{G}\)</span>. Für reale Bausteine steht eine solche Mindestimpulsdauer, soweit angegeben, im Datenblatt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rs-latch-aus-nand-gattern" class="slide level2">
+<h2>RS-Latch aus NAND-Gattern</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t08_rs_nand.svg" class="fig-small" alt="Zwei NAND-Gatter übereinander. Das obere erhält S quer und den zurückgeführten Ausgang des unteren Gatters, sein Ausgang ist Q. Das untere erhält den zurückgeführten Ausgang Q und R quer, sein Ausgang ist Q quer."></p>
+<figcaption>RS-Latch aus zwei kreuzgekoppelten NAND-Gattern mit low-aktiven Eingängen.</figcaption>
+</figure>
+</div>
+<ul>
+<li>NAND mit einem Eingang auf 1 wirkt als Inverter</li>
+<li>Eingänge low-aktiv: <span class="math inline">\(\overline{S} = 0\)</span> setzt, <span class="math inline">\(\overline{R} = 0\)</span> setzt zurück</li>
+<li>Ruhezustand <span class="math inline">\(\overline{S} = \overline{R} = 1\)</span>: Das Latch speichert</li>
+</ul>
+<aside class="notes">
+<p>Ein RS-Latch lässt sich ebenso aus zwei NAND-Gattern bauen. Ein NAND-Gatter wirkt als Inverter, wenn sein anderer Eingang 1 ist; eine 0 legt seinen Ausgang auf 1 fest, denn 0 ist sein dominierender Wert. Sind also beide äußeren Eingänge 1, haben wir wieder den Inverterring, und das Latch speichert. Eine 0 am oberen Gatter legt <span class="math inline">\(Q\)</span> auf 1 und setzt das Latch, eine 0 am unteren legt <span class="math inline">\(\overline{Q}\)</span> auf 1 und damit über das obere Gatter <span class="math inline">\(Q\)</span> auf 0.</p>
+<p>Die Eingänge wirken also bei 0, sie sind low-aktiv. Wie in Termin 7 kennzeichnen wir das mit einem Überstrich: <span class="math inline">\(\overline{S}\)</span> ist der low-aktive Setzeingang, <span class="math inline">\(\overline{R}\)</span> der low-aktive Rücksetzeingang. Der Ruhezustand, in dem das Latch speichert, ist <span class="math inline">\(\overline{S} = \overline{R} = 1\)</span>.</p>
+<p>Low-aktive Eingänge sind in der Praxis bequem: Ein Taster, der nach Masse schaltet, zusammen mit einem Widerstand zur Versorgungsspannung, liefert im Ruhezustand 1 und gedrückt 0. Das nutzen Sie in Übung C. Auch viele integrierte Bausteine haben low-aktive Setz- und Rücksetzeingänge.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="funktionstabelle-des-nand-latches" class="slide level2">
+<h2>Funktionstabelle des NAND-Latches</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(\overline{S}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\overline{R}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(Q^+\)</span></th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(Q\)</span></td>
+<td>Speichern</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td>Rücksetzen</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td>Setzen</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td>kritisch: auch <span class="math inline">\(\overline{Q} = 1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Mit <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> als aktiv-high gedachten Signalen: <span class="math inline">\(Q^+ = S \vee (\overline{R} \wedge Q) = \overline{\overline{S} \wedge \overline{\overline{R} \wedge Q}}\)</span></p>
+<aside class="notes">
+<p>Lesen Sie die Tabelle sorgfältig: Die Zeile <span class="math inline">\(\overline{S}\,\overline{R} = 01\)</span> setzt, weil <span class="math inline">\(\overline{S} = 0\)</span> aktiv ist, und die Zeile 10 setzt zurück. Wer die Überstriche übersieht, vertauscht Setzen und Rücksetzen; das ist der häufigste Fehler bei dieser Schaltung.</p>
+<p>Kritisch ist hier <span class="math inline">\(\overline{S} = \overline{R} = 0\)</span>: Beide Gatter sehen eine 0 und liefern 1, also <span class="math inline">\(Q = \overline{Q} = 1\)</span>. Wieder ist <span class="math inline">\(\overline{Q}\)</span> dann nicht die Negation von <span class="math inline">\(Q\)</span>, und beim gleichzeitigen Übergang auf 11 ist der Folgezustand nicht vorhersagbar. Für das Verlassen der kritischen Kombination gilt dasselbe wie beim NOR-Latch: Wird zuerst ein Eingang inaktiv, entscheidet der andere.</p>
+<p>Das NAND-Latch realisiert die zweite Gleichung von vorhin, <span class="math inline">\(Q^+ = S \vee (\overline{R} \wedge Q)\)</span>, wenn man sich <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> als aktiv-high gedachte Signale vorstellt; sie liefert in den kritischen Zeilen 1. Mit doppelter Negation und De Morgan wird daraus <span class="math inline">\(\overline{\overline{S} \wedge \overline{\overline{R} \wedge Q}}\)</span>: ein NAND-Gatter mit dem Eingang <span class="math inline">\(\overline{S}\)</span>, dessen anderer Eingang wieder ein NAND-Gatter mit den Eingängen <span class="math inline">\(\overline{R}\)</span> und <span class="math inline">\(Q\)</span> ist. Das innere Gatter liefert <span class="math inline">\(\overline{Q}\)</span>, genau wie in der Schaltung. NOR- und NAND-Latch sind also zwei Realisierungen derselben Speicherfunktion, die sich nur in den aktiven Pegeln und im Verhalten bei der kritischen Kombination unterscheiden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-zeitablaufdiagramm-eines-rs-latches" class="slide level2">
+<h2>Übung A: Zeitablaufdiagramm eines RS-Latches</h2>
+<p><strong>Übungsblatt 8, Aufgabe 1</strong> · Bearbeitung 18 min · Besprechung 7 min</p>
+<p>NAND-RS-Latch, Anfangszustand <span class="math inline">\(Q = 0\)</span>, zwölf Intervalle</p>
+<ol type="a">
+<li><span class="math inline">\(Q\)</span> und <span class="math inline">\(\overline{Q}\)</span> in jedem Intervall</li>
+<li>Speicher- und kritische Intervalle markieren</li>
+<li>Warum ist <span class="math inline">\(Q\)</span> in Intervall 8 bestimmt, in 12 nicht?</li>
+<li>Intervall 12 so ändern, dass sicher <span class="math inline">\(Q = 0\)</span> folgt</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzeln bearbeiten, nach Teil b) mit der Nachbarin oder dem Nachbarn vergleichen. Wer früh fertig ist, beginnt mit Aufgabe 4. In a) wenden Sie die Funktionstabelle des NAND-Latches Intervall für Intervall an und achten auf die low-aktiven Eingänge, in b) ordnen Sie die Intervalle den Zeilen der Tabelle zu, in c) begründen Sie den Unterschied zwischen zwei Arten, die kritische Kombination zu verlassen, und in d) ändern Sie die Ansteuerung gezielt.</p>
+<p><em>Musterlösung:</em> Die Eingänge lauten in den Intervallen 1 bis 12: <span class="math inline">\(\overline{S}\)</span> = 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1 und <span class="math inline">\(\overline{R}\)</span> = 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1. a) <span class="math inline">\(Q\)</span> = 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, unbestimmt und <span class="math inline">\(\overline{Q}\)</span> = 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, unbestimmt. In den Intervallen 7 und 11 sind beide Ausgänge 1. b) Gespeichert wird bei <span class="math inline">\(\overline{S}\,\overline{R} = 11\)</span>, also in den Intervallen 1, 3, 5, 9 und 12; die kritische Kombination 00 liegt in den Intervallen 7 und 11 an. c) Von Intervall 7 nach 8 wird nur <span class="math inline">\(\overline{R}\)</span> inaktiv, <span class="math inline">\(\overline{S} = 0\)</span> bleibt: Das ist ein reines Setzen, <span class="math inline">\(Q = 1\)</span>. Von Intervall 11 nach 12 werden beide Eingänge gleichzeitig inaktiv; welches Gatter gewinnt, legt die Logik nicht fest, der Zustand ist unbestimmt. d) In Intervall 12 <span class="math inline">\(\overline{S}\,\overline{R} = 10\)</span> anlegen: <span class="math inline">\(\overline{R}\)</span> bleibt aktiv, das Latch wird zurückgesetzt, <span class="math inline">\(Q = 0\)</span>. Danach darf auch <span class="math inline">\(\overline{R}\)</span> inaktiv werden.</p>
+<p><em>Typische Fehler:</em> die Überstriche übersehen und Setzen und Rücksetzen vertauschen; in Intervall 7 <span class="math inline">\(Q = 0\)</span> eintragen, wie beim NOR-Latch; nach Intervall 7 „unbestimmt“ eintragen, obwohl die Kombination nacheinander verlassen wird; Intervall 12 als Speichern mit dem Wert aus Intervall 11 deuten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-2-takt-zustands--und-flankengesteuerte-speicherelemente" class="slide level2">
+<h2>Abschnitt 2: Takt, zustands- und flankengesteuerte Speicherelemente</h2>
+<p>Bisher: Das RS-Latch reagiert sofort auf seine Eingänge.</p>
+<p>Frage dieses Abschnitts: Wie übernehmen viele Speicherelemente gemeinsam zu einem festgelegten Zeitpunkt?</p>
+<aside class="notes">
+<p>Das RS-Latch reagiert, sobald sich ein Eingang ändert. In einem größeren System ist das ungünstig: Die Eingänge der Speicherelemente werden von Schaltnetzen berechnet, und diese liefern während ihrer Laufzeit vorübergehend falsche Werte. Ein Speicherelement soll deshalb erst dann übernehmen, wenn seine Eingänge gültig sind.</p>
+<p>In diesem Abschnitt führen wir dafür den Takt ein, ein gemeinsames Signal, das den Speicherelementen sagt, wann sie übernehmen dürfen. Zuerst erweitern wir das RS-Latch so, dass es nur reagiert, solange der Takt 1 ist; daraus entsteht das D-Latch. Dann sehen wir, warum diese Zustandssteuerung in Ketten von Speicherelementen versagt, und lernen das flankengesteuerte Flip-Flop als Abhilfe kennen. In Übung B bestimmen Sie die Ausgänge solcher Speicherelemente.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="warum-ein-takt" class="slide level2">
+<h2>Warum ein Takt?</h2>
+<ul>
+<li>Speicherelemente erhalten ihre Eingänge von Schaltnetzen</li>
+<li>Ein Schaltnetz ist erst nach der Laufzeit seines längsten Pfads gültig (Termin 6)</li>
+<li>Übernommen werden soll erst, wenn alle Eingänge gültig sind</li>
+<li>Ein gemeinsames Taktsignal gibt den Zeitpunkt vor; dazwischen dürfen die Schaltnetze rechnen</li>
+</ul>
+<aside class="notes">
+<p>Erinnern Sie sich an den Ripple-Carry-Addierer aus Termin 6. Nach einer Änderung der Operanden wechseln die Summenbits mehrmals, bis der Übertrag durchgelaufen ist; das richtige Ergebnis steht erst nach der Laufzeit des längsten Pfads fest. Würde ein RS-Latch ein solches Summenbit direkt übernehmen, könnte es einen der falschen Zwischenwerte speichern.</p>
+<p>Die Lösung ist eine Arbeitsteilung in der Zeit. Die Schaltnetze rechnen, und erst wenn alle Ergebnisse sicher gültig sind, übernehmen die Speicherelemente gemeinsam. Danach rechnen die Schaltnetze mit den neu gespeicherten Werten den nächsten Schritt. Den Zeitpunkt der Übernahme gibt ein gemeinsames Signal vor, der Takt. Schaltwerke, deren Speicherelemente auf einen gemeinsamen Takt hören, heißen synchron; Fricke behandelt sie im Kapitel „Synchrone Schaltwerke“. Schaltwerke wie das RS-Latch, die ohne Takt auf jede Eingangsänderung reagieren, heißen asynchron.</p>
+<p>Praktisch alle digitalen Systeme von der Steuerung bis zum Prozessor arbeiten heute synchron. Wie schnell der Takt sein darf, hängt genau von der Überlegung oben ab: Zwischen zwei Übernahmen muss der längste Pfad der Schaltnetze durchlaufen sein. Darauf kommen wir in Termin 9 mit den Zeitbedingungen der Flip-Flops zurück.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="der-takt" class="slide level2">
+<h2>Der Takt</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-66ea5c5e.svg" class="livefigure"></p>
+<figcaption>Taktsignal <span class="math inline">\(C\)</span> mit der Periodendauer <span class="math inline">\(T\)</span>.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Periodisches Rechtecksignal <span class="math inline">\(C\)</span> (engl. clock, CLK) mit Periodendauer <span class="math inline">\(T\)</span> und Frequenz <span class="math inline">\(f = 1/T\)</span></li>
+<li>Steigende Flanke: Wechsel von 0 nach 1, fallende Flanke: von 1 nach 0</li>
+<li>Beispiel: <span class="math inline">\(f = 100\,\mathrm{MHz}\)</span> ergibt <span class="math inline">\(T = 10\,\mathrm{ns}\)</span></li>
+</ul>
+<aside class="notes">
+<p>Der Takt ist ein periodisches Rechtecksignal. Im Kurs heißt es <span class="math inline">\(C\)</span>, in Datenblättern und Werkzeugen auch CLK für engl. clock. Eine Periode umfasst eine Phase mit dem Wert 1 und eine mit dem Wert 0; ihre Dauer ist die Periodendauer <span class="math inline">\(T\)</span>. Die Taktfrequenz ist der Kehrwert, <span class="math inline">\(f = 1/T\)</span>. Bei <span class="math inline">\(f = 100\,\mathrm{MHz}\)</span> ergibt sich <span class="math inline">\(T = 1/(10^8\,\mathrm{s}^{-1}) = 10^{-8}\,\mathrm{s} = 10\,\mathrm{ns}\)</span>; bei <span class="math inline">\(3\,\mathrm{GHz}\)</span> sind es rund <span class="math inline">\(333\,\mathrm{ps}\)</span>.</p>
+<p>Den Wechsel von 0 nach 1 nennt man steigende Flanke, den Wechsel von 1 nach 0 fallende Flanke. Ein Speicherelement kann auf zwei Arten auf den Takt hören. Zustandsgesteuert reagiert es während der ganzen Phase, in der der Takt 1 ist; flankengesteuert reagiert es nur im Augenblick einer Flanke. Diese beiden Arten unterscheiden wir in diesem Abschnitt. In der Literatur heißen sie auch taktzustands- bzw. pegelgesteuert und taktflankengesteuert.</p>
+<p>Das Verhältnis der Dauer der 1-Phase zur Periodendauer heißt Tastverhältnis. Bei einem Tastverhältnis von 50 % sind beide Phasen gleich lang, bei <span class="math inline">\(T = 10\,\mathrm{ns}\)</span> also je <span class="math inline">\(5\,\mathrm{ns}\)</span>. Im Diagramm haben die Flanken keine Steigung; reale Taktsignale brauchen für den Wechsel eine kurze, aber endliche Zeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="getaktetes-rs-latch" class="slide level2">
+<h2>Getaktetes RS-Latch</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t08_rs_getaktet.svg" class="fig-small" alt="Links die Eingänge R, C und S. Ein oberes UND-Gatter verknüpft R mit C, ein unteres C mit S. Die Ausgänge führen auf ein RS-Latch aus zwei NOR-Gattern mit den Ausgängen Q und Q quer."></p>
+<figcaption>Getaktetes RS-Latch: UND-Gatter mit dem Takt vor den Eingängen des NOR-Latches.</figcaption>
+</figure>
+</div>
+<ul>
+<li><span class="math inline">\(C = 0\)</span>: Beide UND-Gatter liefern 0, das Latch speichert</li>
+<li><span class="math inline">\(C = 1\)</span>: <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> wirken wie beim RS-Latch</li>
+<li>Zustandsgesteuert: wirksam während der gesamten Phase <span class="math inline">\(C = 1\)</span></li>
+</ul>
+<aside class="notes">
+<p>Um ein RS-Latch nur zu bestimmten Zeiten reagieren zu lassen, setzt man vor jeden Eingang ein UND-Gatter mit dem Takt. Am Latch selbst liegen dann <span class="math inline">\(C \wedge S\)</span> und <span class="math inline">\(C \wedge R\)</span>. Ist <span class="math inline">\(C = 0\)</span>, liefern beide UND-Gatter 0, gleich was an <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> anliegt, und das Latch speichert. Ist <span class="math inline">\(C = 1\)</span>, werden <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> unverändert durchgereicht, und das Latch verhält sich wie das ungetaktete RS-Latch.</p>
+<p>Diese Steuerung heißt zustandsgesteuert, weil das Latch während des gesamten Zustands <span class="math inline">\(C = 1\)</span> empfänglich ist, nicht nur in einem Augenblick. Der Takteingang wirkt hier wie ein Freigabeeingang aus Termin 7; in manchen Datenblättern heißt er deshalb auch Enable. In der Literatur finden Sie dafür auch die Bezeichnung taktzustands- oder taktpegelgesteuertes RS-Flipflop.</p>
+<p>Die kritische Kombination <span class="math inline">\(S = R = 1\)</span> ist jetzt nur noch kritisch, wenn sie bei <span class="math inline">\(C = 1\)</span> an das Latch gelangt. Während <span class="math inline">\(C = 0\)</span> ist sie harmlos. Was geschieht, wenn <span class="math inline">\(C\)</span> auf 0 fällt, während <span class="math inline">\(S = R = 1\)</span> anliegt, untersuchen Sie in Übung B.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="getaktetes-rs-latch-im-zeitablaufdiagramm" class="slide level2">
+<h2>Getaktetes RS-Latch im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-ce4e5145.svg" class="livefigure"></p>
+<figcaption>Getaktetes RS-Latch, Anfangszustand <span class="math inline">\(Q = 0\)</span>, Gatterlaufzeiten vernachlässigt.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das Diagramm zeigt vier Taktperioden; die Zahlen an der Zeitachse markieren die Flanken des Takts, steigend bei 2, 6, 10 und 14. Der Anfangszustand ist <span class="math inline">\(Q = 0\)</span>. Gehen wir die Ereignisse der Reihe nach durch.</p>
+<p>In der ersten 0-Phase wird <span class="math inline">\(S\)</span> zu 1. Das Latch reagiert noch nicht, weil <span class="math inline">\(C = 0\)</span> ist. Mit der steigenden Flanke zum Zeitpunkt 2 gelangt <span class="math inline">\(S = 1\)</span> an das Latch, und es wird gesetzt; <span class="math inline">\(S\)</span> kann danach wieder 0 werden. In der zweiten 0-Phase kommt ein kurzer Impuls auf <span class="math inline">\(R\)</span>; er bleibt wirkungslos, weil <span class="math inline">\(C = 0\)</span> ist. In der zweiten 1-Phase kommt wieder ein Impuls auf <span class="math inline">\(R\)</span>, diesmal bei <span class="math inline">\(C = 1\)</span>, und setzt das Latch mitten in der Phase zurück. In der dritten 0-Phase sind <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> kurz gleichzeitig 1; das ist harmlos, weil das Latch bei <span class="math inline">\(C = 0\)</span> nichts davon sieht. In der dritten 1-Phase setzt ein Impuls auf <span class="math inline">\(S\)</span> das Latch, und in der vierten 1-Phase setzt <span class="math inline">\(R\)</span> es zurück.</p>
+<p>Beachten Sie, wann <span class="math inline">\(Q\)</span> sich ändert: an der steigenden Flanke, wenn ein Eingang schon vorher aktiv war, oder mitten in der 1-Phase, sobald ein Eingang aktiv wird. Das Latch ist während der ganzen 1-Phase empfänglich. Das ist der Kern der Zustandssteuerung.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="d-latch" class="slide level2">
+<h2>D-Latch</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t08_d_latch.svg" class="fig-small" alt="Links die Eingänge D und C. Ein oberes UND-Gatter verknüpft D mit einem Negationskreis am Eingang und C, ein unteres C und D. Die Ausgänge führen auf ein RS-Latch aus zwei NOR-Gattern mit den Ausgängen Q und Q quer."></p>
+<figcaption>D-Latch: getaktetes RS-Latch mit <span class="math inline">\(S = D\)</span> und <span class="math inline">\(R = \overline{D}\)</span>.</figcaption>
+</figure>
+</div>
+<ul>
+<li><span class="math inline">\(S = D\)</span>, <span class="math inline">\(R = \overline{D}\)</span>: kritische Kombination ausgeschlossen</li>
+<li><span class="math inline">\(C = 1\)</span>: <span class="math inline">\(Q\)</span> folgt <span class="math inline">\(D\)</span>, das Latch ist transparent</li>
+<li><span class="math inline">\(C = 0\)</span>: <span class="math inline">\(Q\)</span> hält den letzten Wert vor dem Wechsel auf 0</li>
+</ul>
+<aside class="notes">
+<p>Meistens will man nicht setzen und rücksetzen, sondern einfach ein Datenbit speichern. Dazu legt man den Dateneingang <span class="math inline">\(D\)</span> an den Setzeingang und seine Negation an den Rücksetzeingang. In der Schaltung ist das der Negationskreis am Eingang des oberen UND-Gatters. Weil <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> jetzt immer verschieden sind, kann die kritische Kombination nicht mehr auftreten. Das ist ein wesentlicher Grund, warum das D-Latch und das D-Flip-Flop in der Praxis so verbreitet sind.</p>
+<p>Solange <span class="math inline">\(C = 1\)</span> ist, wird bei <span class="math inline">\(D = 1\)</span> gesetzt und bei <span class="math inline">\(D = 0\)</span> zurückgesetzt, <span class="math inline">\(Q\)</span> folgt also <span class="math inline">\(D\)</span>. Man sagt, das Latch ist transparent: Es verhält sich wie eine Leitung mit einer kleinen Verzögerung. Im Englischen heißt es deshalb auch transparent latch. Fällt <span class="math inline">\(C\)</span> auf 0, speichert das Latch den Wert, den <span class="math inline">\(D\)</span> unmittelbar vor diesem Wechsel hatte, und hält ihn, bis <span class="math inline">\(C\)</span> wieder 1 wird. Der Wert, der am Ende landet, wird also an der fallenden Flanke festgelegt, obwohl das Latch während der ganzen 1-Phase reagiert.</p>
+<p>Das Schaltzeichen des D-Latches sehen Sie gleich zusammen mit dem des Flip-Flops. Teile der Literatur nennen das D-Latch auch pegelgesteuertes oder taktzustandsgesteuertes D-Flipflop; im Kurs bleibt es beim D-Latch.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="d-latch-im-zeitablaufdiagramm" class="slide level2">
+<h2>D-Latch im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-1ecc48b5.svg" class="livefigure"></p>
+<figcaption>D-Latch, Anfangszustand <span class="math inline">\(Q = 0\)</span>, Gatterlaufzeiten vernachlässigt.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das Diagramm zeigt ein D-Latch über vier Taktperioden mit dem Anfangszustand <span class="math inline">\(Q = 0\)</span>. In der ersten 0-Phase wird <span class="math inline">\(D\)</span> zu 1; <span class="math inline">\(Q\)</span> bleibt 0, weil das Latch nicht transparent ist. Mit der steigenden Flanke zum Zeitpunkt 2 wird es transparent, und <span class="math inline">\(Q\)</span> übernimmt sofort <span class="math inline">\(D = 1\)</span>. In dieser 1-Phase ändert sich <span class="math inline">\(D\)</span> zweimal, und <span class="math inline">\(Q\)</span> folgt jeder Änderung. An der fallenden Flanke zum Zeitpunkt 4 ist <span class="math inline">\(D = 1\)</span>; diese 1 wird gespeichert. Dass <span class="math inline">\(D\)</span> in der folgenden 0-Phase auf 0 wechselt, wirkt sich erst in der nächsten 1-Phase aus.</p>
+<p>In der zweiten 1-Phase ist <span class="math inline">\(D = 0\)</span>, <span class="math inline">\(Q\)</span> wird 0 und bleibt es bis zur dritten 1-Phase; der kurze Impuls auf <span class="math inline">\(D\)</span> in der dritten 0-Phase bleibt ohne Wirkung. In der dritten 1-Phase wechselt <span class="math inline">\(D\)</span> auf 1, <span class="math inline">\(Q\)</span> folgt, und gespeichert wird die 1. In der vierten 1-Phase folgt <span class="math inline">\(Q\)</span> wieder jeder Änderung von <span class="math inline">\(D\)</span>.</p>
+<p>Zählen Sie, wie oft sich <span class="math inline">\(Q\)</span> in einer 1-Phase ändern kann: beliebig oft, so oft wie <span class="math inline">\(D\)</span>. Ein D-Latch übernimmt also nicht genau einmal pro Takt einen Wert. Diese Eigenschaft wird auf der nächsten Folie zum Problem.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="das-taktproblem" class="slide level2">
+<h2>Das Taktproblem</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t08_latch_kette.svg" class="fig-small" alt="Zwei D-Latch-Bausteine nebeneinander. D führt auf den Eingang 1D des linken Latches, dessen Ausgang Q1 auf 1D des rechten, dessen Ausgang Q2 ist. Der Takt C führt auf die Eingänge C1 beider Latches."></p>
+<figcaption>Zwei D-Latches in Kette mit gemeinsamem Takt.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Absicht: je Takt eine Stufe weiter</li>
+<li>Bei <span class="math inline">\(C = 1\)</span> sind beide Latches transparent</li>
+<li>Ein neuer Wert läuft in einer Phase durch beide</li>
+</ul>
+<aside class="notes">
+<p>Viele Schaltungen reichen Werte Takt für Takt weiter: Ein Schieberegister etwa soll mit jedem Takt alle Bits um eine Stelle verschieben, und in einem Prozessor durchläuft ein Befehl mehrere Stufen nacheinander. Die einfachste Form ist die gezeichnete Kette aus zwei Speicherelementen am selben Takt: Der Wert von <span class="math inline">\(D\)</span> soll mit einem Takt in die erste Stufe gelangen und mit dem nächsten Takt in die zweite.</p>
+<p>Mit D-Latches funktioniert das nicht. Während <span class="math inline">\(C = 1\)</span> sind beide Latches gleichzeitig transparent. Ein neuer Wert an <span class="math inline">\(D\)</span> erscheint an <span class="math inline">\(Q_1\)</span>, und weil <span class="math inline">\(Q_1\)</span> der Dateneingang des zweiten Latches ist, erscheint er sofort auch an <span class="math inline">\(Q_2\)</span>. Der Wert läuft in einer einzigen Phase durch die ganze Kette, egal wie viele Stufen sie hat, solange die Phase länger ist als die Laufzeit durch die Stufen.</p>
+<p>Dieses Durchlaufen ist das Taktproblem zustandsgesteuerter Speicherelemente. Es tritt auch bei Rückführungen auf: Hängt der Dateneingang eines Latches über ein Schaltnetz von seinem eigenen Ausgang ab, etwa bei einem Zähler, der in jedem Takt um eins weiterzählen soll, dann rechnet die Schaltung während der ganzen 1-Phase immer weiter. Die 1-Phase ist eben kein Zeitpunkt, sondern ein Zeitraum.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="das-taktproblem-im-zeitablaufdiagramm" class="slide level2">
+<h2>Das Taktproblem im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-8b215d13.svg" class="livefigure"></p>
+<figcaption>Zwei D-Latches in Kette, Anfangszustand <span class="math inline">\(Q_1 = Q_2 = 0\)</span>, Gatterlaufzeiten vernachlässigt.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Im Diagramm ändert sich <span class="math inline">\(D\)</span> nur während der 0-Phasen, so wie es eine sorgfältig entworfene vorgeschaltete Stufe tun würde. Die Signalnamen sind wie in Digital ohne Tiefstellung geschrieben, Q1 steht für <span class="math inline">\(Q_1\)</span>. In der ersten 0-Phase wird <span class="math inline">\(D = 1\)</span>. Mit der steigenden Flanke zum Zeitpunkt 2 werden beide Latches transparent; <span class="math inline">\(Q_1\)</span> übernimmt die 1, und weil das zweite Latch ebenfalls transparent ist, übernimmt <span class="math inline">\(Q_2\)</span> sie im selben Augenblick. Dasselbe wiederholt sich in jeder 1-Phase: <span class="math inline">\(Q_1\)</span> und <span class="math inline">\(Q_2\)</span> sind identisch.</p>
+<p>Beabsichtigt war etwas anderes: <span class="math inline">\(Q_2\)</span> sollte den Wert, den <span class="math inline">\(Q_1\)</span> in einer Periode übernommen hat, erst eine Periode später zeigen. Die Kette verhält sich aber wie eine einzige Stufe. In einer realen Schaltung erscheint der Wert an <span class="math inline">\(Q_2\)</span> zwar um die Laufzeit eines Latches später als an <span class="math inline">\(Q_1\)</span>; das ändert aber nichts, solange die 1-Phase länger ist als diese Laufzeit.</p>
+<p>Es gibt zwei Auswege. Man kann die Latches abwechselnd an zwei Takte anschließen, deren 1-Phasen sich nicht überlappen; dann ist nie mehr als eine Stufe gleichzeitig transparent. Dieser Zweiphasentakt erfordert aber zwei Taktleitungen und war vor allem früher verbreitet. Heute verwendet man fast ausschließlich die zweite Lösung: Speicherelemente, die nur im Augenblick der Taktflanke übernehmen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="flankensteuerung-das-d-flip-flop" class="slide level2">
+<h2>Flankensteuerung: das D-Flip-Flop</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t08_symbole.svg" class="fig-small" alt="Drei rechteckige Schaltzeichen. Links das RS-Latch mit den Eingängen S und R und den Ausgängen Q und Q quer, am Ausgang Q quer ein Negationskreis; in der Mitte das D-Latch mit den Eingängen 1D und C1, rechts das D-Flip-Flop mit denselben Bezeichnungen und einem Dreieck innen am Takteingang."></p>
+<figcaption>Schaltzeichen von RS-Latch, D-Latch und D-Flip-Flop.</figcaption>
+</figure>
+</div>
+<ul>
+<li>D-Flip-Flop: übernimmt <span class="math inline">\(D\)</span> nur an der steigenden Flanke von <span class="math inline">\(C\)</span></li>
+<li>Dreieck am Takteingang: dynamischer Eingang</li>
+<li>Kreis vor dem Dreieck: fallende Flanke wirksam</li>
+</ul>
+<aside class="notes">
+<p>Ein flankengesteuertes Speicherelement übernimmt seinen Eingang nur im Augenblick einer Taktflanke. Im Kurs heißt ein solches Element Flip-Flop. Das wichtigste ist das D-Flip-Flop: Bei jeder steigenden Flanke von <span class="math inline">\(C\)</span> übernimmt es den Wert, den <span class="math inline">\(D\)</span> unmittelbar vor der Flanke hat, und gibt ihn an <span class="math inline">\(Q\)</span> aus. Zu allen anderen Zeiten bleibt <span class="math inline">\(Q\)</span> konstant, gleich wie oft sich <span class="math inline">\(D\)</span> ändert und wie lange <span class="math inline">\(C\)</span> den Wert 1 hat. Wenn in der Praxis ohne Zusatz von einem Flip-Flop die Rede ist, ist fast immer dieses gemeint.</p>
+<p>Beim RS-Latch trägt der zweite Ausgang einen Negationskreis: Er liefert die Negation des gespeicherten Werts, außen heißt das Signal deshalb <span class="math inline">\(\overline{Q}\)</span>. Die Schaltzeichen nach IEC 60617 unterscheiden die Elemente außerdem am Takteingang. Beim D-Latch steht dort C1, und der Dateneingang heißt 1D; die gemeinsame Ziffer 1 bedeutet, dass der Eingang D vom Takteingang C1 gesteuert wird. Beim D-Flip-Flop steht innen am Takteingang zusätzlich ein kleines Dreieck. Es kennzeichnet einen dynamischen Eingang, der nur auf eine Flanke reagiert. Ein Negationskreis außen vor dem Dreieck bedeutet, dass die fallende Flanke wirksam ist. Den Normtext selbst haben wir nicht im Volltext geprüft.</p>
+<p>Wie man ein Flip-Flop aus Gattern baut, ist Thema von Termin 9. Heute genügt das Verhalten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="latch-und-flip-flop-im-vergleich" class="slide level2">
+<h2>Latch und Flip-Flop im Vergleich</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-079739c1.svg" class="livefigure"></p>
+<figcaption>D-Latch und D-Flip-Flop (steigende Flanke) mit denselben Eingängen, Anfangszustand jeweils <span class="math inline">\(Q = 0\)</span>; dargestellt ist <span class="math inline">\(Q\)</span> unmittelbar nach der Flanke.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Hier liegen dieselben Signale wie beim D-Latch an zwei Speicherelementen: oben noch einmal das D-Latch, unten ein D-Flip-Flop, das an der steigenden Flanke übernimmt. Festgelegt ist, dass das Flip-Flop den Wert von <span class="math inline">\(D\)</span> unmittelbar vor der Flanke übernimmt und dass <span class="math inline">\(Q\)</span> unmittelbar nach der Flanke dargestellt wird. In diesem Beispiel ändert sich <span class="math inline">\(D\)</span> nie gleichzeitig mit einer Flanke von <span class="math inline">\(C\)</span>, sodass die Übernahme eindeutig ist.</p>
+<p>Das Flip-Flop ändert seinen Ausgang nur an den steigenden Flanken zu den Zeitpunkten 2, 6, 10 und 14. Es übernimmt dort der Reihe nach 1, 0, 0 und 1. Bei der dritten Flanke übernimmt es eine 0; <span class="math inline">\(Q\)</span> war schon 0 und ändert sich nicht. Alle Änderungen von <span class="math inline">\(D\)</span> zwischen den Flanken, auch die beiden während der ersten 1-Phase, bleiben ohne Wirkung. Das Latch dagegen ändert seinen Ausgang in der ersten 1-Phase dreimal.</p>
+<p>Der Vergleich zeigt den Unterschied in einem Satz: Beim Latch ist die 1-Phase ein Zeitraum, in dem es empfänglich ist, beim Flip-Flop ist die Flanke ein Zeitpunkt. Das Flip-Flop ändert seinen Ausgang höchstens einmal pro Taktperiode. Auch das Flip-Flop braucht einen stabilen Eingang, allerdings nur in einem kurzen Zeitfenster um die Flanke; die zugehörigen Zeiten heißen Setup- und Hold-Zeit und sind Thema in Termin 9.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-kette-mit-flip-flops" class="slide level2">
+<h2>Die Kette mit Flip-Flops</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-217ec704.svg" class="livefigure"></p>
+<figcaption>Zwei D-Flip-Flops (steigende Flanke) in Kette, Anfangszustand <span class="math inline">\(Q_1 = Q_2 = 0\)</span>, Eingang wie beim Taktproblem.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Ersetzt man in der Kette die beiden D-Latches durch D-Flip-Flops, funktioniert sie wie beabsichtigt. Bei der steigenden Flanke zum Zeitpunkt 2 übernimmt das erste Flip-Flop die 1 von <span class="math inline">\(D\)</span>. Das zweite übernimmt im selben Augenblick den Wert, den <span class="math inline">\(Q_1\)</span> unmittelbar vor der Flanke hatte, also 0. Erst bei der nächsten steigenden Flanke zum Zeitpunkt 6 übernimmt es die 1 aus <span class="math inline">\(Q_1\)</span>, während das erste Flip-Flop schon den nächsten Wert von <span class="math inline">\(D\)</span>, eine 0, übernimmt. <span class="math inline">\(Q_2\)</span> zeigt also stets den Wert, den <span class="math inline">\(Q_1\)</span> eine Taktperiode vorher hatte. Jeder Wert rückt mit jeder Flanke um genau eine Stufe weiter.</p>
+<p>Dass das zweite Flip-Flop den alten Wert von <span class="math inline">\(Q_1\)</span> übernimmt, beruht darauf, dass <span class="math inline">\(Q_1\)</span> sich erst kurz nach der Flanke ändert: Auch ein Flip-Flop hat eine Verzögerung zwischen Flanke und Ausgang. Damit das sicher funktioniert, muss diese Verzögerung größer sein als die Zeit, die der Eingang nach der Flanke noch stabil bleiben muss, die Hold-Zeit aus Termin 9. Bei Flip-Flops derselben Bauart am selben Takt ist das in der Regel erfüllt; die genauen Bedingungen folgen in Termin 9.</p>
+<p>Mit dieser Eigenschaft sind Flip-Flops die Bausteine aller synchronen Schaltwerke: Register, Schieberegister, Zähler und Zustandsautomaten, die in den Terminen 10 bis 12 folgen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-latch-oder-flip-flop" class="slide level2">
+<h2>Kurzcheck: Latch oder Flip-Flop</h2>
+<ul>
+<li>Ein D-Latch hat dauerhaft <span class="math inline">\(C = 1\)</span>, an <span class="math inline">\(D\)</span> liegt ein Blinksignal. Was tut <span class="math inline">\(Q\)</span>?</li>
+<li><span class="math inline">\(D\)</span> ändert sich in einer 1-Phase von <span class="math inline">\(C\)</span> dreimal. Was steht danach an <span class="math inline">\(Q\)</span> eines D-Flip-Flops mit steigender Flanke?</li>
+<li>Ein Ausgang <span class="math inline">\(Q\)</span> wird über einen Inverter auf <span class="math inline">\(D\)</span> zurückgeführt. Was geschieht bei einem D-Latch mit <span class="math inline">\(C = 1\)</span>, was bei einem D-Flip-Flop?</li>
+</ul>
+<aside class="notes">
+<p>Der Kurzcheck dauert etwa vier Minuten. Erste Frage: Das D-Latch ist ständig transparent, <span class="math inline">\(Q\)</span> folgt dem Blinksignal und blinkt im selben Takt, nur um die Laufzeit verzögert. Ein Latch mit dauerhaft aktivem Takt speichert nichts.</p>
+<p>Zweite Frage: An <span class="math inline">\(Q\)</span> steht der Wert, den <span class="math inline">\(D\)</span> unmittelbar vor der steigenden Flanke hatte, mit der die 1-Phase begann. Die drei Änderungen danach kommen zu spät; frühestens die nächste steigende Flanke übernimmt den aktuellen Wert. Ein typischer Fehler ist, den letzten Wert der 1-Phase einzutragen; das wäre das Verhalten des D-Latches an der fallenden Flanke.</p>
+<p>Dritte Frage: Beim D-Latch mit <span class="math inline">\(C = 1\)</span> entsteht über Latch und Inverter wieder ein Ring mit einer ungeraden Zahl von Negationen, wie beim Inverter mit Rückführung zu Beginn von Abschnitt 1. Die Schaltung schwingt, solange <span class="math inline">\(C = 1\)</span> ist, und welcher Wert beim Wechsel auf <span class="math inline">\(C = 0\)</span> gespeichert wird, ist nicht vorhersagbar. Beim D-Flip-Flop wechselt <span class="math inline">\(Q\)</span> dagegen bei jeder steigenden Flanke genau einmal, denn übernommen wird jeweils die Negation des alten Werts. <span class="math inline">\(Q\)</span> hat dann die halbe Taktfrequenz. Diese Frequenzteilung nutzen Zähler, die in Termin 10 folgen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-getaktete-latches" class="slide level2">
+<h2>Übung B: Getaktete Latches</h2>
+<p><strong>Übungsblatt 8, Aufgabe 2</strong> · Bearbeitung 14 min · Besprechung 6 min</p>
+<p>Anfangszustand jeweils <span class="math inline">\(Q = 0\)</span>, Gatterlaufzeiten vernachlässigt</p>
+<ol type="a">
+<li>Getaktetes RS-Latch: <span class="math inline">\(Q\)</span> und <span class="math inline">\(\overline{Q}\)</span> zu gegebenen <span class="math inline">\(C\)</span>, <span class="math inline">\(S\)</span>, <span class="math inline">\(R\)</span></li>
+<li>D-Latch: <span class="math inline">\(Q\)</span> zu gegebenen <span class="math inline">\(C\)</span>, <span class="math inline">\(D\)</span>; gespeicherte Werte nach den fallenden Flanken</li>
+<li>D-Flip-Flop mit steigender Flanke an denselben <span class="math inline">\(C\)</span>, <span class="math inline">\(D\)</span>: <span class="math inline">\(Q\)</span> nach jeder steigenden Flanke</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzeln bearbeiten, nach Teil a) vergleichen. In a) wenden Sie die Funktionstabelle des RS-Latches nur während der 1-Phasen an und untersuchen dabei auch, was beim Ende einer 1-Phase mit <span class="math inline">\(S = R = 1\)</span> geschieht. In b) verfolgen Sie die Transparenz des D-Latches, in c) setzen Sie die Flankensteuerung dagegen.</p>
+<p><em>Musterlösung:</em> Der Takt hat vier Perioden mit Flanken zu den Zeitpunkten 2, 4, 6 und so weiter; steigend bei 2, 6, 10 und 14. a) <span class="math inline">\(Q\)</span> wird mit der steigenden Flanke bei 2 gesetzt, weil <span class="math inline">\(S\)</span> schon in der 0-Phase davor 1 wurde. Der <span class="math inline">\(R\)</span>-Impuls in der zweiten 0-Phase bleibt wirkungslos. In der zweiten 1-Phase wird <span class="math inline">\(R\)</span> zu 1, <span class="math inline">\(Q\)</span> wird 0. In der dritten 0-Phase ist <span class="math inline">\(S = R = 1\)</span> zeitweise ohne Wirkung. Bei der steigenden Flanke bei 10 ist <span class="math inline">\(S = 1\)</span> und <span class="math inline">\(R = 0\)</span>, <span class="math inline">\(Q\)</span> wird 1. Danach wird auch <span class="math inline">\(R\)</span> zu 1: Beide Ausgänge sind 0. Bei der fallenden Flanke bei 12 liegen <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> noch an; damit werden beide Ausgänge der UND-Gatter gleichzeitig 0, und der Zustand ist ab 12 unbestimmt. Erst der <span class="math inline">\(R\)</span>-Impuls in der vierten 1-Phase legt <span class="math inline">\(Q = 0\)</span> wieder fest. b) <span class="math inline">\(Q\)</span> folgt <span class="math inline">\(D\)</span> in den 1-Phasen: In der ersten 1-Phase 1, dann 0; in der zweiten 0, dann 1; in der dritten 0; in der vierten 1, dann 0. Gespeichert werden an den fallenden Flanken bei 4, 8 und 12 die Werte 0, 1 und 0; am Ende der vierten 1-Phase liegt an <span class="math inline">\(Q\)</span> der Wert 0. c) Das D-Flip-Flop übernimmt an den steigenden Flanken bei 2, 6, 10 und 14 die Werte 1, 0, 0 und 1.</p>
+<p><em>Typische Fehler:</em> in a) <span class="math inline">\(Q\)</span> schon in der 0-Phase setzen, wenn <span class="math inline">\(S\)</span> dort 1 wird; den gleichzeitigen Wegfall von <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> an der fallenden Flanke übersehen, weil sich <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> selbst nicht ändern; in c) die Werte am Ende der 1-Phase statt an der steigenden Flanke eintragen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-3-prellende-taster-entprellen" class="slide level2">
+<h2>Abschnitt 3: Prellende Taster entprellen</h2>
+<p>Bisher: Speicherelemente setzen, zurücksetzen, takten.</p>
+<p>Frage dieses Abschnitts: Was sieht eine Digitalschaltung, wenn ein mechanischer Taster schließt?</p>
+<aside class="notes">
+<p>In den ersten beiden Abschnitten waren die Eingangssignale ideal: Ein Taster schließt einmal, ein Signal wechselt einmal. Mechanische Kontakte verhalten sich anders. In diesem kurzen Abschnitt sehen wir, was beim Schließen eines Tasters tatsächlich geschieht, warum das für Digitalschaltungen ein Problem ist und wie ein RS-Latch es löst. Damit schließt sich der Kreis zur Einstiegsfrage, denn die Lampensteuerung mit Tastern ist genau so eine Anwendung. In Übung C analysieren Sie die Schaltung an einem Zeitablaufdiagramm.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kontaktprellen" class="slide level2">
+<h2>Kontaktprellen</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-be6e638b.svg" class="livefigure"></p>
+<figcaption>Ein Tastendruck mit Prellen beim Schließen und beim Öffnen (schematisch, ohne Zeitmaßstab).</figcaption>
+</figure>
+</div>
+<ul>
+<li>Der Kontakt federt beim Schließen und Öffnen mehrmals zurück</li>
+<li>Jede Unterbrechung ist für die Digitalschaltung ein eigener Pegelwechsel</li>
+<li>Ein Zähler an diesem Signal zählt hier 4 statt 1</li>
+</ul>
+<aside class="notes">
+<p>Ein mechanischer Kontakt schließt nicht in einem Zug. Trifft die bewegliche Kontaktfeder auf den festen Kontakt, prallt sie mehrmals zurück, bis sie ruhig anliegt. Elektrisch wird der Stromkreis dabei mehrmals geschlossen und wieder unterbrochen. Diesen Vorgang nennt man Prellen, englisch bounce. Auch beim Öffnen kann der Kontakt noch einmal kurz schließen. Das Diagramm ist schematisch: Die obere Zeile zeigt, wann der Finger den Taster drückt, die untere, welches Signal der Kontakt liefert.</p>
+<p>Für den Menschen ist das Prellen unsichtbar, denn es dauert, verglichen mit unserer Wahrnehmung, sehr kurz. Für eine Digitalschaltung dauert es dagegen sehr lange: Gatter reagieren um Größenordnungen schneller, als eine Kontaktfeder schwingt. Die Schaltung sieht jede Unterbrechung als eigenen Pegelwechsel. Wie lange ein bestimmter Taster prellt, hängt von seiner Bauart ab; Datenblätter geben dafür, wenn überhaupt, eine Prellzeit an.</p>
+<p>Die Folgen hängen davon ab, was am Taster hängt. Ein Zähler, der steigende Flanken zählt, zählt im Beispiel vier statt einer Betätigung: drei beim Schließen und eine beim Öffnen. Eine Schaltung, die bei jeder Betätigung zwischen Ein und Aus umschaltet, landet je nach Zahl der Prellvorgänge zufällig im einen oder anderen Zustand. Ein Taster muss deshalb entprellt werden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="entprellen-mit-wechseltaster" class="slide level2">
+<h2>Entprellen mit Wechseltaster</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t08_entprellung.svg" class="fig-small" alt="Die Versorgungsspannung liegt am Mittelkontakt eines Wechseltasters. In Ruhelage ist er mit dem Ruhekontakt b verbunden, der zum Eingang R eines RS-Latches führt; der Arbeitskontakt a führt zu S. Beide Leitungen sind über je einen Widerstand mit Masse verbunden. Der Ausgang des Latches ist Q."></p>
+<figcaption>Wechseltaster an einem RS-Latch: Kontakt a an <span class="math inline">\(S\)</span>, Kontakt b an <span class="math inline">\(R\)</span>.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Ruhelage: b geschlossen, <span class="math inline">\(R = 1\)</span>, <span class="math inline">\(Q = 0\)</span></li>
+<li>Erste Berührung von a setzt; Prellen wechselt nur zwischen Setzen und Speichern</li>
+<li>Nie a und b zugleich: <span class="math inline">\(S = R = 1\)</span> tritt nicht auf</li>
+</ul>
+<aside class="notes">
+<p>Ein Wechseltaster hat drei Anschlüsse: einen Mittelkontakt und zwei feste Kontakte. In Ruhelage ist der Mittelkontakt mit dem Ruhekontakt b verbunden, gedrückt mit dem Arbeitskontakt a. Hier liegt der Mittelkontakt an der Versorgungsspannung <span class="math inline">\(U_\mathrm{B}\)</span>. Ein geschlossener Kontakt liefert also 1; ein offener Kontakt liefert über seinen Widerstand nach Masse 0. Ohne diese Widerstände wäre der Pegel an einem offenen Kontakt nicht festgelegt. Kontakt a führt an den Setzeingang, Kontakt b an den Rücksetzeingang eines RS-Latches aus NOR-Gattern.</p>
+<p>In Ruhelage ist <span class="math inline">\(R = 1\)</span>, das Latch ist zurückgesetzt. Beim Drücken löst sich der Kontakt von b; jetzt sind beide Eingänge 0, und das Latch speichert. Bei der ersten Berührung von a wird <span class="math inline">\(S = 1\)</span>, und das Latch wird gesetzt. Prellt der Kontakt an a, wechselt <span class="math inline">\(S\)</span> zwischen 1 und 0. Bei 0 sind beide Eingänge 0, das Latch speichert also die 1. Jeder Prellvorgang wechselt nur zwischen Setzen und Speichern, und <span class="math inline">\(Q\)</span> bleibt 1. Beim Loslassen geschieht dasselbe spiegelbildlich am Kontakt b.</p>
+<p>Entscheidend ist, dass der Kontakt beim Prellen nie den gegenüberliegenden festen Kontakt erreicht; er federt nur von dem Kontakt zurück, den er gerade getroffen hat. Deshalb sind <span class="math inline">\(S\)</span> und <span class="math inline">\(R\)</span> nie gleichzeitig 1. Die Lösung braucht allerdings einen Wechseltaster mit drei Anschlüssen. Für einfache Taster mit nur einem Schließer gibt es andere Verfahren: ein RC-Glied, dessen Kondensator die kurzen Unterbrechungen überbrückt, mit einem Eingang mit Schalthysterese, dessen Umschaltschwelle beim Ansteigen höher liegt als beim Abfallen, oder eine Entprellung in Software, die das Tastersignal mehrmals abtastet und erst nach mehreren gleichen Werten übernimmt. Die Software-Entprellung begegnet Ihnen in der Mikrocomputertechnik wieder.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="entprellung-im-zeitablaufdiagramm" class="slide level2">
+<h2>Entprellung im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-6d5b60f6.svg" class="livefigure"></p>
+<figcaption>Wechseltaster mit Prellen an a beim Drücken und an b beim Loslassen, NOR-RS-Latch, Anfangszustand <span class="math inline">\(Q = 0\)</span>.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das Diagramm zeigt einen Tastendruck mit der Schaltung von der vorigen Folie. Zu Beginn liegt der Kontakt an b, <span class="math inline">\(R = 1\)</span> und <span class="math inline">\(Q = 0\)</span>. Dann löst sich der Kontakt von b, und beide Eingänge sind für die Flugzeit des Kontakts 0. Bei der ersten Berührung von a wird <span class="math inline">\(S = 1\)</span>, und <span class="math inline">\(Q\)</span> springt auf 1. Die folgenden Prellvorgänge an a ändern <span class="math inline">\(S\)</span> noch zweimal zwischen 0 und 1; <span class="math inline">\(Q\)</span> bleibt 1. Beim Loslassen fällt <span class="math inline">\(S\)</span> auf 0, wieder gibt es eine Flugzeit mit beiden Eingängen 0, und bei der ersten Berührung von b wird <span class="math inline">\(R = 1\)</span> und <span class="math inline">\(Q = 0\)</span>. Das Prellen an b ändert daran nichts.</p>
+<p>Der Ausgang <span class="math inline">\(Q\)</span> wechselt also genau einmal von 0 nach 1 und genau einmal von 1 nach 0, obwohl <span class="math inline">\(S\)</span> dreimal und <span class="math inline">\(R\)</span> dreimal 1 wird. Ein Zähler an <span class="math inline">\(Q\)</span> zählt einen Tastendruck. Beachten Sie auch, dass <span class="math inline">\(Q\)</span> bei der ersten Berührung reagiert, nicht erst nach dem Prellen: Die Entprellung mit RS-Latch verzögert das Signal nicht. Verfahren mit RC-Glied oder Software warten dagegen ab, bis das Prellen vorbei ist.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-c-prellender-taster" class="slide level2">
+<h2>Übung C: Prellender Taster</h2>
+<p><strong>Übungsblatt 8, Aufgabe 3</strong> · Bearbeitung 10 min · Besprechung 5 min</p>
+<p>Wechseltaster mit Mittelkontakt an Masse, Kontakte a und b über Widerstände an <span class="math inline">\(U_\mathrm{B}\)</span>, NAND-RS-Latch</p>
+<ol type="a">
+<li><span class="math inline">\(\overline{S}\)</span>, <span class="math inline">\(\overline{R}\)</span> und <span class="math inline">\(Q\)</span> in jedem Intervall</li>
+<li>Wie oft wird <span class="math inline">\(\overline{S}\)</span> zu 0, wie oft ändert sich <span class="math inline">\(Q\)</span>?</li>
+<li>Warum tritt <span class="math inline">\(\overline{S} = \overline{R} = 0\)</span> nicht auf?</li>
+<li>Was zeigt ein Zähler, der die fallenden Flanken von <span class="math inline">\(\overline{S}\)</span> zählt?</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzeln bearbeiten, dann im Plenum besprechen. Die Aufgabe überträgt die Folie auf die Variante mit NAND-Latch: Der Mittelkontakt liegt an Masse, ein geschlossener Kontakt liefert deshalb 0, und die Widerstände ziehen offene Kontakte auf 1. Das passt zu den low-aktiven Eingängen des NAND-Latches.</p>
+<p><em>Musterlösung:</em> Gegeben ist für die Intervalle 1 bis 16, welcher Kontakt geschlossen ist: b, b, keiner, a, keiner, a, keiner, a, a, a, keiner, b, keiner, b, keiner, b. a) <span class="math inline">\(\overline{S}\)</span> ist 0, wenn a geschlossen ist: 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1. <span class="math inline">\(\overline{R}\)</span> ist 0, wenn b geschlossen ist: 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0. <span class="math inline">\(Q\)</span> = 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0. b) <span class="math inline">\(\overline{S}\)</span> wird dreimal 0, in den Intervallen 4, 6 und 8; <span class="math inline">\(Q\)</span> ändert sich zweimal, in Intervall 4 auf 1 und in Intervall 12 auf 0. c) <span class="math inline">\(\overline{S} = \overline{R} = 0\)</span> würde bedeuten, dass a und b gleichzeitig geschlossen sind. Der Kontakt liegt aber immer an höchstens einem der beiden festen Kontakte; beim Prellen federt er nur von dem Kontakt zurück, den er gerade getroffen hat. d) Der Zähler zeigt 3 statt 1, weil jedes erneute Schließen von a eine fallende Flanke an <span class="math inline">\(\overline{S}\)</span> erzeugt. Ein Zähler an <span class="math inline">\(Q\)</span> zählt dagegen eine steigende Flanke.</p>
+<p><em>Typische Fehler:</em> die Pegel der Kontakte vertauschen, weil auf der Folie ein geschlossener Kontakt 1 lieferte; in den Intervallen ohne geschlossenen Kontakt <span class="math inline">\(Q = 0\)</span> eintragen, statt zu speichern.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="speicherelemente-in-digital" class="slide level2">
+<h2>Speicherelemente in Digital</h2>
+<ul>
+<li>„RS-FlipFlop“: ungetaktet, im Kurs ein RS-Latch; bei <span class="math inline">\(S = R = 1\)</span> beide Ausgänge 0 wie beim NOR-Latch</li>
+<li>„RS-FlipFlop, getaktet“ und „D-FlipFlop“: reagieren auf die steigende Flanke, im Kurs also Flip-Flops</li>
+<li>Latches aus Gattern aufbauen; den Testfall mit einer Zeile beginnen, die den Zustand festlegt</li>
+</ul>
+<aside class="notes">
+<p>Im Selbststudium bauen Sie Speicherelemente in Digital auf. Dabei begegnen Ihnen die Bauteile von Digital, deren Namen nicht der Kursterminologie folgen; Digital nennt alle Speicherelemente FlipFlop. Laut Dokumentation von Digital, Version 0.31, Abschnitt 8.1, ist das Bauteil „RS-FlipFlop“ ungetaktet, also im Sinne des Kurses ein RS-Latch; beim gleichzeitigen Zurückgehen beider Eingänge auf 0 ist der Endzustand unbestimmt. Für <span class="math inline">\(S = R = 1\)</span> widersprechen sich die Fassungen der Dokumentation: Die deutsche nennt an beiden Ausgängen 1, die englische 0. Ein Testfall mit Digital 0.31 zeigt, dass das Bauteil beide Ausgänge auf 0 legt, sich also wie das NOR-Latch verhält. Das ist ein gutes Beispiel dafür, Angaben zu einem Werkzeug im Zweifel mit einem Test zu prüfen; Sie tun das in Aufgabe 6. Das Bauteil „RS-FlipFlop, getaktet“ reagiert nach Abschnitt 8.2 auf die steigende Flanke des Takts, ist also ein flankengesteuertes Flip-Flop und kein getaktetes Latch wie auf unseren Folien. Das „D-FlipFlop“ übernimmt nach Abschnitt 8.4 den Wert von <span class="math inline">\(D\)</span> bei einer steigenden Flanke an <span class="math inline">\(C\)</span>.</p>
+<p>Ein getaktetes RS-Latch oder ein D-Latch bauen Sie deshalb in Digital aus Gattern auf. Digital simuliert die Rückkopplung mit Gatterlaufzeiten und erkennt, wenn eine Schaltung nicht zur Ruhe kommt. Ein Testfall für ein Speicherelement wird Zeile für Zeile in der angegebenen Reihenfolge abgearbeitet; jede Zeile prüft also den Zustand nach der vorigen. Beginnen Sie den Testfall mit einer Zeile, die den Zustand festlegt, beim RS-Latch etwa mit einem Rücksetzen, beim D-Latch mit <span class="math inline">\(C = 1\)</span>. Sonst prüft der Test einen Anfangszustand, den die Schaltung beim Start gar nicht sicher einnimmt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<ul>
+<li>Schaltwerk: Speicher durch Rückkopplung, Ausgänge hängen von der Vorgeschichte ab</li>
+<li>RS-Latch: <span class="math inline">\(Q^+ = \overline{R} \wedge (S \vee Q)\)</span>; kritisch <span class="math inline">\(S = R = 1\)</span> bzw. <span class="math inline">\(\overline{S} = \overline{R} = 0\)</span></li>
+<li>Gleichzeitiges Verlassen der kritischen Kombination: Zustand unbestimmt</li>
+<li>Latch zustandsgesteuert, Flip-Flop flankengesteuert; Taktproblem in Latch-Ketten</li>
+<li>Entprellen: Wechseltaster am RS-Latch</li>
+</ul>
+<aside class="notes">
+<p>Fassen wir zusammen. Ein Schaltwerk enthält Speicher, seine Ausgänge hängen deshalb von der Vorgeschichte ab. Gespeichert wird durch Rückkopplung. Das einfachste Speicherelement ist das RS-Latch aus zwei kreuzgekoppelten NOR-Gattern: <span class="math inline">\(S = 1\)</span> setzt, <span class="math inline">\(R = 1\)</span> setzt zurück, und mit <span class="math inline">\(S = R = 0\)</span> bleibt der Zustand erhalten. Die Gleichung <span class="math inline">\(Q^+ = \overline{R} \wedge (S \vee Q)\)</span> beschreibt das Schaltnetz, das man nach dem Aufschneiden der Rückführung erhält. Aus NAND-Gattern entsteht ein Latch mit low-aktiven Eingängen.</p>
+<p>Die kritische Eingangskombination ist <span class="math inline">\(S = R = 1\)</span> beim NOR-Latch und <span class="math inline">\(\overline{S} = \overline{R} = 0\)</span> beim NAND-Latch. Dann sind beide Ausgänge gleich. Wird die Kombination durch gleichzeitiges Inaktivwerden beider Eingänge verlassen, ist der Folgezustand nicht vorhersagbar; wird sie nacheinander verlassen, entscheidet der zuletzt aktive Eingang. Im Zeitablaufdiagramm brauchen Sie immer den Anfangszustand.</p>
+<p>Ein getaktetes Latch reagiert nur bei <span class="math inline">\(C = 1\)</span>; das D-Latch mit <span class="math inline">\(S = D\)</span> und <span class="math inline">\(R = \overline{D}\)</span> schließt die kritische Kombination aus und ist bei <span class="math inline">\(C = 1\)</span> transparent. Weil die 1-Phase ein Zeitraum ist, laufen Daten in einer Kette von Latches durch mehrere Stufen; das ist das Taktproblem. Flip-Flops übernehmen nur an der Taktflanke und lösen es. Ein Wechseltaster an einem RS-Latch unterdrückt das Prellen, weil jeder Prellvorgang nur zwischen Setzen bzw. Rücksetzen und Speichern wechselt.</p>
+<p>Prüfen Sie sich anhand der Lernziele: Können Sie das Zeitablaufdiagramm eines RS-Latches aus NOR- und aus NAND-Gattern einschließlich der kritischen Kombination vervollständigen, Latch und Flip-Flop im Diagramm unterscheiden und das Taktproblem erklären sowie die Wirkung eines prellenden Tasters auf ein Speicherelement angeben?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-termin-9" class="slide level2">
+<h2>Selbststudium bis Termin 9</h2>
+<p>Übungsblatt 8, Aufgaben 4–6 (ca. 1 h, dazu ca. 1 h Nacharbeit):</p>
+<ul>
+<li>4 Prüfungsnah: Lampensteuerung, bei der AUS Vorrang hat</li>
+<li>5 Eine unbekannte Schaltung mit Rückführung analysieren</li>
+<li>6 Digital: NOR-RS-Latch und D-Latch aus Gattern mit Testfall</li>
+</ul>
+<p>Formelsammlung: Funktionstabellen der RS-Latches, <span class="math inline">\(Q^+ = \overline{R} \wedge (S \vee Q)\)</span>, D-Latch, Schaltzeichen</p>
+<aside class="notes">
+<p>Für das Selbststudium bis Termin 9 sind die Aufgaben 4 bis 6 des Übungsblatts 8 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Sie geben einer Lampensteuerung mit einem zusätzlichen Gatter einen Vorrang, vervollständigen das Zeitablaufdiagramm und vergleichen mit der Steuerung ohne Vorrang. In Aufgabe 5 analysieren Sie eine Schaltung mit Rückführung, die Sie nicht aus der Vorlesung kennen: Sie schneiden die Rückführung auf, stellen die Funktionstabelle auf und untersuchen im Stufenmodell, was beim gleichzeitigen Wechsel zweier Eingänge geschieht. In Aufgabe 6 bauen Sie ein RS-Latch und ein D-Latch in Digital aus Gattern auf und prüfen sie mit Testfällen.</p>
+<p>Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie. Zu Beginn von Termin 9 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um die Funktionstabellen des RS-Latches aus NOR- und aus NAND-Gattern mit der jeweiligen kritischen Kombination, die Gleichung des Folgezustands, das Verhalten des D-Latches und die Schaltzeichen von Latch und Flip-Flop. Zum Nachlesen eignen sich bei Fricke das Kapitel „Asynchrone Schaltwerke“, bei Gehrke/Winzker das Kapitel „Sequenzielle Schaltungen“.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick-auf-termin-9" class="slide level2">
+<h2>Ausblick auf Termin 9</h2>
+<ul>
+<li>Wie baut man aus Latches ein Flip-Flop?</li>
+<li>D-, JK- und T-Flip-Flop mit charakteristischen Gleichungen</li>
+<li>Setup- und Hold-Zeit: Wann muss <span class="math inline">\(D\)</span> vor und nach der Flanke stabil sein?</li>
+</ul>
+<aside class="notes">
+<p>Heute haben Sie das Flip-Flop über sein Verhalten kennengelernt: Es übernimmt nur an der Taktflanke. Offen ist, wie man ein solches Element aus Gattern baut, wo doch alle bisherigen Speicherelemente auf Pegel reagieren. Überlegen Sie bis Termin 9: Sie haben zwei D-Latches und einen Inverter. Wie verschalten Sie sie, damit die Anordnung nur bei der steigenden Flanke einen neuen Wert übernimmt? Denken Sie dabei an das Taktproblem.</p>
+<p>Danach lernen Sie weitere Flip-Flop-Typen kennen: das JK-Flip-Flop, bei dem die kritische Kombination eine nützliche Bedeutung erhält, und das T-Flip-Flop, das bei jeder Flanke umschaltet, so wie die Schaltung aus dem Kurzcheck. Zum Schluss geht es um die Zeitbedingungen realer Flip-Flops: Wie lange vor und nach der Flanke muss der Eingang stabil sein, und was geschieht, wenn er es nicht ist?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Kopiert");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Kopiert");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/digitaltechnik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

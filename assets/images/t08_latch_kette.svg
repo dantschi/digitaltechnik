@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" role="img">
+<title>Zwei D-Latches in Kette</title>
+<desc>Zwei D-Latch-Bausteine mit den Eingängen 1D und C1 nebeneinander. Der Eingang D führt auf 1D des linken Latches, dessen Ausgang Q1 auf 1D des rechten; dessen Ausgang ist Q2. Der Takt C führt über einen Verzweigungspunkt auf die Takteingänge C1 beider Latches.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="860" height="300" fill="#FFFFFF"/>
+<polyline class="wire" points="100.0,90.0 220.0,90.0"/>
+<polyline class="wire" points="350.0,90.0 520.0,90.0"/>
+<polyline class="wire" points="650.0,90.0 760.0,90.0"/>
+<polyline class="wire" points="100.0,260.0 440.0,260.0 440.0,160.0 520.0,160.0"/>
+<polyline class="wire" points="160.0,260.0 160.0,160.0 220.0,160.0"/>
+<rect class="blk" x="220.0" y="50.0" width="130.0" height="140.0" rx="6"/>
+<rect class="blk" x="520.0" y="50.0" width="130.0" height="140.0" rx="6"/>
+<circle class="dot" cx="160.0" cy="260.0" r="5"/>
+<text x="230.0" y="97.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="230.0" y="167.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text style="fill: #656D76" x="285.0" y="220.0" font-size="20" text-anchor="middle" font-weight="normal">Latch 1</text>
+<text x="530.0" y="97.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="530.0" y="167.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text style="fill: #656D76" x="585.0" y="220.0" font-size="20" text-anchor="middle" font-weight="normal">Latch 2</text>
+<text x="88.0" y="98.0" font-size="22" text-anchor="end" font-weight="600">D</text>
+<text x="435.0" y="80.0" font-size="22" text-anchor="middle" font-weight="600">Q<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="772.0" y="98.0" font-size="22" text-anchor="start" font-weight="600">Q<tspan font-size="15" dy="6.6">2</tspan></text>
+<text x="88.0" y="268.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+</svg>

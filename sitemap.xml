@@ -2,34 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/index.html</loc>
-    <lastmod>2026-12-19T13:24:22.755Z</lastmod>
+    <lastmod>2026-12-25T19:27:29.805Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/01_einfuehrung_zahlensysteme.html</loc>
-    <lastmod>2026-12-19T13:24:22.757Z</lastmod>
+    <lastmod>2026-12-25T19:27:29.807Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/02_arithmetik_codes.html</loc>
-    <lastmod>2026-12-19T13:24:22.757Z</lastmod>
+    <lastmod>2026-12-25T19:27:29.807Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/03_fehlererkennung_schaltalgebra.html</loc>
-    <lastmod>2026-12-19T13:24:22.757Z</lastmod>
+    <lastmod>2026-12-25T19:27:29.807Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/04_funktionen_normalformen.html</loc>
-    <lastmod>2026-12-19T13:24:22.757Z</lastmod>
+    <lastmod>2026-12-25T19:27:29.808Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/05_systematische_vereinfachung.html</loc>
-    <lastmod>2026-12-19T13:24:22.758Z</lastmod>
+    <lastmod>2026-12-25T19:27:29.808Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/06_kombinatorische_komponenten_1.html</loc>
-    <lastmod>2026-12-19T13:24:22.758Z</lastmod>
+    <lastmod>2026-12-25T19:27:29.808Z</lastmod>
   </url>
   <url>
     <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/07_kombinatorische_komponenten_2.html</loc>
-    <lastmod>2026-12-19T13:24:22.758Z</lastmod>
+    <lastmod>2026-12-25T19:27:29.808Z</lastmod>
+  </url>
+  <url>
+    <loc>https://dantschi.github.io/digitaltechnik/vorlesungen/08_speicherelemente.html</loc>
+    <lastmod>2026-12-25T19:27:29.809Z</lastmod>
   </url>
 </urlset>
