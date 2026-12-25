@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="230" viewBox="0 0 800 230" role="img">
+<title>Rückkopplung: ein Inverter und zwei Inverter im Ring</title>
+<desc>Links ein NICHT-Gatter (Kennzeichen 1 mit Negationskreis am Ausgang), dessen Ausgang y über eine Leitung auf den eigenen Eingang zurückgeführt ist. Rechts zwei NICHT-Gatter im Ring: Der Ausgang des ersten, Q, führt auf den Eingang des zweiten, dessen Ausgang, Q quer, auf den Eingang des ersten zurückgeführt ist.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="800" height="230" fill="#FFFFFF"/>
+<polyline class="wire" points="212.0,75.0 280.0,75.0"/>
+<polyline class="wire" points="250.0,75.0 250.0,150.0 90.0,150.0 90.0,75.0 140.0,75.0"/>
+<polyline class="wire" points="542.0,75.0 630.0,75.0"/>
+<polyline class="wire" points="702.0,75.0 740.0,75.0 740.0,150.0 420.0,150.0 420.0,75.0 470.0,75.0"/>
+<rect class="gate" x="140.0" y="50.0" width="60" height="50.0"/>
+<text x="170.0" y="84.4" font-size="26" text-anchor="middle" font-weight="600">1</text>
+<circle class="neg" cx="206.0" cy="75.0" r="6"/>
+<rect class="gate" x="470.0" y="50.0" width="60" height="50.0"/>
+<text x="500.0" y="84.4" font-size="26" text-anchor="middle" font-weight="600">1</text>
+<circle class="neg" cx="536.0" cy="75.0" r="6"/>
+<rect class="gate" x="630.0" y="50.0" width="60" height="50.0"/>
+<text x="660.0" y="84.4" font-size="26" text-anchor="middle" font-weight="600">1</text>
+<circle class="neg" cx="696.0" cy="75.0" r="6"/>
+<circle class="dot" cx="250.0" cy="75.0" r="5"/>
+<text x="290.0" y="83.0" font-size="22" text-anchor="start" font-weight="600">y</text>
+<text x="580.0" y="63.0" font-size="22" text-anchor="middle" font-weight="600">Q</text>
+<text x="580.0" y="142.0" font-size="22" text-anchor="middle" font-weight="600">Q</text>
+<line class="bar" x1="573.2" y1="124.0" x2="586.8" y2="124.0"/>
+<text style="fill: #656D76" x="170.0" y="210.0" font-size="20" text-anchor="middle" font-weight="normal">ein Inverter</text>
+<text style="fill: #656D76" x="580.0" y="210.0" font-size="20" text-anchor="middle" font-weight="normal">zwei Inverter im Ring</text>
+</svg>

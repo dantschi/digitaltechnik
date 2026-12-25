@@ -1,0 +1,341 @@
+---
+title: "Übungsblatt 8: Speicherelemente (Flip-Flops I)"
+subtitle: "Digitaltechnik (T4EIT1010)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 8 „Speicherelemente (Flip-Flops I)“. Sie üben, das Speicherverhalten eines RS-Latches aus NOR- bzw. NAND-Gattern in einem Zeitablaufdiagramm herzuleiten, einschließlich der kritischen Eingangskombination, zustandsgesteuerte Latches und flankengesteuerte Flip-Flops zu unterscheiden und die Wirkung eines prellenden Tasters auf ein Speicherelement zu analysieren.
+
+- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4–6** sind für das Selbststudium bis Termin 9 vorgesehen (zusammen etwa 1 Stunde).
+
+Hilfsmittel wie in der Klausur: kein Taschenrechner; für Aufgabe 6 Digital in Version 0.31. Es gelten folgende Festlegungen:
+
+- Schaltalgebra: $\overline{a}$ (NICHT), $a \wedge b$ (UND), $a \vee b$ (ODER); Vorrang NICHT vor UND vor ODER.
+- RS-Latch aus NOR-Gattern mit den Eingängen $S$ und $R$, aus NAND-Gattern mit den low-aktiven Eingängen $\overline{S}$ und $\overline{R}$, jeweils mit den Ausgängen $Q$ und $\overline{Q}$, aufgebaut wie auf den Folien. $Q$ bezeichnet den aktuellen Zustand, $Q^+$ den Folgezustand.
+- Gatterlaufzeiten werden vernachlässigt, außer in Aufgabe 5 c): Ein Ausgang ändert sich gleichzeitig mit dem Eingang, der die Änderung auslöst. Der Anfangszustand ist jeweils angegeben. Ein Zustand, den die Logik nicht festlegt, heißt unbestimmt; im Zeitablaufdiagramm ist er schraffiert.
+- Getaktete Latches sind zustandsgesteuert und bei $C = 1$ aktiv. Ein D-Flip-Flop übernimmt bei der steigenden Flanke von $C$ den Wert, den $D$ unmittelbar vor der Flanke hat; dargestellt wird $Q$ unmittelbar nach der Flanke. Die Zahlen an der Zeitachse markieren die Flanken des Takts.
+
+## Aufgabe 1: Zeitablaufdiagramm eines NAND-RS-Latches (Übung A)
+
+![RS-Latch aus zwei NAND-Gattern mit low-aktiven Eingängen.](../assets/images/t08_rs_nand.svg){width=55% fig-alt="Zwei NAND-Gatter übereinander. Das obere erhält S quer und den zurückgeführten Ausgang des unteren Gatters, sein Ausgang ist Q. Das untere erhält den zurückgeführten Ausgang Q und R quer, sein Ausgang ist Q quer."}
+
+Das RS-Latch aus NAND-Gattern erhält die folgenden Eingänge. Der Anfangszustand ist $Q = 0$.
+
+```{.wavedrom fig-cap="Eingänge des NAND-RS-Latches in den Intervallen 1 bis 12."}
+{"signal": [
+  {"name": ["tspan", {"text-decoration": "overline"}, "S"], "wave": "101..0..1.01"},
+  {"name": ["tspan", {"text-decoration": "overline"}, "R"], "wave": "1..01.01.0.1"},
+  {"name": "Intervall", "wave": "============", "data": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]}
+],
+ "config": {"hscale": 1}}
+```
+
+a) Bestimmen Sie $Q$ und $\overline{Q}$ in jedem Intervall.
+
+b) In welchen Intervallen speichert das Latch, in welchen liegt die kritische Eingangskombination an?
+
+c) Begründen Sie, warum $Q$ in Intervall 8 bestimmt ist, in Intervall 12 dagegen nicht.
+
+d) Ändern Sie nur die Eingänge in Intervall 12 so, dass danach sicher $Q = 0$ gilt.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+```{.wavedrom fig-cap="Lösung: Ausgänge des NAND-RS-Latches; in Intervall 12 ist der Zustand unbestimmt."}
+{"signal": [
+  {"name": ["tspan", {"text-decoration": "overline"}, "S"], "wave": "101..0..1.01"},
+  {"name": ["tspan", {"text-decoration": "overline"}, "R"], "wave": "1..01.01.0.1"},
+  {"name": "Q", "wave": "01.0.1...01x"},
+  {"name": ["tspan", {"text-decoration": "overline"}, "Q"], "wave": "10.1.010.1.x"},
+  {"name": "Intervall", "wave": "============", "data": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]}
+],
+ "config": {"hscale": 1}}
+```
+
+a) Die Eingänge sind low-aktiv: $\overline{S} = 0$ setzt, $\overline{R} = 0$ setzt zurück, 11 speichert.
+
+| Intervall | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|:------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| $\overline{S}\,\overline{R}$ | 11 | 01 | 11 | 10 | 11 | 01 | 00 | 01 | 11 | 10 | 00 | 11 |
+| $Q$ | 0 | 1 | 1 | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 1 | u |
+| $\overline{Q}$ | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 1 | 1 | u |
+
+u: unbestimmt
+
+b) Gespeichert wird bei $\overline{S}\,\overline{R} = 11$, also in den Intervallen 1, 3, 5, 9 und 12; in Intervall 12 ist der gespeicherte Wert allerdings unbestimmt. Die kritische Kombination $\overline{S} = \overline{R} = 0$ liegt in den Intervallen 7 und 11 an; dort sind beide Ausgänge 1.
+
+c) Von Intervall 7 nach 8 wird nur $\overline{R}$ inaktiv, $\overline{S} = 0$ bleibt bestehen. In Intervall 8 liegt damit ein reines Setzen an, und $Q = 1$ ist bestimmt. Von Intervall 11 nach 12 werden beide Eingänge gleichzeitig inaktiv. Dann wollen beide NAND-Gatter zugleich auf 0 schalten; welches zuerst schaltet, hängt von den Laufzeiten der realen Gatter ab und ist aus der Logik nicht bestimmbar.
+
+d) In Intervall 12 $\overline{S}\,\overline{R} = 10$ anlegen: $\overline{S}$ wird inaktiv, $\overline{R}$ bleibt aktiv, und das Latch wird zurückgesetzt, $Q = 0$ und $\overline{Q} = 1$. Wird danach auch $\overline{R}$ inaktiv, speichert das Latch die 0.
+
+*Typische Fehler:* die Überstriche übersehen und Setzen und Rücksetzen vertauschen; in den Intervallen 7 und 11 beide Ausgänge 0 eintragen wie beim NOR-Latch; nach Intervall 7 „unbestimmt“ eintragen, obwohl die Kombination nacheinander verlassen wird; in Intervall 12 den Wert aus Intervall 11 als gespeichert annehmen.
+:::
+
+## Aufgabe 2: Getaktete Latches und D-Flip-Flop (Übung B)
+
+![Getaktetes RS-Latch aus zwei UND- und zwei NOR-Gattern.](../assets/images/t08_rs_getaktet.svg){width=60% fig-alt="Links die Eingänge R, C und S. Ein oberes UND-Gatter verknüpft R mit C, ein unteres C mit S. Die Ausgänge führen auf ein RS-Latch aus zwei NOR-Gattern mit den Ausgängen Q und Q quer."}
+
+a) Das abgebildete getaktete RS-Latch erhält die folgenden Eingänge. Der Anfangszustand ist $Q = 0$. Bestimmen Sie $Q$ und $\overline{Q}$ über die gesamte Zeit.
+
+```{.wavedrom fig-cap="Eingänge des getakteten RS-Latches über vier Taktperioden."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0...1...0...1...0...1...0...1..."},
+  {"name": "S", "period": 0.5, "wave": "01.....0.........1.......0......"},
+  {"name": "R", "period": 0.5, "wave": "0........1.0.1.....0.1...0...1.0"}
+],
+ "head": {"tick": 0, "every": 2}, "config": {"hscale": 1}}
+```
+
+b) Ein D-Latch erhält die folgenden Eingänge. Der Anfangszustand ist $Q = 0$. Bestimmen Sie $Q$, und geben Sie an, welcher Wert jeweils nach den fallenden Flanken bei 4, 8 und 12 gespeichert ist und welcher am Ende an $Q$ anliegt.
+
+```{.wavedrom fig-cap="Eingänge des D-Latches über vier Taktperioden."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0...1...0...1...0...1...0...1..."},
+  {"name": "D", "period": 0.5, "wave": "01...0...1.0.1...0.......1.....0"}
+],
+ "head": {"tick": 0, "every": 2}, "config": {"hscale": 1}}
+```
+
+c) Ein D-Flip-Flop, das an der steigenden Flanke übernimmt, erhält dieselben Signale $C$ und $D$ wie in b), Anfangszustand $Q = 0$. Welchen Wert hat $Q$ nach jeder steigenden Flanke? In welchen Taktperioden unterscheidet sich der Wert, den das D-Flip-Flop hält, vom Wert, den das D-Latch an der folgenden fallenden Flanke speichert?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+```{.wavedrom fig-cap="Lösung zu a): Ab der fallenden Flanke bei 12 ist der Zustand unbestimmt, bis $R$ in der vierten 1-Phase zurücksetzt."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0...1...0...1...0...1...0...1..."},
+  {"name": "S", "period": 0.5, "wave": "01.....0.........1.......0......"},
+  {"name": "R", "period": 0.5, "wave": "0........1.0.1.....0.1...0...1.0"},
+  {"name": "Q", "period": 0.5, "wave": "0...1........0......10..x....0.."},
+  {"name": ["tspan", {"text-decoration": "overline"}, "Q"], "period": 0.5, "wave": "1...0........1......0...x....1.."}
+],
+ "head": {"tick": 0, "every": 2}, "config": {"hscale": 1}}
+```
+
+a) Das Latch sieht $S$ und $R$ nur bei $C = 1$. In der ersten 0-Phase wird $S = 1$; wirksam wird es erst mit der steigenden Flanke bei 2, dann wird $Q = 1$. Der $R$-Impuls in der zweiten 0-Phase bleibt wirkungslos. In der zweiten 1-Phase wird $R = 1$, und $Q$ wird 0. In der dritten 0-Phase sind $S$ und $R$ zeitweise gleichzeitig 1; bei $C = 0$ ist das ohne Wirkung. Bei der steigenden Flanke bei 10 ist $S = 1$ und $R = 0$: $Q = 1$. Kurz danach wird auch $R = 1$, und beide Ausgänge sind 0. Bei der fallenden Flanke bei 12 liegen $S$ und $R$ noch an. Beide UND-Gatter liefern dann gleichzeitig 0; das ist dasselbe wie das gleichzeitige Verlassen der kritischen Kombination, obwohl sich $S$ und $R$ selbst nicht ändern. Ab 12 ist der Zustand unbestimmt. Erst der $R$-Impuls in der vierten 1-Phase legt $Q = 0$ und $\overline{Q} = 1$ wieder fest.
+
+```{.wavedrom fig-cap="Lösung zu b) und c): D-Latch und D-Flip-Flop an denselben Eingängen."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0...1...0...1...0...1...0...1..."},
+  {"name": "D", "period": 0.5, "wave": "01...0...1.0.1...0.......1.....0"},
+  {"name": "Q Latch", "period": 0.5, "wave": "0...10.......1......0.......1..0"},
+  {"name": "Q Flip-Flop", "period": 0.5, "wave": "0...1.......0...............1..."}
+],
+ "head": {"tick": 0, "every": 2}, "config": {"hscale": 1}}
+```
+
+b) In den 1-Phasen folgt $Q$ dem Eingang $D$: in der ersten 1-Phase 1, dann 0; in der zweiten 0, dann 1; in der dritten 0; in der vierten 1, dann 0. In den 0-Phasen hält das Latch seinen Wert, die Änderungen von $D$ dort bleiben ohne Wirkung. Gespeichert sind nach der fallenden Flanke bei 4 der Wert 0, bei 8 der Wert 1 und bei 12 der Wert 0; am Ende liegt an $Q$ der Wert 0, das Latch ist dort noch transparent.
+
+c) Das D-Flip-Flop übernimmt an den steigenden Flanken bei 2, 6, 10 und 14 die Werte, die $D$ unmittelbar davor hat: 1, 0, 0 und 1. Bei 10 übernimmt es eine 0, $Q$ war schon 0. Das D-Latch speichert an den fallenden Flanken bei 4, 8 und 12 und hält am Ende die Werte 0, 1, 0 und 0. Verschieden sind die erste Periode (Flip-Flop 1, Latch 0), die zweite (0 bzw. 1) und die vierte (1 bzw. 0); nur in der dritten stimmen beide überein. Das Flip-Flop hält den Wert vom Beginn der 1-Phase, das Latch den vom Ende.
+
+*Typische Fehler:* in a) $Q$ schon in der 0-Phase setzen, in der $S$ zu 1 wird; das gleichzeitige Wegfallen von $S$ und $R$ an der fallenden Flanke bei 12 übersehen, weil sich die Eingänge selbst nicht ändern; in b) Änderungen von $D$ in den 0-Phasen übernehmen; in c) den Wert am Ende der 1-Phase statt an der steigenden Flanke eintragen.
+:::
+
+## Aufgabe 3: Prellender Taster am NAND-RS-Latch (Übung C)
+
+![Wechseltaster mit Mittelkontakt an Masse an einem NAND-RS-Latch.](../assets/images/t08_lab_a3_entprellung.svg){width=75% fig-alt="Der Mittelkontakt eines Wechseltasters liegt an Masse; in Ruhelage ist er mit dem Ruhekontakt b verbunden, gedrückt mit dem Arbeitskontakt a. Kontakt a führt zum Eingang S quer, Kontakt b zum Eingang R quer eines NAND-RS-Latches mit dem Ausgang Q. Beide Leitungen sind über je einen Widerstand mit der Versorgungsspannung verbunden."}
+
+Der Wechseltaster wird einmal gedrückt und wieder losgelassen. Er prellt dabei am Arbeitskontakt a und am Ruhekontakt b. Das Diagramm gibt für jedes Intervall an, ob der Mittelkontakt mit a, mit b oder mit keinem der beiden Kontakte verbunden ist („–“). Ein offener Kontakt wird über seinen Widerstand auf 1 gezogen. Der Anfangszustand ist $Q = 0$.
+
+```{.wavedrom fig-cap="Kontaktstellung des Wechseltasters in den Intervallen 1 bis 16."}
+{"signal": [
+  {"name": "Kontakt", "wave": "================", "data": ["b", "b", "–", "a", "–", "a", "–", "a", "a", "a", "–", "b", "–", "b", "–", "b"]},
+  {"name": "Intervall", "wave": "================", "data": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]}
+],
+ "config": {"hscale": 1}}
+```
+
+a) Bestimmen Sie $\overline{S}$, $\overline{R}$ und $Q$ in jedem Intervall.
+
+b) Wie oft wird $\overline{S}$ zu 0, und wie oft ändert sich $Q$?
+
+c) Begründen Sie, warum $\overline{S} = \overline{R} = 0$ in dieser Schaltung nicht auftreten kann.
+
+d) Ein Zähler zählt die fallenden Flanken von $\overline{S}$. Welchen Stand erreicht er bei diesem einen Tastendruck, wenn er bei 0 beginnt? Wie viele steigende Flanken hat dagegen $Q$?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+```{.wavedrom fig-cap="Lösung: Das Latch ändert $Q$ je Betätigung genau einmal."}
+{"signal": [
+  {"name": "Kontakt", "wave": "================", "data": ["b", "b", "–", "a", "–", "a", "–", "a", "a", "a", "–", "b", "–", "b", "–", "b"]},
+  {"name": ["tspan", {"text-decoration": "overline"}, "S"], "wave": "1..01010..1....."},
+  {"name": ["tspan", {"text-decoration": "overline"}, "R"], "wave": "0.1........01010"},
+  {"name": "Q", "wave": "0..1.......0...."},
+  {"name": "Intervall", "wave": "================", "data": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16"]}
+],
+ "config": {"hscale": 1}}
+```
+
+a) Ein geschlossener Kontakt verbindet seine Leitung mit Masse und liefert 0, ein offener liefert über den Widerstand 1. Also ist $\overline{S} = 0$ genau dann, wenn a geschlossen ist, und $\overline{R} = 0$ genau dann, wenn b geschlossen ist.
+
+| Intervall | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|:----------------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Kontakt | b | b | – | a | – | a | – | a | a | a | – | b | – | b | – | b |
+| $\overline{S}$ | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
+| $\overline{R}$ | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 1 | 0 | 1 | 0 |
+| $Q$ | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
+
+b) $\overline{S}$ wird dreimal 0, in den Intervallen 4, 6 und 8. $Q$ ändert sich zweimal: in Intervall 4 von 0 auf 1 bei der ersten Berührung von a und in Intervall 12 von 1 auf 0 bei der ersten Berührung von b. In den Intervallen zwischen den Berührungen ist $\overline{S} = \overline{R} = 1$, und das Latch speichert.
+
+c) $\overline{S} = \overline{R} = 0$ würde bedeuten, dass a und b gleichzeitig mit Masse verbunden sind. Der Mittelkontakt liegt aber immer an höchstens einem der beiden festen Kontakte; beim Prellen federt er nur von dem Kontakt zurück, den er gerade getroffen hat, und erreicht den gegenüberliegenden nicht.
+
+d) Der Zähler erreicht den Stand 3, weil jedes erneute Schließen von a eine fallende Flanke an $\overline{S}$ erzeugt. $Q$ hat dagegen genau eine steigende Flanke; ein Zähler an $Q$ zählt den Tastendruck richtig.
+
+*Typische Fehler:* die Pegel vertauschen, weil auf den Folien ein geschlossener Kontakt 1 lieferte; in den Intervallen ohne geschlossenen Kontakt $Q = 0$ eintragen, statt zu speichern; in c) nur „weil es verboten ist“ antworten, statt mit der Mechanik des Wechseltasters zu begründen.
+:::
+
+## Aufgabe 4: Prüfungsnah: Lampensteuerung mit Vorrang
+
+Eine Lampe wird mit zwei Tastern EIN und AUS gesteuert, jeweils 1 im gedrückten Zustand, und über ein RS-Latch aus NOR-Gattern angesteuert; die Lampe hängt an $Q$. Aus Sicherheitsgründen soll AUS Vorrang haben: Sind beide Taster gedrückt, wird zurückgesetzt.
+
+a) Ergänzen Sie vor dem Latch ein Gatter, sodass AUS Vorrang hat. Geben Sie die Gleichungen für $S$ und $R$ an, und begründen Sie, warum die kritische Eingangskombination des Latches dann nicht mehr auftreten kann.
+
+b) Bestimmen Sie $S$, $R$ und $Q$ für die folgende Eingangsfolge. Der Anfangszustand ist $Q = 0$.
+
+```{.wavedrom fig-cap="Tastersignale EIN und AUS in den Intervallen 1 bis 10."}
+{"signal": [
+  {"name": "EIN", "wave": "0101..0.10"},
+  {"name": "AUS", "wave": "0...1..010"},
+  {"name": "Intervall", "wave": "==========", "data": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]}
+],
+ "config": {"hscale": 1}}
+```
+
+c) Vergleichen Sie mit der direkten Ansteuerung $S = \mathrm{EIN}$, $R = \mathrm{AUS}$ ohne zusätzliches Gatter. In welchen Intervallen unterscheiden sich $Q$ oder $\overline{Q}$ von b)?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) $S = \mathrm{EIN} \wedge \overline{\mathrm{AUS}}$ und $R = \mathrm{AUS}$. Gebraucht wird ein UND-Gatter mit einem Negationskreis am Eingang für AUS. Ist AUS gedrückt, ist $S = 0$; also können $S$ und $R$ nie gleichzeitig 1 sein. Sind beide Taster gedrückt, liegt $S\,R = 01$ an, und das Latch wird zurückgesetzt.
+
+```{.wavedrom fig-cap="Lösung zu b) mit Vorrang für AUS; zum Vergleich $Q$ bei direkter Ansteuerung (Teil c)."}
+{"signal": [
+  {"name": "EIN", "wave": "0101..0.10"},
+  {"name": "AUS", "wave": "0...1..010"},
+  {"name": "S", "wave": "01010....."},
+  {"name": "R", "wave": "0...1..010"},
+  {"name": "Q", "wave": "01..0....."},
+  {"name": "Q ohne Vorrang", "wave": "01..0....x"},
+  {"name": "Intervall", "wave": "==========", "data": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]}
+],
+ "config": {"hscale": 1}}
+```
+
+b) $S$ = 0, 1, 0, 1, 0, 0, 0, 0, 0, 0 und $R$ = 0, 0, 0, 0, 1, 1, 1, 0, 1, 0. $Q$ = 0, 1, 1, 1, 0, 0, 0, 0, 0, 0; $\overline{Q}$ ist in jedem Intervall die Negation von $Q$. In den Intervallen 5, 6 und 9 sind beide Taster gedrückt, und die Lampe ist aus.
+
+c) Unterschiede gibt es in den Intervallen 5, 6 und 9 ($\overline{Q}$) und in Intervall 10 ($Q$). Ohne Vorrang liegt in den Intervallen 5, 6 und 9 die kritische Kombination $S = R = 1$ an. $Q$ ist dort ebenfalls 0, aber auch $\overline{Q} = 0$ statt 1. In Intervall 7 wird nur EIN losgelassen, das Latch ist bestimmt zurückgesetzt. Von Intervall 9 nach 10 werden beide Taster gleichzeitig losgelassen; ohne Vorrang ist $Q$ in Intervall 10 unbestimmt, mit Vorrang sicher 0. Gleichzeitiges Loslassen ist bei Tastern durchaus möglich, die Lampe könnte also nach dem Loslassen leuchten, obwohl zuletzt auch AUS gedrückt war.
+
+
+*Typische Fehler:* in a) das Gatter vor $R$ statt vor $S$ setzen, $R = \mathrm{AUS} \wedge \overline{\mathrm{EIN}}$; dann hat EIN Vorrang; den Negationskreis vergessen; in c) nur die Lampe betrachten und $\overline{Q}$ übersehen; in Intervall 10 ohne Vorrang den Wert 0 aus Intervall 9 übernehmen.
+:::
+
+## Aufgabe 5: Eine Schaltung mit Rückführung
+
+![Schaltung mit einem UND- und einem ODER-Gatter und einer Rückführung von $Q$.](../assets/images/t08_lab_a5_latch.svg){width=60% fig-alt="Ein UND-Gatter verknüpft den Eingang b mit dem zurückgeführten Ausgang Q. Ein ODER-Gatter verknüpft den Eingang a mit dem Ausgang des UND-Gatters; sein Ausgang ist Q. Von Q führt eine Leitung zurück an den unteren Eingang des UND-Gatters."}
+
+a) Schneiden Sie die Rückführung gedanklich auf und stellen Sie die Funktionstabelle von $Q^+$ in Abhängigkeit von $a$, $b$ und $Q$ auf. Geben Sie die Gleichung für $Q^+$ an.
+
+b) Für welche Belegungen von $a$ und $b$ setzt, speichert bzw. setzt die Schaltung zurück? Welche Eingänge bzw. Negationen entsprechen $S$ und $R$ eines RS-Latches? Was liefert die Schaltung bei der Belegung, die der kritischen Kombination $S = R = 1$ entspricht?
+
+c) Nun gilt das Stufenmodell: UND- und ODER-Gatter haben je die Gatterlaufzeit $t_\mathrm{G}$. Die Schaltung liefert $Q = 1$ bei $a\,b = 10$ (Setzen), das UND-Gatter liefert 0. Zum Zeitpunkt 0 wechseln $a$ und $b$ gleichzeitig auf $a\,b = 01$. Bestimmen Sie die Ausgänge beider Gatter zu den Zeitpunkten 0 bis 5. Was muss eine Ansteuerung beachten, die vom Setzen ins Speichern wechselt?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) Das ODER-Gatter liefert $Q^+ = a \vee u$, das UND-Gatter $u = b \wedge Q$. Also $Q^+ = a \vee (b \wedge Q)$.
+
+| $a$ | $b$ | $Q$ | $Q^+$ |
+|:---:|:---:|:---:|:---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+
+b) Mit $a = 1$ wird gesetzt, gleich was an $b$ liegt. Mit $a = 0$ und $b = 1$ gilt $Q^+ = Q$, die Schaltung speichert. Mit $a = 0$ und $b = 0$ wird zurückgesetzt. $a$ entspricht also $S$, und $\overline{b}$ entspricht $R$; $b$ ist ein low-aktiver Rücksetzeingang. Die Belegung $a = 1$, $b = 0$ entspricht $S = R = 1$. Die Schaltung liefert dort $Q^+ = 1$, Setzen hat also Vorrang. Weil es nur einen Ausgang gibt, entsteht kein Widerspruch zwischen $Q$ und $\overline{Q}$; vergleichen Sie mit der disjunktiven Gleichung $Q^+ = S \vee (\overline{R} \wedge Q)$ von den Folien, die mit $S = a$ und $R = \overline{b}$ genau diese Gleichung ergibt.
+
+c) Vor dem Zeitpunkt 0 ist $u = 0$ und $Q = 1$. Jedes Gatter berechnet seinen Ausgang zum Zeitpunkt $t + t_\mathrm{G}$ aus seinen Eingängen zum Zeitpunkt $t$:
+
+| Zeitpunkt in $t_\mathrm{G}$ | 0 | 1 | 2 | 3 | 4 | 5 |
+|:------------|:---:|:---:|:---:|:---:|:---:|:---:|
+| $a\,b$ | 01 | 01 | 01 | 01 | 01 | 01 |
+| $u = b \wedge Q$ | 0 | 1 | 0 | 1 | 0 | 1 |
+| $Q = a \vee u$ | 1 | 0 | 1 | 0 | 1 | 0 |
+
+Zum Zeitpunkt 1 sieht das ODER-Gatter noch das alte $u = 0$ und schon $a = 0$, also fällt $Q$ auf 0; gleichzeitig sieht das UND-Gatter $b = 1$ und das alte $Q = 1$ und liefert $u = 1$. Danach wechseln beide Ausgänge mit jeder Gatterlaufzeit, die Schaltung schwingt im Stufenmodell mit der Periodendauer $2\,t_\mathrm{G}$. In einer realen Schaltung mit ungleichen Laufzeiten ist das Ergebnis nicht vorhersagbar. Die Ansteuerung muss deshalb zuerst $b = 1$ anlegen und $a$ erst danach wegnehmen, im Stufenmodell mindestens $1\,t_\mathrm{G}$ später: Dann ist $u = 1$, bevor $a$ auf 0 geht, und $Q$ bleibt 1. Das entspricht dem RS-Latch: Der Wechsel von $a\,b = 10$ nach 01 verlässt die Belegung, die $S = R = 1$ entspricht, mit beiden Eingängen gleichzeitig; die Regel „erst $b = 1$, dann $a = 0$“ verlässt sie nacheinander.
+
+*Typische Fehler:* in a) die Rückführung nicht als dritten Eingang behandeln und eine Tabelle mit nur vier Zeilen aufstellen; in b) $b$ mit $R$ gleichsetzen, obwohl $b = 0$ zurücksetzt; in c) beide Gatter mit den neuen Werten rechnen, als ob es keine Laufzeit gäbe.
+:::
+
+## Aufgabe 6: RS-Latch und D-Latch in Digital
+
+a) Bauen Sie das RS-Latch aus zwei NOR-Gattern in Digital auf. Die Eingänge heißen `S` und `R`, die Ausgänge `Q` und `~Q`; Digital zeigt die Tilde als Überstrich an. Prüfen Sie die Schaltung mit dem Testfall:
+
+```text
+S R Q ~Q
+0 1 0 1
+0 0 0 1
+1 0 1 0
+0 0 1 0
+1 1 0 0
+1 0 1 0
+0 0 1 0
+0 1 0 1
+0 0 0 1
+```
+
+b) Bauen Sie das D-Latch aus einem NICHT-Gatter, zwei UND-Gattern und zwei NOR-Gattern auf, wie auf den Folien. Die Eingänge heißen `C` und `D`, der Ausgang `Q`. Prüfen Sie mit dem Testfall:
+
+```text
+C D Q
+1 0 0
+0 0 0
+0 1 0
+1 1 1
+1 0 0
+1 1 1
+0 1 1
+0 0 1
+1 0 0
+0 0 0
+0 1 0
+```
+
+c) Laut der deutschen Dokumentation von Digital 0.31 (Abschnitt 8.1) liefert das Bauteil „RS-FlipFlop“ bei $S = R = 1$ an beiden Ausgängen 1. Ersetzen Sie in a) die beiden NOR-Gatter durch dieses Bauteil und prüfen Sie die Angabe mit dem Testfall. Was stellen Sie fest? Warum beginnen beide Testfälle mit einer Zeile, in der das Latch zurückgesetzt bzw. transparent ist?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+a) Das obere NOR-Gatter erhält `R` und `~Q` und liefert `Q`, das untere erhält `Q` und `S` und liefert `~Q`. Digital wertet den Testfall Zeile für Zeile in der angegebenen Reihenfolge aus; jede Zeile prüft also den Zustand, der sich aus den vorigen Zeilen ergibt. Der Testfall besteht. Die Zeile `1 1 0 0` prüft die kritische Kombination: Beide Ausgänge sind 0. Die folgende Zeile `1 0 1 0` verlässt sie über ein reines Setzen und ist deshalb bestimmt; ein gleichzeitiger Übergang von `1 1` auf `0 0` ist absichtlich nicht enthalten, weil sein Ergebnis nicht festgelegt ist.
+
+b) Das NICHT-Gatter bildet $\overline{D}$, das obere UND-Gatter $C \wedge \overline{D}$ für den Rücksetzeingang, das untere $C \wedge D$ für den Setzeingang; dahinter folgt das NOR-Latch aus a). Der Testfall besteht: Bei `C = 1` folgt `Q` dem Eingang `D`, bei `C = 0` bleibt der letzte Wert erhalten, auch wenn sich `D` ändert.
+
+c) Der Testfall besteht auch mit dem Bauteil „RS-FlipFlop“, einschließlich der Zeile `1 1 0 0`: Das Bauteil legt bei $S = R = 1$ beide Ausgänge auf 0, verhält sich also wie das NOR-Latch. Die Angabe der deutschen Dokumentation trifft nicht zu; die englische Fassung derselben Version nennt richtig 0. Ein Testfall mit der Zeile `1 1 1 1` statt `1 1 0 0` würde fehlschlagen. Daraus folgt: Angaben zu einem Werkzeug im Zweifel mit einem eigenen Test prüfen. Die erste Zeile legt den Zustand fest: Beim Start der Simulation ist der Zustand eines Latches aus Gattern nicht vorgegeben; ein Testfall, der mit `0 0` begänne, würde einen Anfangszustand prüfen, den die Schaltung nicht sicher einnimmt.
+
+*Typische Fehler:* die Rückführungen an die falschen Gatter führen, sodass `S` den Ausgang `Q` direkt auf 0 legt; im D-Latch $D$ und $\overline{D}$ vertauschen, dann speichert das Latch den negierten Wert; in c) die Dokumentation ungeprüft übernehmen; das Bauteil „RS-FlipFlop, getaktet“ als getaktetes Latch verwenden, obwohl es auf die steigende Flanke reagiert.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
+|:--|:--------|:--------------------|:--------|
+| 1 | Speicherverhalten des RS-Latches im Zeitablaufdiagramm herleiten | Funktionstabelle des NAND-Latches mit low-aktiven Eingängen anwenden; nacheinander und gleichzeitig verlassene kritische Kombination unterscheiden; Ansteuerung gezielt ändern | Anwendung bis Analyse, 18 min + 7 min Besprechung |
+| 2 | Latch und Flip-Flop unterscheiden | Zustandssteuerung auf das RS-Latch anwenden; gleichzeitigen Wegfall von $S$ und $R$ an der fallenden Flanke als kritisch erkennen (neu gegenüber den Folien); gehaltene Werte von Latch (Ende der 1-Phase) und Flip-Flop (Beginn) je Periode vergleichen | Anwendung bis Analyse, 14 min + 6 min |
+| 3 | Wirkung eines prellenden Tasters analysieren | Pegel aus Kontaktstellung und Pull-up-Widerständen ableiten (Übertrag von der Folie mit NOR-Latch); Speicherphasen erkennen; Ausschluss der kritischen Kombination mechanisch begründen | Anwendung, 10 min + 5 min |
+| 4 | Speicherverhalten herleiten, kritische Kombination | Ohne Zwischenhilfen: Vorrangschaltung entwerfen, Zeitablauf bestimmen, Folgen der direkten Ansteuerung beurteilen | prüfungsnah (Annahme), ca. 20 min |
+| 5 | Speicherverhalten herleiten | Unbekannte Rückführung aufschneiden; Funktionstabelle aufstellen und auf Setzen, Speichern, Rücksetzen abbilden; Wettlauf im Stufenmodell verfolgen und eine Ansteuerregel ableiten | Transfer, ca. 20 min |
+| 6 | Speicherverhalten prüfen | Latches aus Gattern aufbauen; Testfall als Folge lesen; eine Angabe der Werkzeugdokumentation mit einem Test prüfen | Anwendung, ca. 20 min |
+
+Summe Selbststudium (Aufgaben 4–6): etwa 60 min. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 4 als prüfungsnah stützt sich auf den Prüfungsbezug im Kursplan (Vervollständigen von Zeitablaufdiagrammen) und ist eine Annahme. Alle Zeitablaufdiagramme, Tabellen und Testfälle werden mit dem Skript `code/pruefung/termin08_rechenpruefung.py` aus den Eingangsfolgen berechnet und mit den Diagrammen dieses Übungsblatts verglichen; die getakteten Schaltungen zusätzlich mit einer Simulation der Gatterschaltung im Stufenmodell. Die Schaltungen erzeugt und prüft `code/abbildungen/termin08_speicher.py`. Die Testfälle für Digital wurden mit der Kommandozeilenfunktion von Digital 0.31 an den Musterlösungen der Aufgabe 6 ausgeführt, mit Gegenproben für vertauschte Eingänge und ein D-Latch ohne Negation; das Verhalten der Bauteile „RS-FlipFlop“ (bei $S = R = 1$ beide Ausgänge 0, abweichend von der deutschen Dokumentation) und „RS-FlipFlop, getaktet“ (flankengesteuert) wurde ebenso geprüft (`code/pruefung/termin08_digital_tests.py`, benötigt eine lokale Digital-Installation). Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
+:::

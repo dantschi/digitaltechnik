@@ -4,6 +4,15 @@ project:
 # Dokumentsprache Deutsch (eigenes Projekt, erbt nicht aus ../_quarto.yml)
 lang: de
 
+# WaveDrom-Zeitablaufdiagramme wie in den Folien (quarto-livefigures). Das Unterprojekt erbt den
+# Filter nicht aus ../_quarto.yml und findet die Extension nicht über ihren Namen, daher der Pfad.
+filters:
+  - at: pre-ast
+    path: ../_extensions/seandavi/livefigures/livefigures.lua
+
+livefigures:
+  kroki-url: https://kroki.io
+
 format:
   pdf:
     toc: false

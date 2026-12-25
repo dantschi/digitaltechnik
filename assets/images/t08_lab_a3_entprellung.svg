@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" role="img">
+<title>Entprellen eines Wechseltasters mit einem NAND-RS-Latch</title>
+<desc>Der Mittelkontakt eines Wechseltasters liegt an Masse. In der gezeichneten Ruhelage verbindet das Schaltglied ihn mit dem unteren Ruhekontakt b; der obere Arbeitskontakt a ist offen. Kontakt a führt zum low-aktiven Eingang S quer, Kontakt b zum low-aktiven Eingang R quer eines RS-Latches aus NAND-Gattern mit dem Ausgang Q. Jede der beiden Leitungen ist über einen Widerstand, R1 bzw. R2, mit der Versorgungsspannung U_B verbunden; die Leitung zum Widerstand R2 kreuzt die Leitung von Kontakt a ohne Verbindung.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="860" height="430" fill="#FFFFFF"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="110,220 110,380"/>
+<line x1="92" y1="380" x2="128" y2="380" stroke="#656D76" stroke-width="3"/>
+<circle cx="110" cy="220" r="5" fill="#656D76"/>
+<line x1="110" y1="220" x2="216" y2="266" stroke="#656D76" stroke-width="2.5" fill="none"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="206,160 220,170 300,170"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="220,270 300,270"/>
+<text x="226.0" y="156.0" font-size="20" text-anchor="start" font-weight="normal">a</text>
+<text x="226.0" y="302.0" font-size="20" text-anchor="start" font-weight="normal">b</text>
+<text style="fill: #656D76" x="200.0" y="345.0" font-size="19" text-anchor="middle" font-weight="normal">Wechseltaster</text>
+<text style="fill: #656D76" x="200.0" y="369.0" font-size="19" text-anchor="middle" font-weight="normal">(Ruhelage)</text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="300,170 600,170"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="300,270 600,270"/>
+<circle cx="380" cy="170" r="5" fill="#656D76"/>
+<circle cx="470" cy="270" r="5" fill="#656D76"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="380,170 380,130"/>
+<rect x="370" y="70" width="20" height="60" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="398.0" y="107.0" font-size="18" text-anchor="start" font-weight="normal">R<tspan font-size="15" dy="6.6">1</tspan></text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="380,70 380,50"/>
+<line x1="368" y1="50" x2="392" y2="50" stroke="#656D76" stroke-width="3"/>
+<text x="380.0" y="34.0" font-size="22" text-anchor="middle" font-weight="600">U<tspan font-size="15" dy="6.6">B</tspan></text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="470,270 470,130"/>
+<rect x="460" y="70" width="20" height="60" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="488.0" y="107.0" font-size="18" text-anchor="start" font-weight="normal">R<tspan font-size="15" dy="6.6">2</tspan></text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="470,70 470,50"/>
+<line x1="458" y1="50" x2="482" y2="50" stroke="#656D76" stroke-width="3"/>
+<text x="470.0" y="34.0" font-size="22" text-anchor="middle" font-weight="600">U<tspan font-size="15" dy="6.6">B</tspan></text>
+<rect x="600" y="130" width="140" height="180" rx="6" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="614.0" y="177.0" font-size="20" text-anchor="start" font-weight="600">S</text>
+<line class="bar" x1="614.0" y1="160.6" x2="626.4" y2="160.6"/>
+<text x="614.0" y="277.0" font-size="20" text-anchor="start" font-weight="600">R</text>
+<line class="bar" x1="614.0" y1="260.6" x2="626.4" y2="260.6"/>
+<text style="fill: #656D76" x="670.0" y="338.0" font-size="18" text-anchor="middle" font-weight="normal">RS-Latch</text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="740,170 790,170"/>
+<text x="802.0" y="178.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+</svg>

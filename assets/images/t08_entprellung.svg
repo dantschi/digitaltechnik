@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" role="img">
+<title>Entprellen eines Wechseltasters mit einem RS-Latch</title>
+<desc>Links die Versorgungsspannung U_B am Mittelkontakt eines Wechseltasters. In der gezeichneten Ruhelage verbindet das Schaltglied den Mittelkontakt mit dem unteren Ruhekontakt b; der obere Arbeitskontakt a ist offen. Kontakt a führt zum Eingang S, Kontakt b zum Eingang R eines RS-Latches mit dem Ausgang Q. Jede der beiden Leitungen ist über einen Widerstand, R1 bzw. R2, mit Masse verbunden; die Leitung zum Widerstand R1 kreuzt die Leitung R ohne Verbindung.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="860" height="430" fill="#FFFFFF"/>
+<line x1="98" y1="80" x2="122" y2="80" stroke="#656D76" stroke-width="3"/>
+<text x="110.0" y="64.0" font-size="22" text-anchor="middle" font-weight="600">U<tspan font-size="15" dy="6.6">B</tspan></text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="110,80 110,220"/>
+<circle cx="110" cy="220" r="5" fill="#656D76"/>
+<line x1="110" y1="220" x2="216" y2="266" stroke="#656D76" stroke-width="2.5" fill="none"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="206,160 220,170 300,170"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="220,270 300,270"/>
+<text x="226.0" y="156.0" font-size="20" text-anchor="start" font-weight="normal">a</text>
+<text x="226.0" y="302.0" font-size="20" text-anchor="start" font-weight="normal">b</text>
+<text style="fill: #656D76" x="150.0" y="340.0" font-size="19" text-anchor="middle" font-weight="normal">Wechseltaster</text>
+<text style="fill: #656D76" x="150.0" y="364.0" font-size="19" text-anchor="middle" font-weight="normal">(Ruhelage)</text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="300,170 600,170"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="300,270 600,270"/>
+<circle cx="380" cy="170" r="5" fill="#656D76"/>
+<circle cx="470" cy="270" r="5" fill="#656D76"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="380,170 380,310"/>
+<rect x="370" y="310" width="20" height="60" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="398.0" y="347.0" font-size="18" text-anchor="start" font-weight="normal">R<tspan font-size="15" dy="6.6">1</tspan></text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="380,370 380,395"/>
+<line x1="362" y1="395" x2="398" y2="395" stroke="#656D76" stroke-width="3"/>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="470,270 470,310"/>
+<rect x="460" y="310" width="20" height="60" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="488.0" y="347.0" font-size="18" text-anchor="start" font-weight="normal">R<tspan font-size="15" dy="6.6">2</tspan></text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="470,370 470,395"/>
+<line x1="452" y1="395" x2="488" y2="395" stroke="#656D76" stroke-width="3"/>
+<rect x="600" y="130" width="140" height="180" rx="6" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="614.0" y="177.0" font-size="20" text-anchor="start" font-weight="600">S</text>
+<text x="614.0" y="277.0" font-size="20" text-anchor="start" font-weight="600">R</text>
+<text style="fill: #656D76" x="670.0" y="338.0" font-size="18" text-anchor="middle" font-weight="normal">RS-Latch</text>
+<polyline stroke="#656D76" stroke-width="2.5" fill="none" points="740,170 790,170"/>
+<text x="802.0" y="178.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+</svg>
