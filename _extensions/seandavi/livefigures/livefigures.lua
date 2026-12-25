@@ -232,7 +232,11 @@ local function relative_to(target, from)
   target = norm_path(target)
   from = norm_path(from)
   -- Normalize cache targets written as "_livefigures/..." or "../_livefigures/..."
+  -- Lokale Ergänzung: "_livefigures/..." ohne führendes "./" entsteht, wenn das Dokument in einem
+  -- Unterprojekt mit eigener _quarto.yml liegt (labs/); ohne dieses Muster wurde daraus ein
+  -- falscher Pfad "../../../../_livefigures/...".
   local cache_file = target:match("^%./?_livefigures/(.+)$")
+    or target:match("^_livefigures/(.+)$")
     or target:match("^%.%./_livefigures/(.+)$")
     or target:match("^%.%./%.%./_livefigures/(.+)$")
   if cache_file then
