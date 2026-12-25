@@ -279,8 +279,10 @@ q3, qn3 = [x["Q"] for x in v], [x["QN"] for x in v]
 check("Kritisch: beide 0 während S = R = 1", (q3[3], qn3[3]), (0, 0))
 check("Kritisch: danach schwingen beide gemeinsam", list(zip(q3[4:], qn3[4:])),
       [(0, 0), (1, 1), (0, 0), (1, 1), (0, 0), (1, 1)])
-SOLL_FOLIEN.append(diagramm([spur("S", S3), spur("R", S3), spur("Q", q3), spur(ueber("Q"), qn3)],
-                            STUFEN_HEAD, STUFEN_FOOT))
+# reale Schaltung: ab dem gleichzeitigen Verlassen (Zeitpunkt 3, wirksam ab 4) unbestimmt
+q3_real = q3[:5] + [X] * (len(q3) - 5)
+SOLL_FOLIEN.append(diagramm([spur("S", S3), spur("R", S3), spur("Q", q3), spur(ueber("Q"), qn3),
+                             spur("Q real", q3_real)], STUFEN_HEAD, STUFEN_FOOT))
 
 # 4. Takt mit Periodendauer
 SOLL_FOLIEN.append(diagramm([{"name": "C", "wave": "0.1.0.1.0.1.0.", "node": "..A...B"}],
@@ -398,6 +400,9 @@ gatter_gegen_ideal("A2 b", D_LATCH, {"C": TAKT, "D": D2b}, q2b, [1 - q for q in 
 check("A2 b gespeichert an den fallenden Flanken", [q2b[i - 1] for i in (8, 16, 24)] + [q2b[31]], [0, 1, 0, 0])
 f2b = d_ff(TAKT, D2b, 0, "A2 c")
 check("A2 c Werte nach den steigenden Flanken", [f2b[i] for i in (4, 12, 20, 28)], [1, 0, 0, 1])
+latch_gehalten = [q2b[i - 1] for i in (8, 16, 24)] + [q2b[31]]
+check("A2 c Perioden mit verschiedenem Wert (Flip-Flop gegen Latch)",
+      [k + 1 for k, (a, b) in enumerate(zip([f2b[i] for i in (4, 12, 20, 28)], latch_gehalten)) if a != b], [1, 2, 4])
 SOLL_BLATT.append(diagramm([spur("C", TAKT), spur("D", D2b)], TAKT_HEAD, period=HALB))
 SOLL_BLATT.append(diagramm([spur("C", TAKT), spur("S", S2a), spur("R", R2a), spur("Q", q2a), spur(ueber("Q"), qn2a)],
                            TAKT_HEAD, period=HALB))
@@ -429,9 +434,7 @@ check("A4 nie S = R = 1", any(s and r for s, r in zip(S4, AUS)), False)
 q4o, qn4o = rs_ideal(EIN, AUS, 0)
 check("A4 ohne Vorrang Q", q4o, [0, 1, 1, 1, 0, 0, 0, 0, 0, X])
 check("A4 ohne Vorrang Q quer", qn4o, [1, 0, 0, 0, 0, 0, 1, 1, 0, X])
-R4e = [a & (1 - e) for e, a in zip(EIN, AUS)]
-q4e, _ = rs_ideal(EIN, R4e, 0)
-check("A4 d) EIN hat Vorrang Q", q4e, bits("0111110011"))
+check("A4 c) Intervalle mit Unterschied", [i + 1 for i in range(10) if (q4[i], qn4[i]) != (q4o[i], qn4o[i])], [5, 6, 9, 10])
 SOLL_BLATT.append(diagramm([spur("EIN", EIN), spur("AUS", AUS), intervalle(10)]))
 SOLL_BLATT.append(diagramm([spur("EIN", EIN), spur("AUS", AUS), spur("S", S4), spur("R", AUS), spur("Q", q4),
                             spur("Q ohne Vorrang", q4o), intervalle(10)]))
@@ -515,7 +518,7 @@ if QUIZ.exists():
     check("Quiz 4 Antwort", richtig[3], "an Q1 und Q2")
     q, _ = rs_ideal(bits("0010101111"), bits("1100000000"), 0)
     check("Quiz 5: dreimal Prellen an a, Q ändert sich einmal", sum(q[i] != q[i - 1] for i in range(1, len(q))), 1)
-    check("Quiz 5 Antwort", richtig[4], "genau einmal")
+    check("Quiz 5 Antwort", richtig[4], "einmal")
     q, qn = getaktet_rs([0, 0, 0], [0, 1, 0], [0, 1, 0], 1)
     check("Quiz 6: getaktetes Latch speichert bei C = 0", (q, qn), ([1, 1, 1], [0, 0, 0]))
     check("Quiz 6 Antwort", richtig[5], "Nichts, Q bleibt 1.")

@@ -18,16 +18,16 @@ Eine Lampe mit zwei Tastern:
 - Kurzer Druck auf EIN: Die Lampe leuchtet, auch nach dem Loslassen.
 - Kurzer Druck auf AUS: Die Lampe ist aus, auch nach dem Loslassen.
 
-Lässt sich diese Steuerung mit UND-, ODER- und NICHT-Gattern ohne Rückführung bauen? Wenn nein: Was fehlt?
+Lässt sich diese Steuerung als Schaltnetz aus UND-, ODER- und NICHT-Gattern bauen, dessen Ausgang nur von den aktuellen Tasterstellungen abhängt? Begründen Sie.
 
 ::: notes
 Zu Beginn des Termins haben Sie im Wiederholungsquiz Multiplexer, Decoder und Encoder aufgefrischt. Mit Termin 8 beginnt das zweite Kapitel der Vorlesung. Die Einstiegsfrage zeigt, warum wir dafür etwas grundsätzlich Neues brauchen.
 
-Die Situation kennen Sie aus Treppenhäusern, von Maschinen oder vom Aufzugruf: Ein Taster ist ein Schalter, der nur so lange schließt, wie man ihn drückt. Die Lampe soll aber nach einem kurzen Druck dauerhaft leuchten, bis jemand den anderen Taster drückt. Die Eingänge der Steuerung sind die beiden Tastersignale EIN und AUS, jeweils 1 im gedrückten Zustand; der Ausgang ist das Lampensignal. Gefragt ist, ob sich das mit den Gattern aus den Terminen 4 bis 7 bauen lässt, wenn kein Ausgang auf einen Eingang zurückgeführt wird.
+Die Situation kennen Sie von Maschinen mit Start- und Stopptaster oder vom Aufzugruf: Ein Taster ist ein Schalter, der nur so lange schließt, wie man ihn drückt. Die Lampe soll aber nach einem kurzen Druck dauerhaft leuchten, bis jemand den anderen Taster drückt. Die Eingänge der Steuerung sind die beiden Tastersignale EIN und AUS, jeweils 1 im gedrückten Zustand; der Ausgang ist das Lampensignal. Gefragt ist, ob sich das als Schaltnetz mit den Gattern aus den Terminen 4 bis 7 bauen lässt, also so, dass der Ausgang nur von den aktuellen Tasterstellungen abhängt.
 
 *Moderation (ca. 10 min):* Drei Minuten allein überlegen, dann zu zweit vergleichen. Bitten Sie um einen Lösungsvorschlag oder um eine Begründung, warum es nicht geht. Hilfreich ist die Anregung, eine Wahrheitstabelle mit den Eingängen EIN und AUS aufzustellen und die Zeile für „beide losgelassen“ auszufüllen. Lösen Sie noch nicht auf; wir kommen nach dem RS-Latch im ersten Abschnitt darauf zurück.
 
-Zu erwarten ist die Vorstellung, man könne mit genügend Gattern jede gewünschte Funktion als Schaltnetz bauen; schließlich hat der Multiplexer in Termin 7 jede Schaltfunktion realisiert. Andere schlagen vor, den Taster durch einen Schalter mit Rastung zu ersetzen; das umgeht die Frage, statt sie zu beantworten. Wer die Wahrheitstabelle aufstellt, stößt auf das Problem: Für EIN = AUS = 0 soll die Lampe manchmal leuchten und manchmal nicht. Genau dieser Widerspruch ist der Kern des heutigen Termins.
+Zu erwarten ist die Vorstellung, man könne mit genügend Gattern jede gewünschte Funktion als Schaltnetz bauen; schließlich hat der Multiplexer in Termin 7 jede Schaltfunktion realisiert. Andere schlagen vor, die Taster durch einen Schalter mit Rastung zu ersetzen, wie bei der Treppenhausschaltung aus Termin 4; das umgeht die Frage, statt sie zu beantworten, denn ein rastender Schalter speichert seine Stellung mechanisch. Wer die Wahrheitstabelle aufstellt, stößt auf das Problem: Für EIN = AUS = 0 soll die Lampe manchmal leuchten und manchmal nicht. Genau dieser Widerspruch ist der Kern des heutigen Termins.
 :::
 
 ## Rückblick: Was wir aus Termin 4, 6 und 7 brauchen
@@ -48,7 +48,7 @@ Aus Termin 7 kennen Sie low-aktive Signale. Ein low-aktives Signal löst seine W
 ## Termin 8: Lernweg
 
 1. Rückkopplung und RS-Latch → Übung A
-2. Takt: zustands- und flankengesteuerte Speicherelemente → Übung B
+2. Takt, zustands- und flankengesteuerte Speicherelemente → Übung B
 3. Prellende Taster entprellen → Übung C
 4. Abschluss
 
@@ -60,6 +60,8 @@ Im zweiten Abschnitt kommt der Takt hinzu. Ein getaktetes Latch reagiert nur, so
 Im dritten Abschnitt geht es um eine praktische Anwendung des RS-Latches: Mechanische Taster prellen, sie schließen und öffnen beim Betätigen mehrmals. Ein RS-Latch macht daraus ein sauberes Signal. In Übung C analysieren Sie das an einem Zeitablaufdiagramm.
 
 Übung A ist Aufgabe 1 des Übungsblatts 8, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.
+
+Zum Titel: Die Gliederung des Kurses fasst die Termine 8 und 9 unter „Flip-Flops“ zusammen. Im Kurs unterscheiden wir genauer: Speicherelemente, die auf Pegel reagieren, heißen Latches; Flip-Flop heißt nur ein Speicherelement, das an einer Taktflanke übernimmt. Heute lernen Sie vor allem Latches kennen und das Flip-Flop über sein Verhalten.
 :::
 
 ## Termin 8: Lernziele
@@ -167,7 +169,7 @@ Weil der Ausgang eines Speicherelements von seinem bisherigen Wert abhängt, bes
 
 Die erste Zeile ist das Speichern: Mit $S = R = 0$ bleibt der Zustand erhalten, $Q^+ = Q$. Diese Zeile unterscheidet ein Speicherelement von einem Schaltnetz; in ihr steht kein fester Wert, sondern der alte Zustand. Die zweite und die dritte Zeile sind Rücksetzen und Setzen. Bemerkenswert ist, dass Setzen und Rücksetzen keinen Unterschied machen, wenn das Latch schon im gewünschten Zustand ist: Ein Setzimpuls auf ein gesetztes Latch ändert nichts.
 
-Die letzte Zeile beschreibt, was das NOR-Latch tatsächlich tut, wenn beide Eingänge 1 sind: Beide NOR-Gatter sehen eine 1 und liefern 0. Dann ist $Q = 0$, aber auch $\overline{Q} = 0$; der zweite Ausgang ist nicht mehr die Negation des ersten. Diese Eingangskombination heißt im Kurs kritisch. Viele Bücher nennen sie verboten oder unzulässig. Warum sie problematisch ist, untersuchen wir nach dem Zeitablaufdiagramm genauer.
+Die letzte Zeile beschreibt, was das NOR-Latch tatsächlich tut, wenn beide Eingänge 1 sind: Beide NOR-Gatter sehen eine 1 und liefern 0. Dann ist $Q = 0$, aber auch $\overline{Q} = 0$; der zweite Ausgang ist nicht mehr die Negation des ersten. Diese Eingangskombination heißt im Kurs kritisch. Häufig wird sie auch als verboten oder unzulässig bezeichnet. Warum sie problematisch ist, untersuchen wir nach dem Zeitablaufdiagramm genauer.
 :::
 
 ## Die Rückführung aufgeschnitten
@@ -182,9 +184,9 @@ $$Q^+ = \overline{R} \wedge (S \vee Q) = \overline{R \vee \overline{S \vee Q}}$$
 ::: notes
 Eine nützliche Sichtweise auf jedes Schaltwerk: Man denkt sich die Rückführung aufgeschnitten. Dann bleibt ein gewöhnliches Schaltnetz, dessen Eingänge die äußeren Eingänge und der zurückgeführte alte Zustand sind. Es berechnet den Folgezustand $Q^+$. Die Rückführung sorgt dafür, dass dieser Folgezustand nach der Laufzeit zum neuen aktuellen Zustand wird.
 
-Die Gleichung können Sie mit den Mitteln aus Termin 5 aus der Funktionstabelle gewinnen. Die Tabelle hat acht Zeilen für $S$, $R$ und $Q$. Fasst man die Nullen zu Blöcken zusammen, erhält man die konjunktive Form $Q^+ = \overline{R} \wedge (S \vee Q)$: $Q^+$ ist 1, wenn nicht zurückgesetzt wird und entweder gesetzt wird oder schon 1 gespeichert ist. Mit dem Doppelstrich und De Morgan aus Termin 4 wird daraus $\overline{R \vee \overline{S \vee Q}}$, also ein NOR-Gatter, dessen einer Eingang wieder ein NOR-Gatter ist. Genau das ist die Schaltung von der vorletzten Folie; das innere NOR-Gatter liefert $\overline{Q}$. Die Gleichung beschreibt auch die kritische Zeile richtig: Mit $S = R = 1$ ergibt sie 0.
+Die Gleichung können Sie mit den Mitteln aus Termin 5 aus der Funktionstabelle gewinnen. Die Tabelle hat acht Zeilen für $S$, $R$ und $Q$. Fasst man die Nullen zu Blöcken zusammen, erhält man die konjunktive Form $Q^+ = \overline{R} \wedge (S \vee Q)$: $Q^+$ ist 1, wenn nicht zurückgesetzt wird und entweder gesetzt wird oder schon 1 gespeichert ist. Mit der doppelten Negation und De Morgan aus Termin 3 wird daraus $\overline{R \vee \overline{S \vee Q}}$, also ein NOR-Gatter, dessen einer Eingang wieder ein NOR-Gatter ist. Genau das ist die Schaltung von der vorletzten Folie; das innere NOR-Gatter liefert $\overline{Q}$. Die Gleichung beschreibt auch die kritischen Zeilen richtig, also $S = R = 1$ mit $Q = 0$ und mit $Q = 1$: Dort ergibt sie 0.
 
-Betrachtet man die kritische Zeile als Don't-Care, ist die disjunktive Form $Q^+ = S \vee (\overline{R} \wedge Q)$ ebenso minimal. Sie liefert dort 1 statt 0; außerhalb der kritischen Zeile stimmen beide Formen überein. Diese zweite Form werden wir beim NAND-Latch wiederfinden.
+Betrachtet man diese beiden Zeilen als Don't-Cares, ist die disjunktive Form $Q^+ = S \vee (\overline{R} \wedge Q)$ ebenso minimal. Sie liefert dort 1 statt 0; in den übrigen sechs Zeilen stimmen beide Formen überein. Diese zweite Form werden wir beim NAND-Latch wiederfinden.
 :::
 
 ## Setzen im Stufenmodell
@@ -205,7 +207,7 @@ Zum Zeitpunkt 0 wird $S = 1$. Das untere NOR-Gatter, das $S$ und $Q$ verknüpft,
 
 Zwei Beobachtungen sind wichtig. Erstens sind zwischen $t_\mathrm{G}$ und $2\,t_\mathrm{G}$ beide Ausgänge kurz 0; während des Umschaltens ist $\overline{Q}$ also nicht die Negation von $Q$. Zweitens muss der Setzimpuls lange genug anliegen. Im Stufenmodell braucht er mindestens $2\,t_\mathrm{G}$, damit die Rückführung den neuen Zustand übernommen hat. Was bei einem kürzeren Impuls geschieht, fragt der Kurzcheck.
 
-Auf den folgenden Folien vernachlässigen wir die Gatterlaufzeiten wieder, wie in der Kursliteratur üblich: Ein Ausgang ändert sich im Diagramm gleichzeitig mit dem Eingang, der die Änderung auslöst. Das ist eine Vereinfachung; die Reihenfolge der Ursachen bleibt trotzdem erkennbar.
+Auf den folgenden Folien vernachlässigen wir die Gatterlaufzeiten wieder, wie bei Zeitablaufdiagrammen von Speicherelementen üblich: Ein Ausgang ändert sich im Diagramm gleichzeitig mit dem Eingang, der die Änderung auslöst. Das ist eine Vereinfachung; die Reihenfolge der Ursachen bleibt trotzdem erkennbar.
 :::
 
 ## RS-Latch im Zeitablaufdiagramm
@@ -269,7 +271,8 @@ Für den Entwurf folgt daraus: Die Ansteuerung eines RS-Latches muss $S = R = 1$
   {"name": "S", "wave": "01..0....."},
   {"name": "R", "wave": "01..0....."},
   {"name": "Q", "wave": "1.0..10101"},
-  {"name": ["tspan", {"text-decoration": "overline"}, "Q"], "wave": "0....10101"}
+  {"name": ["tspan", {"text-decoration": "overline"}, "Q"], "wave": "0....10101"},
+  {"name": "Q real", "wave": "1.0..x...."}
 ],
  "head": {"tick": -1}, "foot": {"text": "Zeit in Gatterlaufzeiten"}, "config": {"hscale": 1}}
 ```
@@ -279,7 +282,7 @@ Das Diagramm zeigt die kritische Kombination im Stufenmodell, also mit exakt gle
 
 Zum Zeitpunkt 3 werden $S$ und $R$ gemeinsam 0. Jetzt sieht jedes Gatter an beiden Eingängen 0, und beide schalten nach $t_\mathrm{G}$ auf 1. Dann sieht jedes Gatter eine 1 vom anderen und schaltet zurück auf 0. Im Stufenmodell wechseln beide Ausgänge deshalb immer weiter gemeinsam, das Latch schwingt mit der Periodendauer $2\,t_\mathrm{G}$.
 
-In einer realen Schaltung sind die beiden Gatter nie exakt gleich schnell. Das schnellere Gatter gewinnt nach einigen Wechseln oder sofort, und das Latch landet in einem der beiden stabilen Zustände. Welcher es ist, lässt sich aus dem Schaltplan nicht vorhersagen. Das Stufenmodell ist hier also gerade wegen seiner Idealisierung aufschlussreich: Es zeigt, dass die Logik allein den Folgezustand nicht festlegt. Im ungünstigen Fall bleibt eine reale Schaltung eine Zeit lang zwischen den Logikpegeln hängen; dieses Verhalten heißt Metastabilität und ist Thema in Termin 9. In Zeitablaufdiagrammen kennzeichnen wir einen solchen unbestimmten Zustand mit einer schraffierten Fläche.
+In einer realen Schaltung sind die beiden Gatter nie exakt gleich schnell. Das schnellere Gatter gewinnt nach einigen Wechseln oder sofort, und das Latch landet in einem der beiden stabilen Zustände. Welcher es ist, lässt sich aus dem Schaltplan nicht vorhersagen. Die unterste Zeile zeigt deshalb, wie wir das Ergebnis für eine reale Schaltung eintragen: ab dem Verlassen der kritischen Kombination schraffiert, also unbestimmt. Das Stufenmodell ist hier also gerade wegen seiner Idealisierung aufschlussreich: Es zeigt, dass die Logik allein den Folgezustand nicht festlegt. Im ungünstigen Fall bleibt eine reale Schaltung eine Zeit lang zwischen den Logikpegeln hängen; dieses Verhalten heißt Metastabilität und ist Thema in Termin 9. Diese schraffierte Darstellung verwenden Sie auch in Übung A.
 :::
 
 ## Kurzcheck: RS-Latch
@@ -325,7 +328,7 @@ Lesen Sie die Tabelle sorgfältig: Die Zeile $\overline{S}\,\overline{R} = 01$ s
 
 Kritisch ist hier $\overline{S} = \overline{R} = 0$: Beide Gatter sehen eine 0 und liefern 1, also $Q = \overline{Q} = 1$. Wieder ist $\overline{Q}$ dann nicht die Negation von $Q$, und beim gleichzeitigen Übergang auf 11 ist der Folgezustand nicht vorhersagbar. Für das Verlassen der kritischen Kombination gilt dasselbe wie beim NOR-Latch: Wird zuerst ein Eingang inaktiv, entscheidet der andere.
 
-Das NAND-Latch realisiert die zweite Gleichung von vorhin, $Q^+ = S \vee (\overline{R} \wedge Q)$, wenn man sich $S$ und $R$ als aktiv-high gedachte Signale vorstellt; sie liefert in der kritischen Zeile 1. Mit Doppelstrich und De Morgan wird daraus $\overline{\overline{S} \wedge \overline{\overline{R} \wedge Q}}$: ein NAND-Gatter mit dem Eingang $\overline{S}$, dessen anderer Eingang wieder ein NAND-Gatter mit den Eingängen $\overline{R}$ und $Q$ ist. Das innere Gatter liefert $\overline{Q}$, genau wie in der Schaltung. NOR- und NAND-Latch sind also zwei Realisierungen derselben Speicherfunktion, die sich nur in den aktiven Pegeln und im Verhalten bei der kritischen Kombination unterscheiden.
+Das NAND-Latch realisiert die zweite Gleichung von vorhin, $Q^+ = S \vee (\overline{R} \wedge Q)$, wenn man sich $S$ und $R$ als aktiv-high gedachte Signale vorstellt; sie liefert in den kritischen Zeilen 1. Mit doppelter Negation und De Morgan wird daraus $\overline{\overline{S} \wedge \overline{\overline{R} \wedge Q}}$: ein NAND-Gatter mit dem Eingang $\overline{S}$, dessen anderer Eingang wieder ein NAND-Gatter mit den Eingängen $\overline{R}$ und $Q$ ist. Das innere Gatter liefert $\overline{Q}$, genau wie in der Schaltung. NOR- und NAND-Latch sind also zwei Realisierungen derselben Speicherfunktion, die sich nur in den aktiven Pegeln und im Verhalten bei der kritischen Kombination unterscheiden.
 :::
 
 ## Übung A: Zeitablaufdiagramm eines RS-Latches
@@ -347,7 +350,7 @@ d) Intervall 12 so ändern, dass sicher $Q = 0$ folgt
 *Typische Fehler:* die Überstriche übersehen und Setzen und Rücksetzen vertauschen; in Intervall 7 $Q = 0$ eintragen, wie beim NOR-Latch; nach Intervall 7 „unbestimmt“ eintragen, obwohl die Kombination nacheinander verlassen wird; Intervall 12 als Speichern mit dem Wert aus Intervall 11 deuten.
 :::
 
-## Abschnitt 2: Takt, zustands- und flankengesteuert
+## Abschnitt 2: Takt, zustands- und flankengesteuerte Speicherelemente
 
 Bisher: Das RS-Latch reagiert sofort auf seine Eingänge.
 
@@ -440,7 +443,7 @@ Beachten Sie, wann $Q$ sich ändert: an der steigenden Flanke, wenn ein Eingang 
 - $C = 0$: $Q$ hält den letzten Wert vor dem Wechsel auf 0
 
 ::: notes
-Meistens will man nicht setzen und rücksetzen, sondern einfach ein Datenbit speichern. Dazu legt man den Dateneingang $D$ an den Setzeingang und seine Negation an den Rücksetzeingang. In der Schaltung ist das der Negationskreis am Eingang des oberen UND-Gatters. Weil $S$ und $R$ jetzt immer verschieden sind, kann die kritische Kombination nicht mehr auftreten. Das ist der Hauptgrund, warum das D-Latch und das daraus abgeleitete D-Flip-Flop die wichtigsten Speicherelemente der Praxis sind.
+Meistens will man nicht setzen und rücksetzen, sondern einfach ein Datenbit speichern. Dazu legt man den Dateneingang $D$ an den Setzeingang und seine Negation an den Rücksetzeingang. In der Schaltung ist das der Negationskreis am Eingang des oberen UND-Gatters. Weil $S$ und $R$ jetzt immer verschieden sind, kann die kritische Kombination nicht mehr auftreten. Das ist ein wesentlicher Grund, warum das D-Latch und das D-Flip-Flop in der Praxis so verbreitet sind.
 
 Solange $C = 1$ ist, wird bei $D = 1$ gesetzt und bei $D = 0$ zurückgesetzt, $Q$ folgt also $D$. Man sagt, das Latch ist transparent: Es verhält sich wie eine Leitung mit einer kleinen Verzögerung. Im Englischen heißt es deshalb auch transparent latch. Fällt $C$ auf 0, speichert das Latch den Wert, den $D$ unmittelbar vor diesem Wechsel hatte, und hält ihn, bis $C$ wieder 1 wird. Der Wert, der am Ende landet, wird also an der fallenden Flanke festgelegt, obwohl das Latch während der ganzen 1-Phase reagiert.
 
@@ -504,7 +507,7 @@ Es gibt zwei Auswege. Man kann die Latches abwechselnd an zwei Takte anschließe
 
 ## Flankensteuerung: das D-Flip-Flop
 
-![Schaltzeichen von RS-Latch, D-Latch und D-Flip-Flop.](../assets/images/t08_symbole.svg){.fig-small fig-alt="Drei rechteckige Schaltzeichen. Links das RS-Latch mit den Eingängen S und R und den Ausgängen Q und Q quer, in der Mitte das D-Latch mit den Eingängen 1D und C1, rechts das D-Flip-Flop mit denselben Bezeichnungen und einem Dreieck innen am Takteingang."}
+![Schaltzeichen von RS-Latch, D-Latch und D-Flip-Flop.](../assets/images/t08_symbole.svg){.fig-small fig-alt="Drei rechteckige Schaltzeichen. Links das RS-Latch mit den Eingängen S und R und den Ausgängen Q und Q quer, am Ausgang Q quer ein Negationskreis; in der Mitte das D-Latch mit den Eingängen 1D und C1, rechts das D-Flip-Flop mit denselben Bezeichnungen und einem Dreieck innen am Takteingang."}
 
 - D-Flip-Flop: übernimmt $D$ nur an der steigenden Flanke von $C$
 - Dreieck am Takteingang: dynamischer Eingang
@@ -513,9 +516,9 @@ Es gibt zwei Auswege. Man kann die Latches abwechselnd an zwei Takte anschließe
 ::: notes
 Ein flankengesteuertes Speicherelement übernimmt seinen Eingang nur im Augenblick einer Taktflanke. Im Kurs heißt ein solches Element Flip-Flop. Das wichtigste ist das D-Flip-Flop: Bei jeder steigenden Flanke von $C$ übernimmt es den Wert, den $D$ unmittelbar vor der Flanke hat, und gibt ihn an $Q$ aus. Zu allen anderen Zeiten bleibt $Q$ konstant, gleich wie oft sich $D$ ändert und wie lange $C$ den Wert 1 hat. Wenn in der Praxis ohne Zusatz von einem Flip-Flop die Rede ist, ist fast immer dieses gemeint.
 
-Die Schaltzeichen nach IEC 60617 unterscheiden die Elemente am Takteingang. Beim D-Latch steht dort C1, und der Dateneingang heißt 1D; die gemeinsame Ziffer 1 bedeutet, dass der Eingang D vom Takteingang C1 gesteuert wird. Beim D-Flip-Flop steht innen am Takteingang zusätzlich ein kleines Dreieck. Es kennzeichnet einen dynamischen Eingang, der nur auf eine Flanke reagiert. Ein Negationskreis außen vor dem Dreieck bedeutet, dass die fallende Flanke wirksam ist. Den Normtext selbst haben wir nicht im Volltext geprüft.
+Beim RS-Latch trägt der zweite Ausgang einen Negationskreis: Er liefert die Negation des gespeicherten Werts, außen heißt das Signal deshalb $\overline{Q}$. Die Schaltzeichen nach IEC 60617 unterscheiden die Elemente außerdem am Takteingang. Beim D-Latch steht dort C1, und der Dateneingang heißt 1D; die gemeinsame Ziffer 1 bedeutet, dass der Eingang D vom Takteingang C1 gesteuert wird. Beim D-Flip-Flop steht innen am Takteingang zusätzlich ein kleines Dreieck. Es kennzeichnet einen dynamischen Eingang, der nur auf eine Flanke reagiert. Ein Negationskreis außen vor dem Dreieck bedeutet, dass die fallende Flanke wirksam ist. Den Normtext selbst haben wir nicht im Volltext geprüft.
 
-Wie man ein Flip-Flop aus Gattern baut, ist Thema von Termin 9. Eine verbreitete Lösung verwendet zwei D-Latches, die abwechselnd transparent sind. Heute genügt das Verhalten.
+Wie man ein Flip-Flop aus Gattern baut, ist Thema von Termin 9. Heute genügt das Verhalten.
 :::
 
 ## Latch und Flip-Flop im Vergleich
@@ -553,7 +556,7 @@ Der Vergleich zeigt den Unterschied in einem Satz: Beim Latch ist die 1-Phase ei
 ::: notes
 Ersetzt man in der Kette die beiden D-Latches durch D-Flip-Flops, funktioniert sie wie beabsichtigt. Bei der steigenden Flanke zum Zeitpunkt 2 übernimmt das erste Flip-Flop die 1 von $D$. Das zweite übernimmt im selben Augenblick den Wert, den $Q_1$ unmittelbar vor der Flanke hatte, also 0. Erst bei der nächsten steigenden Flanke zum Zeitpunkt 6 übernimmt es die 1 aus $Q_1$, während das erste Flip-Flop schon den nächsten Wert von $D$, eine 0, übernimmt. $Q_2$ zeigt also stets den Wert, den $Q_1$ eine Taktperiode vorher hatte. Jeder Wert rückt mit jeder Flanke um genau eine Stufe weiter.
 
-Dass das zweite Flip-Flop den alten Wert von $Q_1$ übernimmt, beruht darauf, dass $Q_1$ sich erst kurz nach der Flanke ändert: Auch ein Flip-Flop hat eine Verzögerung zwischen Flanke und Ausgang. Damit das sicher funktioniert, muss diese Verzögerung größer sein als die Zeit, die der Eingang nach der Flanke noch stabil bleiben muss, die Hold-Zeit aus Termin 9. Bei Flip-Flops derselben Bauart ist das vom Hersteller sichergestellt.
+Dass das zweite Flip-Flop den alten Wert von $Q_1$ übernimmt, beruht darauf, dass $Q_1$ sich erst kurz nach der Flanke ändert: Auch ein Flip-Flop hat eine Verzögerung zwischen Flanke und Ausgang. Damit das sicher funktioniert, muss diese Verzögerung größer sein als die Zeit, die der Eingang nach der Flanke noch stabil bleiben muss, die Hold-Zeit aus Termin 9. Bei Flip-Flops derselben Bauart am selben Takt ist das in der Regel erfüllt; die genauen Bedingungen folgen in Termin 9.
 
 Mit dieser Eigenschaft sind Flip-Flops die Bausteine aller synchronen Schaltwerke: Register, Schieberegister, Zähler und Zustandsautomaten, die in den Terminen 10 bis 12 folgen.
 :::
@@ -569,7 +572,7 @@ Der Kurzcheck dauert etwa vier Minuten. Erste Frage: Das D-Latch ist ständig tr
 
 Zweite Frage: An $Q$ steht der Wert, den $D$ unmittelbar vor der steigenden Flanke hatte, mit der die 1-Phase begann. Die drei Änderungen danach kommen zu spät; frühestens die nächste steigende Flanke übernimmt den aktuellen Wert. Ein typischer Fehler ist, den letzten Wert der 1-Phase einzutragen; das wäre das Verhalten des D-Latches an der fallenden Flanke.
 
-Dritte Frage: Beim D-Latch mit $C = 1$ entsteht über Latch und Inverter wieder ein Ring mit einer ungeraden Zahl von Negationen, wie beim Inverter mit Rückführung zu Beginn des Abschnitts. Die Schaltung schwingt, solange $C = 1$ ist, und welcher Wert beim Wechsel auf $C = 0$ gespeichert wird, ist nicht vorhersagbar. Beim D-Flip-Flop wechselt $Q$ dagegen bei jeder steigenden Flanke genau einmal, denn übernommen wird jeweils die Negation des alten Werts. $Q$ hat dann die halbe Taktfrequenz. Diese Frequenzteilung nutzen Zähler, die in Termin 10 folgen.
+Dritte Frage: Beim D-Latch mit $C = 1$ entsteht über Latch und Inverter wieder ein Ring mit einer ungeraden Zahl von Negationen, wie beim Inverter mit Rückführung zu Beginn von Abschnitt 1. Die Schaltung schwingt, solange $C = 1$ ist, und welcher Wert beim Wechsel auf $C = 0$ gespeichert wird, ist nicht vorhersagbar. Beim D-Flip-Flop wechselt $Q$ dagegen bei jeder steigenden Flanke genau einmal, denn übernommen wird jeweils die Negation des alten Werts. $Q$ hat dann die halbe Taktfrequenz. Diese Frequenzteilung nutzen Zähler, die in Termin 10 folgen.
 :::
 
 ## Übung B: Getaktete Latches
@@ -585,7 +588,7 @@ c) D-Flip-Flop mit steigender Flanke an denselben $C$, $D$: $Q$ nach jeder steig
 ::: notes
 *Ablauf:* Einzeln bearbeiten, nach Teil a) vergleichen. In a) wenden Sie die Funktionstabelle des RS-Latches nur während der 1-Phasen an und untersuchen dabei auch, was beim Ende einer 1-Phase mit $S = R = 1$ geschieht. In b) verfolgen Sie die Transparenz des D-Latches, in c) setzen Sie die Flankensteuerung dagegen.
 
-*Musterlösung:* Der Takt hat vier Perioden mit Flanken zu den Zeitpunkten 2, 4, 6 und so weiter; steigend bei 2, 6, 10 und 14. a) $Q$ wird mit der steigenden Flanke bei 2 gesetzt, weil $S$ schon in der 0-Phase davor 1 wurde. Der $R$-Impuls in der zweiten 0-Phase bleibt wirkungslos. In der zweiten 1-Phase wird $R$ zu 1, $Q$ wird 0. In der dritten 0-Phase ist $S = R = 1$ zeitweise ohne Wirkung. Bei der steigenden Flanke bei 10 ist $S = 1$ und $R = 0$, $Q$ wird 1. Danach wird auch $R$ zu 1: Beide Ausgänge sind 0. Bei der fallenden Flanke bei 12 liegen $S$ und $R$ noch an; damit werden beide Ausgänge der UND-Gatter gleichzeitig 0, und der Zustand ist ab 12 unbestimmt. Erst der $R$-Impuls in der vierten 1-Phase legt $Q = 0$ wieder fest. b) $Q$ folgt $D$ in den 1-Phasen: In der ersten 1-Phase 1, dann 0; in der zweiten 0, dann 1; in der dritten 0; in der vierten 1, dann 0. Gespeichert werden an den fallenden Flanken bei 4, 8 und 12 die Werte 0, 1 und 0, am Ende der vierten 1-Phase 0. c) Das D-Flip-Flop übernimmt an den steigenden Flanken bei 2, 6, 10 und 14 die Werte 1, 0, 0 und 1.
+*Musterlösung:* Der Takt hat vier Perioden mit Flanken zu den Zeitpunkten 2, 4, 6 und so weiter; steigend bei 2, 6, 10 und 14. a) $Q$ wird mit der steigenden Flanke bei 2 gesetzt, weil $S$ schon in der 0-Phase davor 1 wurde. Der $R$-Impuls in der zweiten 0-Phase bleibt wirkungslos. In der zweiten 1-Phase wird $R$ zu 1, $Q$ wird 0. In der dritten 0-Phase ist $S = R = 1$ zeitweise ohne Wirkung. Bei der steigenden Flanke bei 10 ist $S = 1$ und $R = 0$, $Q$ wird 1. Danach wird auch $R$ zu 1: Beide Ausgänge sind 0. Bei der fallenden Flanke bei 12 liegen $S$ und $R$ noch an; damit werden beide Ausgänge der UND-Gatter gleichzeitig 0, und der Zustand ist ab 12 unbestimmt. Erst der $R$-Impuls in der vierten 1-Phase legt $Q = 0$ wieder fest. b) $Q$ folgt $D$ in den 1-Phasen: In der ersten 1-Phase 1, dann 0; in der zweiten 0, dann 1; in der dritten 0; in der vierten 1, dann 0. Gespeichert werden an den fallenden Flanken bei 4, 8 und 12 die Werte 0, 1 und 0; am Ende der vierten 1-Phase liegt an $Q$ der Wert 0. c) Das D-Flip-Flop übernimmt an den steigenden Flanken bei 2, 6, 10 und 14 die Werte 1, 0, 0 und 1.
 
 *Typische Fehler:* in a) $Q$ schon in der 0-Phase setzen, wenn $S$ dort 1 wird; den gleichzeitigen Wegfall von $S$ und $R$ an der fallenden Flanke übersehen, weil sich $S$ und $R$ selbst nicht ändern; in c) die Werte am Ende der 1-Phase statt an der steigenden Flanke eintragen.
 :::
@@ -635,7 +638,7 @@ Ein Wechseltaster hat drei Anschlüsse: einen Mittelkontakt und zwei feste Konta
 
 In Ruhelage ist $R = 1$, das Latch ist zurückgesetzt. Beim Drücken löst sich der Kontakt von b; jetzt sind beide Eingänge 0, und das Latch speichert. Bei der ersten Berührung von a wird $S = 1$, und das Latch wird gesetzt. Prellt der Kontakt an a, wechselt $S$ zwischen 1 und 0. Bei 0 sind beide Eingänge 0, das Latch speichert also die 1. Jeder Prellvorgang wechselt nur zwischen Setzen und Speichern, und $Q$ bleibt 1. Beim Loslassen geschieht dasselbe spiegelbildlich am Kontakt b.
 
-Entscheidend ist, dass der Kontakt beim Prellen nie den gegenüberliegenden festen Kontakt erreicht; er federt nur von dem Kontakt zurück, den er gerade getroffen hat. Deshalb sind $S$ und $R$ nie gleichzeitig 1. Die Lösung braucht allerdings einen Wechseltaster mit drei Anschlüssen. Für einfache Taster mit nur einem Schließer gibt es andere Verfahren: ein RC-Glied, dessen Kondensator die kurzen Unterbrechungen überbrückt, mit einem Eingang, der eine Schalthysterese hat, oder eine Entprellung in Software, die das Tastersignal mehrmals abtastet und erst nach mehreren gleichen Werten übernimmt. Die Software-Entprellung begegnet Ihnen in der Mikrocomputertechnik wieder.
+Entscheidend ist, dass der Kontakt beim Prellen nie den gegenüberliegenden festen Kontakt erreicht; er federt nur von dem Kontakt zurück, den er gerade getroffen hat. Deshalb sind $S$ und $R$ nie gleichzeitig 1. Die Lösung braucht allerdings einen Wechseltaster mit drei Anschlüssen. Für einfache Taster mit nur einem Schließer gibt es andere Verfahren: ein RC-Glied, dessen Kondensator die kurzen Unterbrechungen überbrückt, mit einem Eingang mit Schalthysterese, dessen Umschaltschwelle beim Ansteigen höher liegt als beim Abfallen, oder eine Entprellung in Software, die das Tastersignal mehrmals abtastet und erst nach mehreren gleichen Werten übernimmt. Die Software-Entprellung begegnet Ihnen in der Mikrocomputertechnik wieder.
 :::
 
 ## Entprellung im Zeitablaufdiagramm
@@ -722,12 +725,12 @@ Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst 
 
 ## Ausblick auf Termin 9
 
-- Wie baut man ein Flip-Flop? Master-Slave-Prinzip aus zwei D-Latches
+- Wie baut man aus Latches ein Flip-Flop?
 - D-, JK- und T-Flip-Flop mit charakteristischen Gleichungen
 - Setup- und Hold-Zeit: Wann muss $D$ vor und nach der Flanke stabil sein?
 
 ::: notes
-Heute haben Sie das Flip-Flop über sein Verhalten kennengelernt: Es übernimmt nur an der Taktflanke. Offen ist, wie man ein solches Element aus Gattern baut, wo doch alle bisherigen Speicherelemente auf Pegel reagieren. Überlegen Sie bis Termin 9: Sie haben zwei D-Latches und einen Inverter. Wie verschalten Sie sie, damit die Anordnung nur bei der steigenden Flanke einen neuen Wert übernimmt? Ein Hinweis steckt im Taktproblem: Das Durchlaufen entsteht, weil beide Latches gleichzeitig transparent sind.
+Heute haben Sie das Flip-Flop über sein Verhalten kennengelernt: Es übernimmt nur an der Taktflanke. Offen ist, wie man ein solches Element aus Gattern baut, wo doch alle bisherigen Speicherelemente auf Pegel reagieren. Überlegen Sie bis Termin 9: Sie haben zwei D-Latches und einen Inverter. Wie verschalten Sie sie, damit die Anordnung nur bei der steigenden Flanke einen neuen Wert übernimmt? Denken Sie dabei an das Taktproblem.
 
 Danach lernen Sie weitere Flip-Flop-Typen kennen: das JK-Flip-Flop, bei dem die kritische Kombination eine nützliche Bedeutung erhält, und das T-Flip-Flop, das bei jeder Flanke umschaltet, so wie die Schaltung aus dem Kurzcheck. Zum Schluss geht es um die Zeitbedingungen realer Flip-Flops: Wie lange vor und nach der Flanke muss der Eingang stabil sein, und was geschieht, wenn er es nicht ist?
 :::

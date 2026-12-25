@@ -332,7 +332,7 @@ def dreieck(x: float, y: float, s: float = 16) -> str:
 def symbole() -> BlockFig:
     f = BlockFig(1000, 300, "Schaltzeichen: RS-Latch, D-Latch und D-Flip-Flop",
                  "Drei rechteckige Schaltzeichen nebeneinander. Links das RS-Latch mit den Eingängen S und R und "
-                 "den Ausgängen Q und Q quer. In der Mitte das D-Latch mit den Eingängen 1D und C1 und dem Ausgang "
+                 "den Ausgängen Q und Q quer, am Ausgang Q quer ein Negationskreis. In der Mitte das D-Latch mit den Eingängen 1D und C1 und dem Ausgang "
                  "Q. Rechts das D-Flip-Flop mit denselben Bezeichnungen, aber einem kleinen Dreieck innen am "
                  "Takteingang C1 als Kennzeichen der Flankensteuerung.")
     titel = ["RS-Latch", "D-Latch", "D-Flip-Flop"]
@@ -356,6 +356,9 @@ def symbole() -> BlockFig:
             f.wire((x0 + 130, y), (x0 + 180, y))
             f.pins.append((b.name, (x0 + 130, y)))
             f.labels += gt.var(x0 + 190, y + 8, n, neg, anchor="start")
+            if neg:   # negierter Ausgang: Negationskreis außen am Blockrand (IEC 60617)
+                f.labels.append(f'<circle cx="{x0 + 137}" cy="{y}" r="7" fill="#FFFFFF" stroke="{LINE}" '
+                                f'stroke-width="2.5"/>')
         f.labels.append(text(x0 + 65, 250, titel[k], 21, weight="normal", cls="sec"))
     return f
 
