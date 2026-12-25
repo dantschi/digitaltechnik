@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240" role="img">
+<title>Schaltung mit Rückführung</title>
+<desc>Ein UND-Gatter verknüpft den Eingang b mit dem zurückgeführten Ausgang Q. Ein ODER-Gatter verknüpft den Eingang a mit dem Ausgang des UND-Gatters; sein Ausgang ist Q. Von Q führt eine Leitung nach unten und zurück an den unteren Eingang des UND-Gatters.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .dot { fill: #656D76; stroke: none; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="600" height="240" fill="#FFFFFF"/>
+<polyline class="wire" points="60.0,60.0 340.0,60.0"/>
+<polyline class="wire" points="60.0,100.0 200.0,100.0"/>
+<polyline class="wire" points="260.0,120.0 300.0,120.0 300.0,100.0 340.0,100.0"/>
+<polyline class="wire" points="400.0,80.0 500.0,80.0"/>
+<polyline class="wire" points="450.0,80.0 450.0,190.0 160.0,190.0 160.0,140.0 200.0,140.0"/>
+<rect class="gate" x="200.0" y="80.0" width="60" height="80.0"/>
+<text x="230.0" y="129.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<rect class="gate" x="340.0" y="40.0" width="60" height="80.0"/>
+<text x="370.0" y="88.3" font-size="23" text-anchor="middle" font-weight="600">≥1</text>
+<circle class="dot" cx="450.0" cy="80.0" r="5"/>
+<text x="48.0" y="68.0" font-size="22" text-anchor="end" font-weight="600">a</text>
+<text x="48.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">b</text>
+<text x="512.0" y="88.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+</svg>

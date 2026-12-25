@@ -215,7 +215,13 @@ def segments(w):
     return list(zip(w, w[1:]))
 
 
-def check(fig: Figure, fname: str) -> None:
+def check(fig: Figure, fname: str, simulate: bool = True):
+    """Geometrie und Verbindungsliste prüfen, danach die Funktion über alle Belegungen simulieren.
+
+    Mit simulate=False (Schaltungen mit Rückkopplung, etwa Latches) endet die Prüfung nach der
+    Geometrie und gibt die Netzliste zurück: {"inputs": {Name: Netz}, "outputs": {Name: Netz},
+    "gates": [(Gatter, [Eingangsnetze], Ausgangsnetz)]}. Die Simulation übernimmt dann der Aufrufer.
+    """
     err = []
     # 1. orthogonal, keine Nullsegmente
     for k, w in enumerate(fig.wires):
@@ -336,6 +342,10 @@ def check(fig: Figure, fname: str) -> None:
             err.append(f"Leitung {i} ohne Quelle")
     if err:
         raise SystemExit(f"{fname}:\n  " + "\n  ".join(err))
+    if not simulate:
+        return {"inputs": {t.name: net_at((t.x, t.y)) for t in fig.terminals if t.is_input},
+                "outputs": {t.name: net_at((t.x, t.y)) for t in fig.terminals if not t.is_input},
+                "gates": [(g, gate_in[g.name], net_at(g.out_pin)) for g in fig.gates]}
     # 6. Simulation über alle Eingangsbelegungen
     ins = [t.name for t in fig.terminals if t.is_input]
     outs = [t for t in fig.terminals if not t.is_input]
