@@ -261,7 +261,8 @@ def setup_hold(c, d, tsu, th, q0):
 
 u6, q6 = setup_hold(C6, D6, TSU, TH, 0)
 check("Setup/Hold Folie: Urteile", u6, ["ok", "setup", "hold"])
-SOLL_FOLIEN.append(diagramm([spur("C", C6), spur("D", D6), spur("Fenster", fenster), spur("Q", q6)],
+SOLL_FOLIEN.append(diagramm([spur("C", C6), spur("D", D6), spur("Fenster", fenster), spur("Q", q6),
+                             {"name": "t in ns", "wave": "=...." * 6, "data": ["0", "5", "10", "15", "20", "25"]}],
                             period=HALB))
 
 # Maximale Taktfrequenz (Folie, Annahmen): t_co = 3 ns, längster Pfad 15 ns, t_su = 2 ns
@@ -291,14 +292,15 @@ check("Kurzcheck 2: JK, Q = 1, J = K = 1, zwei Flanken", f_jk(f_jk(1, 1, 1), 1, 
 SOLL_BLATT = []
 
 # Aufgabe 1: Master-Slave-Flip-Flop, steigende und fallende Flanke
-DA1 = tb("001 110 010 011 100 010 011 100")
+DA1 = tb("010 011 101 100 011 110 000 010")
 keine_wechsel_an_flanken("A1", TAKT4, DA1)
 qma1, qa1 = master_slave(TAKT4, DA1, 0, 0)
 check("A1: gleich D-Flip-Flop", qa1, ff(TAKT4, [DA1], f_d, 0, name="A1"))
-check("A1: Werte nach den steigenden Flanken", [qa1[i] for i in (4, 12, 20, 28)], [1, 0, 0, 1])
+check("A1: Werte nach den steigenden Flanken", [qa1[i] for i in (4, 12, 20, 28)], [0, 1, 1, 0])
+check("A1: anders als das Folienbeispiel", qa1 != q1 and qma1 != qm1, True)
 qmf1, qf1 = master_slave(TAKT4, DA1, 0, 0, art="fallend")
 check("A1 c): gleich D-Flip-Flop mit fallender Flanke", qf1, ff(TAKT4, [DA1], f_d, 0, art="fallend", name="A1 c"))
-check("A1 c): Werte nach den fallenden Flanken", [qf1[i] for i in (8, 16, 24)], [0, 1, 0])
+check("A1 c): Werte nach den fallenden Flanken", [qf1[i] for i in (8, 16, 24)], [1, 0, 0])
 SOLL_BLATT.append(diagramm([spur("C", TAKT4), spur("D", DA1)], HEAD4, period=HALB))
 SOLL_BLATT.append(diagramm([spur("C", TAKT4), spur("D", DA1), spur("QM", qma1), spur("Q", qa1),
                             spur("Q fallend", qf1)], HEAD4, period=HALB))
@@ -410,9 +412,6 @@ if len(tests) >= 2:
     erwartet = [r[2] for r in rows]
     check("A6 a) Testfall (X nur vor der ersten steigenden Flanke)",
           [e for e, w in zip(erwartet, q) if e != "X" and e != str(w)], [])
-    _, qf = master_slave(c, d, 0, 0, art="fallend")
-    check("A6 c) scheiternde Datenzeilen bei fallender Flanke (ab 1 gezählt)",
-          [i + 1 for i, (e, w) in enumerate(zip(erwartet, qf)) if e != "X" and e != str(w)], [2, 3, 4, 7, 8, 9, 12])
     check("A6 a) erste steigende Flanke vor dem ersten erwarteten Wert",
           erwartet.index(next(e for e in erwartet if e != "X")) >= flanken(c)[0], True)
     kopf, rows = zeilen(tests[1])
@@ -465,13 +464,18 @@ if QUIZ.exists():
         q = f_jk(q, 1, 1)
     check("Quiz 2: JK, Q = 0, J = K = 1, drei Flanken", q, 1)
     check("Quiz 2 Antwort", richtig[1], "Q = 1")
-    check("Quiz 3: T = 1 bei 10 kHz", Fraction(10_000, 2), 5000)
-    check("Quiz 3 Antwort", richtig[2], "5 kHz")
-    u, _ = setup_hold(bits("0000011111"), [0] * 4 + [1] * 6, 2, 1, 0)
-    check("Quiz 4: Wechsel 1 Schritt vor der Flanke bei t_su = 2", u, ["setup"])
-    check("Quiz 4 Antwort", richtig[3], "Setup verletzt, Q unbestimmt")
-    check("Quiz 5: Master bei C = 0 transparent", master_slave([0, 0], [0, 1], 0, 0)[0], [0, 1])
-    check("Quiz 5 Antwort", richtig[4], "folgt D")
+    c40 = bits("0011" * 8)
+    q_1 = ff(c40, [[1] * 32], f_t, 0, name="Quiz 3 FF1")
+    q_2 = ff(q_1, [[1] * 32], f_t, 0, name="Quiz 3 FF2")
+    check("Quiz 3: Periode von Q2 = 4 Taktperioden", q_2, bits("0011 1111 1100 0000 0011 1111 1100 0000"))
+    check("Quiz 3: 40 kHz / 4", Fraction(40_000, 4), 10_000)
+    check("Quiz 3 Antwort", richtig[2], "10 kHz")
+    u, _ = setup_hold(bits("0000011111"), [0] * 6 + [1] * 4, 2, 2, 0)
+    check("Quiz 4: Wechsel nach der Flanke innerhalb der Hold-Zeit", u, ["hold"])
+    check("Quiz 4 Antwort", richtig[3], "Hold verletzt, Q unbestimmt")
+    qm, _ = master_slave([0, 1, 1, 1, 1], [1, 1, 0, 1, 0], 0, 0)
+    check("Quiz 5: Master bei C = 1 konstant", qm[1:], [1, 1, 1, 1])
+    check("Quiz 5 Antwort", richtig[4], "bleibt konstant")
     check("Quiz 6: asynchrones R wirkt sofort", ff([0, 0, 0, 0], [[1, 1, 1, 1]], f_d, 1, reset=[0, 1, 1, 0]),
           [1, 0, 0, 0])
     check("Quiz 6 Antwort", richtig[5], "sofort")
