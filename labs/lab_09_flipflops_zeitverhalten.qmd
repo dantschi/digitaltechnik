@@ -1,0 +1,296 @@
+---
+title: "Übungsblatt 9: Flip-Flops II und Zeitverhalten"
+subtitle: "Digitaltechnik (T4EIT1010)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 9 „Flip-Flops II und Zeitverhalten“. Sie üben, das Verhalten von D-, JK- und T-Flip-Flops aus Funktionstabellen bzw. charakteristischen Gleichungen in Zeitablaufdiagrammen zu bestimmen, das Master-Slave-Prinzip als Weg zur Flankensteuerung zu erklären und Setup- und Hold-Zeit in einem Zeitablaufdiagramm abzulesen und Verletzungen zu erkennen.
+
+- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4–6** sind für das Selbststudium bis Termin 10 vorgesehen (zusammen etwa 1 Stunde).
+
+Hilfsmittel wie in der Klausur: kein Taschenrechner; für Aufgabe 6 Digital in Version 0.31. Es gelten folgende Festlegungen:
+
+- Schaltalgebra: $\overline{a}$ (NICHT), $a \wedge b$ (UND), $a \vee b$ (ODER), $a \oplus b$ (Exklusiv-Oder); Vorrang NICHT vor UND vor ODER.
+- Flip-Flops übernehmen an der steigenden Flanke, wenn nichts anderes angegeben ist, und werten dabei die Eingänge unmittelbar vor der Flanke aus; dargestellt wird $Q$ unmittelbar nach der Flanke. $Q^+$ ist der Zustand nach der nächsten aktiven Flanke. Charakteristische Gleichungen: D: $Q^+ = D$; JK: $Q^+ = (J \wedge \overline{Q}) \vee (\overline{K} \wedge Q)$; T: $Q^+ = T \oplus Q$.
+- Ein asynchroner Rücksetzeingang $R$ ist aktiv bei 1, wirkt sofort und hat Vorrang vor dem Takt.
+- Gatterlaufzeiten, Setup- und Hold-Zeiten werden vernachlässigt, außer in den Aufgaben 3 und 5. Ein unbestimmter Zustand ist im Zeitablaufdiagramm schraffiert. Die Zahlen an der Zeitachse markieren die Flanken des Takts.
+- Alle Zeitangaben in den Aufgaben 3 und 5 sind frei gewählte Beispielwerte, keine Datenblattwerte eines bestimmten Bausteins.
+
+## Aufgabe 1: Master-Slave-Flip-Flop (Übung A)
+
+![Master-Slave-Flip-Flop aus zwei D-Latches und einem NICHT-Gatter.](../assets/images/t09_master_slave.svg){width=75% fig-alt="Zwei D-Latches nebeneinander, links der Master, rechts der Slave, jeweils mit 1D und C1. D führt auf den Master, dessen Ausgang Q_M auf den Slave, dessen Ausgang Q ist. Der Takt C führt über ein NICHT-Gatter auf C1 des Masters und direkt auf C1 des Slaves."}
+
+Das abgebildete Master-Slave-Flip-Flop erhält die folgenden Signale. Der Anfangszustand ist $Q_\mathrm{M} = Q = 0$.
+
+```{.wavedrom fig-cap="Takt und Dateneingang über vier Taktperioden."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0...1...0...1...0...1...0...1..."},
+  {"name": "D", "period": 0.5, "wave": "0..1...0.1.0.1...0...1.0.1...0.."}
+],
+ "head": {"tick": 0, "every": 2}, "config": {"hscale": 1}}
+```
+
+a) Bestimmen Sie $Q_\mathrm{M}$ und $Q$ über die gesamte Zeit.
+
+b) Begründen Sie mit dem Aufbau, zu welchen Zeitpunkten sich $Q$ ändern kann.
+
+c) Wie ändern Sie die Schaltung, damit sie an der fallenden Flanke übernimmt? Bestimmen Sie $Q$ dieser Variante für dieselben Signale, Anfangszustand wieder 0.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+```{.wavedrom fig-cap="Lösung: Master-Slave-Flip-Flop mit steigender Flanke (QM, Q) und Variante mit fallender Flanke."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0...1...0...1...0...1...0...1..."},
+  {"name": "D", "period": 0.5, "wave": "0..1...0.1.0.1...0...1.0.1...0.."},
+  {"name": "QM", "period": 0.5, "wave": "0..1....01.0....10.......1......"},
+  {"name": "Q", "period": 0.5, "wave": "0...1.......0...............1..."},
+  {"name": "Q fallend", "period": 0.5, "wave": "0...............1.......0......."}
+],
+ "head": {"tick": 0, "every": 2}, "config": {"hscale": 1}}
+```
+
+a) Die steigenden Flanken liegen bei 2, 6, 10 und 14, die fallenden bei 4, 8 und 12. Der Master ist bei $C = 0$ transparent: $Q_\mathrm{M}$ folgt in den 0-Phasen dem Eingang $D$ und hält in den 1-Phasen seinen Wert. Am Ende der vier 0-Phasen hat $D$ der Reihe nach die Werte 1, 0, 0 und 1. Diese Werte übernimmt der Slave an den steigenden Flanken: $Q$ ist 0 bis 2, 1 von 2 bis 6, 0 von 6 bis 14 und 1 ab 14. Die Änderungen von $D$ in den 1-Phasen erreichen nur den geschlossenen Master. Die Wechsel in den 0-Phasen ändern $Q_\mathrm{M}$, aber nicht $Q$, weil der Slave dann geschlossen ist.
+
+b) $Q$ ist der Ausgang des Slaves. Er kann sich nur ändern, wenn der Slave transparent ist ($C = 1$) und sich sein Eingang $Q_\mathrm{M}$ ändert. Während $C = 1$ ist der Master geschlossen, $Q_\mathrm{M}$ also konstant. Eine Änderung an $Q$ ist deshalb nur im Augenblick möglich, in dem der Slave öffnet und den von $Q_\mathrm{M}$ gehaltenen Wert übernimmt, also an der steigenden Flanke.
+
+c) Das NICHT-Gatter kommt vor den Takteingang des Slaves statt vor den des Masters. Dann ist der Master bei $C = 1$ transparent und der Slave bei $C = 0$; übernommen wird der Wert von $D$ am Ende der 1-Phasen. An den fallenden Flanken bei 4, 8 und 12 sind das 0, 1 und 0. $Q$ ist 0 bis 8, 1 von 8 bis 12 und 0 ab 12.
+
+*Typische Fehler:* $Q$ während der 1-Phasen dem Eingang folgen lassen; $Q_\mathrm{M}$ in den 1-Phasen ändern; in c) die Werte am Ende der 0-Phasen nehmen oder das NICHT-Gatter an beide Latches setzen.
+:::
+
+## Aufgabe 2: JK- und T-Flip-Flop (Übung B)
+
+a) Ein JK-Flip-Flop erhält die folgenden Signale. Der Anfangszustand ist $Q = 0$. Bestimmen Sie $Q$.
+
+```{.wavedrom fig-cap="Takt und Steuereingänge des JK-Flip-Flops über sechs Taktperioden."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1."},
+  {"name": "J", "period": 0.5, "wave": "01...0...1.0.1.......0.."},
+  {"name": "K", "period": 0.5, "wave": "01...0...1...0...1.0.1.."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+b) Ein T-Flip-Flop erhält die folgenden Signale. Der Anfangszustand ist $Q = 0$. Bestimmen Sie $Q$.
+
+```{.wavedrom fig-cap="Takt und Steuereingang des T-Flip-Flops über sechs Taktperioden."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1."},
+  {"name": "T", "period": 0.5, "wave": "0....1...........0...1.."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+c) Bauen Sie ein T-Flip-Flop aus einem D-Flip-Flop und einem einzigen Gatter. Begründen Sie Ihre Wahl mit den charakteristischen Gleichungen.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+```{.wavedrom fig-cap="Lösung zu a)."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1."},
+  {"name": "J", "period": 0.5, "wave": "01...0...1.0.1.......0.."},
+  {"name": "K", "period": 0.5, "wave": "01...0...1...0...1.0.1.."},
+  {"name": "Q", "period": 0.5, "wave": "0.1.......0...1...0....."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+a) Die steigenden Flanken liegen bei 1, 3, 5, 7, 9 und 11. An ihnen gilt der Reihe nach $J\,K$ = 11, 00, 11, 10, 11, 01. Daraus folgt $Q$ = 1 (Umschalten von 0), 1 (Speichern), 0 (Umschalten), 1 (Setzen), 0 (Umschalten), 0 (Rücksetzen). Der Einbruch von $J$ in der dritten 1-Phase und der von $K$ in der fünften liegen zwischen zwei Flanken und haben keine Wirkung.
+
+```{.wavedrom fig-cap="Lösung zu b)."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1."},
+  {"name": "T", "period": 0.5, "wave": "0....1...........0...1.."},
+  {"name": "Q", "period": 0.5, "wave": "0.....1...0...1.......0."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+b) An den Flanken ist $T$ = 0, 1, 1, 1, 0, 1. $Q$ ist danach 0 (Speichern), 1, 0, 1 (dreimal Umschalten), 1 (Speichern), 0 (Umschalten).
+
+c) Gesucht ist ein Dateneingang, mit dem das D-Flip-Flop die Gleichung des T-Flip-Flops erfüllt. Für das D-Flip-Flop gilt $Q^+ = D$, für das T-Flip-Flop $Q^+ = T \oplus Q$. Also legt man $D = T \oplus Q$ an: ein XOR-Gatter mit den Eingängen $T$ und $Q$, dessen Ausgang auf den Dateneingang führt. Kontrolle: $T = 0$ ergibt $D = Q$, das Flip-Flop speichert; $T = 1$ ergibt $D = \overline{Q}$, es schaltet um.
+
+*Typische Fehler:* beim Umschalten nicht vom aktuellen Zustand ausgehen; die Impulse zwischen den Flanken übernehmen; in a) an Flanken mit $J = K = 0$ den Wert 0 eintragen; in c) $D = \overline{Q}$ wählen, das schaltet bei jeder Flanke um und ignoriert $T$.
+:::
+
+## Aufgabe 3: Setup- und Hold-Zeit (Übung C)
+
+Ein D-Flip-Flop hat die Setup-Zeit $t_\mathrm{su} = 2\,\mathrm{ns}$, die Hold-Zeit $t_\mathrm{h} = 1\,\mathrm{ns}$ und die Takt-Ausgangs-Verzögerung $t_\mathrm{co} = 3\,\mathrm{ns}$. Die steigenden Taktflanken liegen bei 10, 20, 30, 40 und 50 ns. Der Anfangszustand ist $Q = 0$, vor 6 ns ist $D = 0$. Der Dateneingang wechselt zu folgenden Zeitpunkten:
+
+| Zeitpunkt | 6 ns | 19 ns | 30,5 ns | 37 ns | 45 ns |
+|---|:---:|:---:|:---:|:---:|:---:|
+| neuer Wert von $D$ | 1 | 0 | 1 | 0 | 1 |
+
+a) Geben Sie für jede Flanke an, ob Setup- und Hold-Zeit eingehalten sind oder welche verletzt ist.
+
+b) Welchen Wert hat $Q$ nach jeder Flanke? Kennzeichnen Sie unbestimmte Werte.
+
+c) Ab welchem Zeitpunkt ist $Q$ nach der Flanke bei 40 ns gültig?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) und b) Für jede Flanke bestimmt man den Abstand zum letzten Wechsel davor und zum nächsten danach.
+
+| Flanke | letzter Wechsel davor | nächster Wechsel danach | Urteil | $Q$ danach |
+|---|---|---|---|:---:|
+| 10 ns | 4 ns (bei 6 ns) | 9 ns (bei 19 ns) | eingehalten | 1 |
+| 20 ns | 1 ns (bei 19 ns) | 10,5 ns | Setup verletzt ($1 < 2$) | unbestimmt |
+| 30 ns | 11 ns (bei 19 ns) | 0,5 ns (bei 30,5 ns) | Hold verletzt ($0{,}5 < 1$) | unbestimmt |
+| 40 ns | 3 ns (bei 37 ns) | 5 ns (bei 45 ns) | eingehalten | 0 |
+| 50 ns | 5 ns (bei 45 ns) | kein weiterer | eingehalten | 1 |
+
+Bei den Verletzungen kann das Flip-Flop den alten oder den neuen Wert übernehmen oder eine Zeit lang metastabil sein. Die gültige Übernahme bei 40 ns legt den Zustand wieder fest.
+
+c) Ab $40\,\mathrm{ns} + t_\mathrm{co} = 43\,\mathrm{ns}$. Dabei ist angenommen, dass sich das Flip-Flop von der Verletzung bei 30 ns bis zur Flanke bei 40 ns wieder gefangen hat; nach einer vollen Taktperiode ist das sehr wahrscheinlich, aber nicht garantiert.
+
+*Typische Fehler:* nur den Wechsel vor der Flanke prüfen und die Hold-Verletzung bei 30 ns übersehen; bei 30 ns den Wert 0 eintragen, weil $D$ unmittelbar vor der Flanke 0 war; in c) $t_\mathrm{co}$ vergessen oder die Setup-Zeit addieren.
+:::
+
+## Aufgabe 4: Prüfungsnah: Drei Flip-Flop-Typen am gemeinsamen Takt
+
+Ein D-, ein JK- und ein T-Flip-Flop hängen am gemeinsamen Takt $C$ und an einem gemeinsamen asynchronen Rücksetzeingang $R$. Es gilt $D = x$, $J = x$, $K = y$ und $T = y$. Alle Flip-Flops haben den Anfangszustand 0.
+
+```{.wavedrom fig-cap="Takt, Eingänge x und y sowie asynchrones Rücksetzen R über sechs Taktperioden."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1."},
+  {"name": "x", "period": 0.5, "wave": "01...0...1.......0...1.."},
+  {"name": "y", "period": 0.5, "wave": "0........1...0.......1.."},
+  {"name": "R", "period": 0.5, "wave": "0..............1.0......"}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+a) Bestimmen Sie die Ausgänge $Q_\mathrm{D}$, $Q_\mathrm{JK}$ und $Q_\mathrm{T}$ über die gesamte Zeit.
+
+b) Welche Ausgänge ändert das Rücksetzen, und wann?
+
+c) Welche Werte hätten $Q_\mathrm{JK}$ und $Q_\mathrm{T}$ nach den letzten beiden Flanken ohne das Rücksetzen?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+```{.wavedrom fig-cap="Lösung: Ausgänge der drei Flip-Flops (QD, QJK, QT)."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1."},
+  {"name": "x", "period": 0.5, "wave": "01...0...1.......0...1.."},
+  {"name": "y", "period": 0.5, "wave": "0........1...0.......1.."},
+  {"name": "R", "period": 0.5, "wave": "0..............1.0......"},
+  {"name": "QD", "period": 0.5, "wave": "0.1...0...1....0......1."},
+  {"name": "QJK", "period": 0.5, "wave": "0.1.......0...10......1."},
+  {"name": "QT", "period": 0.5, "wave": "0.........1....0......1."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+a) Die steigenden Flanken liegen bei 1, 3, 5, 7, 9 und 11. An ihnen gilt $x$ = 1, 0, 1, 1, 0, 1 und $y$ = 0, 0, 1, 0, 0, 1. Das Rücksetzen ist zwischen 7,5 und 8,5 aktiv, also zwischen der vierten und der fünften Flanke.
+
+| Flanke | 1 | 3 | 5 | 7 | 9 | 11 |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| $x\,y$ | 10 | 00 | 11 | 10 | 00 | 11 |
+| $Q_\mathrm{D}$ | 1 | 0 | 1 | 1 | 0 | 1 |
+| $Q_\mathrm{JK}$ | 1 (Setzen) | 1 (Speichern) | 0 (Umschalten) | 1 (Setzen) | 0 (Speichern nach Rücksetzen) | 1 (Umschalten) |
+| $Q_\mathrm{T}$ | 0 | 0 | 1 | 1 | 0 (Speichern nach Rücksetzen) | 1 |
+
+b) Vor dem Rücksetzen sind alle drei Ausgänge 1. Mit Beginn des Rücksetzimpulses bei 7,5 fallen alle drei sofort auf 0, ohne auf eine Flanke zu warten, und bleiben bis zur nächsten Flanke bei 9 auf 0. Beim D-Flip-Flop ist die Wirkung nur kurz sichtbar, weil es bei 9 ohnehin $x = 0$ übernimmt; beim JK- und beim T-Flip-Flop wirkt das Rücksetzen über die Flanke hinaus, weil beide bei 9 speichern.
+
+c) Ohne Rücksetzen wäre $Q_\mathrm{JK}$ nach der Flanke bei 9 noch 1 (Speichern) und nach der Flanke bei 11 dann 0 (Umschalten von 1); ebenso wäre $Q_\mathrm{T}$ nach 9 noch 1 und nach 11 dann 0. Mit Rücksetzen sind beide nach 9 gleich 0 und nach 11 gleich 1.
+
+*Typische Fehler:* das Rücksetzen erst an der nächsten Flanke wirken lassen; beim Umschalten nach dem Rücksetzen vom Wert vor dem Rücksetzen ausgehen; beim T-Flip-Flop $T$ mit $x$ statt mit $y$ verbinden.
+:::
+
+## Aufgabe 5: Höchste Taktfrequenz eines Addierers
+
+Ein 8-Bit-Ripple-Carry-Addierer aus Termin 6 liegt zwischen zwei Registern am gemeinsamen Takt: Das erste Register liefert die Operanden, das zweite übernimmt Summe und Übertrag. Im Stufenmodell steht der Übertrag eines $n$-Bit-Ripple-Carry-Addierers spätestens nach $(2n + 1)\,t_\mathrm{G}$ fest; die Summenbits nicht später. Annahmen: $t_\mathrm{G} = 0{,}5\,\mathrm{ns}$, für die Flip-Flops $t_\mathrm{co} = 1\,\mathrm{ns}$, $t_\mathrm{su} = 0{,}5\,\mathrm{ns}$ und $t_\mathrm{h} = 0{,}25\,\mathrm{ns}$.
+
+a) Bestimmen Sie die kleinste zulässige Taktperiode und die höchste Taktfrequenz.
+
+b) Der kürzeste Pfad durch den Addierer führt über ein einziges Gatter. Ist die Hold-Bedingung erfüllt?
+
+c) Wie ändern sich Taktperiode und Frequenz bei einem 16-Bit-Addierer?
+
+d) Die Schaltung soll mit $125\,\mathrm{MHz}$ getaktet werden. Um wie viel muss der längste Pfad kürzer werden?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) Längster Pfad: $(2 \cdot 8 + 1) \cdot 0{,}5\,\mathrm{ns} = 8{,}5\,\mathrm{ns}$. Setup-Bedingung: $T \geq t_\mathrm{co} + t_\mathrm{SN,max} + t_\mathrm{su} = 1\,\mathrm{ns} + 8{,}5\,\mathrm{ns} + 0{,}5\,\mathrm{ns} = 10\,\mathrm{ns}$. Damit ist $f_\mathrm{max} = 1/(10\,\mathrm{ns}) = 100\,\mathrm{MHz}$.
+
+b) $t_\mathrm{co} + t_\mathrm{SN,min} = 1\,\mathrm{ns} + 0{,}5\,\mathrm{ns} = 1{,}5\,\mathrm{ns} \geq t_\mathrm{h} = 0{,}25\,\mathrm{ns}$. Die Hold-Bedingung ist erfüllt, und zwar unabhängig von der Taktfrequenz.
+
+c) Längster Pfad $(2 \cdot 16 + 1) \cdot 0{,}5\,\mathrm{ns} = 16{,}5\,\mathrm{ns}$, $T_\mathrm{min} = 1 + 16{,}5 + 0{,}5 = 18\,\mathrm{ns}$, $f_\mathrm{max} = 1/(18\,\mathrm{ns}) \approx 55{,}6\,\mathrm{MHz}$. Die doppelte Bitbreite fast halbiert die Frequenz, weil der längste Pfad linear mit der Bitbreite wächst.
+
+d) Bei $125\,\mathrm{MHz}$ ist $T = 8\,\mathrm{ns}$. Gegenüber $T_\mathrm{min} = 10\,\mathrm{ns}$ fehlen $2\,\mathrm{ns}$; der längste Pfad muss also von $8{,}5\,\mathrm{ns}$ auf höchstens $6{,}5\,\mathrm{ns}$ sinken, etwa mit einem schnelleren Addierer wie dem Carry-Lookahead-Addierer aus der Vertiefung in Termin 6.
+
+*Typische Fehler:* nur die Laufzeit des Addierers berücksichtigen und $t_\mathrm{co}$ oder $t_\mathrm{su}$ vergessen; in b) den längsten statt des kürzesten Pfads einsetzen; die Hold-Bedingung mit der Taktperiode verknüpfen.
+:::
+
+## Aufgabe 6: Master-Slave-Flip-Flop und T-Flip-Flop in Digital
+
+a) Bauen Sie in Digital ein Master-Slave-Flip-Flop für die steigende Flanke aus zwei D-Latches und einem NICHT-Gatter auf. Verwenden Sie Ihr D-Latch aus Übungsblatt 8, Aufgabe 6 b), zweimal, kopiert oder als Teilschaltung. Die Eingänge heißen `C` und `D`, der Ausgang `Q`. Prüfen Sie mit dem Testfall:
+
+```text
+C D Q
+0 1 X
+1 1 1
+1 0 1
+0 0 1
+1 0 0
+1 1 0
+0 1 0
+0 0 0
+1 0 0
+0 0 0
+0 1 0
+1 1 1
+```
+
+b) Bauen Sie ein T-Flip-Flop aus dem Bauteil „D-FlipFlop“ von Digital und einem XOR-Gatter wie in Aufgabe 2 c). Der Eingang heißt `T`, der Takt `C`, der Ausgang `Q`. Prüfen Sie mit dem Testfall:
+
+```text
+C T Q
+0 0 0
+C 1 1
+C 1 0
+C 0 0
+C 1 1
+C 0 1
+C 1 0
+```
+
+c) Warum steht im Testfall von a) in der ersten Zeile ein X, und warum wird dort der Takt Zeile für Zeile als 0 und 1 angegeben statt mit C wie in b)? Welche Zeilen von a) würden scheitern, wenn Sie versehentlich ein Flip-Flop für die fallende Flanke gebaut hätten?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+a) Das NICHT-Gatter führt vom Takt `C` an den Takteingang des ersten D-Latches (Master), der Takt selbst direkt an den Takteingang des zweiten (Slave). `D` führt auf den Dateneingang des Masters, dessen Ausgang auf den Dateneingang des Slaves, dessen Ausgang ist `Q`. Der Testfall besteht. Die Zeilen `1 0 1` und `1 1 0` zeigen, dass $Q$ sich bei $C = 1$ nicht mit $D$ ändert; die Zeilen `0 0 1` und `0 1 0` zeigen dasselbe für $C = 0$. Die Zeilen mit dem Wechsel von 0 auf 1 in der Spalte C prüfen die Übernahme an der steigenden Flanke.
+
+b) Das XOR-Gatter erhält `T` und den Ausgang `Q` des D-FlipFlops; sein Ausgang führt auf den Eingang D des D-FlipFlops. Der Takt `C` geht an den Eingang C. Der Testfall besteht; das D-FlipFlop von Digital beginnt mit dem Zustand 0, daher ist die erste Zeile prüfbar.
+
+c) Ein Master-Slave-Flip-Flop aus Gattern hat beim Start der Simulation keinen festgelegten Zustand; erst die erste steigende Flanke legt $Q$ fest. Das X schließt die erste Zeile von der Prüfung aus. Ein C in der Taktspalte erzeugt einen vollständigen Impuls mit steigender und fallender Flanke und prüft erst danach; damit ließe sich nicht unterscheiden, an welcher Flanke übernommen wird. Mit einem Flip-Flop für die fallende Flanke scheitern sieben der zwölf Datenzeilen, nämlich die 2., 3., 4., 7., 8., 9. und 12. Schon die zweite Zeile `1 1 1` deckt den Fehler auf: An der steigenden Flanke hätte dieses Flip-Flop noch nicht übernommen. Die vierte Zeile `0 0 1` scheitert, weil es an der fallenden Flanke die 0 übernähme.
+
+*Typische Fehler:* das NICHT-Gatter vor den Slave setzen, dann übernimmt das Flip-Flop an der fallenden Flanke und der Testfall scheitert; im T-Flip-Flop `T` mit dem negierten Ausgang verknüpfen; im Testfall die Spalten in anderer Reihenfolge als die Bezeichnungen der Anschlüsse schreiben, ohne die Kopfzeile anzupassen.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
+|:--|:--------|:--------------------|:--------|
+| 1 | Master-Slave-Prinzip erklären | Zwei Latches mit entgegengesetzter Freigabe verfolgen; aus dem Aufbau begründen, wann sich $Q$ ändern kann; Prinzip auf die fallende Flanke übertragen | Anwendung bis Analyse, 14 min + 6 min Besprechung |
+| 2 | JK- und T-Flip-Flop im Zeitablaufdiagramm | Tabellen an jeder Flanke anwenden, Impulse zwischen den Flanken als wirkungslos erkennen; T-Flip-Flop aus D-Flip-Flop mit der charakteristischen Gleichung entwerfen (neu gegenüber den Folien) | Anwendung bis Transfer, 18 min + 7 min |
+| 3 | Setup- und Hold-Verletzungen erkennen | Abstände zu Wechseln vor und nach jeder Flanke bestimmen; Folge für $Q$ angeben; $t_\mathrm{co}$ anwenden | Anwendung, 14 min + 6 min |
+| 4 | Verhalten mehrerer Flip-Flop-Typen bestimmen | Ohne Zwischenhilfen: drei Typen an denselben Signalen, asynchrones Rücksetzen zwischen den Flanken, Folgen über die nächste Flanke hinaus | prüfungsnah (Annahme), ca. 20 min |
+| 5 | Zeitbedingungen anwenden | Setup- und Hold-Bedingung mit der Laufzeitformel aus Termin 6 verbinden; Einfluss der Bitbreite und einer Zielfrequenz bestimmen | Transfer, ca. 20 min |
+| 6 | Master-Slave-Prinzip und Gleichungen prüfen | Flip-Flop aus eigenen Latches aufbauen; Testfall als Folge mit Flanken lesen; begründen, welche Zeilen eine falsche Flanke aufdecken | Anwendung, ca. 20 min |
+
+Summe Selbststudium (Aufgaben 4–6): etwa 60 min; Aufgabe 6 setzt das D-Latch aus Übungsblatt 8 voraus. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 4 als prüfungsnah stützt sich auf den Prüfungsbezug im Kursplan (Zeitablaufdiagramme mit mehreren Flip-Flop-Typen) und ist eine Annahme. Alle Zeitablaufdiagramme, Tabellen, Zeitberechnungen und Testfälle werden mit dem Skript `code/pruefung/termin09_rechenpruefung.py` aus den Eingangsfolgen berechnet und mit den Diagrammen dieses Übungsblatts verglichen. Die Abbildungen erzeugt `code/abbildungen/termin09_flipflops.py`; es simuliert das Master-Slave-Flip-Flop aus den Gattern der D-Latches im Stufenmodell. Die Testfälle für Digital wurden mit der Kommandozeilenfunktion von Digital 0.31 an den Musterlösungen der Aufgabe 6 ausgeführt, mit Gegenproben (`code/pruefung/termin09_digital_tests.py`, benötigt eine lokale Digital-Installation). Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
+:::
