@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="300" viewBox="0 0 1380 300" role="img">
+<title>Schaltzeichen von Flip-Flops</title>
+<desc>Vier rechteckige Schaltzeichen nebeneinander, jeweils mit den Ausgängen Q und Q quer; Q quer mit Negationskreis. Erstes: D-Flip-Flop mit den Eingängen 1D und C1, am Takteingang ein Dreieck (steigende Flanke). Zweites: dasselbe mit einem Negationskreis vor dem Dreieck (fallende Flanke). Drittes: JK-Flip-Flop mit den Eingängen 1J, C1 mit Dreieck und 1K. Viertes: T-Flip-Flop mit den Eingängen 1T und C1 mit Dreieck.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="1380" height="300" fill="#FFFFFF"/>
+<polyline class="wire" points="30.0,100.0 80.0,100.0"/>
+<polyline class="wire" points="30.0,150.0 80.0,150.0"/>
+<polyline class="wire" points="210.0,100.0 260.0,100.0"/>
+<polyline class="wire" points="210.0,150.0 260.0,150.0"/>
+<polyline class="wire" points="360.0,100.0 410.0,100.0"/>
+<polyline class="wire" points="360.0,150.0 410.0,150.0"/>
+<polyline class="wire" points="540.0,100.0 590.0,100.0"/>
+<polyline class="wire" points="540.0,150.0 590.0,150.0"/>
+<polyline class="wire" points="690.0,87.5 740.0,87.5"/>
+<polyline class="wire" points="690.0,125.0 740.0,125.0"/>
+<polyline class="wire" points="690.0,162.5 740.0,162.5"/>
+<polyline class="wire" points="870.0,100.0 920.0,100.0"/>
+<polyline class="wire" points="870.0,150.0 920.0,150.0"/>
+<polyline class="wire" points="1020.0,100.0 1070.0,100.0"/>
+<polyline class="wire" points="1020.0,150.0 1070.0,150.0"/>
+<polyline class="wire" points="1200.0,100.0 1250.0,100.0"/>
+<polyline class="wire" points="1200.0,150.0 1250.0,150.0"/>
+<rect class="blk" x="80.0" y="50.0" width="130.0" height="150.0" rx="6"/>
+<rect class="blk" x="410.0" y="50.0" width="130.0" height="150.0" rx="6"/>
+<rect class="blk" x="740.0" y="50.0" width="130.0" height="150.0" rx="6"/>
+<rect class="blk" x="1070.0" y="50.0" width="130.0" height="150.0" rx="6"/>
+<text x="90.0" y="107.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="22.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">D</text>
+<text x="106.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text x="22.0" y="158.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+<polygon points="80.0,142.0 96.0,150.0 80.0,158.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="270.0" y="108.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+<text x="270.0" y="158.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+<line class="bar" x1="270.0" y1="140.0" x2="283.6" y2="140.0"/>
+<circle cx="217.0" cy="150.0" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text style="fill: #656D76" x="145.0" y="250.0" font-size="20" text-anchor="middle" font-weight="normal">D-Flip-Flop, steigend</text>
+<text x="420.0" y="107.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="352.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">D</text>
+<text x="436.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text x="352.0" y="158.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+<polygon points="410.0,142.0 426.0,150.0 410.0,158.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<circle cx="403.0" cy="150.0" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text x="600.0" y="108.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+<text x="600.0" y="158.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+<line class="bar" x1="600.0" y1="140.0" x2="613.6" y2="140.0"/>
+<circle cx="547.0" cy="150.0" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text style="fill: #656D76" x="475.0" y="250.0" font-size="20" text-anchor="middle" font-weight="normal">D-Flip-Flop, fallend</text>
+<text x="750.0" y="94.5" font-size="20" text-anchor="start" font-weight="normal">1J</text>
+<text x="682.0" y="95.5" font-size="22" text-anchor="end" font-weight="600">J</text>
+<text x="766.0" y="132.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text x="682.0" y="133.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+<polygon points="740.0,117.0 756.0,125.0 740.0,133.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="750.0" y="169.5" font-size="20" text-anchor="start" font-weight="normal">1K</text>
+<text x="682.0" y="170.5" font-size="22" text-anchor="end" font-weight="600">K</text>
+<text x="930.0" y="108.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+<text x="930.0" y="158.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+<line class="bar" x1="930.0" y1="140.0" x2="943.6" y2="140.0"/>
+<circle cx="877.0" cy="150.0" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text style="fill: #656D76" x="805.0" y="250.0" font-size="20" text-anchor="middle" font-weight="normal">JK-Flip-Flop</text>
+<text x="1080.0" y="107.0" font-size="20" text-anchor="start" font-weight="normal">1T</text>
+<text x="1012.0" y="108.0" font-size="22" text-anchor="end" font-weight="600">T</text>
+<text x="1096.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text x="1012.0" y="158.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+<polygon points="1070.0,142.0 1086.0,150.0 1070.0,158.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="1260.0" y="108.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+<text x="1260.0" y="158.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+<line class="bar" x1="1260.0" y1="140.0" x2="1273.6" y2="140.0"/>
+<circle cx="1207.0" cy="150.0" r="7" fill="#FFFFFF" stroke="#656D76" stroke-width="2.5"/>
+<text style="fill: #656D76" x="1135.0" y="250.0" font-size="20" text-anchor="middle" font-weight="normal">T-Flip-Flop</text>
+</svg>

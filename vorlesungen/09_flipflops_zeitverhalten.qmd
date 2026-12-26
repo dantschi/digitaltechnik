@@ -1,0 +1,656 @@
+---
+title: "Termin 9 · Flip-Flops II und Zeitverhalten"
+subtitle: "Digitaltechnik · DHBW Stuttgart"
+author: "Prof. Dr.-Ing. Daniel Klünder"
+# Vortrag:  quarto preview vorlesungen/09_flipflops_zeitverhalten.qmd
+#           (Notizen nur mit Taste S)
+# Handout:  quarto render vorlesungen/09_flipflops_zeitverhalten.qmd --profile handout --to pdf
+# Abbildungen: python3 code/abbildungen/termin09_flipflops.py
+# Rechenprüfung und Zeitablaufdiagramme: python3 code/pruefung/termin09_rechenpruefung.py
+# Vor den Folien: Wiederholungsquiz zu Termin 8 in QuizAcademy (quizacademy/termin_08.csv)
+format: revealjs
+---
+
+## Zwei Latches, ein NICHT-Gatter
+
+Gegeben sind zwei D-Latches, transparent, solange ihr Takteingang 1 ist, und ein NICHT-Gatter.
+
+Verschalten Sie sie so, dass die Anordnung nur bei der steigenden Flanke von $C$ einen neuen Wert von $D$ übernimmt.
+
+- Wohin gehört das NICHT-Gatter?
+- Woran erkennen Sie, dass Ihre Schaltung nicht nur ein Latch ist?
+
+::: notes
+Zu Beginn des Termins haben Sie im Wiederholungsquiz RS-Latch, D-Latch und Entprellung aufgefrischt. Die Einstiegsfrage kennen Sie aus dem Ausblick von Termin 8: Dort haben Sie das D-Flip-Flop über sein Verhalten kennengelernt. Es übernimmt den Wert von $D$ nur an der steigenden Flanke des Takts. Offen blieb, wie man ein solches Element baut, wenn alle bisherigen Speicherelemente auf Pegel reagieren.
+
+Zur Verfügung stehen zwei D-Latches wie in Termin 8. Jedes ist transparent, solange sein Takteingang 1 ist, und hält sonst seinen Wert. Dazu kommt ein NICHT-Gatter. Gesucht ist eine Verschaltung, deren Ausgang sich nur im Augenblick der steigenden Flanke ändern kann. Die zweite Frage zielt auf ein Prüfkriterium: Wie lässt sich zeigen, dass die Anordnung nicht doch während einer ganzen Taktphase durchlässig ist?
+
+*Moderation (ca. 10 min):* Drei Minuten allein skizzieren, dann zu zweit vergleichen. Lassen Sie zwei oder drei Vorschläge an der Tafel zeichnen und gemeinsam prüfen, ob es eine Zeit gibt, in der beide Latches gleichzeitig transparent sind. Lösen Sie noch nicht vollständig auf; wir kommen nach dem Zeitablaufdiagramm im ersten Abschnitt darauf zurück.
+
+Zu erwarten ist zunächst die Kette aus Termin 8: zwei Latches am selben Takt hintereinander. Dann sind beide während der 1-Phase transparent, und Daten laufen durch; das kennen Sie als Taktproblem. Andere schlagen vor, das NICHT-Gatter so zu nutzen, dass aus dem Takt ein sehr kurzer Impuls entsteht, und ein einzelnes Latch nur während dieses Impulses zu öffnen. Das funktioniert unter Umständen, hängt aber von der Laufzeit des NICHT-Gatters ab und ist schwer zu beherrschen. Der Schlüssel ist, die beiden Latches in entgegengesetzten Taktphasen zu öffnen.
+:::
+
+## Rückblick: Was wir aus Termin 8 brauchen
+
+- D-Latch: bei $C = 1$ transparent, bei $C = 0$ hält es den letzten Wert
+- Taktproblem: Daten laufen in einer Phase durch eine Kette von Latches
+- D-Flip-Flop: übernimmt $D$ an der steigenden Flanke; Dreieck am Takteingang
+- RS-Latch: $Q^+ = \overline{R} \wedge (S \vee Q)$; kritisch bei $S = R = 1$
+
+::: notes
+Vor dem neuen Stoff sammeln wir, was heute gebraucht wird. Das D-Latch aus Termin 8 ist zustandsgesteuert: Solange der Takt 1 ist, folgt sein Ausgang dem Eingang $D$; fällt der Takt auf 0, hält es den Wert, den $D$ unmittelbar davor hatte. Schaltet man zwei solche Latches am selben Takt hintereinander, läuft ein neuer Wert in einer einzigen 1-Phase durch beide hindurch. Das haben wir das Taktproblem genannt.
+
+Als Abhilfe haben Sie das D-Flip-Flop kennengelernt. Es übernimmt den Wert, den $D$ unmittelbar vor der steigenden Flanke hat, und ändert seinen Ausgang zu keiner anderen Zeit. Im Schaltzeichen kennzeichnet ein Dreieck am Takteingang diese Flankensteuerung, ein Negationskreis davor die fallende Flanke.
+
+Schließlich brauchen wir die Beschreibung eines Speicherelements durch eine Gleichung für den Folgezustand. Für das RS-Latch aus NOR-Gattern lautet sie $Q^+ = \overline{R} \wedge (S \vee Q)$; die Eingangskombination $S = R = 1$ ist kritisch. Heute stellen wir solche Gleichungen für Flip-Flops auf und lernen ein Flip-Flop kennen, bei dem die gleichzeitige Aktivierung beider Steuereingänge eine nützliche Bedeutung hat.
+:::
+
+## Termin 9: Lernweg
+
+1. Wie man ein Flip-Flop baut: Master-Slave-Prinzip, Rücksetzen → Übung A
+2. JK- und T-Flip-Flop, charakteristische Gleichungen → Übung B
+3. Zeitverhalten realer Flip-Flops: Setup, Hold, Metastabilität → Übung C
+4. Abschluss
+
+::: notes
+Der Termin hat drei Abschnitte. Im ersten Abschnitt bauen wir aus zwei D-Latches ein flankengesteuertes Flip-Flop und beantworten damit die Einstiegsfrage. Dazu kommt das Rücksetzen eines Flip-Flops, das man zum Beispiel beim Einschalten braucht, einmal sofort und einmal mit dem Takt. In Übung A verfolgen Sie die inneren Signale eines Master-Slave-Flip-Flops in einem Zeitablaufdiagramm.
+
+Im zweiten Abschnitt lernen Sie das JK- und das T-Flip-Flop kennen und beschreiben alle Flip-Flop-Typen mit charakteristischen Gleichungen. Das T-Flip-Flop halbiert die Taktfrequenz; das brauchen Sie in Termin 10 für Zähler. In Übung B bestimmen Sie Zeitablaufdiagramme für JK- und T-Flip-Flops.
+
+Im dritten Abschnitt verlassen wir das ideale Modell. Reale Flip-Flops brauchen ihren Eingang in einem kurzen Zeitfenster um die Taktflanke stabil; daraus folgen Setup- und Hold-Zeit, Metastabilität und eine Grenze für die Taktfrequenz. In Übung C prüfen Sie, ob ein Signalverlauf diese Zeiten einhält.
+
+Übung A ist Aufgabe 1 des Übungsblatts 9, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.
+:::
+
+## Termin 9: Lernziele
+
+Am Ende dieses Termins können Sie
+
+- das Verhalten von D-, JK- und T-Flip-Flops aus Funktionstabellen bzw. charakteristischen Gleichungen in Zeitablaufdiagrammen bestimmen,
+- das Master-Slave-Prinzip als Weg zur Flankensteuerung erklären,
+- Setup- und Hold-Zeit in einem Zeitablaufdiagramm ablesen und Verletzungen erkennen.
+
+::: notes
+Das erste Lernziel ist eine typische Klausuraufgabe: Ein Zeitablaufdiagramm mit Takt und Eingängen ist gegeben, und Sie tragen den Ausgang eines oder mehrerer Flip-Flops ein. Dafür müssen Sie an jeder aktiven Flanke die Eingänge ablesen und die Funktionstabelle oder die charakteristische Gleichung anwenden. Zwischen den Flanken ändert sich nichts, außer durch ein asynchrones Rücksetzen.
+
+Das zweite Lernziel betrifft den Aufbau. Sie sollen erklären können, warum zwei D-Latches, die in entgegengesetzten Taktphasen transparent sind, zusammen ein flankengesteuertes Element ergeben, und welche Signale dabei im Inneren auftreten.
+
+Das dritte Lernziel verbindet das logische Modell mit realen Bauteilen. Sie sollen in einem Zeitablaufdiagramm erkennen, ob sich der Dateneingang zu nahe an einer Taktflanke ändert, und angeben, welche Zeit verletzt ist und was daraus für den Ausgang folgt. Außerdem schätzen Sie ab, wie schnell ein Takt höchstens sein darf.
+:::
+
+## Abschnitt 1: Wie man ein Flip-Flop baut
+
+Bisher: Das D-Flip-Flop ist über sein Verhalten bekannt.
+
+Frage dieses Abschnitts: Wie entsteht aus pegelgesteuerten Latches ein flankengesteuertes Flip-Flop?
+
+::: notes
+In Termin 8 haben wir das D-Flip-Flop als Baustein mit einem bestimmten Verhalten eingeführt, ohne zu klären, wie es innen aufgebaut ist. Das holen wir jetzt nach. Wir verwenden dazu nur Bausteine, die Sie schon kennen: zwei D-Latches und ein NICHT-Gatter.
+
+Wir sehen uns zuerst die Schaltung an, verfolgen dann im Zeitablaufdiagramm, welche Werte im Inneren auftreten, und beantworten damit die Einstiegsfrage. Danach betrachten wir die Variante für die fallende Flanke und erweitern das Flip-Flop um einen Rücksetzeingang. In Übung A verfolgen Sie die inneren Signale selbst.
+:::
+
+## Master und Slave
+
+![Master-Slave-Flip-Flop aus zwei D-Latches und einem NICHT-Gatter.](../assets/images/t09_master_slave.svg){.fig-small fig-alt="Zwei D-Latches nebeneinander, links der Master, rechts der Slave, jeweils mit 1D und C1. D führt auf den Master, dessen Ausgang Q_M auf den Slave, dessen Ausgang Q ist. Der Takt C führt über ein NICHT-Gatter auf C1 des Masters und direkt auf C1 des Slaves."}
+
+- Master: transparent bei $C = 0$, Slave: transparent bei $C = 1$
+- Nie sind beide zugleich transparent
+
+::: notes
+Die Schaltung besteht aus zwei D-Latches hintereinander. Das erste heißt Master, das zweite Slave; das ist die übliche, wenn auch nicht glückliche Bezeichnung. Der Dateneingang $D$ führt auf den Master, dessen Ausgang $Q_\mathrm{M}$ auf den Slave, und der Ausgang des Slaves ist der Ausgang $Q$ des ganzen Flip-Flops.
+
+Der entscheidende Unterschied zur Kette aus Termin 8 liegt am Takt. Der Slave erhält den Takt $C$ direkt und ist deshalb bei $C = 1$ transparent. Der Master erhält den Takt über das NICHT-Gatter und ist deshalb bei $C = 0$ transparent. Die beiden Latches sind also in entgegengesetzten Taktphasen durchlässig, und es gibt keine Phase, in der ein Wert von $D$ bis nach $Q$ durchlaufen kann.
+
+Dieses Prinzip heißt Master-Slave-Prinzip, die Schaltung Master-Slave-Flip-Flop. Wir schauen uns auf der nächsten Folie an, was in den beiden Taktphasen und an den Flanken geschieht.
+:::
+
+## Zwei Phasen, eine Übernahme
+
+- $C = 0$: Der Master folgt $D$, der Slave hält $Q$
+- Steigende Flanke: Der Master schließt und hält $D$; der Slave öffnet und gibt diesen Wert an $Q$ weiter
+- $C = 1$: $Q_\mathrm{M}$ ist konstant, also auch $Q$; Änderungen von $D$ erreichen nur den geschlossenen Master
+- Fallende Flanke: Der Slave schließt, der Master öffnet; $Q$ ändert sich nicht
+
+::: notes
+Gehen wir eine Taktperiode durch. Solange $C = 0$ ist, ist der Master transparent, sein Ausgang $Q_\mathrm{M}$ folgt dem Eingang $D$. Der Slave ist geschlossen und hält den Wert, den $Q$ bisher hatte. Am Ausgang ändert sich also nichts, gleich wie oft sich $D$ ändert.
+
+An der steigenden Flanke geschehen zwei Dinge zugleich. Der Master schließt und hält den Wert, den $D$ unmittelbar vor der Flanke hatte. Der Slave öffnet und gibt diesen Wert an $Q$ weiter. Genau hier ändert sich der Ausgang, und er übernimmt den Wert von $D$ unmittelbar vor der Flanke, wie es das D-Flip-Flop verlangt.
+
+Während der 1-Phase ist der Slave transparent, aber sein Eingang $Q_\mathrm{M}$ ändert sich nicht, weil der Master geschlossen ist. Ändert sich $D$ jetzt, erreicht das nur den geschlossenen Master. An der fallenden Flanke schließt der Slave und hält $Q$, der Master öffnet wieder; der Ausgang bleibt unverändert. Insgesamt kann sich $Q$ also nur an der steigenden Flanke ändern, obwohl beide Bausteine auf Pegel reagieren.
+:::
+
+## Master-Slave im Zeitablaufdiagramm
+
+```{.wavedrom fig-cap="Master-Slave-Flip-Flop, Anfangszustand $Q_\\mathrm{M} = Q = 0$; QM steht für $Q_\\mathrm{M}$."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0...1...0...1...0...1...0...1..."},
+  {"name": "D", "period": 0.5, "wave": "01...0...1.0.1...0.......1.....0"},
+  {"name": "QM", "period": 0.5, "wave": "01......01.0....10.......1......"},
+  {"name": "Q", "period": 0.5, "wave": "0...1.......0...............1..."}
+],
+ "head": {"tick": 0, "every": 2}, "config": {"hscale": 1}}
+```
+
+::: notes
+Das Diagramm zeigt das Master-Slave-Flip-Flop über vier Taktperioden. Die Zahlen an der Zeitachse markieren die Flanken des Takts, die steigenden liegen bei 2, 6, 10 und 14. Gatterlaufzeiten sind wie in Termin 8 vernachlässigt.
+
+In der ersten 0-Phase ist der Master transparent; $Q_\mathrm{M}$ folgt $D$ und wird 1. An der steigenden Flanke bei 2 schließt der Master mit $Q_\mathrm{M} = 1$, der Slave öffnet, und $Q$ wird 1. Kurz darauf fällt $D$ auf 0; der Master ist geschlossen, $Q_\mathrm{M}$ und $Q$ bleiben 1. In der zweiten 0-Phase folgt $Q_\mathrm{M}$ wieder dem Eingang und ändert sich dreimal: auf 0, auf 1 und zurück auf 0. Der Ausgang $Q$ bleibt in dieser Zeit 1, denn der Slave ist geschlossen. An der Flanke bei 6 übernimmt $Q$ den letzten Wert von $Q_\mathrm{M}$, also 0.
+
+In der dritten Periode ist $D$ am Ende der 0-Phase 0, $Q$ bleibt bei der Flanke bei 10 also 0. In der vierten 0-Phase wird $D$ zu 1, $Q_\mathrm{M}$ folgt, und an der Flanke bei 14 wird $Q = 1$. Vergleichen Sie $Q$ mit dem D-Flip-Flop aus Termin 8: Der Ausgang ändert sich nur an steigenden Flanken und übernimmt jeweils den Wert von $D$ unmittelbar davor. Das Prüfskript zu diesem Termin bestätigt, dass beide Verläufe übereinstimmen.
+:::
+
+## Zurück zur Einstiegsfrage
+
+- NICHT-Gatter vor den Takteingang des ersten Latches (Master)
+- Zweites Latch (Slave) am Takt direkt
+- Prüfkriterium: Gibt es eine Phase, in der beide transparent sind? Nein, deshalb kein Durchlaufen
+
+::: notes
+Damit ist die Einstiegsfrage beantwortet. Das NICHT-Gatter gehört vor den Takteingang des ersten Latches. Dann ist dieses Latch, der Master, bei $C = 0$ transparent und das zweite, der Slave, bei $C = 1$. Übernommen wird an der steigenden Flanke, weil dort der Master schließt und der Slave öffnet.
+
+Das Prüfkriterium aus der zweiten Frage lautet: Es darf keine Taktphase geben, in der beide Latches zugleich transparent sind. Bei der Kette aus Termin 8 waren beide in der 1-Phase offen; deshalb lief ein Wert durch. Beim Master-Slave-Prinzip sind sie abwechselnd offen. Ein Wert braucht deshalb einen Phasenwechsel, um vom Eingang zum Ausgang zu kommen, und der Ausgang kann sich nur an diesem Wechsel ändern.
+
+Die Idee mit dem kurzen Impuls aus dem NICHT-Gatter ist nicht falsch: Auch solche impulsgesteuerten Schaltungen gibt es. Sie hängen aber unmittelbar von Laufzeiten ab und sind deshalb schwerer zu entwerfen. Ganz verschwindet die Laufzeit auch beim Master-Slave-Flip-Flop nicht; darauf kommen wir im dritten Abschnitt zurück.
+:::
+
+## Fallende Flanke und andere Bauformen
+
+- Fallende Flanke: NICHT-Gatter vor den Slave statt vor den Master
+- Integrierte Flip-Flops verwenden auch andere Schaltungen
+- Das Verhalten an den Anschlüssen ist dasselbe: Übernahme an der Flanke
+
+::: notes
+Ein Flip-Flop, das an der fallenden Flanke übernimmt, entsteht, wenn man das NICHT-Gatter vor den Slave statt vor den Master setzt. Dann ist der Master bei $C = 1$ transparent und schließt an der fallenden Flanke, während der Slave dort öffnet. Im Schaltzeichen steht dafür, wie in Termin 8, ein Negationskreis vor dem Dreieck am Takteingang. In Übung A bestimmen Sie den Ausgang beider Varianten für dieselben Signale.
+
+Eine Begriffsklärung: In älterer Literatur und bei manchen Bausteinen heißen auch zweiflankengesteuerte Schaltungen Master-Slave-Flip-Flops. Dort übernimmt der Master während $C = 1$, und der Ausgang wechselt erst an der fallenden Flanke; ein JK-Flip-Flop dieser Bauart kann kurze Impulse an $J$ oder $K$ während $C = 1$ speichern. Im Kurs meint Master-Slave-Flip-Flop die flankengesteuerte Schaltung aus zwei D-Latches von der vorigen Folie.
+
+Das Master-Slave-Prinzip ist die anschaulichste Bauform, aber nicht die einzige. In integrierten Schaltungen gibt es weitere Schaltungen für flankengesteuerte Flip-Flops, die sich in Fläche, Geschwindigkeit und Leistungsaufnahme unterscheiden, etwa solche aus drei miteinander verriegelten RS-Latches aus NAND-Gattern. Für den Entwurf von Schaltwerken spielt der innere Aufbau meist keine Rolle: Maßgeblich ist das Verhalten an den Anschlüssen, also die Übernahme an der Flanke, und die Zeitbedingungen aus dem Datenblatt, die wir im dritten Abschnitt besprechen.
+:::
+
+## Rücksetzen: asynchron oder synchron
+
+![D-Flip-Flop mit asynchronem Rücksetzeingang R.](../assets/images/t09_d_ff_reset.svg){.fig-small fig-alt="Schaltzeichen eines D-Flip-Flops mit den Eingängen 1D und C1 mit Dreieck, den Ausgängen Q und Q quer und einem Eingang R am unteren Rand ohne Kennziffer."}
+
+- Asynchron: $R = 1$ setzt $Q$ sofort auf 0, unabhängig vom Takt
+- Synchron: $D' = D \wedge \overline{R}$, wirksam erst an der nächsten Flanke
+
+::: notes
+Beim Einschalten ist der Zustand eines Flip-Flops nicht festgelegt, genauso wie beim RS-Latch in Termin 8. Ein Schaltwerk braucht deshalb eine Möglichkeit, alle Flip-Flops in einen bekannten Anfangszustand zu bringen. Dafür gibt es zwei Arten des Rücksetzens.
+
+Ein asynchroner Rücksetzeingang wirkt sofort, ohne auf eine Taktflanke zu warten, und hat Vorrang vor dem Takt: Solange $R = 1$ ist, bleibt $Q = 0$. Im Schaltzeichen trägt dieser Eingang keine Kennziffer, weil er nicht vom Takt C1 abhängt; der Dateneingang 1D dagegen schon. Entsprechend gibt es asynchrone Setzeingänge, die $Q$ sofort auf 1 legen. Viele Bausteine haben die Rücksetz- und Setzeingänge low-aktiv; das zeigt dann ein Negationskreis am Eingang an.
+
+Synchrones Rücksetzen lässt sich mit einem Gatter vor dem Dateneingang verwirklichen; manche Flip-Flop-Bausteine haben dafür auch einen eigenen Eingang. Man legt $D' = D \wedge \overline{R}$ an den Dateneingang. Ist $R = 1$, liegt dort 0, und das Flip-Flop übernimmt diese 0 an der nächsten Flanke. Das Rücksetzen wirkt also erst mit dem Takt und nur, wenn $R$ an einer Flanke anliegt. Welche Art ein Entwurf verwendet, muss angegeben sein; das gehört zu den Festlegungen jeder Schaltwerksaufgabe.
+:::
+
+## Rücksetzen im Zeitablaufdiagramm
+
+```{.wavedrom fig-cap="D-Flip-Flop mit $D = 1$, einmal mit asynchronem, einmal mit synchronem Rücksetzen; Anfangszustand $Q = 0$."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0...1...0...1...0...1...0...1..."},
+  {"name": "D", "period": 0.5, "wave": "1..............................."},
+  {"name": "R", "period": 0.5, "wave": "0........1.0.....1...0.........."},
+  {"name": "Q (asynchron)", "period": 0.5, "wave": "0...1....0..1....0..........1..."},
+  {"name": "Q (synchron)", "period": 0.5, "wave": "0...1...............0.......1..."}
+],
+ "head": {"tick": 0, "every": 2}, "config": {"hscale": 1}}
+```
+
+::: notes
+Das Diagramm vergleicht beide Arten des Rücksetzens an einem D-Flip-Flop, an dessen Dateneingang dauerhaft 1 liegt. Ohne Rücksetzen wäre $Q$ ab der ersten steigenden Flanke bei 2 immer 1. Der Eingang $R$ ist zweimal aktiv.
+
+Der erste Impuls auf $R$ liegt in der zweiten 0-Phase und endet vor der nächsten steigenden Flanke. Mit asynchronem Rücksetzen fällt $Q$ sofort auf 0 und bleibt 0, bis die Flanke bei 6 wieder die 1 von $D$ übernimmt. Mit synchronem Rücksetzen bleibt der Impuls ohne Wirkung, denn an keiner Flanke liegt $R = 1$ an.
+
+Der zweite Impuls beginnt in der dritten 0-Phase und endet erst nach der steigenden Flanke bei 10. Asynchron fällt $Q$ sofort bei Beginn des Impulses; an der Flanke bei 10 ist $R$ noch aktiv und hat Vorrang, $Q$ bleibt 0. Synchron wird an der Flanke bei 10 die 0 von $D' = D \wedge \overline{R}$ übernommen, $Q$ fällt also erst dort. In beiden Fällen kehrt $Q$ an der Flanke bei 14 auf 1 zurück. Merken Sie sich: Asynchron wirkt sofort, synchron nur an einer Flanke.
+:::
+
+## Kurzcheck: Master-Slave und Rücksetzen
+
+- Master-Slave-Flip-Flop (steigende Flanke), $C = 0$: Was tun $Q_\mathrm{M}$ und $Q$, wenn sich $D$ zweimal ändert?
+- Ein Flip-Flop soll beim Einschalten sofort 0 liefern, auch wenn der Takt noch nicht läuft. Asynchrones oder synchrones Rücksetzen?
+
+::: notes
+Der Kurzcheck dauert etwa drei Minuten. Erste Frage: Bei $C = 0$ ist der Master transparent, $Q_\mathrm{M}$ folgt $D$ und ändert sich also ebenfalls zweimal. Der Slave ist geschlossen, $Q$ bleibt unverändert. Ein typischer Fehler ist, dem Ausgang $Q$ die Änderungen von $D$ zuzuschreiben, weil „irgendein Latch transparent ist“. Entscheidend ist, dass das transparente Latch nicht das am Ausgang ist.
+
+Zweite Frage: Asynchrones Rücksetzen. Synchrones Rücksetzen wirkt erst an einer Taktflanke; läuft der Takt noch nicht, etwa weil der Taktgenerator erst anschwingt, bleibt der Zustand unbestimmt. Ein asynchroner Rücksetzeingang legt den Zustand sofort fest. In der Praxis wird ein solches Rücksetzsignal beim Einschalten von einer eigenen Schaltung erzeugt; synchrones Rücksetzen verwendet man dagegen gern im laufenden Betrieb, weil es mit dem Takt im Gleichschritt bleibt.
+:::
+
+## Übung A: Master-Slave-Flip-Flop
+
+**Übungsblatt 9, Aufgabe 1** · Bearbeitung 14 min · Besprechung 6 min
+
+$C$ und $D$ über vier Taktperioden gegeben, Anfangszustand $Q_\mathrm{M} = Q = 0$
+
+a) $Q_\mathrm{M}$ und $Q$ des Master-Slave-Flip-Flops
+b) Zu welchen Zeitpunkten kann sich $Q$ ändern? Begründung
+c) Variante für die fallende Flanke: Schaltung und $Q$
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, nach Teil a) mit der Nachbarin oder dem Nachbarn vergleichen. In a) wenden Sie das D-Latch aus Termin 8 zweimal an, einmal mit negiertem Takt; in b) verallgemeinern Sie die Beobachtung; in c) übertragen Sie das Prinzip auf die andere Flanke.
+
+*Musterlösung:* Die steigenden Flanken liegen bei 2, 6, 10 und 14, die fallenden bei 4, 8 und 12. a) $Q_\mathrm{M}$ folgt in den 0-Phasen dem Eingang und hält in den 1-Phasen. Am Ende der 0-Phasen ist $D$ der Reihe nach 0, 1, 1 und 0; diese Werte übernimmt $Q$ an den steigenden Flanken. $Q$ ist also 0 bis 6, 1 von 6 bis 14 und 0 ab 14. b) $Q$ ist der Ausgang des Slaves; er ändert sich nur, wenn der Slave transparent ist und sein Eingang $Q_\mathrm{M}$ sich ändert. Während $C = 1$ ist der Master geschlossen, $Q_\mathrm{M}$ also konstant. Folglich kann sich $Q$ nur im Augenblick der steigenden Flanke ändern. c) NICHT-Gatter vor den Slave: Der Master ist bei $C = 1$ transparent, der Slave bei $C = 0$. Übernommen wird der Wert von $D$ am Ende der 1-Phasen, an den fallenden Flanken bei 4, 8 und 12 also 1, 0 und 0. $Q$ ist 0 bis 4, 1 von 4 bis 8 und 0 ab 8.
+
+*Typische Fehler:* $Q$ während der 1-Phasen dem Eingang $D$ folgen lassen, als wäre das Flip-Flop ein Latch; $Q_\mathrm{M}$ in den 1-Phasen ändern; in c) das NICHT-Gatter an beide Latches setzen.
+:::
+
+## Abschnitt 2: JK- und T-Flip-Flop
+
+Bisher: D-Flip-Flop, $Q^+ = D$.
+
+Frage dieses Abschnitts: Welche weiteren Flip-Flop-Typen gibt es, und wie beschreibt man sie einheitlich?
+
+::: notes
+Das D-Flip-Flop speichert einfach den Wert von $D$. In diesem Abschnitt lernen Sie zwei weitere Typen kennen. Das JK-Flip-Flop verhält sich wie ein flankengesteuertes RS-Flip-Flop, gibt aber der Kombination, bei der beide Steuereingänge aktiv sind, eine nützliche Bedeutung. Das T-Flip-Flop schaltet bei jeder Flanke um oder hält seinen Wert.
+
+Für alle Typen verwenden wir eine einheitliche Beschreibung, die charakteristische Gleichung. Sie gibt den Zustand nach der nächsten aktiven Flanke als Funktion der Eingänge und des aktuellen Zustands an. Am Ende steht eine Übersicht, und in Übung B bestimmen Sie Zeitablaufdiagramme.
+:::
+
+## Charakteristische Gleichung
+
+- $Q$: Zustand vor der aktiven Flanke, $Q^+$: Zustand nach der Flanke
+- Charakteristische Gleichung: $Q^+$ als Funktion der Eingänge und von $Q$
+- D-Flip-Flop: $Q^+ = D$
+- Zwischen den Flanken gilt $Q$ unverändert
+
+::: notes
+Bei Latches haben wir in Termin 8 mit $Q^+$ den Zustand bezeichnet, der sich nach Abklingen der Laufzeiten einstellt. Bei Flip-Flops ist der Zeitpunkt der Änderung durch den Takt bestimmt. $Q^+$ ist deshalb der Zustand unmittelbar nach der nächsten aktiven Flanke, $Q$ der Zustand davor; die Eingänge werden unmittelbar vor der Flanke ausgewertet.
+
+Die charakteristische Gleichung beschreibt, wie $Q^+$ von den Eingängen und vom aktuellen Zustand abhängt. Sie ist eine gewöhnliche Schaltfunktion, die Sie mit den Mitteln aus den Terminen 4 und 5 aufstellen und vereinfachen können. Für das D-Flip-Flop ist sie besonders einfach: $Q^+ = D$, der alte Zustand spielt keine Rolle.
+
+Die charakteristische Gleichung gilt nur an den aktiven Flanken. Dazwischen bleibt der Zustand unverändert, gleich was an den Eingängen geschieht; einzige Ausnahme sind asynchrone Setz- und Rücksetzeingänge. In der Literatur finden Sie dafür auch die Schreibweisen $Q_{n+1}$ und $Q^{n+1}$, wobei $n$ die Taktperiode zählt.
+:::
+
+## JK-Flip-Flop
+
+| $J$ | $K$ | $Q^+$ | Wirkung |
+|:---:|:---:|:-----:|---------|
+| 0 | 0 | $Q$ | Speichern |
+| 0 | 1 | 0 | Rücksetzen |
+| 1 | 0 | 1 | Setzen |
+| 1 | 1 | $\overline{Q}$ | Umschalten |
+
+Wie ein flankengesteuertes RS-Flip-Flop mit $J$ als Setz- und $K$ als Rücksetzeingang, aber $J = K = 1$ schaltet um
+
+::: notes
+Das JK-Flip-Flop hat neben dem Takt zwei Steuereingänge, $J$ und $K$. Mit $J = K = 0$ speichert es, mit $J = 1$ und $K = 0$ wird es an der Flanke gesetzt, mit $J = 0$ und $K = 1$ zurückgesetzt. So weit entspricht es einem flankengesteuerten RS-Flip-Flop mit $J$ als Setz- und $K$ als Rücksetzeingang.
+
+Der Unterschied liegt in der letzten Zeile. Beim RS-Latch war die Kombination beider aktiver Eingänge kritisch. Beim JK-Flip-Flop hat sie eine nützliche Bedeutung: Mit $J = K = 1$ schaltet das Flip-Flop an der Flanke um, aus 0 wird 1 und aus 1 wird 0. Englisch heißt das toggle. Die Buchstaben J und K haben keine allgemein anerkannte Bedeutung; manche Bücher bieten Merkhilfen an.
+
+JK-Flip-Flops waren früher als einzelne Bausteine verbreitet, weil sich mit ihnen in Zählern und Steuerungen Gatter einsparen ließen. In heutigen integrierten Schaltungen und FPGAs ist das D-Flip-Flop der Standard, und ein JK-Verhalten wird bei Bedarf aus einem D-Flip-Flop und Gattern gebildet. Das JK-Flip-Flop bleibt aber ein gutes Beispiel dafür, wie man aus einer Funktionstabelle eine charakteristische Gleichung gewinnt.
+:::
+
+## Gleichung des JK-Flip-Flops
+
+![KV-Diagramm von $Q^+$ in Abhängigkeit von $J$, $K$ und $Q$.](../assets/images/t09_jk_kv.svg){.fig-small fig-alt="KV-Diagramm für J, K und Q mit Einsen in den Feldern 1, 4, 5 und 6; Block 4 und 6 für J und nicht Q, Block 1 und 5 für nicht K und Q."}
+
+$$Q^+ = (J \wedge \overline{Q}) \vee (\overline{K} \wedge Q)$$
+
+::: notes
+Aus der Funktionstabelle wird eine Wahrheitstabelle mit drei Eingängen, $J$, $K$ und dem aktuellen Zustand $Q$. Die Zeile $J = K = 0$ liefert $Q^+ = Q$, also 0 für $Q = 0$ und 1 für $Q = 1$; entsprechend liefert $J = K = 1$ den negierten Wert. Insgesamt ist $Q^+$ in den Feldern 1, 4, 5 und 6 gleich 1, mit $J$ als höchstem Stellenwert.
+
+Im KV-Diagramm aus Termin 5 lassen sich die Einsen mit zwei Zweierblöcken überdecken. Der Block aus den Feldern 4 und 6 liegt dort, wo $J = 1$ und $Q = 0$ ist; das ergibt $J \wedge \overline{Q}$. Der Block aus den Feldern 1 und 5 liegt bei $K = 0$ und $Q = 1$; das ergibt $\overline{K} \wedge Q$. Die minimale disjunktive Form ist deshalb $Q^+ = (J \wedge \overline{Q}) \vee (\overline{K} \wedge Q)$.
+
+Die Gleichung lässt sich auch in Worten lesen: Ist das Flip-Flop 0, wird es durch $J$ gesetzt; ist es 1, bleibt es 1, solange $K$ nicht zurücksetzt. Die charakteristische Gleichung ist damit eine vollständige Beschreibung des Flip-Flops; wozu sie beim Entwurf nützt, sehen Sie in Übung B.
+:::
+
+## JK-Flip-Flop im Zeitablaufdiagramm
+
+```{.wavedrom fig-cap="JK-Flip-Flop mit steigender Flanke, Anfangszustand $Q = 0$."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1."},
+  {"name": "J", "period": 0.5, "wave": "01.......0...1...0...1.."},
+  {"name": "K", "period": 0.5, "wave": "0....1...0...1.........."},
+  {"name": "Q", "period": 0.5, "wave": "0.1...0.......1...0...1."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+::: notes
+Das Diagramm zeigt sechs Taktperioden; die steigenden Flanken liegen bei 1, 3, 5, 7, 9 und 11. Die Eingänge ändern sich nur in den 0-Phasen, an jeder Flanke ist also eindeutig, welche Werte gelten. Für jede Flanke lesen wir $J$ und $K$ ab und wenden die Tabelle an.
+
+Bei 1 ist $J = 1$ und $K = 0$: Setzen, $Q = 1$. Bei 3 sind beide 1: Umschalten, $Q = 0$. Bei 5 sind beide 0: Speichern, $Q$ bleibt 0. Bei 7 sind wieder beide 1: Umschalten, $Q = 1$. Bei 9 ist $J = 0$ und $K = 1$: Rücksetzen, $Q = 0$. Bei 11 sind beide 1: Umschalten, $Q = 1$.
+
+Achten Sie darauf, dass das Umschalten vom aktuellen Zustand abhängt: Bei 3 wird aus 1 eine 0, bei 7 aus 0 eine 1. Wer beim Umschalten den Wert von $J$ oder $K$ einträgt statt den negierten alten Zustand, macht einen typischen Fehler. Ebenso typisch ist, an Flanken mit $J = K = 0$ den Ausgang auf 0 zu setzen, statt den Zustand zu halten.
+:::
+
+## T-Flip-Flop
+
+| $T$ | $Q^+$ | Wirkung |
+|:---:|:-----:|---------|
+| 0 | $Q$ | Speichern |
+| 1 | $\overline{Q}$ | Umschalten |
+
+- $Q^+ = T \oplus Q$
+- Aus einem JK-Flip-Flop mit $J = K = T$
+
+::: notes
+Das T-Flip-Flop hat neben dem Takt nur einen Steuereingang $T$, von engl. toggle. Mit $T = 0$ speichert es, mit $T = 1$ schaltet es an der Flanke um. Die charakteristische Gleichung lautet $Q^+ = T \oplus Q$: Bei $T = 0$ ist $Q^+ = Q$, bei $T = 1$ ist $Q^+ = \overline{Q}$. Das Exklusiv-Oder aus Termin 4 beschreibt also genau das bedingte Umschalten.
+
+Verbindet man beim JK-Flip-Flop beide Steuereingänge zu einem Eingang $T$, bleiben nur die Zeilen $J = K = 0$ und $J = K = 1$ übrig, also Speichern und Umschalten. Setzt man $J = K = T$ in die Gleichung des JK-Flip-Flops ein, ergibt sich $(T \wedge \overline{Q}) \vee (\overline{T} \wedge Q) = T \oplus Q$.
+
+T-Flip-Flops sind die natürlichen Bausteine für Zähler: Im Dualsystem schaltet jede Stelle um, wenn alle niederwertigeren Stellen 1 sind. Darauf baut Termin 10 auf. Als eigener Baustein ist das T-Flip-Flop heute selten; man bildet es aus anderen Flip-Flops, etwa einem JK-Flip-Flop wie oben.
+:::
+
+## T-Flip-Flop im Zeitablaufdiagramm
+
+```{.wavedrom fig-cap="T-Flip-Flop mit steigender Flanke, Anfangszustand $Q = 0$."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1."},
+  {"name": "T", "period": 0.5, "wave": "01.......0...1...0...1.."},
+  {"name": "Q", "period": 0.5, "wave": "0.1...0.......1.......0."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+::: notes
+Das T-Flip-Flop erhält über sechs Taktperioden dasselbe Signal wie vorhin $J$. An den steigenden Flanken bei 1, 3, 5, 7, 9 und 11 hat $T$ die Werte 1, 1, 0, 1, 0 und 1. Bei 1 schaltet das Flip-Flop von 0 auf 1, bei 3 zurück auf 0, bei 5 hält es die 0, bei 7 schaltet es auf 1, bei 9 hält es die 1, bei 11 schaltet es auf 0.
+
+Vergleichen Sie mit dem JK-Flip-Flop auf der vorigen Folie. Bis zur Flanke bei 7 stimmen die Verläufe überein, denn dort waren $J$ und $K$ entweder gleich, beide 0 oder beide 1, oder $J$ war 1 bei $Q = 0$. Bei 9 unterscheiden sie sich: Das JK-Flip-Flop wurde dort zurückgesetzt, das T-Flip-Flop hält seinen Wert. Bei einem T-Flip-Flop lässt sich der Zustand allein über $T$ nicht gezielt auf 0 oder 1 bringen; dafür braucht man einen Rücksetzeingang oder die Kenntnis des aktuellen Zustands.
+:::
+
+## Frequenzteiler durch 2
+
+![Links T-Flip-Flop mit T = 1, rechts D-Flip-Flop mit Rückführung von Q quer auf D.](../assets/images/t09_frequenzteiler.svg){.fig-small fig-alt="Links ein T-Flip-Flop, dessen Eingang 1T an der Konstante 1 liegt, Takt C an C1, Ausgang Q. Rechts ein D-Flip-Flop, dessen Ausgang Q quer auf 1D zurückgeführt ist, Takt C an C1, Ausgang Q."}
+
+- $T = 1$: Umschalten bei jeder steigenden Flanke
+- Gleiches Verhalten: D-Flip-Flop mit $D = \overline{Q}$
+- $Q$ hat die halbe Frequenz des Takts
+
+::: notes
+Legt man an ein T-Flip-Flop dauerhaft $T = 1$, schaltet es bei jeder steigenden Flanke um. Dasselbe Verhalten erhält man mit einem D-Flip-Flop, dessen negierter Ausgang auf den Dateneingang zurückgeführt ist: Mit $D = \overline{Q}$ wird an jeder Flanke die Negation des alten Zustands übernommen. Diese Schaltung kennen Sie aus dem letzten Kurzcheck von Termin 8. Im Gegensatz zum D-Latch mit derselben Rückführung, das während $C = 1$ schwingt, schaltet das Flip-Flop genau einmal je Taktperiode um.
+
+Weil der Ausgang nur an den steigenden Flanken umschaltet, dauert eine volle Periode von $Q$, also eine 1-Phase und eine 0-Phase, zwei Taktperioden. Die Frequenz von $Q$ ist deshalb halb so groß wie die Taktfrequenz: Bei $f = 10\,\mathrm{kHz}$ liefert $Q$ ein Rechtecksignal mit $5\,\mathrm{kHz}$. Unabhängig vom Tastverhältnis des Takts hat dieses Ausgangssignal ein Tastverhältnis von 50 %, wenn die Verzögerungen bei beiden Umschaltrichtungen gleich sind.
+:::
+
+## Frequenzteiler im Zeitablaufdiagramm
+
+```{.wavedrom fig-cap="T-Flip-Flop mit $T = 1$, Anfangszustand $Q = 0$."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1."},
+  {"name": "Q", "period": 0.5, "wave": "0.1...0...1...0...1...0."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+::: notes
+Das Diagramm zeigt den Frequenzteiler über sechs Taktperioden. An jeder steigenden Flanke, bei 1, 3, 5, 7, 9 und 11, wechselt $Q$ seinen Wert. Zwischen zwei Wechseln von $Q$ liegt eine volle Taktperiode; eine Periode von $Q$ umfasst zwei Taktperioden.
+
+Schaltet man einen zweiten Frequenzteiler dahinter, dessen Takt der Ausgang des ersten ist, erhält man ein Viertel der Taktfrequenz, mit einem dritten ein Achtel und so weiter. Die Ausgänge einer solchen Kette bilden zugleich einen Zähler im Dualcode; ob er vorwärts oder rückwärts zählt, hängt davon ab, welche Flanke die nächste Stufe auslöst. Wie das genau funktioniert und welche Probleme dabei entstehen, ist Thema von Termin 10.
+:::
+
+## Flip-Flop-Typen im Überblick
+
+![Schaltzeichen: D-Flip-Flop mit steigender und fallender Flanke, JK- und T-Flip-Flop.](../assets/images/t09_symbole.svg){fig-alt="Vier Schaltzeichen nebeneinander, jeweils mit Ausgängen Q und Q quer mit Negationskreis: D-Flip-Flop mit 1D und C1 mit Dreieck; dasselbe mit Negationskreis vor dem Dreieck; JK-Flip-Flop mit 1J, C1 mit Dreieck und 1K; T-Flip-Flop mit 1T und C1 mit Dreieck."}
+
+
+::: notes
+Die Folie zeigt die Schaltzeichen der Typen. Alle sind hier flankengesteuert, erkennbar am Dreieck am Takteingang; die Kennziffer 1 verknüpft die Steuereingänge 1D, 1J, 1K und 1T mit dem Takteingang C1. Ein Negationskreis vor dem Dreieck bedeutet die fallende Flanke, ein Negationskreis an einem Ausgang dessen Negation.
+:::
+
+
+## Charakteristische Gleichungen im Überblick
+
+| Typ | Charakteristische Gleichung | Verwendung |
+|-----|-----------------------------|------------|
+| D | $Q^+ = D$ | Register, Standard |
+| JK | $Q^+ = (J \wedge \overline{Q}) \vee (\overline{K} \wedge Q)$ | früher Zähler, Steuerungen |
+| T | $Q^+ = T \oplus Q$ | Zähler, Frequenzteiler |
+
+::: notes
+Das D-Flip-Flop ist der Standard, aus ihm bestehen Register und praktisch alle Schaltwerke in heutigen integrierten Schaltungen. Die anderen Typen lassen sich aus ihm und wenigen Gattern bilden; wie, überlegen Sie im Kurzcheck und in Übung B. Ein flankengesteuertes RS-Flip-Flop gibt es ebenfalls; in Digital heißt es „RS-FlipFlop, getaktet“. Es verhält sich für $S \wedge R = 0$ wie das RS-Latch, wertet seine Eingänge aber nur an der Flanke aus. Für $S = R = 1$ an der Flanke nimmt es laut Dokumentation von Digital 0.31, Abschnitt 8.2, einen zufälligen Zustand an.
+
+Für Zeitablaufdiagramme gilt bei allen Typen dasselbe Vorgehen: An jeder aktiven Flanke die Eingänge unmittelbar davor ablesen, die Gleichung oder Tabelle mit dem aktuellen Zustand anwenden und den neuen Zustand bis zur nächsten Flanke eintragen; asynchrone Eingänge gesondert beachten.
+:::
+
+## Kurzcheck: JK und T
+
+- JK-Flip-Flop mit $Q = 1$; an zwei aufeinanderfolgenden Flanken ist $J = K = 1$. Welchen Wert hat $Q$ danach?
+- Welche Ansteuerung $J$, $K$ macht aus einem JK-Flip-Flop ein D-Flip-Flop?
+- Ein T-Flip-Flop mit $T = 1$ erhält einen Takt mit $8\,\mathrm{MHz}$. Frequenz an $Q$?
+
+::: notes
+Der Kurzcheck dauert etwa drei Minuten. Erste Frage: Zweimal Umschalten führt zurück zum Ausgangswert, $Q = 1$. Wer mit $J = K = 1$ „setzen“ verbindet, kommt auf 1 nach der ersten Flanke und bleibt dort; das stimmt hier zufällig im Ergebnis, aber nicht im Weg, denn nach der ersten Flanke ist $Q = 0$.
+
+Zweite Frage: $J = D$ und $K = \overline{D}$. Dann ist bei $D = 1$ die Zeile 10 aktiv und das Flip-Flop wird gesetzt, bei $D = 0$ die Zeile 01 und es wird zurückgesetzt. Die Zeilen 00 und 11 kommen nicht vor. In die Gleichung eingesetzt ergibt sich $(D \wedge \overline{Q}) \vee (D \wedge Q) = D$.
+
+Dritte Frage: $4\,\mathrm{MHz}$. Das T-Flip-Flop mit $T = 1$ ist ein Frequenzteiler durch 2. Ein typischer Fehler ist, die Frequenz zu verdoppeln, weil der Ausgang „bei jeder Flanke etwas tut“.
+:::
+
+## Übung B: JK- und T-Flip-Flop
+
+**Übungsblatt 9, Aufgabe 2** · Bearbeitung 18 min · Besprechung 7 min
+
+Steigende Flanke, Anfangszustand jeweils $Q = 0$
+
+a) JK-Flip-Flop: $Q$ zu gegebenen $C$, $J$, $K$
+b) T-Flip-Flop: $Q$ zu gegebenen $C$, $T$
+c) T-Flip-Flop aus einem D-Flip-Flop und einem Gatter; Begründung mit den Gleichungen
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, nach Teil a) vergleichen. In a) und b) wenden Sie die Tabellen an jeder steigenden Flanke an; in a) kommen Störimpulse auf $J$ und $K$ zwischen den Flanken vor. In c) entwerfen Sie mit den charakteristischen Gleichungen.
+
+*Musterlösung:* Die steigenden Flanken liegen bei 1, 3, 5, 7, 9 und 11. a) An den Flanken gilt der Reihe nach $J\,K$ = 11, 00, 11, 10, 11, 01. Daraus folgt $Q$ = 1 (Umschalten), 1 (Speichern), 0 (Umschalten), 1 (Setzen), 0 (Umschalten), 0 (Rücksetzen). Der Einbruch von $J$ in der dritten 1-Phase und der von $K$ in der fünften liegen zwischen zwei Flanken und bleiben ohne Wirkung. b) $T$ = 0, 1, 1, 1, 0, 1 an den Flanken; $Q$ = 0, 1, 0, 1, 1, 0. c) Gesucht ist ein Dateneingang mit $Q^+ = T \oplus Q$. Weil für das D-Flip-Flop $Q^+ = D$ gilt, legt man $D = T \oplus Q$ an: ein XOR-Gatter mit den Eingängen $T$ und $Q$ vor dem Dateneingang.
+
+Allgemein gilt: Legt man die rechte Seite der charakteristischen Gleichung eines Flip-Flop-Typs an den Dateneingang eines D-Flip-Flops, verhält es sich wie dieser Typ. So entsteht auch ein JK-Flip-Flop aus einem D-Flip-Flop.
+
+*Typische Fehler:* beim Umschalten nicht vom aktuellen Zustand ausgehen; Störimpulse zwischen den Flanken übernehmen; in c) ein ODER- oder UND-Gatter wählen; $D = \overline{Q}$ wählen, das schaltet bei jeder Flanke um und ignoriert $T$.
+:::
+
+## Abschnitt 3: Zeitverhalten realer Flip-Flops
+
+Bisher: ideales Modell, Übernahme genau an der Flanke.
+
+Frage dieses Abschnitts: Was verlangt ein reales Flip-Flop von seinen Eingängen, und was folgt daraus für die Taktfrequenz?
+
+::: notes
+Bisher haben wir angenommen, dass ein Flip-Flop den Wert unmittelbar vor der Flanke übernimmt, und dafür gesorgt, dass sich die Eingänge nie gleichzeitig mit einer Flanke ändern. Reale Flip-Flops brauchen dafür ein kleines Zeitfenster: Der Eingang muss eine Weile vor und eine Weile nach der Flanke stabil sein, und der Ausgang reagiert erst mit einer Verzögerung.
+
+In diesem Abschnitt führen wir die zugehörigen Zeiten ein, sehen am Master-Slave-Flip-Flop, woher das Zeitfenster kommt, und besprechen, was bei einer Verletzung geschieht. Danach leiten wir ab, wie schnell der Takt eines synchronen Schaltwerks höchstens sein darf. In Übung C prüfen Sie einen Signalverlauf auf Verletzungen.
+:::
+
+## Setup-Zeit, Hold-Zeit, Verzögerung
+
+- Setup-Zeit $t_\mathrm{su}$: $D$ muss mindestens so lange vor der Flanke stabil sein
+- Hold-Zeit $t_\mathrm{h}$: $D$ muss mindestens so lange nach der Flanke stabil bleiben
+- Takt-Ausgangs-Verzögerung $t_\mathrm{co}$: $Q$ ist erst so lange nach der Flanke gültig
+- Werte aus dem Datenblatt; hier frei gewählte Beispielwerte
+
+::: notes
+Ein reales Flip-Flop braucht eine kurze Zeit, um den Wert seines Eingangs zu erfassen und intern festzuhalten. Damit es zuverlässig arbeitet, muss sich der Dateneingang in einem Zeitfenster um die aktive Flanke ruhig verhalten. Der Teil des Fensters vor der Flanke heißt Setup-Zeit $t_\mathrm{su}$: So lange vor der Flanke muss $D$ seinen endgültigen Wert schon haben. Der Teil nach der Flanke heißt Hold-Zeit $t_\mathrm{h}$: So lange nach der Flanke darf sich $D$ noch nicht ändern. Die englischen Begriffe setup time und hold time werden auch im Deutschen verwendet.
+
+Die dritte Zeit betrifft den Ausgang. Nach der Flanke dauert es die Takt-Ausgangs-Verzögerung $t_\mathrm{co}$, von engl. clock to output, bis $Q$ den neuen Wert sicher angenommen hat. In Datenblättern heißt sie auch Verzögerungszeit oder propagation delay vom Takt zum Ausgang. Sie ist das Gegenstück zur Gatterlaufzeit $t_\mathrm{G}$ aus Termin 6, hier gemessen ab der Taktflanke.
+
+Alle drei Zeiten hängen von der Technologie, der Versorgungsspannung und der Temperatur ab und stehen im Datenblatt eines Bausteins. In unseren Beispielen verwenden wir frei gewählte, runde Werte in Nanosekunden; sie sind nicht einem bestimmten Baustein entnommen.
+:::
+
+## Setup und Hold im Zeitablaufdiagramm
+
+```{.wavedrom fig-cap="Annahmen: Taktperiode $10\\,\\mathrm{ns}$, $t_\\mathrm{su} = 3\\,\\mathrm{ns}$, $t_\\mathrm{h} = 2\\,\\mathrm{ns}$; Fenster = 1 markiert die Zeit, in der sich $D$ nicht ändern darf."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0....1....0....1....0....1...."},
+  {"name": "D", "period": 0.5, "wave": "01...........0............1..."},
+  {"name": "Fenster", "period": 0.5, "wave": "0.1....0....1....0....1....0.."},
+  {"name": "Q", "period": 0.5, "wave": "0....1.........x.............."},
+  {"name": "t in ns", "period": 0.5, "wave": "=....=....=....=....=....=....", "data": ["0", "5", "10", "15", "20", "25"]}
+],
+ "config": {"hscale": 1}}
+```
+
+::: notes
+Das Diagramm zeigt drei Taktperioden mit steigenden Flanken bei 5, 15 und 25 ns. Die Zeile „Fenster“ ist kein Signal der Schaltung, sondern eine Hilfslinie: Sie ist 1 von $t_\mathrm{su} = 3\,\mathrm{ns}$ vor bis $t_\mathrm{h} = 2\,\mathrm{ns}$ nach jeder steigenden Flanke, also von 2 bis 7 ns, von 12 bis 17 ns und von 22 bis 27 ns. In diesen Zeiten darf sich $D$ nicht ändern. Die Verzögerung $t_\mathrm{co}$ ist hier nicht eingezeichnet.
+
+An der ersten Flanke ist alles in Ordnung: $D$ wechselt bei 1 ns, vor dem Fenster, und $Q$ übernimmt die 1. Vor der zweiten Flanke wechselt $D$ bei 13 ns, nur 2 ns vor der Flanke; die Setup-Zeit von 3 ns ist verletzt. Das Flip-Flop kann den alten oder den neuen Wert übernehmen oder eine Zeit lang zwischen den Pegeln verharren; wir tragen den Ausgang deshalb schraffiert ein. Nach der dritten Flanke wechselt $D$ bei 26 ns, nur 1 ns nach der Flanke; die Hold-Zeit von 2 ns ist verletzt, und der Ausgang bleibt unbestimmt.
+
+Für die Prüfung genügt eine einfache Regel: Für jede aktive Flanke prüfen, ob ein Wechsel von $D$ in das Intervall von $t_\mathrm{su}$ vor bis $t_\mathrm{h}$ nach der Flanke fällt. Liegt er davor, ist die Setup-Zeit verletzt, liegt er danach, die Hold-Zeit.
+:::
+
+## Vertiefung: Warum es ein Zeitfenster gibt
+
+- Master-Slave: Das NICHT-Gatter schließt den Master eine Gatterlaufzeit nach der Flanke
+- $D$ muss den Master durchlaufen haben, bevor er schließt → Setup
+- Bis der Master geschlossen ist, darf sich $D$ nicht ändern → Hold
+- Im Stufenmodell: Wechselt $D$ genau mit der Flanke, schwingt der Master
+
+::: notes
+Diese Folie ist eine Vertiefung, nicht prüfungsrelevant; bei Zeitmangel genügt der erste Satz. Das Zeitfenster lässt sich am Master-Slave-Flip-Flop aus Abschnitt 1 nachvollziehen, wenn man die Gatterlaufzeiten berücksichtigt. Der neue Wert von $D$ muss durch die Gatter des Masters gelaufen sein und dessen Rückführung erreicht haben, bevor der Master schließt; daher die Setup-Zeit. Außerdem schließt der Master nicht genau an der Flanke, sondern erst, wenn das NICHT-Gatter umgeschaltet hat. Bis dahin ist er noch transparent, und eine Änderung von $D$ könnte ihn noch erreichen; daher die Hold-Zeit.
+
+Wir haben das Master-Slave-Flip-Flop aus den Gattern der D-Latches von Termin 8 im Stufenmodell simuliert, also mit derselben Laufzeit $t_\mathrm{G}$ für jedes Gatter. Wechselt $D$ eine Gatterlaufzeit vor der Flanke, wird der neue Wert sicher übernommen; wechselt $D$ eine Gatterlaufzeit danach, bleibt sicher der alte. Wechselt $D$ genau mit der Flanke, erhält der Master nur einen Setzimpuls von einer Gatterlaufzeit. Das kennen Sie aus dem Kurzcheck in Termin 8: Ein so kurzer Impuls setzt ein RS-Latch nicht sicher, und im Modell schwingt der Master danach. In einer realen Schaltung bedeutet das einen unbestimmten Zustand.
+
+Die Simulation ist ein Modell mit idealisierten Laufzeiten; reale Setup- und Hold-Zeiten hängen vom inneren Aufbau und von der Technologie ab und stehen im Datenblatt. Das Prinzip aber gilt für jedes Flip-Flop: Es gibt ein Zeitfenster, in dem sich der Eingang nicht ändern darf.
+:::
+
+## Metastabilität
+
+- Verletzung von Setup oder Hold: Das Flip-Flop kann zwischen den Pegeln verharren
+- Wie lange, ist nicht vorhersagbar; danach 0 oder 1, ebenfalls unvorhersehbar
+- Folgeschaltungen können einen ungültigen Pegel verschieden deuten
+
+::: notes
+Wird die Setup- oder die Hold-Zeit verletzt, ist nicht nur offen, ob das Flip-Flop den alten oder den neuen Wert übernimmt. Es kann auch eine Zeit lang in einem Zustand zwischen den Logikpegeln verharren, bevor es in einen der beiden stabilen Zustände kippt. Dieses Verhalten heißt Metastabilität. Ein anschauliches Bild ist eine Kugel auf einem Hügel zwischen zwei Tälern: Sie bleibt eine Weile oben liegen, bevor ein kleiner Anstoß sie in eines der Täler rollen lässt. Wie lange sie oben bleibt und in welches Tal sie rollt, ist nicht vorhersagbar.
+
+Für eine Schaltung ist das doppelt gefährlich. Erstens kann der Ausgang länger als $t_\mathrm{co}$ ungültig sein, sodass nachfolgende Schaltnetze mit einem falschen Wert rechnen. Zweitens können verschiedene nachfolgende Gatter einen Pegel zwischen 0 und 1 unterschiedlich deuten, sodass ein Teil der Schaltung mit 0 und ein anderer mit 1 weiterarbeitet.
+
+Metastabilität lässt sich nicht vollständig ausschließen, wenn ein Eingang sich unabhängig vom Takt ändert. Man kann aber dafür sorgen, dass sie sehr selten Folgen hat. Wie, zeigt die nächste Folie. Quantitative Aussagen dazu stehen in den Datenblättern und Anwendungsschriften der Hersteller; wir bleiben hier qualitativ.
+:::
+
+## Asynchrone Eingänge synchronisieren
+
+![Zwei D-Flip-Flops hintereinander für ein asynchrones Eingangssignal.](../assets/images/t09_synchronisierer.svg){.fig-small fig-alt="Ein asynchrones Signal x führt auf ein erstes D-Flip-Flop, dessen Ausgang auf ein zweites; dessen Ausgang ist x_sync. Beide hängen am gemeinsamen Takt C."}
+
+- Taster, Sensoren: Wechsel unabhängig vom Takt
+- Das erste Flip-Flop darf metastabil werden und hat eine Taktperiode Zeit
+- Weiterverarbeitet wird nur $x_\mathrm{sync}$
+
+::: notes
+Ein entprellter Taster aus Termin 8 oder ein Sensorsignal ändert sich zu beliebigen Zeiten, ohne Bezug zum Takt der Schaltung. Irgendwann fällt ein solcher Wechsel in das Setup-Hold-Fenster eines Flip-Flops; das lässt sich nicht verhindern. Gefährlich wird es, wenn das Signal direkt an mehrere Flip-Flops oder Schaltnetze geht.
+
+Die übliche Abhilfe sind zwei Flip-Flops hintereinander am Takt der Schaltung. Das erste übernimmt das asynchrone Signal und darf dabei gelegentlich metastabil werden. Es hat dann eine ganze Taktperiode Zeit, sich für 0 oder 1 zu entscheiden, bevor das zweite Flip-Flop seinen Ausgang übernimmt. Die Wahrscheinlichkeit, dass es bis dahin noch nicht entschieden ist, ist sehr klein. Die übrige Schaltung verwendet nur den Ausgang des zweiten Flip-Flops, $x_\mathrm{sync}$, der sich synchron zum Takt ändert.
+
+Der Preis ist eine Verzögerung um bis zu zwei Taktperioden, die bei einem Taster keine Rolle spielt. Das Einsynchronisieren ist eine Standardmaßnahme, die Ihnen in der Mikrocomputertechnik bei Eingangspins wieder begegnet.
+:::
+
+## Wie schnell darf der Takt sein?
+
+![](../assets/images/t09_register_schaltnetz.svg){.fig-small fig-alt="Ein Register, ein Schaltnetz und ein zweites Register von links nach rechts, durch breite Leitungen verbunden; der Takt C führt zu beiden Registern."}
+
+$$T \geq t_\mathrm{co} + t_\mathrm{SN,max} + t_\mathrm{su}$$
+
+Annahmen in ns: $t_\mathrm{co} = 3$, $t_\mathrm{SN,max} = 15$, $t_\mathrm{su} = 2$ → $f_\mathrm{max} = 50\,\mathrm{MHz}$
+
+::: notes
+Jetzt können wir die Frage aus Termin 8 beantworten, wie schnell der Takt eines synchronen Schaltwerks sein darf. Das Bild zeigt die Grundstruktur jedes synchronen Schaltwerks: Ein Register, also eine Gruppe von Flip-Flops am selben Takt, liefert Werte an ein Schaltnetz, dessen Ergebnis ein zweites Register übernimmt. Oft ist das zweite Register dasselbe wie das erste, wie bei einem Zähler.
+
+Nach einer steigenden Flanke ist der neue Wert am Ausgang des ersten Registers nach $t_\mathrm{co}$ gültig. Dann braucht das Schaltnetz im ungünstigsten Fall die Laufzeit seines längsten Pfads, $t_\mathrm{SN,max}$, wie beim Ripple-Carry-Addierer in Termin 6. Das Ergebnis muss schließlich die Setup-Zeit vor der nächsten Flanke am zweiten Register anliegen. Die Taktperiode $T$ muss also mindestens die Summe dieser drei Zeiten sein. Die höchste zulässige Taktfrequenz ist der Kehrwert der kleinsten Periodendauer.
+
+Im Beispiel mit den angenommenen Werten $t_\mathrm{co} = 3\,\mathrm{ns}$, $t_\mathrm{SN,max} = 15\,\mathrm{ns}$ und $t_\mathrm{su} = 2\,\mathrm{ns}$ ergibt sich $T_\mathrm{min} = 20\,\mathrm{ns}$ und $f_\mathrm{max} = 1/(20\,\mathrm{ns}) = 50\,\mathrm{MHz}$. Wer schneller takten will, muss den längsten Pfad verkürzen, etwa mit einem schnelleren Addierer, oder das Schaltnetz durch ein weiteres Register aufteilen. Taktversatz, also ungleiche Ankunftszeiten des Takts an verschiedenen Flip-Flops, und Toleranzen der Bauteile kommen in der Praxis hinzu; wir vernachlässigen sie hier.
+:::
+
+## Die Hold-Bedingung
+
+$$t_\mathrm{co} + t_\mathrm{SN,min} \geq t_\mathrm{h}$$
+
+- Der neue Wert darf das nächste Register erst nach dessen Hold-Zeit erreichen
+- Hängt nicht von der Taktfrequenz ab
+- Schieberegister ($t_\mathrm{SN,min} = 0$): erfüllt, wenn $t_\mathrm{co} \geq t_\mathrm{h}$
+
+::: notes
+Die zweite Bedingung betrifft den kürzesten Pfad. Nach einer Flanke ändern sich die Ausgänge des ersten Registers nach $t_\mathrm{co}$, und über den kürzesten Pfad des Schaltnetzes erreicht diese Änderung das zweite Register nach $t_\mathrm{co} + t_\mathrm{SN,min}$. Das zweite Register hat an derselben Flanke übernommen und verlangt, dass sein Eingang noch $t_\mathrm{h}$ lang stabil bleibt. Die Änderung darf also nicht früher eintreffen.
+
+Streng genommen gehört in die Setup-Bedingung der größte und in die Hold-Bedingung der kleinste Wert der Takt-Ausgangs-Verzögerung; Datenblätter geben dafür oft getrennte Werte an. Wir rechnen vereinfachend mit einem Wert $t_\mathrm{co}$.
+
+Bemerkenswert ist, dass diese Bedingung nicht von der Taktfrequenz abhängt. Eine Verletzung der Setup-Bedingung lässt sich beheben, indem man langsamer taktet; eine Verletzung der Hold-Bedingung nicht. Sie muss im Entwurf vermieden werden, notfalls durch zusätzliche Verzögerung im kurzen Pfad.
+
+Ein wichtiger Sonderfall ist die Kette aus Flip-Flops ohne Schaltnetz dazwischen, wie in Termin 8 auf der Folie „Die Kette mit Flip-Flops“; in Termin 10 heißt sie Schieberegister. Dort ist $t_\mathrm{SN,min} = 0$, und die Bedingung lautet $t_\mathrm{co} \geq t_\mathrm{h}$. Darauf beruht, dass in Termin 8 das zweite Flip-Flop den alten Wert des ersten übernehmen konnte. Bei üblichen Flip-Flops derselben Bauart am selben Takt ist die Bedingung in der Regel erfüllt; maßgeblich sind die Werte im Datenblatt.
+:::
+
+## Kurzcheck: Zeitverhalten
+
+- $t_\mathrm{su} = 2\,\mathrm{ns}$, $t_\mathrm{h} = 1\,\mathrm{ns}$: $D$ wechselt $1{,}5\,\mathrm{ns}$ vor der Flanke. Was gilt für $Q$?
+- $t_\mathrm{co} = 2\,\mathrm{ns}$, $t_\mathrm{SN,max} = 6\,\mathrm{ns}$, $t_\mathrm{su} = 2\,\mathrm{ns}$: höchste Taktfrequenz?
+- Eine Schaltung verletzt die Hold-Bedingung. Hilft ein langsamerer Takt?
+
+::: notes
+Der Kurzcheck dauert etwa vier Minuten. Erste Frage: Der Wechsel liegt 1,5 ns vor der Flanke und damit innerhalb der Setup-Zeit von 2 ns. Die Setup-Zeit ist verletzt; $Q$ ist nach der Flanke unbestimmt, im ungünstigen Fall metastabil. Ein typischer Fehler ist die Annahme, das Flip-Flop übernehme dann eben den alten Wert.
+
+Zweite Frage: $T_\mathrm{min} = 2 + 6 + 2 = 10\,\mathrm{ns}$, also $f_\mathrm{max} = 100\,\mathrm{MHz}$. Wer nur die Laufzeit des Schaltnetzes berücksichtigt, kommt auf etwa 167 MHz und überschätzt die zulässige Frequenz.
+
+Dritte Frage: Nein. Die Hold-Bedingung vergleicht Zeiten nach derselben Flanke und hängt nicht von der Periodendauer ab. Man muss den kürzesten Pfad verlängern oder Flip-Flops mit kleinerer Hold-Zeit verwenden.
+:::
+
+## Übung C: Setup- und Hold-Zeit prüfen
+
+**Übungsblatt 9, Aufgabe 3** · Bearbeitung 14 min · Besprechung 6 min
+
+Annahmen: $t_\mathrm{su} = 2\,\mathrm{ns}$, $t_\mathrm{h} = 1\,\mathrm{ns}$, $t_\mathrm{co} = 3\,\mathrm{ns}$; steigende Flanken bei 10, 20, 30, 40, 50 ns
+
+a) Für jede Flanke: eingehalten, Setup oder Hold verletzt?
+b) $Q$ nach jeder Flanke
+c) Ab wann ist $Q$ nach der Flanke bei 40 ns gültig?
+
+::: notes
+*Ablauf:* Einzeln bearbeiten, dann im Plenum besprechen. Gegeben ist im Übungsblatt eine Liste der Zeitpunkte, zu denen $D$ wechselt. Für jede Flanke prüfen Sie den Abstand zum letzten Wechsel davor und zum nächsten danach.
+
+*Musterlösung:* $D$ wechselt bei 6 ns auf 1, bei 19 ns auf 0, bei 30,5 ns auf 1, bei 37 ns auf 0 und bei 45 ns auf 1; vor 6 ns ist $D = 0$, der Anfangszustand ist $Q = 0$. a) Flanke bei 10 ns: letzter Wechsel 4 ns davor, nächster 9 ns danach, eingehalten. 20 ns: Wechsel 1 ns davor, weniger als $t_\mathrm{su} = 2\,\mathrm{ns}$, Setup verletzt. 30 ns: letzter Wechsel 11 ns davor, aber 0,5 ns danach ein Wechsel, weniger als $t_\mathrm{h} = 1\,\mathrm{ns}$, Hold verletzt. 40 ns: 3 ns davor, 5 ns danach, eingehalten. 50 ns: 5 ns davor, danach kein Wechsel mehr, eingehalten. b) Nach 10 ns ist $Q = 1$, nach 20 ns und nach 30 ns unbestimmt, nach 40 ns $Q = 0$, nach 50 ns $Q = 1$. An der Flanke bei 40 ns legt die gültige Übernahme den Zustand wieder fest. c) Ab $40\,\mathrm{ns} + t_\mathrm{co} = 43\,\mathrm{ns}$, sofern das Flip-Flop nicht von der vorherigen Verletzung noch metastabil ist; nach einer vollen Taktperiode ist das sehr unwahrscheinlich.
+
+*Typische Fehler:* nur den Wechsel vor der Flanke prüfen und die Hold-Verletzung bei 30 ns übersehen; bei 30 ns den Wert 0 eintragen, weil $D$ vor der Flanke 0 war; in c) $t_\mathrm{co}$ vergessen.
+:::
+
+## Flip-Flops in Digital
+
+- „D-FlipFlop“, „JK-FlipFlop“, „T-FlipFlop“: steigende Flanke an C
+- Fallende Flanke: Eingang C über das Attribut „inverse Eingänge“ negieren
+- „D-FlipFlop, asynchron“ mit Set und Clr
+- Im Testfall bedeutet C in der Taktspalte einen ganzen Taktimpuls
+
+::: notes
+Im Selbststudium arbeiten Sie wieder mit Digital. Laut Dokumentation von Digital, Version 0.31, Abschnitte 8.3 bis 8.5, übernehmen die Bauteile „JK-FlipFlop“, „D-FlipFlop“ und „T-FlipFlop“ an der steigenden Flanke ihres Eingangs C; beim T-FlipFlop schaltet der Takt nur um, wenn $T = 1$ ist. Für die fallende Flanke negiert man den Takteingang über das Attribut „inverse Eingänge“. Die Varianten „JK-FlipFlop, asynchron“ und „D-FlipFlop, asynchron“ haben zusätzlich die asynchronen Eingänge Set und Clr, die laut den Abschnitten 8.6 und 8.7 sofort und ohne Takt wirken.
+
+In Testfällen für Schaltwerke kann in der Spalte des Takts statt 0 oder 1 der Buchstabe C stehen. Digital erzeugt dann einen vollständigen Taktimpuls und prüft die Ausgänge danach; so verwenden es etwa die Beispielschaltungen examples/sequential/D-MS.dig und Counter-D.dig von Digital. Weil ein solcher Impuls beide Flanken enthält, unterscheidet er nicht zwischen steigender und fallender Flanke. Wollen Sie die Flanke prüfen, schreiben Sie den Takt Zeile für Zeile als 0 und 1. Ein X in einer Ausgangsspalte bedeutet, dass der Wert nicht geprüft wird, etwa vor der ersten Flanke.
+:::
+
+## Zusammenfassung
+
+- Master-Slave: zwei Latches in entgegengesetzten Taktphasen → Übernahme an der Flanke
+- Rücksetzen asynchron (sofort) oder synchron (an der Flanke)
+- D: $Q^+ = D$, JK: $Q^+ = (J \wedge \overline{Q}) \vee (\overline{K} \wedge Q)$, T: $Q^+ = T \oplus Q$
+- T-Flip-Flop mit $T = 1$: Frequenzteiler durch 2
+- Zeitfenster $t_\mathrm{su}$, $t_\mathrm{h}$; Verletzung → unbestimmt, metastabil
+- $T \geq t_\mathrm{co} + t_\mathrm{SN,max} + t_\mathrm{su}$ und $t_\mathrm{co} + t_\mathrm{SN,min} \geq t_\mathrm{h}$
+
+::: notes
+Fassen wir zusammen. Ein flankengesteuertes Flip-Flop entsteht aus zwei D-Latches, die in entgegengesetzten Taktphasen transparent sind. Der Master folgt dem Eingang, solange der Slave geschlossen ist; an der aktiven Flanke tauschen sie die Rollen, und der Ausgang übernimmt den Wert unmittelbar vor der Flanke. Für einen definierten Anfangszustand gibt es asynchrones Rücksetzen, das sofort wirkt, und synchrones Rücksetzen über ein Gatter vor dem Dateneingang, das erst an der nächsten Flanke wirkt.
+
+Flip-Flops beschreibt man mit charakteristischen Gleichungen für den Zustand nach der nächsten aktiven Flanke. Das JK-Flip-Flop setzt mit $J$, setzt mit $K$ zurück und schaltet mit $J = K = 1$ um; das T-Flip-Flop schaltet mit $T = 1$ um und halbiert dann die Taktfrequenz. Im Zeitablaufdiagramm wendet man die Gleichung an jeder aktiven Flanke an und hält den Zustand dazwischen.
+
+Reale Flip-Flops verlangen, dass sich der Eingang im Fenster von $t_\mathrm{su}$ vor bis $t_\mathrm{h}$ nach der Flanke nicht ändert, und liefern den neuen Wert erst nach $t_\mathrm{co}$. Wird das Fenster verletzt, ist der Zustand unbestimmt und das Flip-Flop möglicherweise metastabil; asynchrone Eingänge synchronisiert man deshalb mit zwei Flip-Flops ein. Aus den Zeiten folgen die Setup-Bedingung, die die Taktfrequenz begrenzt, und die Hold-Bedingung, die von der Taktfrequenz unabhängig ist.
+
+Prüfen Sie sich anhand der Lernziele: Können Sie Zeitablaufdiagramme für D-, JK- und T-Flip-Flops bestimmen, das Master-Slave-Prinzip erklären und Setup- und Hold-Verletzungen erkennen?
+:::
+
+## Selbststudium bis Termin 10
+
+Übungsblatt 9, Aufgaben 4–6 (ca. 1 h, dazu ca. 1 h Nacharbeit):
+
+- 4 Prüfungsnah: D-, JK- und T-Flip-Flop am gemeinsamen Takt mit Rücksetzen
+- 5 Höchste Taktfrequenz eines Addierers zwischen zwei Registern
+- 6 Digital: Master-Slave-Flip-Flop und T-Flip-Flop aus D-Flip-Flop und XOR
+
+Formelsammlung: Gleichungen der Flip-Flops, Setup- und Hold-Bedingung
+
+::: notes
+Für das Selbststudium bis Termin 10 sind die Aufgaben 4 bis 6 des Übungsblatts 9 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Drei Flip-Flops verschiedenen Typs hängen am selben Takt und an einem gemeinsamen asynchronen Rücksetzeingang, und Sie bestimmen alle drei Ausgänge in einem Zeitablaufdiagramm. In Aufgabe 5 berechnen Sie die höchste Taktfrequenz eines Ripple-Carry-Addierers zwischen zwei Registern und prüfen die Hold-Bedingung; dabei brauchen Sie die Laufzeitformel aus Termin 6. In Aufgabe 6 bauen Sie in Digital ein Master-Slave-Flip-Flop aus Ihren D-Latches von Übungsblatt 8 und ein T-Flip-Flop aus einem D-Flip-Flop und einem XOR-Gatter und prüfen beide mit Testfällen.
+
+Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie. Zu Beginn von Termin 10 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um die Funktionstabellen und charakteristischen Gleichungen von D-, JK- und T-Flip-Flop, die Definitionen von $t_\mathrm{su}$, $t_\mathrm{h}$ und $t_\mathrm{co}$ sowie die Setup- und die Hold-Bedingung. Zum Nachlesen eignen sich bei Fricke die Kapitel „Asynchrone Schaltwerke“ und „Synchrone Schaltwerke“, bei Gehrke/Winzker das Kapitel „Sequenzielle Schaltungen“.
+:::
+
+## Ausblick auf Termin 10
+
+- Der Quarz einer Armbanduhr schwingt mit $32\,768\,\mathrm{Hz}$. Wie entsteht daraus ein Sekundentakt?
+- Register und Schieberegister
+- Asynchrone und synchrone Zähler
+
+::: notes
+In Termin 10 setzen wir Flip-Flops zu größeren Bausteinen zusammen. Die Einstiegsfrage: Der Schwingquarz einer Armbanduhr schwingt mit $32\,768\,\mathrm{Hz}$. Wie kann eine Schaltung daraus einen Takt mit einem Impuls pro Sekunde gewinnen? Überlegen Sie, was Sie heute über den Frequenzteiler gelernt haben, und betrachten Sie die Zahl genau.
+
+Danach geht es um Register, die mehrere Bits gemeinsam speichern, und um Schieberegister, die Bits Takt für Takt weiterreichen. Den Schwerpunkt bilden Zähler: asynchrone Zähler aus hintereinandergeschalteten Frequenzteilern und synchrone Zähler, die Sie mit Zustandstabelle und KV-Diagrammen entwerfen. Dabei brauchen Sie die charakteristischen Gleichungen von heute.
+:::

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img">
+<title>Register, Schaltnetz und Register am gemeinsamen Takt</title>
+<desc>Von links nach rechts: ein Register mit Takteingang C1 und Dreieck, ein Block Schaltnetz und ein zweites Register mit Takteingang C1 und Dreieck. Breite Leitungen führen vom Ausgang des ersten Registers in das Schaltnetz und von dort in das zweite Register. Der Takt C verzweigt an einem Punkt zu beiden Registern.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="1000" height="300" fill="#FFFFFF"/>
+<polyline class="wire" points="60.0,250.0 620.0,250.0 620.0,160.0 680.0,160.0"/>
+<polyline class="wire" points="100.0,250.0 100.0,160.0 140.0,160.0"/>
+<polyline class="bus" points="60.0,90.0 140.0,90.0"/>
+<polyline class="bus" points="290.0,90.0 400.0,90.0"/>
+<polyline class="bus" points="570.0,90.0 680.0,90.0"/>
+<polyline class="bus" points="830.0,90.0 920.0,90.0"/>
+<rect class="blk" x="140.0" y="50.0" width="150.0" height="140.0" rx="6"/>
+<text x="215.0" y="127.6" font-size="21" text-anchor="middle" font-weight="600">Register</text>
+<rect class="blk" x="680.0" y="50.0" width="150.0" height="140.0" rx="6"/>
+<text x="755.0" y="127.6" font-size="21" text-anchor="middle" font-weight="600">Register</text>
+<rect class="blk" x="400.0" y="50.0" width="170.0" height="80.0" rx="6"/>
+<text x="485.0" y="97.6" font-size="21" text-anchor="middle" font-weight="600">Schaltnetz</text>
+<circle class="dot" cx="100.0" cy="250.0" r="5"/>
+<polygon points="140.0,152.0 156.0,160.0 140.0,168.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="166.0" y="167.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="680.0,152.0 696.0,160.0 680.0,168.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="706.0" y="167.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text x="48.0" y="258.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+</svg>

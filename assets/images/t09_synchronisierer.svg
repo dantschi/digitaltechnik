@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" role="img">
+<title>Zwei Flip-Flops zum Einsynchronisieren eines asynchronen Signals</title>
+<desc>Ein asynchrones Eingangssignal x führt auf den Eingang 1D eines ersten D-Flip-Flops, dessen Ausgang auf 1D eines zweiten D-Flip-Flops; dessen Ausgang ist das synchronisierte Signal. Der Takt C verzweigt an einem Punkt zu beiden Takteingängen C1 mit Dreieck.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="980" height="300" fill="#FFFFFF"/>
+<polyline class="wire" points="180.0,90.0 300.0,90.0"/>
+<polyline class="wire" points="430.0,90.0 600.0,90.0"/>
+<polyline class="wire" points="730.0,90.0 840.0,90.0"/>
+<polyline class="wire" points="180.0,260.0 520.0,260.0 520.0,160.0 600.0,160.0"/>
+<polyline class="wire" points="240.0,260.0 240.0,160.0 300.0,160.0"/>
+<rect class="blk" x="300.0" y="50.0" width="130.0" height="140.0" rx="6"/>
+<rect class="blk" x="600.0" y="50.0" width="130.0" height="140.0" rx="6"/>
+<circle class="dot" cx="240.0" cy="260.0" r="5"/>
+<text x="310.0" y="97.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<polygon points="300.0,152.0 316.0,160.0 300.0,168.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="326.0" y="167.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text style="fill: #656D76" x="365.0" y="220.0" font-size="20" text-anchor="middle" font-weight="normal">Flip-Flop 1</text>
+<text x="610.0" y="97.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<polygon points="600.0,152.0 616.0,160.0 600.0,168.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="626.0" y="167.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text style="fill: #656D76" x="665.0" y="220.0" font-size="20" text-anchor="middle" font-weight="normal">Flip-Flop 2</text>
+<text x="168.0" y="98.0" font-size="22" text-anchor="end" font-weight="600">x</text>
+<text style="fill: #656D76" x="168.0" y="124.0" font-size="18" text-anchor="end" font-weight="normal">(asynchron)</text>
+<text x="852.0" y="98.0" font-size="22" text-anchor="start" font-weight="600">x<tspan font-size="15" dy="6.6">sync</tspan></text>
+<text x="168.0" y="268.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+</svg>
