@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<link href="../assets/dhbw_logo.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-contrib/livefigures-0.8.0/livefigures.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Prof.&nbsp;Dr.-Ing. Daniel Klünder">
+  <title>Digitaltechnik – Termin 9 · Flip-Flops II und Zeitverhalten</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-fce2adffab6ea46866f61f6520ee039e.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Termin 9 · Flip-Flops II und Zeitverhalten</h1>
+  <p class="subtitle">Digitaltechnik · DHBW Stuttgart</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Prof.&nbsp;Dr.-Ing. Daniel Klünder
+</div>
+</div>
+</div>
+
+</section>
+<section id="zwei-latches-ein-nicht-gatter" class="slide level2">
+<h2>Zwei Latches, ein NICHT-Gatter</h2>
+<p>Gegeben sind zwei D-Latches, transparent, solange ihr Takteingang 1 ist, und ein NICHT-Gatter.</p>
+<p>Verschalten Sie sie so, dass die Anordnung nur bei der steigenden Flanke von <span class="math inline">\(C\)</span> einen neuen Wert von <span class="math inline">\(D\)</span> übernimmt.</p>
+<ul>
+<li>Wohin gehört das NICHT-Gatter?</li>
+<li>Woran erkennen Sie, dass Ihre Schaltung nicht nur ein Latch ist?</li>
+</ul>
+<aside class="notes">
+<p>Zu Beginn des Termins haben Sie im Wiederholungsquiz RS-Latch, D-Latch und Entprellung aufgefrischt. Die Einstiegsfrage kennen Sie aus dem Ausblick von Termin 8: Dort haben Sie das D-Flip-Flop über sein Verhalten kennengelernt. Es übernimmt den Wert von <span class="math inline">\(D\)</span> nur an der steigenden Flanke des Takts. Offen blieb, wie man ein solches Element baut, wenn alle bisherigen Speicherelemente auf Pegel reagieren.</p>
+<p>Zur Verfügung stehen zwei D-Latches wie in Termin 8. Jedes ist transparent, solange sein Takteingang 1 ist, und hält sonst seinen Wert. Dazu kommt ein NICHT-Gatter. Gesucht ist eine Verschaltung, deren Ausgang sich nur im Augenblick der steigenden Flanke ändern kann. Die zweite Frage zielt auf ein Prüfkriterium: Wie lässt sich zeigen, dass die Anordnung nicht doch während einer ganzen Taktphase durchlässig ist?</p>
+<p><em>Moderation (ca. 10 min):</em> Drei Minuten allein skizzieren, dann zu zweit vergleichen. Lassen Sie zwei oder drei Vorschläge an der Tafel zeichnen und gemeinsam prüfen, ob es eine Zeit gibt, in der beide Latches gleichzeitig transparent sind. Lösen Sie noch nicht vollständig auf; wir kommen nach dem Zeitablaufdiagramm im ersten Abschnitt darauf zurück.</p>
+<p>Zu erwarten ist zunächst die Kette aus Termin 8: zwei Latches am selben Takt hintereinander. Dann sind beide während der 1-Phase transparent, und Daten laufen durch; das kennen Sie als Taktproblem. Andere schlagen vor, das NICHT-Gatter so zu nutzen, dass aus dem Takt ein sehr kurzer Impuls entsteht, und ein einzelnes Latch nur während dieses Impulses zu öffnen. Das funktioniert unter Umständen, hängt aber von der Laufzeit des NICHT-Gatters ab und ist schwer zu beherrschen. Der Schlüssel ist, die beiden Latches in entgegengesetzten Taktphasen zu öffnen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rückblick-was-wir-aus-termin-8-brauchen" class="slide level2">
+<h2>Rückblick: Was wir aus Termin 8 brauchen</h2>
+<ul>
+<li>D-Latch: bei <span class="math inline">\(C = 1\)</span> transparent, bei <span class="math inline">\(C = 0\)</span> hält es den letzten Wert</li>
+<li>Taktproblem: Daten laufen in einer Phase durch eine Kette von Latches</li>
+<li>D-Flip-Flop: übernimmt <span class="math inline">\(D\)</span> an der steigenden Flanke; Dreieck am Takteingang</li>
+<li>RS-Latch: <span class="math inline">\(Q^+ = \overline{R} \wedge (S \vee Q)\)</span>; kritisch bei <span class="math inline">\(S = R = 1\)</span></li>
+</ul>
+<aside class="notes">
+<p>Vor dem neuen Stoff sammeln wir, was heute gebraucht wird. Das D-Latch aus Termin 8 ist zustandsgesteuert: Solange der Takt 1 ist, folgt sein Ausgang dem Eingang <span class="math inline">\(D\)</span>; fällt der Takt auf 0, hält es den Wert, den <span class="math inline">\(D\)</span> unmittelbar davor hatte. Schaltet man zwei solche Latches am selben Takt hintereinander, läuft ein neuer Wert in einer einzigen 1-Phase durch beide hindurch. Das haben wir das Taktproblem genannt.</p>
+<p>Als Abhilfe haben Sie das D-Flip-Flop kennengelernt. Es übernimmt den Wert, den <span class="math inline">\(D\)</span> unmittelbar vor der steigenden Flanke hat, und ändert seinen Ausgang zu keiner anderen Zeit. Im Schaltzeichen kennzeichnet ein Dreieck am Takteingang diese Flankensteuerung, ein Negationskreis davor die fallende Flanke.</p>
+<p>Schließlich brauchen wir die Beschreibung eines Speicherelements durch eine Gleichung für den Folgezustand. Für das RS-Latch aus NOR-Gattern lautet sie <span class="math inline">\(Q^+ = \overline{R} \wedge (S \vee Q)\)</span>; die Eingangskombination <span class="math inline">\(S = R = 1\)</span> ist kritisch. Heute stellen wir solche Gleichungen für Flip-Flops auf und lernen ein Flip-Flop kennen, bei dem die gleichzeitige Aktivierung beider Steuereingänge eine nützliche Bedeutung hat.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-9-lernweg" class="slide level2">
+<h2>Termin 9: Lernweg</h2>
+<ol type="1">
+<li>Wie man ein Flip-Flop baut: Master-Slave-Prinzip, Rücksetzen → Übung A</li>
+<li>JK- und T-Flip-Flop, charakteristische Gleichungen → Übung B</li>
+<li>Zeitverhalten realer Flip-Flops: Setup, Hold, Metastabilität → Übung C</li>
+<li>Abschluss</li>
+</ol>
+<aside class="notes">
+<p>Der Termin hat drei Abschnitte. Im ersten Abschnitt bauen wir aus zwei D-Latches ein flankengesteuertes Flip-Flop und beantworten damit die Einstiegsfrage. Dazu kommt das Rücksetzen eines Flip-Flops, das man zum Beispiel beim Einschalten braucht, einmal sofort und einmal mit dem Takt. In Übung A verfolgen Sie die inneren Signale eines Master-Slave-Flip-Flops in einem Zeitablaufdiagramm.</p>
+<p>Im zweiten Abschnitt lernen Sie das JK- und das T-Flip-Flop kennen und beschreiben alle Flip-Flop-Typen mit charakteristischen Gleichungen. Das T-Flip-Flop halbiert die Taktfrequenz; das brauchen Sie in Termin 10 für Zähler. In Übung B bestimmen Sie Zeitablaufdiagramme für JK- und T-Flip-Flops.</p>
+<p>Im dritten Abschnitt verlassen wir das ideale Modell. Reale Flip-Flops brauchen ihren Eingang in einem kurzen Zeitfenster um die Taktflanke stabil; daraus folgen Setup- und Hold-Zeit, Metastabilität und eine Grenze für die Taktfrequenz. In Übung C prüfen Sie, ob ein Signalverlauf diese Zeiten einhält.</p>
+<p>Übung A ist Aufgabe 1 des Übungsblatts 9, Übung B ist Aufgabe 2, Übung C ist Aufgabe 3. Die Aufgaben 4 bis 6 sind für das Selbststudium vorgesehen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="termin-9-lernziele" class="slide level2">
+<h2>Termin 9: Lernziele</h2>
+<p>Am Ende dieses Termins können Sie</p>
+<ul>
+<li>das Verhalten von D-, JK- und T-Flip-Flops aus Funktionstabellen bzw. charakteristischen Gleichungen in Zeitablaufdiagrammen bestimmen,</li>
+<li>das Master-Slave-Prinzip als Weg zur Flankensteuerung erklären,</li>
+<li>Setup- und Hold-Zeit in einem Zeitablaufdiagramm ablesen und Verletzungen erkennen.</li>
+</ul>
+<aside class="notes">
+<p>Das erste Lernziel ist eine typische Klausuraufgabe: Ein Zeitablaufdiagramm mit Takt und Eingängen ist gegeben, und Sie tragen den Ausgang eines oder mehrerer Flip-Flops ein. Dafür müssen Sie an jeder aktiven Flanke die Eingänge ablesen und die Funktionstabelle oder die charakteristische Gleichung anwenden. Zwischen den Flanken ändert sich nichts, außer durch ein asynchrones Rücksetzen.</p>
+<p>Das zweite Lernziel betrifft den Aufbau. Sie sollen erklären können, warum zwei D-Latches, die in entgegengesetzten Taktphasen transparent sind, zusammen ein flankengesteuertes Element ergeben, und welche Signale dabei im Inneren auftreten.</p>
+<p>Das dritte Lernziel verbindet das logische Modell mit realen Bauteilen. Sie sollen in einem Zeitablaufdiagramm erkennen, ob sich der Dateneingang zu nahe an einer Taktflanke ändert, und angeben, welche Zeit verletzt ist und was daraus für den Ausgang folgt. Außerdem schätzen Sie ab, wie schnell ein Takt höchstens sein darf.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-1-wie-man-ein-flip-flop-baut" class="slide level2">
+<h2>Abschnitt 1: Wie man ein Flip-Flop baut</h2>
+<p>Bisher: Das D-Flip-Flop ist über sein Verhalten bekannt.</p>
+<p>Frage dieses Abschnitts: Wie entsteht aus pegelgesteuerten Latches ein flankengesteuertes Flip-Flop?</p>
+<aside class="notes">
+<p>In Termin 8 haben wir das D-Flip-Flop als Baustein mit einem bestimmten Verhalten eingeführt, ohne zu klären, wie es innen aufgebaut ist. Das holen wir jetzt nach. Wir verwenden dazu nur Bausteine, die Sie schon kennen: zwei D-Latches und ein NICHT-Gatter.</p>
+<p>Wir sehen uns zuerst die Schaltung an, verfolgen dann im Zeitablaufdiagramm, welche Werte im Inneren auftreten, und beantworten damit die Einstiegsfrage. Danach betrachten wir die Variante für die fallende Flanke und erweitern das Flip-Flop um einen Rücksetzeingang. In Übung A verfolgen Sie die inneren Signale selbst.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="master-und-slave" class="slide level2">
+<h2>Master und Slave</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t09_master_slave.svg" class="fig-small" alt="Zwei D-Latches nebeneinander, links der Master, rechts der Slave, jeweils mit 1D und C1. D führt auf den Master, dessen Ausgang Q_M auf den Slave, dessen Ausgang Q ist. Der Takt C führt über ein NICHT-Gatter auf C1 des Masters und direkt auf C1 des Slaves."></p>
+<figcaption>Master-Slave-Flip-Flop aus zwei D-Latches und einem NICHT-Gatter.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Master: transparent bei <span class="math inline">\(C = 0\)</span>, Slave: transparent bei <span class="math inline">\(C = 1\)</span></li>
+<li>Nie sind beide zugleich transparent</li>
+</ul>
+<aside class="notes">
+<p>Die Schaltung besteht aus zwei D-Latches hintereinander. Das erste heißt Master, das zweite Slave; das ist die übliche, wenn auch nicht glückliche Bezeichnung. Der Dateneingang <span class="math inline">\(D\)</span> führt auf den Master, dessen Ausgang <span class="math inline">\(Q_\mathrm{M}\)</span> auf den Slave, und der Ausgang des Slaves ist der Ausgang <span class="math inline">\(Q\)</span> des ganzen Flip-Flops.</p>
+<p>Der entscheidende Unterschied zur Kette aus Termin 8 liegt am Takt. Der Slave erhält den Takt <span class="math inline">\(C\)</span> direkt und ist deshalb bei <span class="math inline">\(C = 1\)</span> transparent. Der Master erhält den Takt über das NICHT-Gatter und ist deshalb bei <span class="math inline">\(C = 0\)</span> transparent. Die beiden Latches sind also in entgegengesetzten Taktphasen durchlässig, und es gibt keine Phase, in der ein Wert von <span class="math inline">\(D\)</span> bis nach <span class="math inline">\(Q\)</span> durchlaufen kann.</p>
+<p>Dieses Prinzip heißt Master-Slave-Prinzip, die Schaltung Master-Slave-Flip-Flop. Wir schauen uns auf der nächsten Folie an, was in den beiden Taktphasen und an den Flanken geschieht.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zwei-phasen-eine-übernahme" class="slide level2">
+<h2>Zwei Phasen, eine Übernahme</h2>
+<ul>
+<li><span class="math inline">\(C = 0\)</span>: Der Master folgt <span class="math inline">\(D\)</span>, der Slave hält <span class="math inline">\(Q\)</span></li>
+<li>Steigende Flanke: Der Master schließt und hält <span class="math inline">\(D\)</span>; der Slave öffnet und gibt diesen Wert an <span class="math inline">\(Q\)</span> weiter</li>
+<li><span class="math inline">\(C = 1\)</span>: <span class="math inline">\(Q_\mathrm{M}\)</span> ist konstant, also auch <span class="math inline">\(Q\)</span>; Änderungen von <span class="math inline">\(D\)</span> erreichen nur den geschlossenen Master</li>
+<li>Fallende Flanke: Der Slave schließt, der Master öffnet; <span class="math inline">\(Q\)</span> ändert sich nicht</li>
+</ul>
+<aside class="notes">
+<p>Gehen wir eine Taktperiode durch. Solange <span class="math inline">\(C = 0\)</span> ist, ist der Master transparent, sein Ausgang <span class="math inline">\(Q_\mathrm{M}\)</span> folgt dem Eingang <span class="math inline">\(D\)</span>. Der Slave ist geschlossen und hält den Wert, den <span class="math inline">\(Q\)</span> bisher hatte. Am Ausgang ändert sich also nichts, gleich wie oft sich <span class="math inline">\(D\)</span> ändert.</p>
+<p>An der steigenden Flanke geschehen zwei Dinge zugleich. Der Master schließt und hält den Wert, den <span class="math inline">\(D\)</span> unmittelbar vor der Flanke hatte. Der Slave öffnet und gibt diesen Wert an <span class="math inline">\(Q\)</span> weiter. Genau hier ändert sich der Ausgang, und er übernimmt den Wert von <span class="math inline">\(D\)</span> unmittelbar vor der Flanke, wie es das D-Flip-Flop verlangt.</p>
+<p>Während der 1-Phase ist der Slave transparent, aber sein Eingang <span class="math inline">\(Q_\mathrm{M}\)</span> ändert sich nicht, weil der Master geschlossen ist. Ändert sich <span class="math inline">\(D\)</span> jetzt, erreicht das nur den geschlossenen Master. An der fallenden Flanke schließt der Slave und hält <span class="math inline">\(Q\)</span>, der Master öffnet wieder; der Ausgang bleibt unverändert. Insgesamt kann sich <span class="math inline">\(Q\)</span> also nur an der steigenden Flanke ändern, obwohl beide Bausteine auf Pegel reagieren.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="master-slave-im-zeitablaufdiagramm" class="slide level2">
+<h2>Master-Slave im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-1aa126b7.svg" class="livefigure"></p>
+<figcaption>Master-Slave-Flip-Flop, Anfangszustand <span class="math inline">\(Q_\mathrm{M} = Q = 0\)</span>; QM steht für <span class="math inline">\(Q_\mathrm{M}\)</span>.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das Diagramm zeigt das Master-Slave-Flip-Flop über vier Taktperioden. Die Zahlen an der Zeitachse markieren die Flanken des Takts, die steigenden liegen bei 2, 6, 10 und 14. Gatterlaufzeiten sind wie in Termin 8 vernachlässigt.</p>
+<p>In der ersten 0-Phase ist der Master transparent; <span class="math inline">\(Q_\mathrm{M}\)</span> folgt <span class="math inline">\(D\)</span> und wird 1. An der steigenden Flanke bei 2 schließt der Master mit <span class="math inline">\(Q_\mathrm{M} = 1\)</span>, der Slave öffnet, und <span class="math inline">\(Q\)</span> wird 1. Kurz darauf fällt <span class="math inline">\(D\)</span> auf 0; der Master ist geschlossen, <span class="math inline">\(Q_\mathrm{M}\)</span> und <span class="math inline">\(Q\)</span> bleiben 1. In der zweiten 0-Phase folgt <span class="math inline">\(Q_\mathrm{M}\)</span> wieder dem Eingang und ändert sich dreimal: auf 0, auf 1 und zurück auf 0. Der Ausgang <span class="math inline">\(Q\)</span> bleibt in dieser Zeit 1, denn der Slave ist geschlossen. An der Flanke bei 6 übernimmt <span class="math inline">\(Q\)</span> den letzten Wert von <span class="math inline">\(Q_\mathrm{M}\)</span>, also 0.</p>
+<p>In der dritten Periode ist <span class="math inline">\(D\)</span> am Ende der 0-Phase 0, <span class="math inline">\(Q\)</span> bleibt bei der Flanke bei 10 also 0. In der vierten 0-Phase wird <span class="math inline">\(D\)</span> zu 1, <span class="math inline">\(Q_\mathrm{M}\)</span> folgt, und an der Flanke bei 14 wird <span class="math inline">\(Q = 1\)</span>. Vergleichen Sie <span class="math inline">\(Q\)</span> mit dem D-Flip-Flop aus Termin 8: Der Ausgang ändert sich nur an steigenden Flanken und übernimmt jeweils den Wert von <span class="math inline">\(D\)</span> unmittelbar davor. Das Prüfskript zu diesem Termin bestätigt, dass beide Verläufe übereinstimmen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zurück-zur-einstiegsfrage" class="slide level2">
+<h2>Zurück zur Einstiegsfrage</h2>
+<ul>
+<li>NICHT-Gatter vor den Takteingang des ersten Latches (Master)</li>
+<li>Zweites Latch (Slave) am Takt direkt</li>
+<li>Prüfkriterium: Gibt es eine Phase, in der beide transparent sind? Nein, deshalb kein Durchlaufen</li>
+</ul>
+<aside class="notes">
+<p>Damit ist die Einstiegsfrage beantwortet. Das NICHT-Gatter gehört vor den Takteingang des ersten Latches. Dann ist dieses Latch, der Master, bei <span class="math inline">\(C = 0\)</span> transparent und das zweite, der Slave, bei <span class="math inline">\(C = 1\)</span>. Übernommen wird an der steigenden Flanke, weil dort der Master schließt und der Slave öffnet.</p>
+<p>Das Prüfkriterium aus der zweiten Frage lautet: Es darf keine Taktphase geben, in der beide Latches zugleich transparent sind. Bei der Kette aus Termin 8 waren beide in der 1-Phase offen; deshalb lief ein Wert durch. Beim Master-Slave-Prinzip sind sie abwechselnd offen. Ein Wert braucht deshalb einen Phasenwechsel, um vom Eingang zum Ausgang zu kommen, und der Ausgang kann sich nur an diesem Wechsel ändern.</p>
+<p>Die Idee mit dem kurzen Impuls aus dem NICHT-Gatter ist nicht falsch: Auch solche impulsgesteuerten Schaltungen gibt es. Sie hängen aber unmittelbar von Laufzeiten ab und sind deshalb schwerer zu entwerfen. Ganz verschwindet die Laufzeit auch beim Master-Slave-Flip-Flop nicht; darauf kommen wir im dritten Abschnitt zurück.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fallende-flanke-und-andere-bauformen" class="slide level2">
+<h2>Fallende Flanke und andere Bauformen</h2>
+<ul>
+<li>Fallende Flanke: NICHT-Gatter vor den Slave statt vor den Master</li>
+<li>Integrierte Flip-Flops verwenden auch andere Schaltungen</li>
+<li>Das Verhalten an den Anschlüssen ist dasselbe: Übernahme an der Flanke</li>
+</ul>
+<aside class="notes">
+<p>Ein Flip-Flop, das an der fallenden Flanke übernimmt, entsteht, wenn man das NICHT-Gatter vor den Slave statt vor den Master setzt. Dann ist der Master bei <span class="math inline">\(C = 1\)</span> transparent und schließt an der fallenden Flanke, während der Slave dort öffnet. Im Schaltzeichen steht dafür, wie in Termin 8, ein Negationskreis vor dem Dreieck am Takteingang. In Übung A bestimmen Sie den Ausgang beider Varianten für dieselben Signale.</p>
+<p>Eine Begriffsklärung: In älterer Literatur und bei manchen Bausteinen heißen auch zweiflankengesteuerte Schaltungen Master-Slave-Flip-Flops. Dort übernimmt der Master während <span class="math inline">\(C = 1\)</span>, und der Ausgang wechselt erst an der fallenden Flanke; ein JK-Flip-Flop dieser Bauart kann kurze Impulse an <span class="math inline">\(J\)</span> oder <span class="math inline">\(K\)</span> während <span class="math inline">\(C = 1\)</span> speichern. Im Kurs meint Master-Slave-Flip-Flop die flankengesteuerte Schaltung aus zwei D-Latches von der vorigen Folie.</p>
+<p>Das Master-Slave-Prinzip ist die anschaulichste Bauform, aber nicht die einzige. In integrierten Schaltungen gibt es weitere Schaltungen für flankengesteuerte Flip-Flops, die sich in Fläche, Geschwindigkeit und Leistungsaufnahme unterscheiden, etwa solche aus drei miteinander verriegelten RS-Latches aus NAND-Gattern. Für den Entwurf von Schaltwerken spielt der innere Aufbau meist keine Rolle: Maßgeblich ist das Verhalten an den Anschlüssen, also die Übernahme an der Flanke, und die Zeitbedingungen aus dem Datenblatt, die wir im dritten Abschnitt besprechen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rücksetzen-asynchron-oder-synchron" class="slide level2">
+<h2>Rücksetzen: asynchron oder synchron</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t09_d_ff_reset.svg" class="fig-small" alt="Schaltzeichen eines D-Flip-Flops mit den Eingängen 1D und C1 mit Dreieck, den Ausgängen Q und Q quer und einem Eingang R am unteren Rand ohne Kennziffer."></p>
+<figcaption>D-Flip-Flop mit asynchronem Rücksetzeingang R.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Asynchron: <span class="math inline">\(R = 1\)</span> setzt <span class="math inline">\(Q\)</span> sofort auf 0, unabhängig vom Takt</li>
+<li>Synchron: <span class="math inline">\(D' = D \wedge \overline{R}\)</span>, wirksam erst an der nächsten Flanke</li>
+</ul>
+<aside class="notes">
+<p>Beim Einschalten ist der Zustand eines Flip-Flops nicht festgelegt, genauso wie beim RS-Latch in Termin 8. Ein Schaltwerk braucht deshalb eine Möglichkeit, alle Flip-Flops in einen bekannten Anfangszustand zu bringen. Dafür gibt es zwei Arten des Rücksetzens.</p>
+<p>Ein asynchroner Rücksetzeingang wirkt sofort, ohne auf eine Taktflanke zu warten, und hat Vorrang vor dem Takt: Solange <span class="math inline">\(R = 1\)</span> ist, bleibt <span class="math inline">\(Q = 0\)</span>. Im Schaltzeichen trägt dieser Eingang keine Kennziffer, weil er nicht vom Takt C1 abhängt; der Dateneingang 1D dagegen schon. Entsprechend gibt es asynchrone Setzeingänge, die <span class="math inline">\(Q\)</span> sofort auf 1 legen. Viele Bausteine haben die Rücksetz- und Setzeingänge low-aktiv; das zeigt dann ein Negationskreis am Eingang an.</p>
+<p>Synchrones Rücksetzen lässt sich mit einem Gatter vor dem Dateneingang verwirklichen; manche Flip-Flop-Bausteine haben dafür auch einen eigenen Eingang. Man legt <span class="math inline">\(D' = D \wedge \overline{R}\)</span> an den Dateneingang. Ist <span class="math inline">\(R = 1\)</span>, liegt dort 0, und das Flip-Flop übernimmt diese 0 an der nächsten Flanke. Das Rücksetzen wirkt also erst mit dem Takt und nur, wenn <span class="math inline">\(R\)</span> an einer Flanke anliegt. Welche Art ein Entwurf verwendet, muss angegeben sein; das gehört zu den Festlegungen jeder Schaltwerksaufgabe.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="rücksetzen-im-zeitablaufdiagramm" class="slide level2">
+<h2>Rücksetzen im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-331b7c9d.svg" class="livefigure"></p>
+<figcaption>D-Flip-Flop mit <span class="math inline">\(D = 1\)</span>, einmal mit asynchronem, einmal mit synchronem Rücksetzen; Anfangszustand <span class="math inline">\(Q = 0\)</span>.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das Diagramm vergleicht beide Arten des Rücksetzens an einem D-Flip-Flop, an dessen Dateneingang dauerhaft 1 liegt. Ohne Rücksetzen wäre <span class="math inline">\(Q\)</span> ab der ersten steigenden Flanke bei 2 immer 1. Der Eingang <span class="math inline">\(R\)</span> ist zweimal aktiv.</p>
+<p>Der erste Impuls auf <span class="math inline">\(R\)</span> liegt in der zweiten 0-Phase und endet vor der nächsten steigenden Flanke. Mit asynchronem Rücksetzen fällt <span class="math inline">\(Q\)</span> sofort auf 0 und bleibt 0, bis die Flanke bei 6 wieder die 1 von <span class="math inline">\(D\)</span> übernimmt. Mit synchronem Rücksetzen bleibt der Impuls ohne Wirkung, denn an keiner Flanke liegt <span class="math inline">\(R = 1\)</span> an.</p>
+<p>Der zweite Impuls beginnt in der dritten 0-Phase und endet erst nach der steigenden Flanke bei 10. Asynchron fällt <span class="math inline">\(Q\)</span> sofort bei Beginn des Impulses; an der Flanke bei 10 ist <span class="math inline">\(R\)</span> noch aktiv und hat Vorrang, <span class="math inline">\(Q\)</span> bleibt 0. Synchron wird an der Flanke bei 10 die 0 von <span class="math inline">\(D' = D \wedge \overline{R}\)</span> übernommen, <span class="math inline">\(Q\)</span> fällt also erst dort. In beiden Fällen kehrt <span class="math inline">\(Q\)</span> an der Flanke bei 14 auf 1 zurück. Merken Sie sich: Asynchron wirkt sofort, synchron nur an einer Flanke.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-master-slave-und-rücksetzen" class="slide level2">
+<h2>Kurzcheck: Master-Slave und Rücksetzen</h2>
+<ul>
+<li>Master-Slave-Flip-Flop (steigende Flanke), <span class="math inline">\(C = 0\)</span>: Was tun <span class="math inline">\(Q_\mathrm{M}\)</span> und <span class="math inline">\(Q\)</span>, wenn sich <span class="math inline">\(D\)</span> zweimal ändert?</li>
+<li>Ein Flip-Flop soll beim Einschalten sofort 0 liefern, auch wenn der Takt noch nicht läuft. Asynchrones oder synchrones Rücksetzen?</li>
+</ul>
+<aside class="notes">
+<p>Der Kurzcheck dauert etwa drei Minuten. Erste Frage: Bei <span class="math inline">\(C = 0\)</span> ist der Master transparent, <span class="math inline">\(Q_\mathrm{M}\)</span> folgt <span class="math inline">\(D\)</span> und ändert sich also ebenfalls zweimal. Der Slave ist geschlossen, <span class="math inline">\(Q\)</span> bleibt unverändert. Ein typischer Fehler ist, dem Ausgang <span class="math inline">\(Q\)</span> die Änderungen von <span class="math inline">\(D\)</span> zuzuschreiben, weil „irgendein Latch transparent ist“. Entscheidend ist, dass das transparente Latch nicht das am Ausgang ist.</p>
+<p>Zweite Frage: Asynchrones Rücksetzen. Synchrones Rücksetzen wirkt erst an einer Taktflanke; läuft der Takt noch nicht, etwa weil der Taktgenerator erst anschwingt, bleibt der Zustand unbestimmt. Ein asynchroner Rücksetzeingang legt den Zustand sofort fest. In der Praxis wird ein solches Rücksetzsignal beim Einschalten von einer eigenen Schaltung erzeugt; synchrones Rücksetzen verwendet man dagegen gern im laufenden Betrieb, weil es mit dem Takt im Gleichschritt bleibt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-a-master-slave-flip-flop" class="slide level2">
+<h2>Übung A: Master-Slave-Flip-Flop</h2>
+<p><strong>Übungsblatt 9, Aufgabe 1</strong> · Bearbeitung 14 min · Besprechung 6 min</p>
+<p><span class="math inline">\(C\)</span> und <span class="math inline">\(D\)</span> über vier Taktperioden gegeben, Anfangszustand <span class="math inline">\(Q_\mathrm{M} = Q = 0\)</span></p>
+<ol type="a">
+<li><span class="math inline">\(Q_\mathrm{M}\)</span> und <span class="math inline">\(Q\)</span> des Master-Slave-Flip-Flops</li>
+<li>Zu welchen Zeitpunkten kann sich <span class="math inline">\(Q\)</span> ändern? Begründung</li>
+<li>Variante für die fallende Flanke: Schaltung und <span class="math inline">\(Q\)</span></li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzeln bearbeiten, nach Teil a) mit der Nachbarin oder dem Nachbarn vergleichen. In a) wenden Sie das D-Latch aus Termin 8 zweimal an, einmal mit negiertem Takt; in b) verallgemeinern Sie die Beobachtung; in c) übertragen Sie das Prinzip auf die andere Flanke.</p>
+<p><em>Musterlösung:</em> Die steigenden Flanken liegen bei 2, 6, 10 und 14, die fallenden bei 4, 8 und 12. a) <span class="math inline">\(Q_\mathrm{M}\)</span> folgt in den 0-Phasen dem Eingang und hält in den 1-Phasen. Am Ende der 0-Phasen ist <span class="math inline">\(D\)</span> der Reihe nach 0, 1, 1 und 0; diese Werte übernimmt <span class="math inline">\(Q\)</span> an den steigenden Flanken. <span class="math inline">\(Q\)</span> ist also 0 bis 6, 1 von 6 bis 14 und 0 ab 14. b) <span class="math inline">\(Q\)</span> ist der Ausgang des Slaves; er ändert sich nur, wenn der Slave transparent ist und sein Eingang <span class="math inline">\(Q_\mathrm{M}\)</span> sich ändert. Während <span class="math inline">\(C = 1\)</span> ist der Master geschlossen, <span class="math inline">\(Q_\mathrm{M}\)</span> also konstant. Folglich kann sich <span class="math inline">\(Q\)</span> nur im Augenblick der steigenden Flanke ändern. c) NICHT-Gatter vor den Slave: Der Master ist bei <span class="math inline">\(C = 1\)</span> transparent, der Slave bei <span class="math inline">\(C = 0\)</span>. Übernommen wird der Wert von <span class="math inline">\(D\)</span> am Ende der 1-Phasen, an den fallenden Flanken bei 4, 8 und 12 also 1, 0 und 0. <span class="math inline">\(Q\)</span> ist 0 bis 4, 1 von 4 bis 8 und 0 ab 8.</p>
+<p><em>Typische Fehler:</em> <span class="math inline">\(Q\)</span> während der 1-Phasen dem Eingang <span class="math inline">\(D\)</span> folgen lassen, als wäre das Flip-Flop ein Latch; <span class="math inline">\(Q_\mathrm{M}\)</span> in den 1-Phasen ändern; in c) das NICHT-Gatter an beide Latches setzen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-2-jk--und-t-flip-flop" class="slide level2">
+<h2>Abschnitt 2: JK- und T-Flip-Flop</h2>
+<p>Bisher: D-Flip-Flop, <span class="math inline">\(Q^+ = D\)</span>.</p>
+<p>Frage dieses Abschnitts: Welche weiteren Flip-Flop-Typen gibt es, und wie beschreibt man sie einheitlich?</p>
+<aside class="notes">
+<p>Das D-Flip-Flop speichert einfach den Wert von <span class="math inline">\(D\)</span>. In diesem Abschnitt lernen Sie zwei weitere Typen kennen. Das JK-Flip-Flop verhält sich wie ein flankengesteuertes RS-Flip-Flop, gibt aber der Kombination, bei der beide Steuereingänge aktiv sind, eine nützliche Bedeutung. Das T-Flip-Flop schaltet bei jeder Flanke um oder hält seinen Wert.</p>
+<p>Für alle Typen verwenden wir eine einheitliche Beschreibung, die charakteristische Gleichung. Sie gibt den Zustand nach der nächsten aktiven Flanke als Funktion der Eingänge und des aktuellen Zustands an. Am Ende steht eine Übersicht, und in Übung B bestimmen Sie Zeitablaufdiagramme.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="charakteristische-gleichung" class="slide level2">
+<h2>Charakteristische Gleichung</h2>
+<ul>
+<li><span class="math inline">\(Q\)</span>: Zustand vor der aktiven Flanke, <span class="math inline">\(Q^+\)</span>: Zustand nach der Flanke</li>
+<li>Charakteristische Gleichung: <span class="math inline">\(Q^+\)</span> als Funktion der Eingänge und von <span class="math inline">\(Q\)</span></li>
+<li>D-Flip-Flop: <span class="math inline">\(Q^+ = D\)</span></li>
+<li>Zwischen den Flanken gilt <span class="math inline">\(Q\)</span> unverändert</li>
+</ul>
+<aside class="notes">
+<p>Bei Latches haben wir in Termin 8 mit <span class="math inline">\(Q^+\)</span> den Zustand bezeichnet, der sich nach Abklingen der Laufzeiten einstellt. Bei Flip-Flops ist der Zeitpunkt der Änderung durch den Takt bestimmt. <span class="math inline">\(Q^+\)</span> ist deshalb der Zustand unmittelbar nach der nächsten aktiven Flanke, <span class="math inline">\(Q\)</span> der Zustand davor; die Eingänge werden unmittelbar vor der Flanke ausgewertet.</p>
+<p>Die charakteristische Gleichung beschreibt, wie <span class="math inline">\(Q^+\)</span> von den Eingängen und vom aktuellen Zustand abhängt. Sie ist eine gewöhnliche Schaltfunktion, die Sie mit den Mitteln aus den Terminen 4 und 5 aufstellen und vereinfachen können. Für das D-Flip-Flop ist sie besonders einfach: <span class="math inline">\(Q^+ = D\)</span>, der alte Zustand spielt keine Rolle.</p>
+<p>Die charakteristische Gleichung gilt nur an den aktiven Flanken. Dazwischen bleibt der Zustand unverändert, gleich was an den Eingängen geschieht; einzige Ausnahme sind asynchrone Setz- und Rücksetzeingänge. In der Literatur finden Sie dafür auch die Schreibweisen <span class="math inline">\(Q_{n+1}\)</span> und <span class="math inline">\(Q^{n+1}\)</span>, wobei <span class="math inline">\(n\)</span> die Taktperiode zählt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="jk-flip-flop" class="slide level2">
+<h2>JK-Flip-Flop</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(J\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(Q^+\)</span></th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(Q\)</span></td>
+<td>Speichern</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td>Rücksetzen</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td>Setzen</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(\overline{Q}\)</span></td>
+<td>Umschalten</td>
+</tr>
+</tbody>
+</table>
+<p>Wie ein flankengesteuertes RS-Flip-Flop mit <span class="math inline">\(J\)</span> als Setz- und <span class="math inline">\(K\)</span> als Rücksetzeingang, aber <span class="math inline">\(J = K = 1\)</span> schaltet um</p>
+<aside class="notes">
+<p>Das JK-Flip-Flop hat neben dem Takt zwei Steuereingänge, <span class="math inline">\(J\)</span> und <span class="math inline">\(K\)</span>. Mit <span class="math inline">\(J = K = 0\)</span> speichert es, mit <span class="math inline">\(J = 1\)</span> und <span class="math inline">\(K = 0\)</span> wird es an der Flanke gesetzt, mit <span class="math inline">\(J = 0\)</span> und <span class="math inline">\(K = 1\)</span> zurückgesetzt. So weit entspricht es einem flankengesteuerten RS-Flip-Flop mit <span class="math inline">\(J\)</span> als Setz- und <span class="math inline">\(K\)</span> als Rücksetzeingang.</p>
+<p>Der Unterschied liegt in der letzten Zeile. Beim RS-Latch war die Kombination beider aktiver Eingänge kritisch. Beim JK-Flip-Flop hat sie eine nützliche Bedeutung: Mit <span class="math inline">\(J = K = 1\)</span> schaltet das Flip-Flop an der Flanke um, aus 0 wird 1 und aus 1 wird 0. Englisch heißt das toggle. Die Buchstaben J und K haben keine allgemein anerkannte Bedeutung; manche Bücher bieten Merkhilfen an.</p>
+<p>JK-Flip-Flops waren früher als einzelne Bausteine verbreitet, weil sich mit ihnen in Zählern und Steuerungen Gatter einsparen ließen. In heutigen integrierten Schaltungen und FPGAs ist das D-Flip-Flop der Standard, und ein JK-Verhalten wird bei Bedarf aus einem D-Flip-Flop und Gattern gebildet. Das JK-Flip-Flop bleibt aber ein gutes Beispiel dafür, wie man aus einer Funktionstabelle eine charakteristische Gleichung gewinnt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="gleichung-des-jk-flip-flops" class="slide level2">
+<h2>Gleichung des JK-Flip-Flops</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t09_jk_kv.svg" class="fig-small" alt="KV-Diagramm für J, K und Q mit Einsen in den Feldern 1, 4, 5 und 6; Block 4 und 6 für J und nicht Q, Block 1 und 5 für nicht K und Q."></p>
+<figcaption>KV-Diagramm von <span class="math inline">\(Q^+\)</span> in Abhängigkeit von <span class="math inline">\(J\)</span>, <span class="math inline">\(K\)</span> und <span class="math inline">\(Q\)</span>.</figcaption>
+</figure>
+</div>
+<p><span class="math display">\[Q^+ = (J \wedge \overline{Q}) \vee (\overline{K} \wedge Q)\]</span></p>
+<aside class="notes">
+<p>Aus der Funktionstabelle wird eine Wahrheitstabelle mit drei Eingängen, <span class="math inline">\(J\)</span>, <span class="math inline">\(K\)</span> und dem aktuellen Zustand <span class="math inline">\(Q\)</span>. Die Zeile <span class="math inline">\(J = K = 0\)</span> liefert <span class="math inline">\(Q^+ = Q\)</span>, also 0 für <span class="math inline">\(Q = 0\)</span> und 1 für <span class="math inline">\(Q = 1\)</span>; entsprechend liefert <span class="math inline">\(J = K = 1\)</span> den negierten Wert. Insgesamt ist <span class="math inline">\(Q^+\)</span> in den Feldern 1, 4, 5 und 6 gleich 1, mit <span class="math inline">\(J\)</span> als höchstem Stellenwert.</p>
+<p>Im KV-Diagramm aus Termin 5 lassen sich die Einsen mit zwei Zweierblöcken überdecken. Der Block aus den Feldern 4 und 6 liegt dort, wo <span class="math inline">\(J = 1\)</span> und <span class="math inline">\(Q = 0\)</span> ist; das ergibt <span class="math inline">\(J \wedge \overline{Q}\)</span>. Der Block aus den Feldern 1 und 5 liegt bei <span class="math inline">\(K = 0\)</span> und <span class="math inline">\(Q = 1\)</span>; das ergibt <span class="math inline">\(\overline{K} \wedge Q\)</span>. Die minimale disjunktive Form ist deshalb <span class="math inline">\(Q^+ = (J \wedge \overline{Q}) \vee (\overline{K} \wedge Q)\)</span>.</p>
+<p>Die Gleichung lässt sich auch in Worten lesen: Ist das Flip-Flop 0, wird es durch <span class="math inline">\(J\)</span> gesetzt; ist es 1, bleibt es 1, solange <span class="math inline">\(K\)</span> nicht zurücksetzt. Die charakteristische Gleichung ist damit eine vollständige Beschreibung des Flip-Flops; wozu sie beim Entwurf nützt, sehen Sie in Übung B.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="jk-flip-flop-im-zeitablaufdiagramm" class="slide level2">
+<h2>JK-Flip-Flop im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-beda3780.svg" class="livefigure"></p>
+<figcaption>JK-Flip-Flop mit steigender Flanke, Anfangszustand <span class="math inline">\(Q = 0\)</span>.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das Diagramm zeigt sechs Taktperioden; die steigenden Flanken liegen bei 1, 3, 5, 7, 9 und 11. Die Eingänge ändern sich nur in den 0-Phasen, an jeder Flanke ist also eindeutig, welche Werte gelten. Für jede Flanke lesen wir <span class="math inline">\(J\)</span> und <span class="math inline">\(K\)</span> ab und wenden die Tabelle an.</p>
+<p>Bei 1 ist <span class="math inline">\(J = 1\)</span> und <span class="math inline">\(K = 0\)</span>: Setzen, <span class="math inline">\(Q = 1\)</span>. Bei 3 sind beide 1: Umschalten, <span class="math inline">\(Q = 0\)</span>. Bei 5 sind beide 0: Speichern, <span class="math inline">\(Q\)</span> bleibt 0. Bei 7 sind wieder beide 1: Umschalten, <span class="math inline">\(Q = 1\)</span>. Bei 9 ist <span class="math inline">\(J = 0\)</span> und <span class="math inline">\(K = 1\)</span>: Rücksetzen, <span class="math inline">\(Q = 0\)</span>. Bei 11 sind beide 1: Umschalten, <span class="math inline">\(Q = 1\)</span>.</p>
+<p>Achten Sie darauf, dass das Umschalten vom aktuellen Zustand abhängt: Bei 3 wird aus 1 eine 0, bei 7 aus 0 eine 1. Wer beim Umschalten den Wert von <span class="math inline">\(J\)</span> oder <span class="math inline">\(K\)</span> einträgt statt den negierten alten Zustand, macht einen typischen Fehler. Ebenso typisch ist, an Flanken mit <span class="math inline">\(J = K = 0\)</span> den Ausgang auf 0 zu setzen, statt den Zustand zu halten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="t-flip-flop" class="slide level2">
+<h2>T-Flip-Flop</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(T\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(Q^+\)</span></th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(Q\)</span></td>
+<td>Speichern</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><span class="math inline">\(\overline{Q}\)</span></td>
+<td>Umschalten</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><span class="math inline">\(Q^+ = T \oplus Q\)</span></li>
+<li>Aus einem JK-Flip-Flop mit <span class="math inline">\(J = K = T\)</span></li>
+</ul>
+<aside class="notes">
+<p>Das T-Flip-Flop hat neben dem Takt nur einen Steuereingang <span class="math inline">\(T\)</span>, von engl. toggle. Mit <span class="math inline">\(T = 0\)</span> speichert es, mit <span class="math inline">\(T = 1\)</span> schaltet es an der Flanke um. Die charakteristische Gleichung lautet <span class="math inline">\(Q^+ = T \oplus Q\)</span>: Bei <span class="math inline">\(T = 0\)</span> ist <span class="math inline">\(Q^+ = Q\)</span>, bei <span class="math inline">\(T = 1\)</span> ist <span class="math inline">\(Q^+ = \overline{Q}\)</span>. Das Exklusiv-Oder aus Termin 4 beschreibt also genau das bedingte Umschalten.</p>
+<p>Verbindet man beim JK-Flip-Flop beide Steuereingänge zu einem Eingang <span class="math inline">\(T\)</span>, bleiben nur die Zeilen <span class="math inline">\(J = K = 0\)</span> und <span class="math inline">\(J = K = 1\)</span> übrig, also Speichern und Umschalten. Setzt man <span class="math inline">\(J = K = T\)</span> in die Gleichung des JK-Flip-Flops ein, ergibt sich <span class="math inline">\((T \wedge \overline{Q}) \vee (\overline{T} \wedge Q) = T \oplus Q\)</span>.</p>
+<p>T-Flip-Flops sind die natürlichen Bausteine für Zähler: Im Dualsystem schaltet jede Stelle um, wenn alle niederwertigeren Stellen 1 sind. Darauf baut Termin 10 auf. Als eigener Baustein ist das T-Flip-Flop heute selten; man bildet es aus anderen Flip-Flops, etwa einem JK-Flip-Flop wie oben.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="t-flip-flop-im-zeitablaufdiagramm" class="slide level2">
+<h2>T-Flip-Flop im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-46d24b2e.svg" class="livefigure"></p>
+<figcaption>T-Flip-Flop mit steigender Flanke, Anfangszustand <span class="math inline">\(Q = 0\)</span>.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das T-Flip-Flop erhält über sechs Taktperioden dasselbe Signal wie vorhin <span class="math inline">\(J\)</span>. An den steigenden Flanken bei 1, 3, 5, 7, 9 und 11 hat <span class="math inline">\(T\)</span> die Werte 1, 1, 0, 1, 0 und 1. Bei 1 schaltet das Flip-Flop von 0 auf 1, bei 3 zurück auf 0, bei 5 hält es die 0, bei 7 schaltet es auf 1, bei 9 hält es die 1, bei 11 schaltet es auf 0.</p>
+<p>Vergleichen Sie mit dem JK-Flip-Flop auf der vorigen Folie. Bis zur Flanke bei 7 stimmen die Verläufe überein, denn dort waren <span class="math inline">\(J\)</span> und <span class="math inline">\(K\)</span> entweder gleich, beide 0 oder beide 1, oder <span class="math inline">\(J\)</span> war 1 bei <span class="math inline">\(Q = 0\)</span>. Bei 9 unterscheiden sie sich: Das JK-Flip-Flop wurde dort zurückgesetzt, das T-Flip-Flop hält seinen Wert. Bei einem T-Flip-Flop lässt sich der Zustand allein über <span class="math inline">\(T\)</span> nicht gezielt auf 0 oder 1 bringen; dafür braucht man einen Rücksetzeingang oder die Kenntnis des aktuellen Zustands.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="frequenzteiler-durch-2" class="slide level2">
+<h2>Frequenzteiler durch 2</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t09_frequenzteiler.svg" class="fig-small" alt="Links ein T-Flip-Flop, dessen Eingang 1T an der Konstante 1 liegt, Takt C an C1, Ausgang Q. Rechts ein D-Flip-Flop, dessen Ausgang Q quer auf 1D zurückgeführt ist, Takt C an C1, Ausgang Q."></p>
+<figcaption>Links T-Flip-Flop mit T = 1, rechts D-Flip-Flop mit Rückführung von Q quer auf D.</figcaption>
+</figure>
+</div>
+<ul>
+<li><span class="math inline">\(T = 1\)</span>: Umschalten bei jeder steigenden Flanke</li>
+<li>Gleiches Verhalten: D-Flip-Flop mit <span class="math inline">\(D = \overline{Q}\)</span></li>
+<li><span class="math inline">\(Q\)</span> hat die halbe Frequenz des Takts</li>
+</ul>
+<aside class="notes">
+<p>Legt man an ein T-Flip-Flop dauerhaft <span class="math inline">\(T = 1\)</span>, schaltet es bei jeder steigenden Flanke um. Dasselbe Verhalten erhält man mit einem D-Flip-Flop, dessen negierter Ausgang auf den Dateneingang zurückgeführt ist: Mit <span class="math inline">\(D = \overline{Q}\)</span> wird an jeder Flanke die Negation des alten Zustands übernommen. Diese Schaltung kennen Sie aus dem letzten Kurzcheck von Termin 8. Im Gegensatz zum D-Latch mit derselben Rückführung, das während <span class="math inline">\(C = 1\)</span> schwingt, schaltet das Flip-Flop genau einmal je Taktperiode um.</p>
+<p>Weil der Ausgang nur an den steigenden Flanken umschaltet, dauert eine volle Periode von <span class="math inline">\(Q\)</span>, also eine 1-Phase und eine 0-Phase, zwei Taktperioden. Die Frequenz von <span class="math inline">\(Q\)</span> ist deshalb halb so groß wie die Taktfrequenz: Bei <span class="math inline">\(f = 10\,\mathrm{kHz}\)</span> liefert <span class="math inline">\(Q\)</span> ein Rechtecksignal mit <span class="math inline">\(5\,\mathrm{kHz}\)</span>. Unabhängig vom Tastverhältnis des Takts hat dieses Ausgangssignal ein Tastverhältnis von 50 %, wenn die Verzögerungen bei beiden Umschaltrichtungen gleich sind.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="frequenzteiler-im-zeitablaufdiagramm" class="slide level2">
+<h2>Frequenzteiler im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-bab00b3f.svg" class="livefigure"></p>
+<figcaption>T-Flip-Flop mit <span class="math inline">\(T = 1\)</span>, Anfangszustand <span class="math inline">\(Q = 0\)</span>.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das Diagramm zeigt den Frequenzteiler über sechs Taktperioden. An jeder steigenden Flanke, bei 1, 3, 5, 7, 9 und 11, wechselt <span class="math inline">\(Q\)</span> seinen Wert. Zwischen zwei Wechseln von <span class="math inline">\(Q\)</span> liegt eine volle Taktperiode; eine Periode von <span class="math inline">\(Q\)</span> umfasst zwei Taktperioden.</p>
+<p>Schaltet man einen zweiten Frequenzteiler dahinter, dessen Takt der Ausgang des ersten ist, erhält man ein Viertel der Taktfrequenz, mit einem dritten ein Achtel und so weiter. Die Ausgänge einer solchen Kette bilden zugleich einen Zähler im Dualcode; ob er vorwärts oder rückwärts zählt, hängt davon ab, welche Flanke die nächste Stufe auslöst. Wie das genau funktioniert und welche Probleme dabei entstehen, ist Thema von Termin 10.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="flip-flop-typen-im-überblick" class="slide level2">
+<h2>Flip-Flop-Typen im Überblick</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t09_symbole.svg" alt="Vier Schaltzeichen nebeneinander, jeweils mit Ausgängen Q und Q quer mit Negationskreis: D-Flip-Flop mit 1D und C1 mit Dreieck; dasselbe mit Negationskreis vor dem Dreieck; JK-Flip-Flop mit 1J, C1 mit Dreieck und 1K; T-Flip-Flop mit 1T und C1 mit Dreieck."></p>
+<figcaption>Schaltzeichen: D-Flip-Flop mit steigender und fallender Flanke, JK- und T-Flip-Flop.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Die Folie zeigt die Schaltzeichen der Typen. Alle sind hier flankengesteuert, erkennbar am Dreieck am Takteingang; die Kennziffer 1 verknüpft die Steuereingänge 1D, 1J, 1K und 1T mit dem Takteingang C1. Ein Negationskreis vor dem Dreieck bedeutet die fallende Flanke, ein Negationskreis an einem Ausgang dessen Negation.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="charakteristische-gleichungen-im-überblick" class="slide level2">
+<h2>Charakteristische Gleichungen im Überblick</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 63%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Typ</th>
+<th>Charakteristische Gleichung</th>
+<th>Verwendung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D</td>
+<td><span class="math inline">\(Q^+ = D\)</span></td>
+<td>Register, Standard</td>
+</tr>
+<tr class="even">
+<td>JK</td>
+<td><span class="math inline">\(Q^+ = (J \wedge \overline{Q}) \vee (\overline{K} \wedge Q)\)</span></td>
+<td>früher Zähler, Steuerungen</td>
+</tr>
+<tr class="odd">
+<td>T</td>
+<td><span class="math inline">\(Q^+ = T \oplus Q\)</span></td>
+<td>Zähler, Frequenzteiler</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Das D-Flip-Flop ist der Standard, aus ihm bestehen Register und praktisch alle Schaltwerke in heutigen integrierten Schaltungen. Die anderen Typen lassen sich aus ihm und wenigen Gattern bilden; wie, überlegen Sie im Kurzcheck und in Übung B. Ein flankengesteuertes RS-Flip-Flop gibt es ebenfalls; in Digital heißt es „RS-FlipFlop, getaktet“. Es verhält sich für <span class="math inline">\(S \wedge R = 0\)</span> wie das RS-Latch, wertet seine Eingänge aber nur an der Flanke aus. Für <span class="math inline">\(S = R = 1\)</span> an der Flanke nimmt es laut Dokumentation von Digital 0.31, Abschnitt 8.2, einen zufälligen Zustand an.</p>
+<p>Für Zeitablaufdiagramme gilt bei allen Typen dasselbe Vorgehen: An jeder aktiven Flanke die Eingänge unmittelbar davor ablesen, die Gleichung oder Tabelle mit dem aktuellen Zustand anwenden und den neuen Zustand bis zur nächsten Flanke eintragen; asynchrone Eingänge gesondert beachten.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-jk-und-t" class="slide level2">
+<h2>Kurzcheck: JK und T</h2>
+<ul>
+<li>JK-Flip-Flop mit <span class="math inline">\(Q = 1\)</span>; an zwei aufeinanderfolgenden Flanken ist <span class="math inline">\(J = K = 1\)</span>. Welchen Wert hat <span class="math inline">\(Q\)</span> danach?</li>
+<li>Welche Ansteuerung <span class="math inline">\(J\)</span>, <span class="math inline">\(K\)</span> macht aus einem JK-Flip-Flop ein D-Flip-Flop?</li>
+<li>Ein T-Flip-Flop mit <span class="math inline">\(T = 1\)</span> erhält einen Takt mit <span class="math inline">\(8\,\mathrm{MHz}\)</span>. Frequenz an <span class="math inline">\(Q\)</span>?</li>
+</ul>
+<aside class="notes">
+<p>Der Kurzcheck dauert etwa drei Minuten. Erste Frage: Zweimal Umschalten führt zurück zum Ausgangswert, <span class="math inline">\(Q = 1\)</span>. Wer mit <span class="math inline">\(J = K = 1\)</span> „setzen“ verbindet, kommt auf 1 nach der ersten Flanke und bleibt dort; das stimmt hier zufällig im Ergebnis, aber nicht im Weg, denn nach der ersten Flanke ist <span class="math inline">\(Q = 0\)</span>.</p>
+<p>Zweite Frage: <span class="math inline">\(J = D\)</span> und <span class="math inline">\(K = \overline{D}\)</span>. Dann ist bei <span class="math inline">\(D = 1\)</span> die Zeile 10 aktiv und das Flip-Flop wird gesetzt, bei <span class="math inline">\(D = 0\)</span> die Zeile 01 und es wird zurückgesetzt. Die Zeilen 00 und 11 kommen nicht vor. In die Gleichung eingesetzt ergibt sich <span class="math inline">\((D \wedge \overline{Q}) \vee (D \wedge Q) = D\)</span>.</p>
+<p>Dritte Frage: <span class="math inline">\(4\,\mathrm{MHz}\)</span>. Das T-Flip-Flop mit <span class="math inline">\(T = 1\)</span> ist ein Frequenzteiler durch 2. Ein typischer Fehler ist, die Frequenz zu verdoppeln, weil der Ausgang „bei jeder Flanke etwas tut“.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-b-jk--und-t-flip-flop" class="slide level2">
+<h2>Übung B: JK- und T-Flip-Flop</h2>
+<p><strong>Übungsblatt 9, Aufgabe 2</strong> · Bearbeitung 18 min · Besprechung 7 min</p>
+<p>Steigende Flanke, Anfangszustand jeweils <span class="math inline">\(Q = 0\)</span></p>
+<ol type="a">
+<li>JK-Flip-Flop: <span class="math inline">\(Q\)</span> zu gegebenen <span class="math inline">\(C\)</span>, <span class="math inline">\(J\)</span>, <span class="math inline">\(K\)</span></li>
+<li>T-Flip-Flop: <span class="math inline">\(Q\)</span> zu gegebenen <span class="math inline">\(C\)</span>, <span class="math inline">\(T\)</span></li>
+<li>T-Flip-Flop aus einem D-Flip-Flop und einem Gatter; Begründung mit den Gleichungen</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzeln bearbeiten, nach Teil a) vergleichen. In a) und b) wenden Sie die Tabellen an jeder steigenden Flanke an; in a) kommen Störimpulse auf <span class="math inline">\(J\)</span> und <span class="math inline">\(K\)</span> zwischen den Flanken vor. In c) entwerfen Sie mit den charakteristischen Gleichungen.</p>
+<p><em>Musterlösung:</em> Die steigenden Flanken liegen bei 1, 3, 5, 7, 9 und 11. a) An den Flanken gilt der Reihe nach <span class="math inline">\(J\,K\)</span> = 11, 00, 11, 10, 11, 01. Daraus folgt <span class="math inline">\(Q\)</span> = 1 (Umschalten), 1 (Speichern), 0 (Umschalten), 1 (Setzen), 0 (Umschalten), 0 (Rücksetzen). Der Einbruch von <span class="math inline">\(J\)</span> in der dritten 1-Phase und der von <span class="math inline">\(K\)</span> in der fünften liegen zwischen zwei Flanken und bleiben ohne Wirkung. b) <span class="math inline">\(T\)</span> = 0, 1, 1, 1, 0, 1 an den Flanken; <span class="math inline">\(Q\)</span> = 0, 1, 0, 1, 1, 0. c) Gesucht ist ein Dateneingang mit <span class="math inline">\(Q^+ = T \oplus Q\)</span>. Weil für das D-Flip-Flop <span class="math inline">\(Q^+ = D\)</span> gilt, legt man <span class="math inline">\(D = T \oplus Q\)</span> an: ein XOR-Gatter mit den Eingängen <span class="math inline">\(T\)</span> und <span class="math inline">\(Q\)</span> vor dem Dateneingang.</p>
+<p>Allgemein gilt: Legt man die rechte Seite der charakteristischen Gleichung eines Flip-Flop-Typs an den Dateneingang eines D-Flip-Flops, verhält es sich wie dieser Typ. So entsteht auch ein JK-Flip-Flop aus einem D-Flip-Flop.</p>
+<p><em>Typische Fehler:</em> beim Umschalten nicht vom aktuellen Zustand ausgehen; Störimpulse zwischen den Flanken übernehmen; in c) ein ODER- oder UND-Gatter wählen; <span class="math inline">\(D = \overline{Q}\)</span> wählen, das schaltet bei jeder Flanke um und ignoriert <span class="math inline">\(T\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="abschnitt-3-zeitverhalten-realer-flip-flops" class="slide level2">
+<h2>Abschnitt 3: Zeitverhalten realer Flip-Flops</h2>
+<p>Bisher: ideales Modell, Übernahme genau an der Flanke.</p>
+<p>Frage dieses Abschnitts: Was verlangt ein reales Flip-Flop von seinen Eingängen, und was folgt daraus für die Taktfrequenz?</p>
+<aside class="notes">
+<p>Bisher haben wir angenommen, dass ein Flip-Flop den Wert unmittelbar vor der Flanke übernimmt, und dafür gesorgt, dass sich die Eingänge nie gleichzeitig mit einer Flanke ändern. Reale Flip-Flops brauchen dafür ein kleines Zeitfenster: Der Eingang muss eine Weile vor und eine Weile nach der Flanke stabil sein, und der Ausgang reagiert erst mit einer Verzögerung.</p>
+<p>In diesem Abschnitt führen wir die zugehörigen Zeiten ein, sehen am Master-Slave-Flip-Flop, woher das Zeitfenster kommt, und besprechen, was bei einer Verletzung geschieht. Danach leiten wir ab, wie schnell der Takt eines synchronen Schaltwerks höchstens sein darf. In Übung C prüfen Sie einen Signalverlauf auf Verletzungen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="setup-zeit-hold-zeit-verzögerung" class="slide level2">
+<h2>Setup-Zeit, Hold-Zeit, Verzögerung</h2>
+<ul>
+<li>Setup-Zeit <span class="math inline">\(t_\mathrm{su}\)</span>: <span class="math inline">\(D\)</span> muss mindestens so lange vor der Flanke stabil sein</li>
+<li>Hold-Zeit <span class="math inline">\(t_\mathrm{h}\)</span>: <span class="math inline">\(D\)</span> muss mindestens so lange nach der Flanke stabil bleiben</li>
+<li>Takt-Ausgangs-Verzögerung <span class="math inline">\(t_\mathrm{co}\)</span>: <span class="math inline">\(Q\)</span> ist erst so lange nach der Flanke gültig</li>
+<li>Werte aus dem Datenblatt; hier frei gewählte Beispielwerte</li>
+</ul>
+<aside class="notes">
+<p>Ein reales Flip-Flop braucht eine kurze Zeit, um den Wert seines Eingangs zu erfassen und intern festzuhalten. Damit es zuverlässig arbeitet, muss sich der Dateneingang in einem Zeitfenster um die aktive Flanke ruhig verhalten. Der Teil des Fensters vor der Flanke heißt Setup-Zeit <span class="math inline">\(t_\mathrm{su}\)</span>: So lange vor der Flanke muss <span class="math inline">\(D\)</span> seinen endgültigen Wert schon haben. Der Teil nach der Flanke heißt Hold-Zeit <span class="math inline">\(t_\mathrm{h}\)</span>: So lange nach der Flanke darf sich <span class="math inline">\(D\)</span> noch nicht ändern. Die englischen Begriffe setup time und hold time werden auch im Deutschen verwendet.</p>
+<p>Die dritte Zeit betrifft den Ausgang. Nach der Flanke dauert es die Takt-Ausgangs-Verzögerung <span class="math inline">\(t_\mathrm{co}\)</span>, von engl. clock to output, bis <span class="math inline">\(Q\)</span> den neuen Wert sicher angenommen hat. In Datenblättern heißt sie auch Verzögerungszeit oder propagation delay vom Takt zum Ausgang. Sie ist das Gegenstück zur Gatterlaufzeit <span class="math inline">\(t_\mathrm{G}\)</span> aus Termin 6, hier gemessen ab der Taktflanke.</p>
+<p>Alle drei Zeiten hängen von der Technologie, der Versorgungsspannung und der Temperatur ab und stehen im Datenblatt eines Bausteins. In unseren Beispielen verwenden wir frei gewählte, runde Werte in Nanosekunden; sie sind nicht einem bestimmten Baustein entnommen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="setup-und-hold-im-zeitablaufdiagramm" class="slide level2">
+<h2>Setup und Hold im Zeitablaufdiagramm</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../_livefigures/inline-wavedrom-a205a0b9.svg" class="livefigure"></p>
+<figcaption>Annahmen: Taktperiode <span class="math inline">\(10\,\mathrm{ns}\)</span>, <span class="math inline">\(t_\mathrm{su} = 3\,\mathrm{ns}\)</span>, <span class="math inline">\(t_\mathrm{h} = 2\,\mathrm{ns}\)</span>; Fenster = 1 markiert die Zeit, in der sich <span class="math inline">\(D\)</span> nicht ändern darf.</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>Das Diagramm zeigt drei Taktperioden mit steigenden Flanken bei 5, 15 und 25 ns. Die Zeile „Fenster“ ist kein Signal der Schaltung, sondern eine Hilfslinie: Sie ist 1 von <span class="math inline">\(t_\mathrm{su} = 3\,\mathrm{ns}\)</span> vor bis <span class="math inline">\(t_\mathrm{h} = 2\,\mathrm{ns}\)</span> nach jeder steigenden Flanke, also von 2 bis 7 ns, von 12 bis 17 ns und von 22 bis 27 ns. In diesen Zeiten darf sich <span class="math inline">\(D\)</span> nicht ändern. Die Verzögerung <span class="math inline">\(t_\mathrm{co}\)</span> ist hier nicht eingezeichnet.</p>
+<p>An der ersten Flanke ist alles in Ordnung: <span class="math inline">\(D\)</span> wechselt bei 1 ns, vor dem Fenster, und <span class="math inline">\(Q\)</span> übernimmt die 1. Vor der zweiten Flanke wechselt <span class="math inline">\(D\)</span> bei 13 ns, nur 2 ns vor der Flanke; die Setup-Zeit von 3 ns ist verletzt. Das Flip-Flop kann den alten oder den neuen Wert übernehmen oder eine Zeit lang zwischen den Pegeln verharren; wir tragen den Ausgang deshalb schraffiert ein. Nach der dritten Flanke wechselt <span class="math inline">\(D\)</span> bei 26 ns, nur 1 ns nach der Flanke; die Hold-Zeit von 2 ns ist verletzt, und der Ausgang bleibt unbestimmt.</p>
+<p>Für die Prüfung genügt eine einfache Regel: Für jede aktive Flanke prüfen, ob ein Wechsel von <span class="math inline">\(D\)</span> in das Intervall von <span class="math inline">\(t_\mathrm{su}\)</span> vor bis <span class="math inline">\(t_\mathrm{h}\)</span> nach der Flanke fällt. Liegt er davor, ist die Setup-Zeit verletzt, liegt er danach, die Hold-Zeit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="vertiefung-warum-es-ein-zeitfenster-gibt" class="slide level2">
+<h2>Vertiefung: Warum es ein Zeitfenster gibt</h2>
+<ul>
+<li>Master-Slave: Das NICHT-Gatter schließt den Master eine Gatterlaufzeit nach der Flanke</li>
+<li><span class="math inline">\(D\)</span> muss den Master durchlaufen haben, bevor er schließt → Setup</li>
+<li>Bis der Master geschlossen ist, darf sich <span class="math inline">\(D\)</span> nicht ändern → Hold</li>
+<li>Im Stufenmodell: Wechselt <span class="math inline">\(D\)</span> genau mit der Flanke, schwingt der Master</li>
+</ul>
+<aside class="notes">
+<p>Diese Folie ist eine Vertiefung, nicht prüfungsrelevant; bei Zeitmangel genügt der erste Satz. Das Zeitfenster lässt sich am Master-Slave-Flip-Flop aus Abschnitt 1 nachvollziehen, wenn man die Gatterlaufzeiten berücksichtigt. Der neue Wert von <span class="math inline">\(D\)</span> muss durch die Gatter des Masters gelaufen sein und dessen Rückführung erreicht haben, bevor der Master schließt; daher die Setup-Zeit. Außerdem schließt der Master nicht genau an der Flanke, sondern erst, wenn das NICHT-Gatter umgeschaltet hat. Bis dahin ist er noch transparent, und eine Änderung von <span class="math inline">\(D\)</span> könnte ihn noch erreichen; daher die Hold-Zeit.</p>
+<p>Wir haben das Master-Slave-Flip-Flop aus den Gattern der D-Latches von Termin 8 im Stufenmodell simuliert, also mit derselben Laufzeit <span class="math inline">\(t_\mathrm{G}\)</span> für jedes Gatter. Wechselt <span class="math inline">\(D\)</span> eine Gatterlaufzeit vor der Flanke, wird der neue Wert sicher übernommen; wechselt <span class="math inline">\(D\)</span> eine Gatterlaufzeit danach, bleibt sicher der alte. Wechselt <span class="math inline">\(D\)</span> genau mit der Flanke, erhält der Master nur einen Setzimpuls von einer Gatterlaufzeit. Das kennen Sie aus dem Kurzcheck in Termin 8: Ein so kurzer Impuls setzt ein RS-Latch nicht sicher, und im Modell schwingt der Master danach. In einer realen Schaltung bedeutet das einen unbestimmten Zustand.</p>
+<p>Die Simulation ist ein Modell mit idealisierten Laufzeiten; reale Setup- und Hold-Zeiten hängen vom inneren Aufbau und von der Technologie ab und stehen im Datenblatt. Das Prinzip aber gilt für jedes Flip-Flop: Es gibt ein Zeitfenster, in dem sich der Eingang nicht ändern darf.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="metastabilität" class="slide level2">
+<h2>Metastabilität</h2>
+<ul>
+<li>Verletzung von Setup oder Hold: Das Flip-Flop kann zwischen den Pegeln verharren</li>
+<li>Wie lange, ist nicht vorhersagbar; danach 0 oder 1, ebenfalls unvorhersehbar</li>
+<li>Folgeschaltungen können einen ungültigen Pegel verschieden deuten</li>
+</ul>
+<aside class="notes">
+<p>Wird die Setup- oder die Hold-Zeit verletzt, ist nicht nur offen, ob das Flip-Flop den alten oder den neuen Wert übernimmt. Es kann auch eine Zeit lang in einem Zustand zwischen den Logikpegeln verharren, bevor es in einen der beiden stabilen Zustände kippt. Dieses Verhalten heißt Metastabilität. Ein anschauliches Bild ist eine Kugel auf einem Hügel zwischen zwei Tälern: Sie bleibt eine Weile oben liegen, bevor ein kleiner Anstoß sie in eines der Täler rollen lässt. Wie lange sie oben bleibt und in welches Tal sie rollt, ist nicht vorhersagbar.</p>
+<p>Für eine Schaltung ist das doppelt gefährlich. Erstens kann der Ausgang länger als <span class="math inline">\(t_\mathrm{co}\)</span> ungültig sein, sodass nachfolgende Schaltnetze mit einem falschen Wert rechnen. Zweitens können verschiedene nachfolgende Gatter einen Pegel zwischen 0 und 1 unterschiedlich deuten, sodass ein Teil der Schaltung mit 0 und ein anderer mit 1 weiterarbeitet.</p>
+<p>Metastabilität lässt sich nicht vollständig ausschließen, wenn ein Eingang sich unabhängig vom Takt ändert. Man kann aber dafür sorgen, dass sie sehr selten Folgen hat. Wie, zeigt die nächste Folie. Quantitative Aussagen dazu stehen in den Datenblättern und Anwendungsschriften der Hersteller; wir bleiben hier qualitativ.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="asynchrone-eingänge-synchronisieren" class="slide level2">
+<h2>Asynchrone Eingänge synchronisieren</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="../assets/images/t09_synchronisierer.svg" class="fig-small" alt="Ein asynchrones Signal x führt auf ein erstes D-Flip-Flop, dessen Ausgang auf ein zweites; dessen Ausgang ist x_sync. Beide hängen am gemeinsamen Takt C."></p>
+<figcaption>Zwei D-Flip-Flops hintereinander für ein asynchrones Eingangssignal.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Taster, Sensoren: Wechsel unabhängig vom Takt</li>
+<li>Das erste Flip-Flop darf metastabil werden und hat eine Taktperiode Zeit</li>
+<li>Weiterverarbeitet wird nur <span class="math inline">\(x_\mathrm{sync}\)</span></li>
+</ul>
+<aside class="notes">
+<p>Ein entprellter Taster aus Termin 8 oder ein Sensorsignal ändert sich zu beliebigen Zeiten, ohne Bezug zum Takt der Schaltung. Irgendwann fällt ein solcher Wechsel in das Setup-Hold-Fenster eines Flip-Flops; das lässt sich nicht verhindern. Gefährlich wird es, wenn das Signal direkt an mehrere Flip-Flops oder Schaltnetze geht.</p>
+<p>Die übliche Abhilfe sind zwei Flip-Flops hintereinander am Takt der Schaltung. Das erste übernimmt das asynchrone Signal und darf dabei gelegentlich metastabil werden. Es hat dann eine ganze Taktperiode Zeit, sich für 0 oder 1 zu entscheiden, bevor das zweite Flip-Flop seinen Ausgang übernimmt. Die Wahrscheinlichkeit, dass es bis dahin noch nicht entschieden ist, ist sehr klein. Die übrige Schaltung verwendet nur den Ausgang des zweiten Flip-Flops, <span class="math inline">\(x_\mathrm{sync}\)</span>, der sich synchron zum Takt ändert.</p>
+<p>Der Preis ist eine Verzögerung um bis zu zwei Taktperioden, die bei einem Taster keine Rolle spielt. Das Einsynchronisieren ist eine Standardmaßnahme, die Ihnen in der Mikrocomputertechnik bei Eingangspins wieder begegnet.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="wie-schnell-darf-der-takt-sein" class="slide level2">
+<h2>Wie schnell darf der Takt sein?</h2>
+<p><img data-src="../assets/images/t09_register_schaltnetz.svg" class="fig-small" alt="Ein Register, ein Schaltnetz und ein zweites Register von links nach rechts, durch breite Leitungen verbunden; der Takt C führt zu beiden Registern."></p>
+<p><span class="math display">\[T \geq t_\mathrm{co} + t_\mathrm{SN,max} + t_\mathrm{su}\]</span></p>
+<p>Annahmen in ns: <span class="math inline">\(t_\mathrm{co} = 3\)</span>, <span class="math inline">\(t_\mathrm{SN,max} = 15\)</span>, <span class="math inline">\(t_\mathrm{su} = 2\)</span> → <span class="math inline">\(f_\mathrm{max} = 50\,\mathrm{MHz}\)</span></p>
+<aside class="notes">
+<p>Jetzt können wir die Frage aus Termin 8 beantworten, wie schnell der Takt eines synchronen Schaltwerks sein darf. Das Bild zeigt die Grundstruktur jedes synchronen Schaltwerks: Ein Register, also eine Gruppe von Flip-Flops am selben Takt, liefert Werte an ein Schaltnetz, dessen Ergebnis ein zweites Register übernimmt. Oft ist das zweite Register dasselbe wie das erste, wie bei einem Zähler.</p>
+<p>Nach einer steigenden Flanke ist der neue Wert am Ausgang des ersten Registers nach <span class="math inline">\(t_\mathrm{co}\)</span> gültig. Dann braucht das Schaltnetz im ungünstigsten Fall die Laufzeit seines längsten Pfads, <span class="math inline">\(t_\mathrm{SN,max}\)</span>, wie beim Ripple-Carry-Addierer in Termin 6. Das Ergebnis muss schließlich die Setup-Zeit vor der nächsten Flanke am zweiten Register anliegen. Die Taktperiode <span class="math inline">\(T\)</span> muss also mindestens die Summe dieser drei Zeiten sein. Die höchste zulässige Taktfrequenz ist der Kehrwert der kleinsten Periodendauer.</p>
+<p>Im Beispiel mit den angenommenen Werten <span class="math inline">\(t_\mathrm{co} = 3\,\mathrm{ns}\)</span>, <span class="math inline">\(t_\mathrm{SN,max} = 15\,\mathrm{ns}\)</span> und <span class="math inline">\(t_\mathrm{su} = 2\,\mathrm{ns}\)</span> ergibt sich <span class="math inline">\(T_\mathrm{min} = 20\,\mathrm{ns}\)</span> und <span class="math inline">\(f_\mathrm{max} = 1/(20\,\mathrm{ns}) = 50\,\mathrm{MHz}\)</span>. Wer schneller takten will, muss den längsten Pfad verkürzen, etwa mit einem schnelleren Addierer, oder das Schaltnetz durch ein weiteres Register aufteilen. Taktversatz, also ungleiche Ankunftszeiten des Takts an verschiedenen Flip-Flops, und Toleranzen der Bauteile kommen in der Praxis hinzu; wir vernachlässigen sie hier.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="die-hold-bedingung" class="slide level2">
+<h2>Die Hold-Bedingung</h2>
+<p><span class="math display">\[t_\mathrm{co} + t_\mathrm{SN,min} \geq t_\mathrm{h}\]</span></p>
+<ul>
+<li>Der neue Wert darf das nächste Register erst nach dessen Hold-Zeit erreichen</li>
+<li>Hängt nicht von der Taktfrequenz ab</li>
+<li>Schieberegister (<span class="math inline">\(t_\mathrm{SN,min} = 0\)</span>): erfüllt, wenn <span class="math inline">\(t_\mathrm{co} \geq t_\mathrm{h}\)</span></li>
+</ul>
+<aside class="notes">
+<p>Die zweite Bedingung betrifft den kürzesten Pfad. Nach einer Flanke ändern sich die Ausgänge des ersten Registers nach <span class="math inline">\(t_\mathrm{co}\)</span>, und über den kürzesten Pfad des Schaltnetzes erreicht diese Änderung das zweite Register nach <span class="math inline">\(t_\mathrm{co} + t_\mathrm{SN,min}\)</span>. Das zweite Register hat an derselben Flanke übernommen und verlangt, dass sein Eingang noch <span class="math inline">\(t_\mathrm{h}\)</span> lang stabil bleibt. Die Änderung darf also nicht früher eintreffen.</p>
+<p>Streng genommen gehört in die Setup-Bedingung der größte und in die Hold-Bedingung der kleinste Wert der Takt-Ausgangs-Verzögerung; Datenblätter geben dafür oft getrennte Werte an. Wir rechnen vereinfachend mit einem Wert <span class="math inline">\(t_\mathrm{co}\)</span>.</p>
+<p>Bemerkenswert ist, dass diese Bedingung nicht von der Taktfrequenz abhängt. Eine Verletzung der Setup-Bedingung lässt sich beheben, indem man langsamer taktet; eine Verletzung der Hold-Bedingung nicht. Sie muss im Entwurf vermieden werden, notfalls durch zusätzliche Verzögerung im kurzen Pfad.</p>
+<p>Ein wichtiger Sonderfall ist die Kette aus Flip-Flops ohne Schaltnetz dazwischen, wie in Termin 8 auf der Folie „Die Kette mit Flip-Flops“; in Termin 10 heißt sie Schieberegister. Dort ist <span class="math inline">\(t_\mathrm{SN,min} = 0\)</span>, und die Bedingung lautet <span class="math inline">\(t_\mathrm{co} \geq t_\mathrm{h}\)</span>. Darauf beruht, dass in Termin 8 das zweite Flip-Flop den alten Wert des ersten übernehmen konnte. Bei üblichen Flip-Flops derselben Bauart am selben Takt ist die Bedingung in der Regel erfüllt; maßgeblich sind die Werte im Datenblatt.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kurzcheck-zeitverhalten" class="slide level2">
+<h2>Kurzcheck: Zeitverhalten</h2>
+<ul>
+<li><span class="math inline">\(t_\mathrm{su} = 2\,\mathrm{ns}\)</span>, <span class="math inline">\(t_\mathrm{h} = 1\,\mathrm{ns}\)</span>: <span class="math inline">\(D\)</span> wechselt <span class="math inline">\(1{,}5\,\mathrm{ns}\)</span> vor der Flanke. Was gilt für <span class="math inline">\(Q\)</span>?</li>
+<li><span class="math inline">\(t_\mathrm{co} = 2\,\mathrm{ns}\)</span>, <span class="math inline">\(t_\mathrm{SN,max} = 6\,\mathrm{ns}\)</span>, <span class="math inline">\(t_\mathrm{su} = 2\,\mathrm{ns}\)</span>: höchste Taktfrequenz?</li>
+<li>Eine Schaltung verletzt die Hold-Bedingung. Hilft ein langsamerer Takt?</li>
+</ul>
+<aside class="notes">
+<p>Der Kurzcheck dauert etwa vier Minuten. Erste Frage: Der Wechsel liegt 1,5 ns vor der Flanke und damit innerhalb der Setup-Zeit von 2 ns. Die Setup-Zeit ist verletzt; <span class="math inline">\(Q\)</span> ist nach der Flanke unbestimmt, im ungünstigen Fall metastabil. Ein typischer Fehler ist die Annahme, das Flip-Flop übernehme dann eben den alten Wert.</p>
+<p>Zweite Frage: <span class="math inline">\(T_\mathrm{min} = 2 + 6 + 2 = 10\,\mathrm{ns}\)</span>, also <span class="math inline">\(f_\mathrm{max} = 100\,\mathrm{MHz}\)</span>. Wer nur die Laufzeit des Schaltnetzes berücksichtigt, kommt auf etwa 167 MHz und überschätzt die zulässige Frequenz.</p>
+<p>Dritte Frage: Nein. Die Hold-Bedingung vergleicht Zeiten nach derselben Flanke und hängt nicht von der Periodendauer ab. Man muss den kürzesten Pfad verlängern oder Flip-Flops mit kleinerer Hold-Zeit verwenden.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="übung-c-setup--und-hold-zeit-prüfen" class="slide level2">
+<h2>Übung C: Setup- und Hold-Zeit prüfen</h2>
+<p><strong>Übungsblatt 9, Aufgabe 3</strong> · Bearbeitung 14 min · Besprechung 6 min</p>
+<p>Annahmen: <span class="math inline">\(t_\mathrm{su} = 2\,\mathrm{ns}\)</span>, <span class="math inline">\(t_\mathrm{h} = 1\,\mathrm{ns}\)</span>, <span class="math inline">\(t_\mathrm{co} = 3\,\mathrm{ns}\)</span>; steigende Flanken bei 10, 20, 30, 40, 50 ns</p>
+<ol type="a">
+<li>Für jede Flanke: eingehalten, Setup oder Hold verletzt?</li>
+<li><span class="math inline">\(Q\)</span> nach jeder Flanke</li>
+<li>Ab wann ist <span class="math inline">\(Q\)</span> nach der Flanke bei 40 ns gültig?</li>
+</ol>
+<aside class="notes">
+<p><em>Ablauf:</em> Einzeln bearbeiten, dann im Plenum besprechen. Gegeben ist im Übungsblatt eine Liste der Zeitpunkte, zu denen <span class="math inline">\(D\)</span> wechselt. Für jede Flanke prüfen Sie den Abstand zum letzten Wechsel davor und zum nächsten danach.</p>
+<p><em>Musterlösung:</em> <span class="math inline">\(D\)</span> wechselt bei 6 ns auf 1, bei 19 ns auf 0, bei 30,5 ns auf 1, bei 37 ns auf 0 und bei 45 ns auf 1; vor 6 ns ist <span class="math inline">\(D = 0\)</span>, der Anfangszustand ist <span class="math inline">\(Q = 0\)</span>. a) Flanke bei 10 ns: letzter Wechsel 4 ns davor, nächster 9 ns danach, eingehalten. 20 ns: Wechsel 1 ns davor, weniger als <span class="math inline">\(t_\mathrm{su} = 2\,\mathrm{ns}\)</span>, Setup verletzt. 30 ns: letzter Wechsel 11 ns davor, aber 0,5 ns danach ein Wechsel, weniger als <span class="math inline">\(t_\mathrm{h} = 1\,\mathrm{ns}\)</span>, Hold verletzt. 40 ns: 3 ns davor, 5 ns danach, eingehalten. 50 ns: 5 ns davor, danach kein Wechsel mehr, eingehalten. b) Nach 10 ns ist <span class="math inline">\(Q = 1\)</span>, nach 20 ns und nach 30 ns unbestimmt, nach 40 ns <span class="math inline">\(Q = 0\)</span>, nach 50 ns <span class="math inline">\(Q = 1\)</span>. An der Flanke bei 40 ns legt die gültige Übernahme den Zustand wieder fest. c) Ab <span class="math inline">\(40\,\mathrm{ns} + t_\mathrm{co} = 43\,\mathrm{ns}\)</span>, sofern das Flip-Flop nicht von der vorherigen Verletzung noch metastabil ist; nach einer vollen Taktperiode ist das sehr unwahrscheinlich.</p>
+<p><em>Typische Fehler:</em> nur den Wechsel vor der Flanke prüfen und die Hold-Verletzung bei 30 ns übersehen; bei 30 ns den Wert 0 eintragen, weil <span class="math inline">\(D\)</span> vor der Flanke 0 war; in c) <span class="math inline">\(t_\mathrm{co}\)</span> vergessen.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="flip-flops-in-digital" class="slide level2">
+<h2>Flip-Flops in Digital</h2>
+<ul>
+<li>„D-FlipFlop“, „JK-FlipFlop“, „T-FlipFlop“: steigende Flanke an C</li>
+<li>Fallende Flanke: Eingang C über das Attribut „inverse Eingänge“ negieren</li>
+<li>„D-FlipFlop, asynchron“ mit Set und Clr</li>
+<li>Im Testfall bedeutet C in der Taktspalte einen ganzen Taktimpuls</li>
+</ul>
+<aside class="notes">
+<p>Im Selbststudium arbeiten Sie wieder mit Digital. Laut Dokumentation von Digital, Version 0.31, Abschnitte 8.3 bis 8.5, übernehmen die Bauteile „JK-FlipFlop“, „D-FlipFlop“ und „T-FlipFlop“ an der steigenden Flanke ihres Eingangs C; beim T-FlipFlop schaltet der Takt nur um, wenn <span class="math inline">\(T = 1\)</span> ist. Für die fallende Flanke negiert man den Takteingang über das Attribut „inverse Eingänge“. Die Varianten „JK-FlipFlop, asynchron“ und „D-FlipFlop, asynchron“ haben zusätzlich die asynchronen Eingänge Set und Clr, die laut den Abschnitten 8.6 und 8.7 sofort und ohne Takt wirken.</p>
+<p>In Testfällen für Schaltwerke kann in der Spalte des Takts statt 0 oder 1 der Buchstabe C stehen. Digital erzeugt dann einen vollständigen Taktimpuls und prüft die Ausgänge danach; so verwenden es etwa die Beispielschaltungen examples/sequential/D-MS.dig und Counter-D.dig von Digital. Weil ein solcher Impuls beide Flanken enthält, unterscheidet er nicht zwischen steigender und fallender Flanke. Wollen Sie die Flanke prüfen, schreiben Sie den Takt Zeile für Zeile als 0 und 1. Ein X in einer Ausgangsspalte bedeutet, dass der Wert nicht geprüft wird, etwa vor der ersten Flanke.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="zusammenfassung" class="slide level2">
+<h2>Zusammenfassung</h2>
+<ul>
+<li>Master-Slave: zwei Latches in entgegengesetzten Taktphasen → Übernahme an der Flanke</li>
+<li>Rücksetzen asynchron (sofort) oder synchron (an der Flanke)</li>
+<li>D: <span class="math inline">\(Q^+ = D\)</span>, JK: <span class="math inline">\(Q^+ = (J \wedge \overline{Q}) \vee (\overline{K} \wedge Q)\)</span>, T: <span class="math inline">\(Q^+ = T \oplus Q\)</span></li>
+<li>T-Flip-Flop mit <span class="math inline">\(T = 1\)</span>: Frequenzteiler durch 2</li>
+<li>Zeitfenster <span class="math inline">\(t_\mathrm{su}\)</span>, <span class="math inline">\(t_\mathrm{h}\)</span>; Verletzung → unbestimmt, metastabil</li>
+<li><span class="math inline">\(T \geq t_\mathrm{co} + t_\mathrm{SN,max} + t_\mathrm{su}\)</span> und <span class="math inline">\(t_\mathrm{co} + t_\mathrm{SN,min} \geq t_\mathrm{h}\)</span></li>
+</ul>
+<aside class="notes">
+<p>Fassen wir zusammen. Ein flankengesteuertes Flip-Flop entsteht aus zwei D-Latches, die in entgegengesetzten Taktphasen transparent sind. Der Master folgt dem Eingang, solange der Slave geschlossen ist; an der aktiven Flanke tauschen sie die Rollen, und der Ausgang übernimmt den Wert unmittelbar vor der Flanke. Für einen definierten Anfangszustand gibt es asynchrones Rücksetzen, das sofort wirkt, und synchrones Rücksetzen über ein Gatter vor dem Dateneingang, das erst an der nächsten Flanke wirkt.</p>
+<p>Flip-Flops beschreibt man mit charakteristischen Gleichungen für den Zustand nach der nächsten aktiven Flanke. Das JK-Flip-Flop setzt mit <span class="math inline">\(J\)</span>, setzt mit <span class="math inline">\(K\)</span> zurück und schaltet mit <span class="math inline">\(J = K = 1\)</span> um; das T-Flip-Flop schaltet mit <span class="math inline">\(T = 1\)</span> um und halbiert dann die Taktfrequenz. Im Zeitablaufdiagramm wendet man die Gleichung an jeder aktiven Flanke an und hält den Zustand dazwischen.</p>
+<p>Reale Flip-Flops verlangen, dass sich der Eingang im Fenster von <span class="math inline">\(t_\mathrm{su}\)</span> vor bis <span class="math inline">\(t_\mathrm{h}\)</span> nach der Flanke nicht ändert, und liefern den neuen Wert erst nach <span class="math inline">\(t_\mathrm{co}\)</span>. Wird das Fenster verletzt, ist der Zustand unbestimmt und das Flip-Flop möglicherweise metastabil; asynchrone Eingänge synchronisiert man deshalb mit zwei Flip-Flops ein. Aus den Zeiten folgen die Setup-Bedingung, die die Taktfrequenz begrenzt, und die Hold-Bedingung, die von der Taktfrequenz unabhängig ist.</p>
+<p>Prüfen Sie sich anhand der Lernziele: Können Sie Zeitablaufdiagramme für D-, JK- und T-Flip-Flops bestimmen, das Master-Slave-Prinzip erklären und Setup- und Hold-Verletzungen erkennen?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="selbststudium-bis-termin-10" class="slide level2">
+<h2>Selbststudium bis Termin 10</h2>
+<p>Übungsblatt 9, Aufgaben 4–6 (ca. 1 h, dazu ca. 1 h Nacharbeit):</p>
+<ul>
+<li>4 Prüfungsnah: D-, JK- und T-Flip-Flop am gemeinsamen Takt mit Rücksetzen</li>
+<li>5 Höchste Taktfrequenz eines Addierers zwischen zwei Registern</li>
+<li>6 Digital: Master-Slave-Flip-Flop und T-Flip-Flop aus D-Flip-Flop und XOR</li>
+</ul>
+<p>Formelsammlung: Gleichungen der Flip-Flops, Setup- und Hold-Bedingung</p>
+<aside class="notes">
+<p>Für das Selbststudium bis Termin 10 sind die Aufgaben 4 bis 6 des Übungsblatts 9 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Drei Flip-Flops verschiedenen Typs hängen am selben Takt und an einem gemeinsamen asynchronen Rücksetzeingang, und Sie bestimmen alle drei Ausgänge in einem Zeitablaufdiagramm. In Aufgabe 5 berechnen Sie die höchste Taktfrequenz eines Ripple-Carry-Addierers zwischen zwei Registern und prüfen die Hold-Bedingung; dabei brauchen Sie die Laufzeitformel aus Termin 6. In Aufgabe 6 bauen Sie in Digital ein Master-Slave-Flip-Flop aus Ihren D-Latches von Übungsblatt 8 und ein T-Flip-Flop aus einem D-Flip-Flop und einem XOR-Gatter und prüfen beide mit Testfällen.</p>
+<p>Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie. Zu Beginn von Termin 10 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um die Funktionstabellen und charakteristischen Gleichungen von D-, JK- und T-Flip-Flop, die Definitionen von <span class="math inline">\(t_\mathrm{su}\)</span>, <span class="math inline">\(t_\mathrm{h}\)</span> und <span class="math inline">\(t_\mathrm{co}\)</span> sowie die Setup- und die Hold-Bedingung. Zum Nachlesen eignen sich bei Fricke die Kapitel „Asynchrone Schaltwerke“ und „Synchrone Schaltwerke“, bei Gehrke/Winzker das Kapitel „Sequenzielle Schaltungen“.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ausblick-auf-termin-10" class="slide level2">
+<h2>Ausblick auf Termin 10</h2>
+<ul>
+<li>Der Quarz einer Armbanduhr schwingt mit <span class="math inline">\(32\,768\,\mathrm{Hz}\)</span>. Wie entsteht daraus ein Sekundentakt?</li>
+<li>Register und Schieberegister</li>
+<li>Asynchrone und synchrone Zähler</li>
+</ul>
+<aside class="notes">
+<p>In Termin 10 setzen wir Flip-Flops zu größeren Bausteinen zusammen. Die Einstiegsfrage: Der Schwingquarz einer Armbanduhr schwingt mit <span class="math inline">\(32\,768\,\mathrm{Hz}\)</span>. Wie kann eine Schaltung daraus einen Takt mit einem Impuls pro Sekunde gewinnen? Überlegen Sie, was Sie heute über den Frequenzteiler gelernt haben, und betrachten Sie die Zahl genau.</p>
+<p>Danach geht es um Register, die mehrere Bits gemeinsam speichern, und um Schieberegister, die Bits Takt für Takt weiterreichen. Den Schwerpunkt bilden Zähler: asynchrone Zähler aus hintereinandergeschalteten Frequenzteilern und synchrone Zähler, die Sie mit Zustandstabelle und KV-Diagrammen entwerfen. Dabei brauchen Sie die charakteristischen Gleichungen von heute.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../assets/dhbw_logo.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /**
+     * Fit Quarto/Reveal Mermaid SVGs to remaining slide space.
+     * Dimensions from getBoundingClientRect are viewport pixels; CSS sizes inside
+     * Reveal slides are unscaled — divide by Reveal.getScale().
+     */
+    (function () {
+      const BOTTOM_PAD = 36;
+      const SIDE_PAD_RATIO = 0.92;
+      const MAX_SCALE = 3.4;
+
+      function presentSlide() {
+        var present = document.querySelector("section.present");
+        if (!present) return null;
+        var nested = present.querySelector(":scope > section.present");
+        return nested || present;
+      }
+
+      function revealScale() {
+        if (window.Reveal && typeof Reveal.getScale === "function") {
+          var s = Reveal.getScale();
+          return s > 0.05 ? s : 1;
+        }
+        return 1;
+      }
+
+      function ensureWrap(svg) {
+        var parent = svg.parentElement;
+        if (!parent) return null;
+        if (parent.classList.contains("mermaid-fit")) return parent;
+        var wrap = document.createElement("div");
+        wrap.className = "mermaid-fit";
+        parent.insertBefore(wrap, svg);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      function contentBottomAbove(slide, wrap) {
+        var top = slide.getBoundingClientRect().top;
+        var bottom = top + 8;
+        var children = slide.children;
+        for (var i = 0; i < children.length; i++) {
+          var el = children[i];
+          if (el === wrap || el.classList.contains("mermaid-fit")) break;
+          if (el.querySelector && el.querySelector("svg.mermaid-js")) break;
+          if (el.tagName === "ASIDE") continue;
+          var r = el.getBoundingClientRect();
+          if (r.height > 1) bottom = Math.max(bottom, r.bottom);
+        }
+        return bottom;
+      }
+
+      function naturalSize(svg) {
+        if (svg.dataset.natW && svg.dataset.natH) {
+          return { w: +svg.dataset.natW, h: +svg.dataset.natH };
+        }
+        var vb = svg.viewBox && svg.viewBox.baseVal;
+        if (vb && vb.width > 0 && vb.height > 0) {
+          svg.dataset.natW = String(vb.width);
+          svg.dataset.natH = String(vb.height);
+          return { w: vb.width, h: vb.height };
+        }
+        var wAttr = parseFloat(svg.getAttribute("width"));
+        var hAttr = parseFloat(svg.getAttribute("height"));
+        if (wAttr > 0 && hAttr > 0) {
+          svg.dataset.natW = String(wAttr);
+          svg.dataset.natH = String(hAttr);
+          return { w: wAttr, h: hAttr };
+        }
+        var r = svg.getBoundingClientRect();
+        var rs = revealScale();
+        var w = r.width / rs || 320;
+        var h = r.height / rs || 120;
+        svg.dataset.natW = String(w);
+        svg.dataset.natH = String(h);
+        return { w: w, h: h };
+      }
+
+      function fitMermaids() {
+        var slide = presentSlide();
+        if (!slide) return;
+
+        var rs = revealScale();
+        var slideRect = slide.getBoundingClientRect();
+        var svgs = slide.querySelectorAll("svg.mermaid-js");
+
+        for (var i = 0; i < svgs.length; i++) {
+          var svg = svgs[i];
+          var wrap = ensureWrap(svg);
+          if (!wrap) continue;
+
+          svg.style.removeProperty("transform");
+          svg.style.removeProperty("max-width");
+          svg.style.removeProperty("zoom");
+          wrap.style.zoom = "";
+
+          var nat = naturalSize(svg);
+          var above = contentBottomAbove(slide, wrap);
+          // In Spalten oder unter weiteren Elementen beginnt das Diagramm tiefer
+          // und ist schmaler als die Folie: tatsächliche Oberkante und Breite des
+          // umgebenden Containers berücksichtigen.
+          var wrapTop = wrap.getBoundingClientRect().top;
+          if (wrapTop > above) above = wrapTop;
+          var container = wrap.parentElement;
+          var containerW = container ? container.getBoundingClientRect().width : slideRect.width;
+          var availW = Math.min(slideRect.width * SIDE_PAD_RATIO, containerW) / rs;
+          var availH = Math.max(72, (slideRect.bottom - above - BOTTOM_PAD) / rs);
+
+          var scale = Math.min(availW / nat.w, availH / nat.h, MAX_SCALE);
+          if (!(scale > 0)) scale = 1;
+
+          var targetW = Math.max(1, Math.round(nat.w * scale));
+          var targetH = Math.max(1, Math.round(nat.h * scale));
+
+          svg.setAttribute("width", targetW);
+          svg.setAttribute("height", targetH);
+          svg.style.width = targetW + "px";
+          svg.style.height = targetH + "px";
+          svg.style.display = "block";
+          svg.style.margin = "0.35rem auto 0";
+        }
+      }
+
+      function scheduleFit() {
+        requestAnimationFrame(function () {
+          fitMermaids();
+          setTimeout(fitMermaids, 150);
+          setTimeout(fitMermaids, 500);
+          setTimeout(fitMermaids, 1100);
+        });
+      }
+
+      window.addEventListener("load", scheduleFit);
+
+      function bindReveal() {
+        if (!window.Reveal || !Reveal.on) return false;
+        Reveal.on("ready", scheduleFit);
+        Reveal.on("slidechanged", scheduleFit);
+        if (Reveal.isReady && Reveal.isReady()) scheduleFit();
+        return true;
+      }
+
+      if (!bindReveal()) {
+        window.addEventListener("load", function () {
+          var tries = 0;
+          var id = setInterval(function () {
+            if (bindReveal() || ++tries > 50) clearInterval(id);
+          }, 100);
+        });
+      }
+
+      window.dhbwMermaidFit = fitMermaids;
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Kopiert");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Kopiert");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/dantschi\.github\.io\/digitaltechnik\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

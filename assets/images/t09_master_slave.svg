@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" role="img">
+<title>Master-Slave-Flip-Flop aus zwei D-Latches</title>
+<desc>Zwei D-Latch-Bausteine nebeneinander, links der Master, rechts der Slave, jeweils mit den Eingängen 1D und C1. Der Eingang D führt auf 1D des Masters, dessen Ausgang Q_M auf 1D des Slaves; dessen Ausgang ist Q. Der Takt C führt über ein NICHT-Gatter auf C1 des Masters und direkt auf C1 des Slaves. Der Master ist also bei C = 0 transparent, der Slave bei C = 1.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="860" height="360" fill="#FFFFFF"/>
+<polyline class="wire" points="80.0,110.0 300.0,110.0"/>
+<polyline class="wire" points="430.0,110.0 580.0,110.0"/>
+<polyline class="wire" points="710.0,110.0 780.0,110.0"/>
+<polyline class="wire" points="80.0,300.0 520.0,300.0 520.0,170.0 580.0,170.0"/>
+<polyline class="wire" points="140.0,300.0 140.0,170.0 180.0,170.0"/>
+<polyline class="wire" points="252.0,170.0 300.0,170.0"/>
+<rect class="blk" x="300.0" y="60.0" width="130.0" height="150.0" rx="6"/>
+<rect class="blk" x="580.0" y="60.0" width="130.0" height="150.0" rx="6"/>
+<rect class="gate" x="180.0" y="145.0" width="60" height="50.0"/>
+<text x="210.0" y="179.4" font-size="26" text-anchor="middle" font-weight="600">1</text>
+<circle class="neg" cx="246.0" cy="170.0" r="6"/>
+<circle class="dot" cx="140.0" cy="300.0" r="5"/>
+<text x="310.0" y="117.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="310.0" y="177.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text style="fill: #656D76" x="365.0" y="240.0" font-size="20" text-anchor="middle" font-weight="normal">Master</text>
+<text x="590.0" y="117.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="590.0" y="177.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<text style="fill: #656D76" x="645.0" y="240.0" font-size="20" text-anchor="middle" font-weight="normal">Slave</text>
+<text x="68.0" y="118.0" font-size="22" text-anchor="end" font-weight="600">D</text>
+<text x="505.0" y="98.0" font-size="22" text-anchor="middle" font-weight="600">Q<tspan font-size="15" dy="6.6">M</tspan></text>
+<text x="792.0" y="118.0" font-size="22" text-anchor="start" font-weight="600">Q</text>
+<text x="68.0" y="308.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+</svg>
