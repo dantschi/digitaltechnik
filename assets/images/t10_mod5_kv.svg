@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="314" viewBox="0 0 1064 314" role="img">
+<title>KV-Diagramme der Ansteuergleichungen des Modulo-5-Zählers</title>
+<desc>Drei KV-Diagramme für Q2, Q1 und Q0 mit Don't Cares in den Feldern 5, 6 und 7. D2: Eins im Feld 3, Block aus den Feldern 3 und 7 für Q1 und Q0. D1: Einsen in den Feldern 1 und 2, Blöcke aus 1 und 5 für nicht Q1 und Q0 sowie aus 2 und 6 für Q1 und nicht Q0. D0: Einsen in den Feldern 0 und 2, Block aus 0 und 2 für nicht Q2 und nicht Q0.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .grid { fill: none; stroke: #656D76; stroke-width: 1.5; }
+  .frame { fill: none; stroke: #656D76; stroke-width: 2.5; }
+  .idx { fill: #656D76; stroke: #FFFFFF; stroke-width: 4px; stroke-linejoin: round; paint-order: stroke; }
+  .bar { stroke: #1D1D1F; stroke-width: 1.8; }
+</style>
+<rect x="0" y="0" width="1064" height="314" fill="#FFFFFF"/>
+<text x="196.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">D<tspan font-size="15" dy="6.6">2</tspan></text>
+<line class="grid" x1="10.0" y1="44.0" x2="68.0" y2="92.0"/>
+<text x="62.0" y="62.0" font-size="19" text-anchor="end" font-weight="600">Q<tspan dy="4.8" font-size="12.9">1</tspan><tspan dy="-4.8"> Q</tspan><tspan dy="4.8" font-size="12.9">0</tspan></text>
+<text x="12.0" y="86.0" font-size="19" text-anchor="start" font-weight="600">Q<tspan dy="4.8" font-size="12.9">2</tspan></text>
+<text x="100.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">00</text>
+<text x="164.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">01</text>
+<text x="228.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">11</text>
+<text x="292.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">10</text>
+<text x="56.0" y="131.0" font-size="19" text-anchor="end" font-weight="normal">0</text>
+<text x="56.0" y="195.0" font-size="19" text-anchor="end" font-weight="normal">1</text>
+<line class="grid" x1="132.0" y1="92.0" x2="132.0" y2="220.0"/>
+<line class="grid" x1="196.0" y1="92.0" x2="196.0" y2="220.0"/>
+<line class="grid" x1="260.0" y1="92.0" x2="260.0" y2="220.0"/>
+<line class="grid" x1="68.0" y1="156.0" x2="324.0" y2="156.0"/>
+<rect class="frame" x="68.0" y="92.0" width="256" height="128"/>
+<clipPath id="clipt10_mod5_kv_svg_0"><rect x="68.0" y="92.0" width="256" height="128"/></clipPath>
+<rect x="201.0" y="97.0" width="54.0" height="118.0" rx="15.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
+<text class="idx" x="72.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">0</text>
+<text x="102.0" y="134.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="136.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">1</text>
+<text x="166.0" y="134.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="264.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">2</text>
+<text x="294.0" y="134.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="200.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">3</text>
+<text x="230.0" y="134.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
+<text class="idx" x="72.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">4</text>
+<text x="102.0" y="198.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="136.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">5</text>
+<text x="166.0" y="198.0" font-size="27" text-anchor="middle" font-weight="600">X</text>
+<text class="idx" x="264.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">6</text>
+<text x="294.0" y="198.0" font-size="27" text-anchor="middle" font-weight="600">X</text>
+<text class="idx" x="200.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">7</text>
+<text x="230.0" y="198.0" font-size="27" text-anchor="middle" font-weight="600">X</text>
+<line x1="14.0" y1="247.0" x2="60.0" y2="247.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
+<text x="72.0" y="254.0" font-size="21" text-anchor="start" font-weight="600">Q<tspan dy="5.2" font-size="14.3">1</tspan></text>
+<text x="106.0" y="254.0" font-size="21" text-anchor="middle" font-weight="normal">∧</text>
+<text x="119.0" y="254.0" font-size="21" text-anchor="start" font-weight="600">Q<tspan dy="5.2" font-size="14.3">0</tspan></text>
+<text x="560.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">D<tspan font-size="15" dy="6.6">1</tspan></text>
+<line class="grid" x1="374.0" y1="44.0" x2="432.0" y2="92.0"/>
+<text x="426.0" y="62.0" font-size="19" text-anchor="end" font-weight="600">Q<tspan dy="4.8" font-size="12.9">1</tspan><tspan dy="-4.8"> Q</tspan><tspan dy="4.8" font-size="12.9">0</tspan></text>
+<text x="376.0" y="86.0" font-size="19" text-anchor="start" font-weight="600">Q<tspan dy="4.8" font-size="12.9">2</tspan></text>
+<text x="464.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">00</text>
+<text x="528.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">01</text>
+<text x="592.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">11</text>
+<text x="656.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">10</text>
+<text x="420.0" y="131.0" font-size="19" text-anchor="end" font-weight="normal">0</text>
+<text x="420.0" y="195.0" font-size="19" text-anchor="end" font-weight="normal">1</text>
+<line class="grid" x1="496.0" y1="92.0" x2="496.0" y2="220.0"/>
+<line class="grid" x1="560.0" y1="92.0" x2="560.0" y2="220.0"/>
+<line class="grid" x1="624.0" y1="92.0" x2="624.0" y2="220.0"/>
+<line class="grid" x1="432.0" y1="156.0" x2="688.0" y2="156.0"/>
+<rect class="frame" x="432.0" y="92.0" width="256" height="128"/>
+<clipPath id="clipt10_mod5_kv_svg_1"><rect x="432.0" y="92.0" width="256" height="128"/></clipPath>
+<rect x="501.0" y="97.0" width="54.0" height="118.0" rx="15.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
+<rect x="633.5" y="101.5" width="45.0" height="109.0" rx="15.0" fill="none" stroke="#1F5FA8" stroke-width="3.4" stroke-dasharray="10 6"/>
+<text class="idx" x="436.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">0</text>
+<text x="466.0" y="134.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="500.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">1</text>
+<text x="530.0" y="134.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
+<text class="idx" x="628.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">2</text>
+<text x="658.0" y="134.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
+<text class="idx" x="564.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">3</text>
+<text x="594.0" y="134.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="436.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">4</text>
+<text x="466.0" y="198.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="500.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">5</text>
+<text x="530.0" y="198.0" font-size="27" text-anchor="middle" font-weight="600">X</text>
+<text class="idx" x="628.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">6</text>
+<text x="658.0" y="198.0" font-size="27" text-anchor="middle" font-weight="600">X</text>
+<text class="idx" x="564.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">7</text>
+<text x="594.0" y="198.0" font-size="27" text-anchor="middle" font-weight="600">X</text>
+<line x1="378.0" y1="247.0" x2="424.0" y2="247.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
+<text x="436.0" y="254.0" font-size="21" text-anchor="start" font-weight="600">Q<tspan dy="5.2" font-size="14.3">1</tspan></text>
+<line class="bar" x1="437.3" y1="237.2" x2="447.7" y2="237.2"/>
+<text x="470.0" y="254.0" font-size="21" text-anchor="middle" font-weight="normal">∧</text>
+<text x="483.0" y="254.0" font-size="21" text-anchor="start" font-weight="600">Q<tspan dy="5.2" font-size="14.3">0</tspan></text>
+<line x1="378.0" y1="281.0" x2="424.0" y2="281.0" fill="none" stroke="#1F5FA8" stroke-width="3.4" stroke-dasharray="10 6"/>
+<text x="436.0" y="288.0" font-size="21" text-anchor="start" font-weight="600">Q<tspan dy="5.2" font-size="14.3">1</tspan></text>
+<text x="470.0" y="288.0" font-size="21" text-anchor="middle" font-weight="normal">∧</text>
+<text x="483.0" y="288.0" font-size="21" text-anchor="start" font-weight="600">Q<tspan dy="5.2" font-size="14.3">0</tspan></text>
+<line class="bar" x1="484.3" y1="271.2" x2="494.7" y2="271.2"/>
+<text x="924.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">D<tspan font-size="15" dy="6.6">0</tspan></text>
+<line class="grid" x1="738.0" y1="44.0" x2="796.0" y2="92.0"/>
+<text x="790.0" y="62.0" font-size="19" text-anchor="end" font-weight="600">Q<tspan dy="4.8" font-size="12.9">1</tspan><tspan dy="-4.8"> Q</tspan><tspan dy="4.8" font-size="12.9">0</tspan></text>
+<text x="740.0" y="86.0" font-size="19" text-anchor="start" font-weight="600">Q<tspan dy="4.8" font-size="12.9">2</tspan></text>
+<text x="828.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">00</text>
+<text x="892.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">01</text>
+<text x="956.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">11</text>
+<text x="1020.0" y="80.0" font-size="19" text-anchor="middle" font-weight="normal">10</text>
+<text x="784.0" y="131.0" font-size="19" text-anchor="end" font-weight="normal">0</text>
+<text x="784.0" y="195.0" font-size="19" text-anchor="end" font-weight="normal">1</text>
+<line class="grid" x1="860.0" y1="92.0" x2="860.0" y2="220.0"/>
+<line class="grid" x1="924.0" y1="92.0" x2="924.0" y2="220.0"/>
+<line class="grid" x1="988.0" y1="92.0" x2="988.0" y2="220.0"/>
+<line class="grid" x1="796.0" y1="156.0" x2="1052.0" y2="156.0"/>
+<rect class="frame" x="796.0" y="92.0" width="256" height="128"/>
+<clipPath id="clipt10_mod5_kv_svg_2"><rect x="796.0" y="92.0" width="256" height="128"/></clipPath>
+<rect x="756.0" y="97.0" width="99.0" height="54.0" rx="15.0" fill="none" stroke="#E2001A" stroke-width="3.6" clip-path="url(#clipt10_mod5_kv_svg_2)"/>
+<rect x="993.0" y="97.0" width="99.0" height="54.0" rx="15.0" fill="none" stroke="#E2001A" stroke-width="3.6" clip-path="url(#clipt10_mod5_kv_svg_2)"/>
+<text class="idx" x="800.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">0</text>
+<text x="830.0" y="134.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
+<text class="idx" x="864.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">1</text>
+<text x="894.0" y="134.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="992.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">2</text>
+<text x="1022.0" y="134.0" font-size="27" text-anchor="middle" font-weight="600">1</text>
+<text class="idx" x="928.0" y="107.0" font-size="14" text-anchor="start" font-weight="normal">3</text>
+<text x="958.0" y="134.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="800.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">4</text>
+<text x="830.0" y="198.0" font-size="27" text-anchor="middle" font-weight="normal">0</text>
+<text class="idx" x="864.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">5</text>
+<text x="894.0" y="198.0" font-size="27" text-anchor="middle" font-weight="600">X</text>
+<text class="idx" x="992.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">6</text>
+<text x="1022.0" y="198.0" font-size="27" text-anchor="middle" font-weight="600">X</text>
+<text class="idx" x="928.0" y="171.0" font-size="14" text-anchor="start" font-weight="normal">7</text>
+<text x="958.0" y="198.0" font-size="27" text-anchor="middle" font-weight="600">X</text>
+<line x1="742.0" y1="247.0" x2="788.0" y2="247.0" fill="none" stroke="#E2001A" stroke-width="3.6"/>
+<text x="800.0" y="254.0" font-size="21" text-anchor="start" font-weight="600">Q<tspan dy="5.2" font-size="14.3">2</tspan></text>
+<line class="bar" x1="801.3" y1="237.2" x2="811.7" y2="237.2"/>
+<text x="834.0" y="254.0" font-size="21" text-anchor="middle" font-weight="normal">∧</text>
+<text x="847.0" y="254.0" font-size="21" text-anchor="start" font-weight="600">Q<tspan dy="5.2" font-size="14.3">0</tspan></text>
+<line class="bar" x1="848.3" y1="237.2" x2="858.7" y2="237.2"/>
+</svg>

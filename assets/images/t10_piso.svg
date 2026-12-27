@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="390" viewBox="0 0 1320 390" role="img">
+<title>Schieberegister mit Ladeeingang (parallel ein, seriell aus)</title>
+<desc>Vier Stufen nebeneinander, jede aus einem 2-zu-1-Multiplexer und einem D-Flip-Flop. Der Ausgang jedes Multiplexers führt auf 1D des Flip-Flops dahinter. Eingang 0 des ersten Multiplexers ist der serielle Eingang s, Eingang 0 der übrigen der Ausgang Q des vorigen Flip-Flops (Q1, Q2, Q3). Eingang 1 jedes Multiplexers ist der parallele Eingang P1 bis P4, der von oben kommt und die Leitung zum Eingang 0 ohne Verbindung kreuzt. Der Steuereingang L führt über eine Leitung unten zu allen vier Steuereingängen s der Multiplexer, der Takt C über eine zweite Leitung zu allen Takteingängen C1. Der Ausgang Q4 des letzten Flip-Flops ist der serielle Ausgang.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="1320" height="390" fill="#FFFFFF"/>
+<polyline class="wire" points="164.0,150.0 210.0,150.0"/>
+<polyline class="wire" points="80.0,40.0 80.0,178.6 100.0,178.6"/>
+<polyline class="wire" points="132.0,300.0 132.0,215.0"/>
+<polyline class="wire" points="180.0,340.0 180.0,190.0 210.0,190.0"/>
+<polyline class="wire" points="60.0,121.4 100.0,121.4"/>
+<polyline class="wire" points="454.0,150.0 500.0,150.0"/>
+<polyline class="wire" points="370.0,40.0 370.0,178.6 390.0,178.6"/>
+<polyline class="wire" points="422.0,300.0 422.0,215.0"/>
+<polyline class="wire" points="470.0,340.0 470.0,190.0 500.0,190.0"/>
+<polyline class="wire" points="306.0,150.0 350.0,150.0 350.0,121.4 390.0,121.4"/>
+<polyline class="wire" points="744.0,150.0 790.0,150.0"/>
+<polyline class="wire" points="660.0,40.0 660.0,178.6 680.0,178.6"/>
+<polyline class="wire" points="712.0,300.0 712.0,215.0"/>
+<polyline class="wire" points="760.0,340.0 760.0,190.0 790.0,190.0"/>
+<polyline class="wire" points="596.0,150.0 640.0,150.0 640.0,121.4 680.0,121.4"/>
+<polyline class="wire" points="1034.0,150.0 1080.0,150.0"/>
+<polyline class="wire" points="950.0,40.0 950.0,178.6 970.0,178.6"/>
+<polyline class="wire" points="886.0,150.0 930.0,150.0 930.0,121.4 970.0,121.4"/>
+<polyline class="wire" points="60.0,300.0 1002.0,300.0 1002.0,215.0"/>
+<polyline class="wire" points="60.0,340.0 1050.0,340.0 1050.0,190.0 1080.0,190.0"/>
+<polyline class="wire" points="1176.0,150.0 1216.0,150.0"/>
+<rect class="blk" x="100.0" y="85.0" width="64.0" height="130.0" rx="6"/>
+<rect class="blk" x="210.0" y="110.0" width="96.0" height="120.0" rx="6"/>
+<rect class="blk" x="390.0" y="85.0" width="64.0" height="130.0" rx="6"/>
+<rect class="blk" x="500.0" y="110.0" width="96.0" height="120.0" rx="6"/>
+<rect class="blk" x="680.0" y="85.0" width="64.0" height="130.0" rx="6"/>
+<rect class="blk" x="790.0" y="110.0" width="96.0" height="120.0" rx="6"/>
+<rect class="blk" x="970.0" y="85.0" width="64.0" height="130.0" rx="6"/>
+<rect class="blk" x="1080.0" y="110.0" width="96.0" height="120.0" rx="6"/>
+<circle class="dot" cx="132.0" cy="300.0" r="5"/>
+<circle class="dot" cx="180.0" cy="340.0" r="5"/>
+<circle class="dot" cx="422.0" cy="300.0" r="5"/>
+<circle class="dot" cx="470.0" cy="340.0" r="5"/>
+<circle class="dot" cx="712.0" cy="300.0" r="5"/>
+<circle class="dot" cx="760.0" cy="340.0" r="5"/>
+<text x="132.0" y="107.0" font-size="15" text-anchor="middle" font-weight="600">MUX</text>
+<text x="108.0" y="128.4" font-size="18" text-anchor="start" font-weight="normal">0</text>
+<text x="108.0" y="185.6" font-size="18" text-anchor="start" font-weight="normal">1</text>
+<text x="132.0" y="207.0" font-size="18" text-anchor="middle" font-weight="normal">s</text>
+<text x="220.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="236.0" y="197.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="210.0,182.0 226.0,190.0 210.0,198.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="80.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">P<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="48.0" y="129.4" font-size="22" text-anchor="end" font-weight="600">s</text>
+<text x="422.0" y="107.0" font-size="15" text-anchor="middle" font-weight="600">MUX</text>
+<text x="398.0" y="128.4" font-size="18" text-anchor="start" font-weight="normal">0</text>
+<text x="398.0" y="185.6" font-size="18" text-anchor="start" font-weight="normal">1</text>
+<text x="422.0" y="207.0" font-size="18" text-anchor="middle" font-weight="normal">s</text>
+<text x="510.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="526.0" y="197.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="500.0,182.0 516.0,190.0 500.0,198.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="370.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">P<tspan font-size="15" dy="6.6">2</tspan></text>
+<text x="312.0" y="140.0" font-size="22" text-anchor="start" font-weight="600">Q<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="712.0" y="107.0" font-size="15" text-anchor="middle" font-weight="600">MUX</text>
+<text x="688.0" y="128.4" font-size="18" text-anchor="start" font-weight="normal">0</text>
+<text x="688.0" y="185.6" font-size="18" text-anchor="start" font-weight="normal">1</text>
+<text x="712.0" y="207.0" font-size="18" text-anchor="middle" font-weight="normal">s</text>
+<text x="800.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="816.0" y="197.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="790.0,182.0 806.0,190.0 790.0,198.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="660.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">P<tspan font-size="15" dy="6.6">3</tspan></text>
+<text x="602.0" y="140.0" font-size="22" text-anchor="start" font-weight="600">Q<tspan font-size="15" dy="6.6">2</tspan></text>
+<text x="1002.0" y="107.0" font-size="15" text-anchor="middle" font-weight="600">MUX</text>
+<text x="978.0" y="128.4" font-size="18" text-anchor="start" font-weight="normal">0</text>
+<text x="978.0" y="185.6" font-size="18" text-anchor="start" font-weight="normal">1</text>
+<text x="1002.0" y="207.0" font-size="18" text-anchor="middle" font-weight="normal">s</text>
+<text x="1090.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="1106.0" y="197.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="1080.0,182.0 1096.0,190.0 1080.0,198.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="950.0" y="30.0" font-size="22" text-anchor="middle" font-weight="600">P<tspan font-size="15" dy="6.6">4</tspan></text>
+<text x="892.0" y="140.0" font-size="22" text-anchor="start" font-weight="600">Q<tspan font-size="15" dy="6.6">3</tspan></text>
+<text x="48.0" y="308.0" font-size="22" text-anchor="end" font-weight="600">L</text>
+<text x="48.0" y="348.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+<text x="1226.0" y="158.0" font-size="22" text-anchor="start" font-weight="600">Q<tspan font-size="15" dy="6.6">4</tspan></text>
+<text style="fill: #656D76" x="1226.0" y="186.0" font-size="18" text-anchor="start" font-weight="normal">seriell</text>
+</svg>
