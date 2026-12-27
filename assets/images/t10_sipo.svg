@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="300" viewBox="0 0 1110 300" role="img">
+<title>Schieberegister mit vier D-Flip-Flops (seriell ein, parallel aus)</title>
+<desc>Vier D-Flip-Flops nebeneinander. Der serielle Eingang s führt auf 1D des ersten Flip-Flops, dessen Ausgang Q1 auf 1D des zweiten, Q2 auf 1D des dritten und Q3 auf 1D des vierten. Von jedem Ausgang führt eine Leitung nach oben zu den parallelen Ausgängen Q1 bis Q4. Der Takt C führt über eine Leitung unten zu allen vier Takteingängen C1.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="1110" height="300" fill="#FFFFFF"/>
+<polyline class="wire" points="60.0,130.0 140.0,130.0"/>
+<polyline class="wire" points="250.0,130.0 390.0,130.0"/>
+<polyline class="wire" points="290.0,130.0 290.0,50.0"/>
+<polyline class="wire" points="500.0,130.0 640.0,130.0"/>
+<polyline class="wire" points="540.0,130.0 540.0,50.0"/>
+<polyline class="wire" points="750.0,130.0 890.0,130.0"/>
+<polyline class="wire" points="790.0,130.0 790.0,50.0"/>
+<polyline class="wire" points="1000.0,130.0 1040.0,130.0 1040.0,50.0"/>
+<polyline class="wire" points="60.0,260.0 860.0,260.0 860.0,170.0 890.0,170.0"/>
+<polyline class="wire" points="110.0,260.0 110.0,170.0 140.0,170.0"/>
+<polyline class="wire" points="360.0,260.0 360.0,170.0 390.0,170.0"/>
+<polyline class="wire" points="610.0,260.0 610.0,170.0 640.0,170.0"/>
+<rect class="blk" x="140.0" y="90.0" width="110.0" height="120.0" rx="6"/>
+<rect class="blk" x="390.0" y="90.0" width="110.0" height="120.0" rx="6"/>
+<rect class="blk" x="640.0" y="90.0" width="110.0" height="120.0" rx="6"/>
+<rect class="blk" x="890.0" y="90.0" width="110.0" height="120.0" rx="6"/>
+<circle class="dot" cx="290.0" cy="130.0" r="5"/>
+<circle class="dot" cx="540.0" cy="130.0" r="5"/>
+<circle class="dot" cx="790.0" cy="130.0" r="5"/>
+<circle class="dot" cx="110.0" cy="260.0" r="5"/>
+<circle class="dot" cx="360.0" cy="260.0" r="5"/>
+<circle class="dot" cx="610.0" cy="260.0" r="5"/>
+<text x="150.0" y="137.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="166.0" y="177.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="140.0,162.0 156.0,170.0 140.0,178.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="400.0" y="137.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="416.0" y="177.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="390.0,162.0 406.0,170.0 390.0,178.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="650.0" y="137.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="666.0" y="177.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="640.0,162.0 656.0,170.0 640.0,178.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="900.0" y="137.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
+<text x="916.0" y="177.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="890.0,162.0 906.0,170.0 890.0,178.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="48.0" y="138.0" font-size="22" text-anchor="end" font-weight="600">s</text>
+<text x="290.0" y="38.0" font-size="22" text-anchor="middle" font-weight="600">Q<tspan font-size="15" dy="6.6">1</tspan></text>
+<text x="540.0" y="38.0" font-size="22" text-anchor="middle" font-weight="600">Q<tspan font-size="15" dy="6.6">2</tspan></text>
+<text x="790.0" y="38.0" font-size="22" text-anchor="middle" font-weight="600">Q<tspan font-size="15" dy="6.6">3</tspan></text>
+<text x="1040.0" y="38.0" font-size="22" text-anchor="middle" font-weight="600">Q<tspan font-size="15" dy="6.6">4</tspan></text>
+<text x="48.0" y="268.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+</svg>
