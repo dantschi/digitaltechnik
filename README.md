@@ -36,7 +36,7 @@ Jeder Termin umfasst 4 UE. Pro Termin: Folien (Reveal.js) und Handout-PDF in der
 |-------:|-------|--------------|:---------:|:-----:|
 | 8 | Speicherelemente (Flip-Flops I) | Rückkopplung, RS-Latch, zustands- vs. flankengesteuert, Entprellen | [Folien](vorlesungen/08_speicherelemente.html) · [Handout](vorlesungen/08_speicherelemente-handout.pdf) | [Blatt](labs/lab_08_speicherelemente.pdf) · [Lösung](labs/lab_08_speicherelemente-musterloesung.pdf) |
 | 9 | Flip-Flops II & Zeitverhalten | D-, JK-, T-Flip-Flop, Master-Slave, Setup- und Hold-Zeit | [Folien](vorlesungen/09_flipflops_zeitverhalten.html) · [Handout](vorlesungen/09_flipflops_zeitverhalten-handout.pdf) | [Blatt](labs/lab_09_flipflops_zeitverhalten.pdf) · [Lösung](labs/lab_09_flipflops_zeitverhalten-musterloesung.pdf) |
-| 10 | Register & Zähler | Schieberegister, Asynchron- und Synchronzähler | — | — |
+| 10 | Register & Zähler | Schieberegister, Asynchron- und Synchronzähler | [Folien](vorlesungen/10_register_zaehler.html) · [Handout](vorlesungen/10_register_zaehler-handout.pdf) | [Blatt](labs/lab_10_register_zaehler.pdf) · [Lösung](labs/lab_10_register_zaehler-musterloesung.pdf) |
 | 11 | Zustandsautomaten (FSM) I | Moore- und Mealy-Automat, Zustandsdiagramm | — | — |
 | 12 | Zustandsautomaten (FSM) II | Systematischer Automatenentwurf | — | — |
 

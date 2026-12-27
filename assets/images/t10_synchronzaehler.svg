@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="320" viewBox="0 0 1080 320" role="img">
+<title>Synchroner 3-Bit-Binärzähler aus T-Flip-Flops</title>
+<desc>Drei T-Flip-Flops nebeneinander, alle Takteingänge C1 hängen an einer gemeinsamen Taktleitung C. Am Eingang 1T des ersten Flip-Flops liegt die Konstante 1. Sein Ausgang Q0 führt auf 1T des zweiten Flip-Flops und über eine Abzweigung oberhalb des zweiten Flip-Flops auf den oberen Eingang eines UND-Gatters. Der Ausgang Q1 des zweiten Flip-Flops führt auf den unteren Eingang des UND-Gatters, dessen Ausgang auf 1T des dritten Flip-Flops. Ganz rechts der Ausgang Q2.</desc>
+<style>
+  text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
+  .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .gate { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .neg { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
+  .wire { fill: none; stroke: #656D76; stroke-width: 2.5; stroke-linejoin: miter; stroke-linecap: square; }
+  .bus { fill: none; stroke: #656D76; stroke-width: 5; }
+  .dot { fill: #656D76; stroke: none; }
+  .grp { fill: none; stroke: #656D76; stroke-width: 1.6; stroke-dasharray: 7 5; }
+  .val { fill: #E2001A; }
+  .sec { fill: #656D76; }
+  .bar { stroke: #1D1D1F; stroke-width: 2; }
+</style>
+<rect x="0" y="0" width="1080" height="320" fill="#FFFFFF"/>
+<polyline class="wire" points="100.0,140.0 150.0,140.0"/>
+<polyline class="wire" points="260.0,140.0 430.0,140.0"/>
+<polyline class="wire" points="330.0,140.0 330.0,55.0 670.0,55.0 670.0,120.0 700.0,120.0"/>
+<polyline class="wire" points="540.0,140.0 640.0,140.0 640.0,160.0 700.0,160.0"/>
+<polyline class="wire" points="760.0,140.0 840.0,140.0"/>
+<polyline class="wire" points="950.0,140.0 1000.0,140.0"/>
+<polyline class="wire" points="60.0,280.0 810.0,280.0 810.0,180.0 840.0,180.0"/>
+<polyline class="wire" points="120.0,280.0 120.0,180.0 150.0,180.0"/>
+<polyline class="wire" points="400.0,280.0 400.0,180.0 430.0,180.0"/>
+<rect class="blk" x="150.0" y="100.0" width="110.0" height="120.0" rx="6"/>
+<rect class="blk" x="430.0" y="100.0" width="110.0" height="120.0" rx="6"/>
+<rect class="blk" x="840.0" y="100.0" width="110.0" height="120.0" rx="6"/>
+<rect class="gate" x="700.0" y="100.0" width="60" height="80.0"/>
+<text x="730.0" y="149.4" font-size="26" text-anchor="middle" font-weight="600">&amp;</text>
+<circle class="dot" cx="330.0" cy="140.0" r="5"/>
+<circle class="dot" cx="120.0" cy="280.0" r="5"/>
+<circle class="dot" cx="400.0" cy="280.0" r="5"/>
+<text x="160.0" y="147.0" font-size="20" text-anchor="start" font-weight="normal">1T</text>
+<text x="176.0" y="187.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="150.0,172.0 166.0,180.0 150.0,188.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="440.0" y="147.0" font-size="20" text-anchor="start" font-weight="normal">1T</text>
+<text x="456.0" y="187.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="430.0,172.0 446.0,180.0 430.0,188.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="850.0" y="147.0" font-size="20" text-anchor="start" font-weight="normal">1T</text>
+<text x="866.0" y="187.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
+<polygon points="840.0,172.0 856.0,180.0 840.0,188.0" fill="none" stroke="#656D76" stroke-width="2"/>
+<text x="92.0" y="148.0" font-size="22" text-anchor="end" font-weight="600">1</text>
+<text x="272.0" y="130.0" font-size="22" text-anchor="start" font-weight="600">Q<tspan font-size="15" dy="6.6">0</tspan></text>
+<text x="552.0" y="130.0" font-size="22" text-anchor="start" font-weight="600">Q<tspan font-size="15" dy="6.6">1</tspan></text>
+<text style="fill: #656D76" x="780.0" y="130.0" font-size="20" text-anchor="start" font-weight="normal">T<tspan font-size="14" dy="6.0">2</tspan></text>
+<text x="1010.0" y="148.0" font-size="22" text-anchor="start" font-weight="600">Q<tspan font-size="15" dy="6.6">2</tspan></text>
+<text x="48.0" y="288.0" font-size="22" text-anchor="end" font-weight="600">C</text>
+</svg>

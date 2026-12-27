@@ -1,0 +1,278 @@
+---
+title: "Übungsblatt 10: Register und Zähler"
+subtitle: "Digitaltechnik (T4EIT1010)"
+---
+
+::: {.content-visible when-profile="solution"}
+> **Musterlösung**
+:::
+
+## Zielsetzung
+
+Dieses Übungsblatt gehört zu Termin 10 „Register und Zähler“. Sie üben, Aufbau und Zeitablauf von Schieberegistern (SIPO, PISO) zu beschreiben, Asynchronzähler als Frequenzteiler zu analysieren und ihre Laufzeitprobleme (kurzzeitige Zwischenzustände) zu erklären sowie einen synchronen Modulo-$m$-Zähler über Zustandstabelle, Ansteuergleichungen und KV-Diagramme zu entwerfen.
+
+- **Aufgaben 1–3** werden im Termin als Übung A, B und C bearbeitet und besprochen.
+- **Aufgaben 4–6** sind für das Selbststudium bis Termin 11 vorgesehen (zusammen etwa 1 Stunde).
+
+Hilfsmittel wie in der Klausur: kein Taschenrechner; für die Aufgaben 3 d) und 6 Digital in Version 0.31. Es gelten folgende Festlegungen:
+
+- Schaltalgebra: $\overline{a}$ (NICHT), $a \wedge b$ (UND), $a \vee b$ (ODER), $a \oplus b$ (Exklusiv-Oder); Vorrang NICHT vor UND vor ODER.
+- Alle Flip-Flops übernehmen an der steigenden Flanke ihres Takteingangs und werten dabei die Eingänge unmittelbar vor der Flanke aus. Charakteristische Gleichungen: D: $Q^+ = D$; T: $Q^+ = T \oplus Q$. Ansteuertabelle: $D = Q^+$, $T = Q \oplus Q^+$.
+- Zählerzustände werden als Dualzahl $Q_2\,Q_1\,Q_0$ geschrieben, der Zählerstand ist $4\,Q_2 + 2\,Q_1 + Q_0$. Der Anfangszustand ist 0, wenn nichts anderes angegeben ist.
+- Schieberegister mit vier D-Flip-Flops $Q_1$ bis $Q_4$ und Ladeeingang $L$ wie im Termin: Bei $L = 1$ übernimmt jedes Flip-Flop an der Flanke sein Bit $P_k$, bei $L = 0$ wird geschoben, $Q_1 \leftarrow s$, $Q_k \leftarrow Q_{k-1}$. Der Inhalt wird in der Reihenfolge $Q_1\,Q_2\,Q_3\,Q_4$ angegeben, $Q_4$ ist der serielle Ausgang.
+- Laufzeiten werden vernachlässigt, außer in den Aufgaben 2 b), 2 c), 4 d) und 5. Dort gilt das Stufenmodell: Jedes Flip-Flop schaltet $t_\mathrm{co}$ nach der steigenden Flanke an seinem Takteingang; Decoder werden ohne eigene Laufzeit angenommen. Alle Zeitangaben sind frei gewählte Beispielwerte, keine Datenblattwerte eines bestimmten Bausteins.
+
+## Aufgabe 1: Registerinhalt bestimmen (Übung A)
+
+![Schieberegister mit Ladeeingang.](../assets/images/t10_piso.svg){fig-alt="Vier Stufen aus je einem 2-zu-1-Multiplexer und einem D-Flip-Flop. Eingang 0 des ersten Multiplexers ist s, Eingang 0 der übrigen der Ausgang des vorigen Flip-Flops; Eingang 1 ist P1 bis P4 von oben. Der Ladeeingang L führt zu allen Steuereingängen der Multiplexer, der Takt C zu allen Flip-Flops. Q4 ist der serielle Ausgang."}
+
+An den parallelen Eingängen liegt fest $P_1\,P_2\,P_3\,P_4 = 0101$. Der Anfangsinhalt ist 0000. Takt, Ladeeingang und serieller Eingang verlaufen so:
+
+```{.wavedrom fig-cap="Takt, Ladeeingang und serieller Eingang über sechs Taktperioden."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1.0."},
+  {"name": "L", "period": 0.5, "wave": "0........1...0............"},
+  {"name": "s", "period": 0.5, "wave": "01.......0.......1...0...."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+a) Geben Sie den Inhalt $Q_1\,Q_2\,Q_3\,Q_4$ nach jeder der sechs steigenden Flanken an.
+
+b) Wann und in welcher Reihenfolge erscheinen die Bits von $P$ am seriellen Ausgang $Q_4$?
+
+c) Ein 8-Bit-PISO und ein 8-Bit-SIPO hängen am selben Takt; der serielle Ausgang $Q_8$ des PISO führt auf den seriellen Eingang des SIPO. Das PISO lädt an einer Flanke das Wort $P_1 \dots P_8$ und schiebt danach. Wie viele Flanken sind nötig, bis das Wort vollständig im SIPO steht, und in welcher Reihenfolge stehen die Bits dort? An welcher Flanke darf das PISO frühestens das nächste Wort laden?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 1**
+
+a) Vor den Flanken bei 1, 3, 5, 7, 9 und 11 ist $L$ der Reihe nach 0, 0, 1, 0, 0, 0 und $s$ der Reihe nach 1, 1, 0, 0, 1, 0.
+
+| Flanke | 1 | 3 | 5 | 7 | 9 | 11 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| Vorgang | schieben | schieben | laden | schieben | schieben | schieben |
+| $Q_1\,Q_2\,Q_3\,Q_4$ | 1000 | 1100 | 0101 | 0010 | 1001 | 0100 |
+
+```{.wavedrom fig-cap="Lösung: Ausgänge der vier Flip-Flops."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1.0.1.0.1.0.1.0.1.0.1.0."},
+  {"name": "L", "period": 0.5, "wave": "0........1...0............"},
+  {"name": "s", "period": 0.5, "wave": "01.......0.......1...0...."},
+  {"name": "Q1", "period": 0.5, "wave": "0.1.......0.......1...0..."},
+  {"name": "Q2", "period": 0.5, "wave": "0.....1.......0.......1..."},
+  {"name": "Q3", "period": 0.5, "wave": "0.............1...0......."},
+  {"name": "Q4", "period": 0.5, "wave": "0.........1...0...1...0..."}
+],
+ "head": {"tick": 0, "every": 1}, "config": {"hscale": 1}}
+```
+
+b) Nach dem Laden an der Flanke bei 5 steht $P_4 = 1$ an $Q_4$, nach der Flanke bei 7 $P_3 = 0$, nach 9 $P_2 = 1$ und nach 11 $P_1 = 0$. Die Bits erscheinen in der Reihenfolge $P_4$, $P_3$, $P_2$, $P_1$, jedes für eine Taktperiode. Das Bit, das dem Ausgang am nächsten gespeichert ist, kommt zuerst.
+
+c) Nach der Ladeflanke steht $P_8$ am seriellen Ausgang des PISO. An jeder der folgenden acht Flanken übernimmt das SIPO das Bit, das gerade an $Q_8$ des PISO anliegt, und das PISO schiebt das nächste nach. Nach der Ladeflanke und acht weiteren Flanken, insgesamt neun Flanken, steht das Wort im SIPO: $P_8$ ist als erstes Bit am weitesten gewandert und steht in $Q_8$, $P_1$ steht in $Q_1$. Das Wort kommt in derselben Ordnung an, $Q_k = P_k$. Das nächste Wort darf das PISO frühestens an der neunten Flanke laden, also acht Flanken nach dem ersten Laden: An dieser Flanke übernimmt das SIPO das letzte Bit $P_1$, das unmittelbar vor der Flanke noch am Ausgang des PISO anliegt. So wird ohne Lücke alle acht Flanken ein Wort übertragen.
+
+*Typische Fehler:* an der Ladeflanke zusätzlich schieben oder $s$ übernehmen; nach dem Laden $P_1$ als erstes Bit ausgeben; in die falsche Richtung schieben; in c) die Ladeflanke nicht mitzählen, die Reihenfolge im SIPO umkehren oder das nächste Laden erst nach der neunten Flanke zulassen, weil übersehen wird, dass das SIPO den Wert unmittelbar vor der Flanke übernimmt.
+:::
+
+## Aufgabe 2: Zwischenzustände eines Asynchronzählers (Übung B)
+
+![Asynchronzähler mit Q an den nächsten Takteingang.](../assets/images/t10_lab_rueckwaerts.svg){width=80% fig-alt="Drei T-Flip-Flops mit T = 1 nebeneinander. Der Takt C führt auf das erste. Der Ausgang Q0 des ersten führt auf den Takteingang des zweiten, Q1 auf den des dritten. Die Ausgänge Q0, Q1 und Q2 führen nach oben."}
+
+Die Schaltung unterscheidet sich vom Asynchronzähler im Termin nur darin, dass jeweils der Ausgang $Q_{k-1}$ statt $\overline{Q}_{k-1}$ den Takteingang der nächsten Stufe bildet.
+
+a) Bestimmen Sie die Zählfolge ab dem Zustand 0, wenn Laufzeiten vernachlässigt werden. Was für ein Zähler ist das, und welche Frequenz hat $Q_2$ bei einem Takt von $8\,\mathrm{MHz}$?
+
+b) Jetzt gilt das Stufenmodell mit $t_\mathrm{co} = 10\,\mathrm{ns}$. Welche Zwischenzustände treten beim Übergang ab dem Zustand 0 und beim Übergang ab dem Zustand 4 auf, und wann nach der Flanke von $C$?
+
+c) Ein Decoderausgang liefert $Z = Q_2 \wedge Q_1 \wedge Q_0$. Bei welchen Übergängen der Zählfolge erzeugt er einen Störimpuls, wann nach der Flanke und wie lang?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 2**
+
+a) Eine Stufe schaltet jetzt, wenn der Ausgang der vorigen von 0 auf 1 steigt. Ab 000 setzt die erste Flanke $Q_0$ auf 1; dadurch steigt der Takt der zweiten Stufe, $Q_1$ wird 1, und deshalb auch $Q_2$. Der Zähler springt auf 7. An der nächsten Flanke fällt $Q_0$, ohne eine weitere Stufe auszulösen: 6. Die Zählfolge ist 0, 7, 6, 5, 4, 3, 2, 1, 0, …; die Schaltung ist ein Rückwärtszähler modulo 8. Ein höheres Bit wechselt, wenn das Bit darunter von 0 auf 1 geht; das entspricht dem Borgen beim Herunterzählen. Die Frequenzteilung hängt nicht von der Zählrichtung ab: Jede Stufe halbiert die Frequenz, an $Q_2$ liegen $8\,\mathrm{MHz}/8 = 1\,\mathrm{MHz}$.
+
+b) Übergang 0 → 7: nach 10 ns 001 (1), nach 20 ns 011 (3), nach 30 ns 111 (7). Übergang 4 → 3: nach 10 ns 101 (5), denn $Q_0$ steigt; dadurch schaltet die zweite Stufe, nach 20 ns 111 (7); $Q_1$ steigt, die dritte Stufe schaltet, nach 30 ns 011 (3).
+
+c) Der Decoderausgang meldet den Stand 7. Gewollt ist $Z = 1$ ab 30 ns nach der Flanke 0 → 7 bis 10 ns nach der folgenden Flanke, an der $Q_0$ fällt. Störimpulse entstehen beim Übergang 6 → 5 (110 über 111 nach 101) von 10 ns bis 20 ns nach der Flanke und beim Übergang 4 → 3 (über 101 und 111) von 20 ns bis 30 ns nach der Flanke, jeweils 10 ns lang. Bei 7 → 6, 5 → 4, 3 → 2, 2 → 1 und 1 → 0 tritt der Zustand 7 nicht auf. Das Diagramm zeigt die ersten fünf Übergänge mit einer angenommenen Taktperiode von $40\,\mathrm{ns}$.
+
+```{.wavedrom fig-cap="Lösung: Rückwärtszähler im Stufenmodell, Taktperiode 40 ns, nach jeder Flanke schalten die Stufen im Abstand von $t_\\mathrm{co} = 10\\,\\mathrm{ns}$."}
+{"signal": [
+  {"name": "C", "period": 0.5, "wave": "0.1...0...1...0...1...0...1...0...1...0..."},
+  {"name": "Q0", "period": 0.5, "wave": "0...1.......0.......1.......0.......1....."},
+  {"name": "Q1", "period": 0.5, "wave": "0.....1...............0...............1..."},
+  {"name": "Q2", "period": 0.5, "wave": "0.......1...............................0."},
+  {"name": "Stand", "period": 0.5, "wave": "=...=.=.=...=.......=.=.....=.......=.=.=.", "data": ["0", "1", "3", "7", "6", "7", "5", "4", "5", "7", "3"]},
+  {"name": "Z", "period": 0.5, "wave": "0.......1...0.......1.0...............1.0."}
+],
+ "config": {"hscale": 1}}
+```
+
+*Typische Fehler:* in a) vorwärts zählen, weil die Schaltung dem Zähler aus dem Termin ähnlich sieht; in b) alle Stufen gleichzeitig schalten lassen oder eine Stufe bei fallendem $Q_{k-1}$ auslösen; in c) nur einen der beiden Störimpulse finden.
+:::
+
+## Aufgabe 3: Modulo-6-Zähler mit T-Flip-Flops (Übung C)
+
+Entwerfen Sie einen synchronen Zähler aus drei T-Flip-Flops, der die Folge 0, 1, 2, 3, 4, 5, 0, … durchläuft.
+
+a) Stellen Sie die Zustandstabelle mit Zustand, Folgezustand und den Ansteuerwerten $T_2\,T_1\,T_0$ auf.
+
+b) Bestimmen Sie mit KV-Diagrammen minimale Ansteuergleichungen für $T_2$, $T_1$ und $T_0$.
+
+c) In welchen Zustand gelangt der Zähler aus den Zuständen 6 und 7? Ist er selbststartend?
+
+d) Bauen Sie den Zähler in Digital aus drei Bauteilen „T-FlipFlop“ und Gattern auf. Der Takt heißt `C`, die Ausgänge `Q2`, `Q1`, `Q0`. Prüfen Sie ihn mit dem Testfall:
+
+```text
+C Q2 Q1 Q0
+0 0 0 0
+C 0 0 1
+C 0 1 0
+C 0 1 1
+C 1 0 0
+C 1 0 1
+C 0 0 0
+C 0 0 1
+C 0 1 0
+C 0 1 1
+C 1 0 0
+C 1 0 1
+C 0 0 0
+```
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 3**
+
+a) Für sechs Zustände sind drei Flip-Flops nötig; die Zustände 6 und 7 kommen in der Zählfolge nicht vor. Die Ansteuerwerte sind die bitweise XOR-Verknüpfung von Zustand und Folgezustand.
+
+| Zustand | $Q_2\,Q_1\,Q_0$ | Folgezustand | $T_2\,T_1\,T_0$ |
+|:-:|:-:|:-:|:-:|
+| 0 | 000 | 1 | 001 |
+| 1 | 001 | 2 | 011 |
+| 2 | 010 | 3 | 001 |
+| 3 | 011 | 4 | 111 |
+| 4 | 100 | 5 | 001 |
+| 5 | 101 | 0 | 101 |
+| 6, 7 | 110, 111 | nicht vorgesehen | XXX |
+
+b) $T_0$ ist in allen vorgesehenen Zuständen 1; mit den Don't Cares ergibt sich $T_0 = 1$. Für $T_1$ und $T_2$:
+
+![Lösung: KV-Diagramme für $T_2$ und $T_1$.](../assets/images/t10_lab_mod6_kv.svg){width=70% fig-alt="Zwei KV-Diagramme mit Zeile Q2 und Spalten Q1 Q0, Don't Cares in den Feldern 6 und 7. T2: Einsen in 3 und 5, Blöcke aus 3 und 7 sowie aus 5 und 7. T1: Einsen in 1 und 3, Block aus 1 und 3."}
+
+$T_2 = (Q_1 \wedge Q_0) \vee (Q_2 \wedge Q_0) = Q_0 \wedge (Q_1 \vee Q_2)$, $\quad T_1 = \overline{Q}_2 \wedge Q_0$, $\quad T_0 = 1$.
+
+Bei $T_1$ darf der Block nicht auf $Q_0$ allein vergrößert werden, weil das Feld 5 eine 0 enthält: Beim Übergang 5 → 0 muss $Q_1$ auf 0 bleiben.
+
+c) Zustand 6 (110): $T_2 = 0$, $T_1 = 0$, $T_0 = 1$, Folgezustand 111, also 7. Zustand 7 (111): $T_2 = 1$, $T_1 = 0$, $T_0 = 1$, Folgezustand 010, also 2. Der Zähler ist selbststartend; aus dem Zustand 6 erreicht er die Zählfolge nach zwei Flanken.
+
+d) $T_0$ an eine Konstante 1; $T_1$ aus einem UND-Gatter mit $\overline{Q}_2$ (negierter Ausgang des Flip-Flops oder NICHT-Gatter) und $Q_0$; $T_2$ aus einem ODER-Gatter für $Q_1 \vee Q_2$ und einem UND-Gatter mit $Q_0$. Alle drei Takteingänge an `C`. Der Testfall besteht und durchläuft die Zählfolge zweimal. Ein Binärzähler mit $T_2 = Q_1 \wedge Q_0$ scheitert an der Zeile `C 0 0 0`, die auf `C 1 0 1` folgt, weil er von 5 nach 6 zählt.
+
+*Typische Fehler:* in a) den Folgezustand statt der Änderung als $T$ eintragen; in b) $T_1 = Q_0$ wählen; in c) die Don't Cares als 0 annehmen, statt die Gleichungen einzusetzen; in d) die Spalten des Testfalls in anderer Reihenfolge benennen als die Ausgänge.
+:::
+
+## Aufgabe 4: Prüfungsnah: Gray-Code-Zähler
+
+Ein synchroner Zähler aus drei D-Flip-Flops soll den Gray-Code aus Termin 3 durchlaufen: 000, 001, 011, 010, 110, 111, 101, 100 und dann wieder 000.
+
+a) Stellen Sie die Zustandstabelle mit Zustand $Q_2\,Q_1\,Q_0$, Folgezustand und den Ansteuerwerten $D_2\,D_1\,D_0$ auf.
+
+b) Bestimmen Sie mit KV-Diagrammen minimale Ansteuergleichungen.
+
+c) Muss der Entwurf nicht vorgesehene Zustände berücksichtigen?
+
+d) Hinter dem Zähler sitzt ein Decoder; betrachtet wird sein Ausgang für einen der acht Zustände. Die drei Flip-Flops schalten nach einer Flanke nicht exakt gleichzeitig, ihre Verzögerungen liegen zwischen $3\,\mathrm{ns}$ und $5\,\mathrm{ns}$. Kann der Decoder einen Störimpuls liefern? Vergleichen Sie mit einem synchronen Binärzähler beim Übergang von 3 nach 4.
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 4**
+
+a) Beim D-Flip-Flop ist $D_k$ gleich dem gewünschten $Q_k^+$; die zweite Zeile ist also zugleich der Folgezustand:
+
+| $Q_2\,Q_1\,Q_0$ | 000 | 001 | 011 | 010 | 110 | 111 | 101 | 100 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| $D_2\,D_1\,D_0$ | 001 | 011 | 010 | 110 | 111 | 101 | 100 | 000 |
+
+b) In den KV-Diagrammen tragen Sie die Werte an den Feldern $4\,Q_2 + 2\,Q_1 + Q_0$ ein; das Feld des Zustands 011 ist also das Feld 3.
+
+![Lösung: KV-Diagramme für $D_2$, $D_1$ und $D_0$.](../assets/images/t10_lab_gray_kv.svg){fig-alt="Drei KV-Diagramme ohne Don't Cares. D2: Einsen in 2, 5, 6, 7, Blöcke aus 2 und 6 sowie aus 5 und 7. D1: Einsen in 1, 2, 3, 6, Blöcke aus 1 und 3 sowie aus 2 und 6. D0: Einsen in 0, 1, 6, 7, Blöcke aus 0 und 1 sowie aus 6 und 7."}
+
+$D_2 = (Q_1 \wedge \overline{Q}_0) \vee (Q_2 \wedge Q_0)$, $\quad D_1 = (\overline{Q}_2 \wedge Q_0) \vee (Q_1 \wedge \overline{Q}_0)$, $\quad D_0 = (\overline{Q}_2 \wedge \overline{Q}_1) \vee (Q_2 \wedge Q_1)$.
+
+Die Gleichung für $D_0$ lässt sich auch als $D_0 = \overline{Q_2 \oplus Q_1}$ schreiben.
+
+c) Nein. Alle acht Codewörter kommen in der Zählfolge vor; es gibt keine Don't Cares und keine nicht vorgesehenen Zustände.
+
+d) Beim Gray-Code-Zähler ändert sich an jeder Flanke genau ein Flip-Flop. Ob es nach 3 ns oder nach 5 ns schaltet, der Zähler zeigt bis dahin den alten und danach den neuen Zustand, nie einen dritten. Am Decoder, einem UND-Gatter, ändert sich nur ein Eingang einmal; er kann keinen Störimpuls liefern. Beim Binärzähler ändern sich von 011 nach 100 alle drei Bits. Je nach Reihenfolge der Verzögerungen können für bis zu 2 ns die Zwischenzustände 0, 1, 2, 5, 6 oder 7 auftreten; ein Decoder für einen dieser Zustände kann einen kurzen Störimpuls liefern. Das ist derselbe Gedanke wie beim Gray-Code für Positionsgeber in Termin 3.
+
+*Typische Fehler:* in a) die Zeilen in Dualreihenfolge sortieren und dabei Folgezustände verwechseln; in b) die Gray-Folge in die Spalten des KV-Diagramms übernehmen, statt die Felder nach $4\,Q_2 + 2\,Q_1 + Q_0$ zu belegen; in d) annehmen, ein Synchronzähler habe grundsätzlich keine Zwischenzustände.
+:::
+
+## Aufgabe 5: Asynchron- und Synchronzähler im Zeitvergleich
+
+Der Stand eines Zählers soll in jeder Taktperiode von einem Register übernommen werden, das am selben Takt hängt. Für alle Flip-Flops gelten $t_\mathrm{co} = 3\,\mathrm{ns}$ und $t_\mathrm{su} = 1\,\mathrm{ns}$.
+
+a) Der Zähler ist ein 8-Bit-Asynchronzähler aus T-Flip-Flops. Wie lange nach einer Flanke ist sein Stand spätestens gültig, und welche Taktfrequenz ist höchstens zulässig?
+
+b) Wie viele Stufen darf ein Asynchronzähler aus denselben Flip-Flops höchstens haben, wenn er mit $50\,\mathrm{MHz}$ getaktet wird und sein Stand in jeder Periode übernommen werden soll?
+
+c) Der 8-Bit-Zähler ist jetzt ein synchroner Binärzähler aus T-Flip-Flops, dessen Eingänge eine Kette aus UND-Gattern mit zwei Eingängen bildet: $T_2 = Q_1 \wedge Q_0$, $T_3 = T_2 \wedge Q_2$ usw.; $t_\mathrm{G} = 1\,\mathrm{ns}$. Welche Taktfrequenz ist höchstens zulässig?
+
+d) Jedes $T_k$ wird stattdessen von einem eigenen UND-Gatter direkt aus den Ausgängen gebildet; nehmen Sie vereinfachend an, dass auch das Gatter mit sieben Eingängen $1\,\mathrm{ns}$ braucht. Wie ändert sich die höchste Taktfrequenz, und was kostet das?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 5**
+
+a) Im ungünstigsten Fall, etwa beim Übergang von 255 nach 0, läuft der Übertrag durch alle acht Stufen: $8 \cdot 3\,\mathrm{ns} = 24\,\mathrm{ns}$. Das Register braucht den Stand $t_\mathrm{su}$ vor der nächsten Flanke: $T \geq 8 \cdot t_\mathrm{co} + t_\mathrm{su} = 25\,\mathrm{ns}$, also $f_\mathrm{max} = 40\,\mathrm{MHz}$.
+
+b) Bei $50\,\mathrm{MHz}$ ist $T = 20\,\mathrm{ns}$. Aus $n \cdot 3\,\mathrm{ns} + 1\,\mathrm{ns} \leq 20\,\mathrm{ns}$ folgt $n \leq 6{,}33$, also höchstens sechs Stufen ($19\,\mathrm{ns}$); mit sieben Stufen wären es $22\,\mathrm{ns}$.
+
+c) Alle Flip-Flops schalten $t_\mathrm{co}$ nach der Flanke. Der längste Pfad führt von $Q_0$ durch die Kette bis $T_7 = T_6 \wedge Q_6$, das sind sechs Gatter, denn $T_1 = Q_0$ braucht keines: $T \geq t_\mathrm{co} + 6\,t_\mathrm{G} + t_\mathrm{su} = 3\,\mathrm{ns} + 6\,\mathrm{ns} + 1\,\mathrm{ns} = 10\,\mathrm{ns}$, also $f_\mathrm{max} = 100\,\mathrm{MHz}$. Für das Register hinter dem Zähler genügt $t_\mathrm{co} + t_\mathrm{su} = 4\,\mathrm{ns}$; es begrenzt nicht.
+
+d) $T \geq 3\,\mathrm{ns} + 1\,\mathrm{ns} + 1\,\mathrm{ns} = 5\,\mathrm{ns}$, also $f_\mathrm{max} = 200\,\mathrm{MHz}$. Dafür braucht man Gatter mit bis zu sieben Eingängen und mehr Verdrahtung, weil jeder Ausgang $Q_k$ an alle höheren Stufen geführt wird. Das entspricht dem Carry-Lookahead aus Termin 6. Reale Gatter mit vielen Eingängen sind langsamer als solche mit zwei; die Annahme gleicher Laufzeit ist eine Vereinfachung.
+
+*Typische Fehler:* in a) $t_\mathrm{su}$ vergessen; in b) auf sieben Stufen aufrunden; in c) $n \cdot t_\mathrm{co}$ auch beim Synchronzähler ansetzen oder sieben statt sechs Gatter zählen; in d) annehmen, der Synchronzähler sei unabhängig vom Schaltnetz beliebig schnell.
+:::
+
+## Aufgabe 6: Schieberegister mit Ladeeingang in Digital
+
+a) Bauen Sie das Schieberegister mit Ladeeingang aus Aufgabe 1 in Digital auf: vier Bauteile „D-FlipFlop“ und vier Bauteile „Multiplexer“ (Anzahl der Auswahlbits 1, Eingänge `in_0` und `in_1`, Auswahl `sel`) oder Multiplexer aus Gattern wie in Termin 7. Die Eingänge heißen `C`, `L`, `s`, `P1` bis `P4`, die Ausgänge `Q1` bis `Q4`. Prüfen Sie mit dem Testfall:
+
+```text
+C L s P1 P2 P3 P4 Q1 Q2 Q3 Q4
+0 0 0 0 0 0 0 0 0 0 0
+C 1 0 1 1 0 1 1 1 0 1
+C 0 0 0 0 0 0 0 1 1 0
+C 0 1 1 1 1 1 1 0 1 1
+C 0 0 0 0 0 0 0 1 0 1
+C 1 1 0 0 1 0 0 0 1 0
+C 0 1 0 0 0 0 1 0 0 1
+C 0 1 0 0 0 0 1 1 0 0
+```
+
+b) Welche Zeile des Testfalls zeigt, dass $P_1$ bis $P_4$ beim Schieben keine Wirkung haben, und welche, dass $s$ beim Laden keine Wirkung hat?
+
+c) Das Register soll zusätzlich seinen Inhalt halten können. Wie ändern Sie die Multiplexer, damit es mit zwei Steuereingängen laden, schieben oder halten kann?
+
+::: {.content-visible when-profile="solution"}
+**Musterlösung Aufgabe 6**
+
+a) Vor jedem D-FlipFlop ein Multiplexer: `in_0` an den Ausgang des vorigen Flip-Flops (beim ersten an `s`), `in_1` an `Pk`, `sel` an `L`; der Ausgang des Multiplexers an D. Alle Takteingänge an `C`. Der Testfall besteht.
+
+b) In der vierten Zeile (`C 0 1 1 1 1 1 …`) liegen beim Schieben an allen $P_k$ Einsen, das Register schiebt trotzdem nur die 1 von $s$ ein: 0110 wird zu 1011. In der sechsten Zeile (`C 1 1 0 0 1 0 …`) ist beim Laden $s = 1$, geladen wird aber genau 0010.
+
+c) Statt eines 2-zu-1-Multiplexers einen 4-zu-1-Multiplexer je Stufe mit den Auswahleingängen $a_1\,a_0$ verwenden: Eingang 0 an den eigenen Ausgang $Q_k$ (halten), Eingang 1 an $Q_{k-1}$ bzw. $s$ (schieben), Eingang 2 an $P_k$ (laden); Eingang 3 bleibt frei oder wird zum Beispiel für die andere Schieberichtung mit $Q_{k+1}$ belegt. Das ist der Aufbau eines Universalschieberegisters.
+
+*Typische Fehler:* `in_0` und `in_1` vertauschen, dann lädt das Register bei $L = 0$; den Takt über ein Gatter mit $L$ verknüpfen, um das Halten zu erreichen, statt den Multiplexer zu verwenden; die Spalten des Testfalls anders benennen als die Anschlüsse.
+:::
+
+::: {.content-visible when-profile="solution"}
+## Hinweise für Lehrende {.unnumbered}
+
+| Aufgabe | Lernziel | Eigenständiger Denkschritt | Einordnung und Zeit (Schätzung) |
+|:--|:--------|:--------------------|:--------|
+| 1 | Zeitablauf von Schieberegistern beschreiben | Lade- und Schieberegel an jeder Flanke unterscheiden; Ausgabereihenfolge ablesen; Verbindung PISO–SIPO beurteilen, insbesondere den frühesten Zeitpunkt für das nächste Laden | Anwendung, 10 min + 5 min Besprechung |
+| 2 | Asynchronzähler als Frequenzteiler analysieren, Laufzeitprobleme erklären | Zählrichtung einer veränderten Kette selbst herleiten (neu gegenüber den Folien); Frequenz an einem Ausgang angeben; Stufenmodell anwenden; Störimpulse eines Decoderausgangs systematisch suchen | Analyse, 14 min + 6 min |
+| 3 | Synchronzähler entwerfen | Entwurfsverfahren mit T-Flip-Flops anwenden (Folien zeigen D-Flip-Flops); Don't Cares nutzen und nicht vorgesehene Zustände prüfen; Entwurf in Digital testen | Anwendung, 27 min + 8 min |
+| 4 | Synchronzähler entwerfen | Ohne Zwischenhilfen: nicht duale Zählfolge in Zustandstabelle und KV-Diagramme übertragen; Zwischenzustände mit dem Gray-Code aus Termin 3 verbinden | prüfungsnah (Annahme), ca. 25 min |
+| 5 | Laufzeitprobleme beurteilen | Gültigkeit des Zählerstands und Setup-Bedingung für beide Zählerarten anwenden; Bedingung nach der Stufenzahl umstellen; längsten Pfad der UND-Kette selbst abzählen; Struktur des Schaltnetzes bewerten | Anwendung, ca. 15 min |
+| 6 | Aufbau von Schieberegistern | PISO aus Multiplexern und Flip-Flops aufbauen; Testfall gezielt lesen; Betriebsart Halten ergänzen | Anwendung bis Transfer, ca. 20 min |
+
+Summe Selbststudium (Aufgaben 4–6): etwa 60 min. Konkrete Klausuraufgaben liegen nicht vor; die Einordnung von Aufgabe 4 als prüfungsnah stützt sich auf den Prüfungsbezug im Kursplan (Synchronzähler-Entwurf als Entwurfsaufgabe) und ist eine Annahme. Alle Zeitablaufdiagramme, Tabellen, Ansteuergleichungen und Zeitberechnungen werden mit dem Skript `code/pruefung/termin10_rechenpruefung.py` aus den Eingangsfolgen berechnet und mit den Diagrammen dieses Übungsblatts verglichen; die Minimalität der Gleichungen prüft es mit einer vollständigen Suche. Die Abbildungen erzeugt `code/abbildungen/termin10_register_zaehler.py`; es gewinnt aus den Schaltbildern die Verbindungen und simuliert sie. Die Testfälle für Digital wurden mit der Kommandozeilenfunktion von Digital 0.31 an Referenzschaltungen ausgeführt, mit Gegenproben (`code/pruefung/termin10_digital_tests.py`, benötigt eine lokale Digital-Installation). Die Zeiten sind Schätzungen und sollten anhand tatsächlicher Bearbeitungszeiten kalibriert werden.
+:::
