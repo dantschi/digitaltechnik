@@ -96,7 +96,7 @@ class Schaltung:
         f.labels += [text(x + w / 2, y + 22, "MUX", 15, weight="600"),
                      text(x + 8, p["in0"][1] + 7, "0", 18, anchor="start", weight="normal"),
                      text(x + 8, p["in1"][1] + 7, "1", 18, anchor="start", weight="normal"),
-                     text(x + w / 2, y + h - 8, "s", 18, weight="normal")]
+                     text(x + w / 2, y + h - 8, "sel", 16, weight="normal")]
         f.pins += [(nm, p[k]) for k in ("in0", "in1", "sel", "out")]
         self.muxe.append({"name": nm, **p})
         return p
@@ -268,7 +268,7 @@ def piso() -> Schaltung:
                  "der serielle Eingang s, Eingang 0 der übrigen der Ausgang Q des vorigen Flip-Flops (Q1, Q2, Q3). "
                  "Eingang 1 jedes Multiplexers ist der parallele Eingang P1 bis P4, der von oben kommt und die "
                  "Leitung zum Eingang 0 ohne Verbindung kreuzt. Der Steuereingang L führt über eine Leitung unten "
-                 "zu allen vier Steuereingängen s der Multiplexer, der Takt C über eine zweite Leitung zu allen "
+                 "zu allen vier Steuereingängen sel der Multiplexer, der Takt C über eine zweite Leitung zu allen "
                  "Takteingängen C1. Der Ausgang Q4 des letzten Flip-Flops ist der serielle Ausgang.")
     s = Schaltung(f)
     y0 = 110

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1320" height="390" viewBox="0 0 1320 390" role="img">
 <title>Schieberegister mit Ladeeingang (parallel ein, seriell aus)</title>
-<desc>Vier Stufen nebeneinander, jede aus einem 2-zu-1-Multiplexer und einem D-Flip-Flop. Der Ausgang jedes Multiplexers führt auf 1D des Flip-Flops dahinter. Eingang 0 des ersten Multiplexers ist der serielle Eingang s, Eingang 0 der übrigen der Ausgang Q des vorigen Flip-Flops (Q1, Q2, Q3). Eingang 1 jedes Multiplexers ist der parallele Eingang P1 bis P4, der von oben kommt und die Leitung zum Eingang 0 ohne Verbindung kreuzt. Der Steuereingang L führt über eine Leitung unten zu allen vier Steuereingängen s der Multiplexer, der Takt C über eine zweite Leitung zu allen Takteingängen C1. Der Ausgang Q4 des letzten Flip-Flops ist der serielle Ausgang.</desc>
+<desc>Vier Stufen nebeneinander, jede aus einem 2-zu-1-Multiplexer und einem D-Flip-Flop. Der Ausgang jedes Multiplexers führt auf 1D des Flip-Flops dahinter. Eingang 0 des ersten Multiplexers ist der serielle Eingang s, Eingang 0 der übrigen der Ausgang Q des vorigen Flip-Flops (Q1, Q2, Q3). Eingang 1 jedes Multiplexers ist der parallele Eingang P1 bis P4, der von oben kommt und die Leitung zum Eingang 0 ohne Verbindung kreuzt. Der Steuereingang L führt über eine Leitung unten zu allen vier Steuereingängen sel der Multiplexer, der Takt C über eine zweite Leitung zu allen Takteingängen C1. Der Ausgang Q4 des letzten Flip-Flops ist der serielle Ausgang.</desc>
 <style>
   text { font-family: Inter, 'Segoe UI', sans-serif; fill: #1D1D1F; }
   .blk { fill: #FFFFFF; stroke: #656D76; stroke-width: 2.5; }
@@ -53,7 +53,7 @@
 <text x="132.0" y="107.0" font-size="15" text-anchor="middle" font-weight="600">MUX</text>
 <text x="108.0" y="128.4" font-size="18" text-anchor="start" font-weight="normal">0</text>
 <text x="108.0" y="185.6" font-size="18" text-anchor="start" font-weight="normal">1</text>
-<text x="132.0" y="207.0" font-size="18" text-anchor="middle" font-weight="normal">s</text>
+<text x="132.0" y="207.0" font-size="16" text-anchor="middle" font-weight="normal">sel</text>
 <text x="220.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
 <text x="236.0" y="197.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
 <polygon points="210.0,182.0 226.0,190.0 210.0,198.0" fill="none" stroke="#656D76" stroke-width="2"/>
@@ -62,7 +62,7 @@
 <text x="422.0" y="107.0" font-size="15" text-anchor="middle" font-weight="600">MUX</text>
 <text x="398.0" y="128.4" font-size="18" text-anchor="start" font-weight="normal">0</text>
 <text x="398.0" y="185.6" font-size="18" text-anchor="start" font-weight="normal">1</text>
-<text x="422.0" y="207.0" font-size="18" text-anchor="middle" font-weight="normal">s</text>
+<text x="422.0" y="207.0" font-size="16" text-anchor="middle" font-weight="normal">sel</text>
 <text x="510.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
 <text x="526.0" y="197.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
 <polygon points="500.0,182.0 516.0,190.0 500.0,198.0" fill="none" stroke="#656D76" stroke-width="2"/>
@@ -71,7 +71,7 @@
 <text x="712.0" y="107.0" font-size="15" text-anchor="middle" font-weight="600">MUX</text>
 <text x="688.0" y="128.4" font-size="18" text-anchor="start" font-weight="normal">0</text>
 <text x="688.0" y="185.6" font-size="18" text-anchor="start" font-weight="normal">1</text>
-<text x="712.0" y="207.0" font-size="18" text-anchor="middle" font-weight="normal">s</text>
+<text x="712.0" y="207.0" font-size="16" text-anchor="middle" font-weight="normal">sel</text>
 <text x="800.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
 <text x="816.0" y="197.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
 <polygon points="790.0,182.0 806.0,190.0 790.0,198.0" fill="none" stroke="#656D76" stroke-width="2"/>
@@ -80,7 +80,7 @@
 <text x="1002.0" y="107.0" font-size="15" text-anchor="middle" font-weight="600">MUX</text>
 <text x="978.0" y="128.4" font-size="18" text-anchor="start" font-weight="normal">0</text>
 <text x="978.0" y="185.6" font-size="18" text-anchor="start" font-weight="normal">1</text>
-<text x="1002.0" y="207.0" font-size="18" text-anchor="middle" font-weight="normal">s</text>
+<text x="1002.0" y="207.0" font-size="16" text-anchor="middle" font-weight="normal">sel</text>
 <text x="1090.0" y="157.0" font-size="20" text-anchor="start" font-weight="normal">1D</text>
 <text x="1106.0" y="197.0" font-size="20" text-anchor="start" font-weight="normal">C1</text>
 <polygon points="1080.0,182.0 1096.0,190.0 1080.0,198.0" fill="none" stroke="#656D76" stroke-width="2"/>

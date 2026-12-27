@@ -38,7 +38,7 @@ Zu erwarten sind zwei Arten von Vorschlägen. Die einen wollen die Schwingungen 
 ::: notes
 Heute setzen wir Flip-Flops zu größeren Bausteinen zusammen. Dafür brauchen wir zuerst die charakteristischen Gleichungen aus Termin 9. Das D-Flip-Flop übernimmt an der aktiven Flanke den Wert von $D$. Das T-Flip-Flop schaltet bei $T = 1$ um und hält bei $T = 0$ seinen Wert. Mit dauerhaft $T = 1$ wechselt sein Ausgang an jeder steigenden Flanke, eine Periode des Ausgangs umfasst also zwei Taktperioden. Das ist der Frequenzteiler durch 2.
 
-Ein Register haben Sie in Termin 9 knapp als Gruppe von Flip-Flops am gemeinsamen Takt kennengelernt, zwischen denen ein Schaltnetz liegt. Heute sehen wir es uns genauer an und verbinden seine Flip-Flops auf neue Weise.
+Ein Register haben Sie in Termin 9 knapp als Gruppe von Flip-Flops am gemeinsamen Takt kennengelernt; dort lag ein Schaltnetz zwischen zwei Registern. Heute sehen wir es uns genauer an und verbinden seine Flip-Flops auf neue Weise.
 
 Schließlich das Zeitverhalten: Ein realer Flip-Flop-Ausgang ist erst nach der Takt-Ausgangs-Verzögerung $t_\mathrm{co}$ gültig. Aus dieser Zeit, der Laufzeit des Schaltnetzes und der Setup-Zeit folgt die kleinste zulässige Taktperiode. Genau diese Überlegung unterscheidet nachher den Asynchronzähler vom Synchronzähler.
 :::
@@ -66,7 +66,7 @@ Am Ende dieses Termins können Sie
 
 - Aufbau und Zeitablauf von Schieberegistern (SIPO, PISO) beschreiben,
 - Asynchronzähler als Frequenzteiler analysieren und ihre Laufzeitprobleme (kurzzeitige Zwischenzustände) erklären,
-- einen synchronen Modulo-$n$-Zähler über Zustandstabelle, Ansteuergleichungen und KV-Diagramme entwerfen.
+- einen synchronen Modulo-$m$-Zähler über Zustandstabelle, Ansteuergleichungen und KV-Diagramme entwerfen.
 
 ::: notes
 Das erste Lernziel betrifft Schieberegister. Sie sollen ihre Schaltung aus Flip-Flops und gegebenenfalls Multiplexern erklären und in einem Zeitablaufdiagramm oder einer Tabelle angeben können, welcher Wert nach jeder Flanke in welchem Flip-Flop steht.
@@ -96,7 +96,7 @@ Wir unterscheiden zwei Arten der Verbindung. Beim Register speichert jedes Flip-
 - $D_k = (L \wedge P_k) \vee (\overline{L} \wedge Q_k)$
 
 ::: notes
-Ein Register besteht aus $n$ D-Flip-Flops, deren Takteingänge an derselben Taktleitung hängen. Jedes Flip-Flop hat seinen eigenen Dateneingang und Ausgang. An der aktiven Flanke übernehmen alle gleichzeitig ihr Bit; zusammen speichern sie ein Wort aus $n$ Bit. So haben Sie das Register in Termin 9 zwischen zwei Schaltnetzen kennengelernt.
+Ein Register besteht aus $n$ D-Flip-Flops, deren Takteingänge an derselben Taktleitung hängen. Jedes Flip-Flop hat seinen eigenen Dateneingang und Ausgang. An der aktiven Flanke übernehmen alle gleichzeitig ihr Bit; zusammen speichern sie ein Wort aus $n$ Bit. So haben Sie Register in Termin 9 kennengelernt, mit einem Schaltnetz zwischen zwei Registern.
 
 Ohne weitere Beschaltung übernimmt ein solches Register an jeder Flanke ein neues Wort. Oft soll es aber nur auf Anforderung laden und sonst seinen Inhalt behalten. Dazu setzt man vor jeden Dateneingang einen 2-zu-1-Multiplexer aus Termin 7. Sein Steuereingang ist der Ladeeingang $L$. Bei $L = 1$ gibt er das neue Bit $P_k$ an das Flip-Flop weiter, bei $L = 0$ den eigenen Ausgang $Q_k$, und das Flip-Flop übernimmt an der Flanke einfach seinen alten Wert. Als Gleichung: $D_k = (L \wedge P_k) \vee (\overline{L} \wedge Q_k)$.
 
@@ -169,11 +169,11 @@ Lädt man ein Wort und schiebt dann, erscheinen seine Bits nacheinander am Ausga
 ```
 
 ::: notes
-Hier liegt an den parallelen Eingängen das Wort $P_1\,P_2\,P_3\,P_4 = 1101$, und der serielle Eingang ist fest 0. Vor der Flanke bei 1 ist $L = 1$: Das Register lädt 1101, und am Ausgang $Q_4$ steht sofort $P_4 = 1$. Danach ist $L = 0$, und an jeder weiteren Flanke rückt der Inhalt um eine Stelle weiter, während von links Nullen nachkommen.
+Hier liegt an den parallelen Eingängen das Wort $P_1\,P_2\,P_3\,P_4 = 1101$, und der serielle Eingang ist fest 0. Vor der Flanke bei 1 ist $L = 1$: Das Register lädt an dieser Flanke 1101, und unmittelbar danach steht am Ausgang $Q_4$ das Bit $P_4 = 1$. Danach ist $L = 0$, und an jeder weiteren Flanke rückt der Inhalt um eine Stelle weiter, während von links Nullen nachkommen.
 
 Am seriellen Ausgang erscheinen nach den Flanken bei 1, 3, 5 und 7 die Werte 1, 0, 1 und 1, also $P_4$, $P_3$, $P_2$ und $P_1$. Das Bit, das dem Ausgang am nächsten liegt, kommt zuerst. Nach vier Flanken ist das Wort vollständig ausgegeben, und das Register enthält nur noch die nachgeschobenen Nullen.
 
-Schickt man diese Bitfolge in ein SIPO, das am selben Takt hängt, landet $P_4$ nach vier Schiebeflanken in dessen $Q_4$ und $P_1$ in $Q_1$. Das Wort kommt beim Empfänger also in derselben Ordnung an. Diesen Gedanken greifen Sie in Übung A auf.
+Den Steuereingang der Multiplexer bezeichnen wir hier wie in Digital mit sel, damit er nicht mit dem seriellen Eingang $s$ verwechselt wird. Was geschieht, wenn man den seriellen Ausgang eines PISO mit dem seriellen Eingang eines SIPO verbindet, untersuchen Sie in Übung A.
 :::
 
 ## Schieberegister im Überblick
@@ -192,7 +192,7 @@ Die Tabelle ordnet die Varianten nach der Art, wie Daten hinein- und herausgelan
 
 Führt man den Ausgang $Q_4$ auf den seriellen Eingang zurück, läuft ein einmal geladenes Muster ständig um. Ein solches Ringschieberegister mit genau einer 1 erzeugt zum Beispiel ein Lauflicht oder schaltet der Reihe nach mehrere Verbraucher ein.
 
-Eine weitere Anwendung betrifft Dualzahlen aus Termin 2. Schiebt man eine vorzeichenlose Dualzahl um eine Stelle zum höchstwertigen Bit hin und schiebt dabei eine 0 nach, verdoppelt sich ihr Wert, solange kein Bit herausfällt; in die andere Richtung wird sie ganzzahlig halbiert. Welche Richtung das in einer Schaltung ist, hängt davon ab, welchem Flip-Flop man das höchstwertige Bit zuordnet.
+Eine weitere Anwendung betrifft Dualzahlen aus Termin 1. Schiebt man eine vorzeichenlose Dualzahl um eine Stelle zum höchstwertigen Bit hin und schiebt dabei eine 0 nach, verdoppelt sich ihr Wert, solange dabei keine 1 herausfällt; in die andere Richtung wird sie ganzzahlig halbiert. Welche Richtung das in einer Schaltung ist, hängt davon ab, welchem Flip-Flop man das höchstwertige Bit zuordnet.
 :::
 
 ## Kurzcheck: Schieberegister
@@ -217,17 +217,17 @@ Schieberegister mit Ladeeingang wie auf der Folie, $P_1\,P_2\,P_3\,P_4 = 0101$, 
 
 a) Inhalt nach jeder der sechs Flanken
 b) Wann und in welcher Reihenfolge erscheinen die Bits von $P$ an $Q_4$?
-c) Übertragung von 8 Bit von einem PISO in ein SIPO: Flanken und Reihenfolge
+c) 8 Bit von einem PISO in ein SIPO: Flanken, Reihenfolge, nächstes Laden
 
 ::: notes
 *Ablauf:* Einzeln bearbeiten, dann mit der Nachbarin oder dem Nachbarn vergleichen. Im Übungsblatt sind $C$, $L$ und $s$ als Zeitablaufdiagramm gegeben. In a) wenden Sie an jeder Flanke entweder die Laderegel oder die Schieberegel an; in b) lesen Sie das Ergebnis aus a) gezielt aus; in c) übertragen Sie die Beobachtung auf eine Verbindung zweier Register.
 
-*Musterlösung:* Vor den sechs Flanken sind $L$ der Reihe nach 0, 0, 1, 0, 0, 0 und $s$ der Reihe nach 1, 1, 0, 0, 1, 0. a) Der Inhalt $Q_1\,Q_2\,Q_3\,Q_4$ ist nach den Flanken 1000, 1100, 0101 (geladen), 0010, 1001 und 0100. b) Nach dem Laden an der dritten Flanke steht $P_4 = 1$ an $Q_4$, nach der vierten $P_3 = 0$, nach der fünften $P_2 = 1$, nach der sechsten $P_1 = 0$. Die Bits erscheinen in der Reihenfolge $P_4$, $P_3$, $P_2$, $P_1$, jeweils für eine Taktperiode. c) Nach dem Laden steht $P_8$ schon am seriellen Ausgang des PISO. An jeder der folgenden acht Flanken übernimmt das SIPO ein Bit, während das PISO weiterschiebt. Nach dem Laden und acht Schiebeflanken, insgesamt neun Flanken, steht $P_8$ im SIPO in $Q_8$ und $P_1$ in $Q_1$: Das Wort kommt in derselben Ordnung an.
+*Musterlösung:* Vor den sechs Flanken sind $L$ der Reihe nach 0, 0, 1, 0, 0, 0 und $s$ der Reihe nach 1, 1, 0, 0, 1, 0. a) Der Inhalt $Q_1\,Q_2\,Q_3\,Q_4$ ist nach den Flanken 1000, 1100, 0101 (geladen), 0010, 1001 und 0100. b) Nach dem Laden an der dritten Flanke steht $P_4 = 1$ an $Q_4$, nach der vierten $P_3 = 0$, nach der fünften $P_2 = 1$, nach der sechsten $P_1 = 0$. Die Bits erscheinen in der Reihenfolge $P_4$, $P_3$, $P_2$, $P_1$, jeweils für eine Taktperiode. c) Nach dem Laden steht $P_8$ schon am seriellen Ausgang des PISO. An jeder der folgenden acht Flanken übernimmt das SIPO ein Bit, während das PISO weiterschiebt. Nach dem Laden und acht weiteren Flanken, insgesamt neun Flanken, steht $P_8$ im SIPO in $Q_8$ und $P_1$ in $Q_1$: Das Wort kommt in derselben Ordnung an. Das nächste Wort darf das PISO frühestens an der neunten Flanke laden: An ihr übernimmt das SIPO das letzte Bit $P_1$, das unmittelbar vor der Flanke noch am Ausgang anliegt. So lässt sich alle acht Flanken ein Wort übertragen.
 
-*Typische Fehler:* an der Ladeflanke zusätzlich schieben; nach dem Laden das Bit $P_1$ zuerst ausgeben; den seriellen Eingang beim Laden berücksichtigen; in c) die Ladeflanke vergessen oder die Reihenfolge im SIPO umkehren.
+*Typische Fehler:* an der Ladeflanke zusätzlich schieben; nach dem Laden das Bit $P_1$ zuerst ausgeben; den seriellen Eingang beim Laden berücksichtigen; in c) die Ladeflanke vergessen, die Reihenfolge im SIPO umkehren oder das nächste Laden erst nach der neunten Flanke zulassen.
 :::
 
-## Abschnitt 2: Asynchronzähler
+## Abschnitt 2: Asynchronzähler und ihre Laufzeitprobleme
 
 Bisher: Ein T-Flip-Flop mit $T = 1$ halbiert die Taktfrequenz.
 
@@ -285,7 +285,7 @@ Gleichzeitig sehen Sie die Frequenzteilung: Eine Periode von $Q_0$ dauert zwei T
 ::: notes
 Jetzt lässt sich die Einstiegsfrage beantworten. $32\,768$ ist $2^{15}$. Ein Asynchronzähler mit 15 Stufen teilt die Frequenz durch $2^{15}$; am Ausgang der letzten Stufe $Q_{14}$ liegt ein Rechtecksignal mit genau $1\,\mathrm{Hz}$. Seine steigende Flanke kommt einmal pro Sekunde und kann den Sekundenzähler der Uhr weiterschalten.
 
-Beide Vorschläge vom Beginn führen also zum selben Baustein. Ein 15-Bit-Zähler zählt die Quarzschwingungen, und sein höchstwertiges Bit wechselt alle $16\,384$ Schwingungen, eine volle Periode umfasst $32\,768$ Schwingungen. Die Zweierpotenz ist der Grund für die Wahl der Frequenz: Der Teiler besteht nur aus hintereinandergeschalteten Flip-Flops, ganz ohne Schaltnetz, das einen Zählerstand erkennen und zurücksetzen müsste. Für eine andere Frequenz bräuchte man einen Zähler, der vor dem Überlauf neu beginnt; wie man so etwas entwirft, sehen Sie im dritten Abschnitt.
+Beide Vorschläge vom Beginn führen also zum selben Baustein. Ein 15-Bit-Zähler zählt die Quarzschwingungen, und sein höchstwertiges Bit wechselt alle $16\,384$ Schwingungen, eine volle Periode umfasst $32\,768$ Schwingungen. Ein wesentlicher Grund für die Wahl der Frequenz ist damit die Zweierpotenz: Der Teiler besteht nur aus hintereinandergeschalteten Flip-Flops, ganz ohne Schaltnetz, das einen Zählerstand erkennen und zurücksetzen müsste. Warum gerade der Exponent 15 gewählt wurde und nicht etwa 10 oder 20, hängt von weiteren Eigenschaften des Quarzes und der Uhr ab, die nicht Thema dieses Kurses sind. Für eine andere Frequenz bräuchte man einen Zähler, der vor dem Überlauf neu beginnt; wie man so etwas entwirft, sehen Sie im dritten Abschnitt.
 
 Nebenbei liefern die Zwischenstufen weitere nützliche Frequenzen von $2\,\mathrm{Hz}$ bis $16\,384\,\mathrm{Hz}$. Laufzeiten spielen hier keine Rolle: Selbst wenn jede Stufe einige Nanosekunden braucht, sind das bei einer Sekunde Periodendauer verschwindend kleine Verschiebungen. Das ändert sich, sobald man den Zählerstand selbst auswerten will.
 :::
@@ -313,7 +313,7 @@ Der Übertrag läuft wie eine Welle durch die Stufen, daher der englische Name r
 
 ## Zwischenzustände stören Decoder
 
-```{.wavedrom fig-cap="Decoder $Z = \\overline{Q}_2 \\wedge Q_1 \\wedge \\overline{Q}_0$ für den Stand 2 hinter dem Asynchronzähler, Übergänge 1 → 2 → 3 → 4 im Stufenmodell; Taktperiode $6\\,t_\\mathrm{co}$, Decoder ohne eigene Laufzeit."}
+```{.wavedrom fig-cap="Decoderausgang $Z = \\overline{Q}_2 \\wedge Q_1 \\wedge \\overline{Q}_0$ für den Stand 2 hinter dem Asynchronzähler, Übergänge 1 → 2 → 3 → 4 im Stufenmodell; Taktperiode $6\\,t_\\mathrm{co}$, Decoder ohne eigene Laufzeit."}
 {"signal": [
   {"name": "C", "period": 0.5, "wave": "0.1.....0.....1.....0.....1.....0....."},
   {"name": "Q0", "period": 0.5, "wave": "1...0...........1...........0........."},
@@ -326,11 +326,11 @@ Der Übertrag läuft wie eine Welle durch die Stufen, daher der englische Name r
 ```
 
 ::: notes
-Hinter den Zähler schalten wir einen Decoder für den Zählerstand 2, ein UND-Gatter mit $Z = \overline{Q}_2 \wedge Q_1 \wedge \overline{Q}_0$. Er soll genau dann 1 liefern, wenn der Zähler 2 anzeigt. Das Diagramm zeigt drei Übergänge im Stufenmodell; die Taktperiode beträgt hier $6\,t_\mathrm{co}$, und der Decoder selbst ist ohne Laufzeit angenommen.
+Hinter den Zähler schalten wir einen Decoder aus Termin 7; uns interessiert nur sein Ausgang für den Zählerstand 2, ein UND-Gatter mit $Z = \overline{Q}_2 \wedge Q_1 \wedge \overline{Q}_0$, also der Minterm $m_2$. Er soll genau dann 1 liefern, wenn der Zähler 2 anzeigt. Das Diagramm zeigt drei Übergänge im Stufenmodell; die Taktperiode beträgt hier $6\,t_\mathrm{co}$, und der Decoder selbst ist ohne Laufzeit angenommen.
 
 Beim Übergang von 1 nach 2 durchläuft der Zähler kurz die 0, dann die 2. $Z$ wird mit einer Verzögerung von $2\,t_\mathrm{co}$ korrekt 1 und bleibt es bis kurz nach der nächsten Flanke. Beim Übergang von 3 nach 4 aber zeigt der Zähler für eine $t_\mathrm{co}$ den Zwischenzustand 2, und $Z$ liefert einen kurzen Impuls, obwohl der Zähler den Stand 2 in diesem Takt gar nicht erreichen soll. Einen solchen ungewollten kurzen Impuls nennt man Störimpuls, im Englischen glitch.
 
-Ob ein Störimpuls schadet, hängt davon ab, was am Decoder hängt. Löst $Z$ eine Aktion aus, etwa ein Rücksetzen oder das Takten eines weiteren Flip-Flops, kann der Impuls sie fälschlich auslösen. Abhilfe gibt es auf drei Wegen. Man wertet den Zählerstand nur zu sicheren Zeitpunkten aus, etwa indem man ihn mit einem Register am Takt übernimmt, nachdem sich alle Stufen eingeschwungen haben. Man verwendet einen Synchronzähler, bei dem die Zwischenzustände sehr viel kürzer sind. Oder man verwendet einen einschrittigen Code wie den Gray-Code aus Termin 3, bei dem sich pro Schritt nur ein Bit ändert.
+Ob ein Störimpuls schadet, hängt davon ab, was am Decoderausgang hängt. Löst $Z$ eine Aktion aus, etwa ein Rücksetzen oder das Takten eines weiteren Flip-Flops, kann der Impuls sie fälschlich auslösen. Abhilfe gibt es auf drei Wegen. Man wertet den Zählerstand nur zu sicheren Zeitpunkten aus, etwa indem man ihn mit einem Register am Takt übernimmt, nachdem sich alle Stufen eingeschwungen haben. Man verwendet einen Synchronzähler, bei dem die Zwischenzustände sehr viel kürzer sind. Oder man verwendet einen einschrittigen Code wie den Gray-Code aus Termin 3, bei dem sich pro Schritt nur ein Bit ändert.
 :::
 
 ## Wann ist der Zählerstand gültig?
@@ -362,25 +362,25 @@ Zweite Frage: Von 111 fällt zuerst $Q_0$, es entsteht 110, also 6. Dann fällt 
 Dritte Frage: Nein. $Q_2$ wechselt bei jedem Übergang höchstens einmal und erst, wenn der Übertrag angekommen ist. Ein einzelner Ausgang hat keine Zwischenzustände; sie entstehen erst, wenn man mehrere Bits gemeinsam auswertet, die zu verschiedenen Zeiten wechseln. Deshalb ist der Asynchronzähler als Frequenzteiler unproblematisch.
 :::
 
-## Übung B: Zwischenzustände analysieren
+## Übung B: Zwischenzustände
 
 **Übungsblatt 10, Aufgabe 2** · Bearbeitung 14 min · Besprechung 6 min
 
 Wie auf der Folie, aber $Q_{k-1}$ an den nächsten Takteingang; $t_\mathrm{co} = 10\,\mathrm{ns}$
 
-a) Zählfolge ab 0, Laufzeiten vernachlässigt
+a) Zählfolge ab 0 (ohne Laufzeiten), Frequenz an $Q_2$ bei $8\,\mathrm{MHz}$
 b) Zwischenzustände bei den Übergängen ab 0 und ab 4
-c) Decoder $Z = Q_2 \wedge Q_1 \wedge Q_0$: Wo entstehen Störimpulse?
+c) Decoderausgang $Z = Q_2 \wedge Q_1 \wedge Q_0$: Wo entstehen Störimpulse?
 
 ::: notes
 *Ablauf:* Einzeln bearbeiten, nach Teil a) vergleichen. Das Übungsblatt zeigt die Schaltung. In a) übertragen Sie die Überlegung von der Folie auf die andere Verbindung; in b) wenden Sie das Stufenmodell an; in c) beurteilen Sie die Folgen für einen Decoder.
 
-*Musterlösung:* a) Stufe $k$ schaltet jetzt, wenn $Q_{k-1}$ steigt. Ab 000 schaltet an der ersten Flanke $Q_0$ auf 1; dadurch steigt der Takt der zweiten Stufe, $Q_1$ wird 1, und damit auch $Q_2$. Der Zähler springt auf 7. An der nächsten Flanke fällt $Q_0$, sonst geschieht nichts: 6. Insgesamt ergibt sich 0, 7, 6, 5, 4, 3, 2, 1, 0: ein Rückwärtszähler. Ein höheres Bit wechselt hier, wenn das Bit darunter von 0 auf 1 geht, wie beim Herunterzählen mit Borgen. b) Übergang 0 → 7: nach 10 ns 001 (1), nach 20 ns 011 (3), nach 30 ns 111 (7). Übergang 4 → 3: nach 10 ns 101 (5), nach 20 ns 111 (7), nach 30 ns 011 (3). c) $Z = 1$ beim Stand 7. Gewollt ist $Z = 1$ ab 30 ns nach der Flanke 0 → 7 bis 10 ns nach der folgenden Flanke. Störimpulse entstehen beim Übergang 6 → 5 (110 über 111 nach 101) von 10 bis 20 ns nach der Flanke und beim Übergang 4 → 3 von 20 bis 30 ns nach der Flanke, jeweils 10 ns lang. Bei 7 → 6, 5 → 4, 3 → 2, 2 → 1 und 1 → 0 tritt der Zustand 7 nicht auf.
+*Musterlösung:* a) Stufe $k$ schaltet jetzt, wenn $Q_{k-1}$ steigt. Ab 000 schaltet an der ersten Flanke $Q_0$ auf 1; dadurch steigt der Takt der zweiten Stufe, $Q_1$ wird 1, und damit auch $Q_2$. Der Zähler springt auf 7. An der nächsten Flanke fällt $Q_0$, sonst geschieht nichts: 6. Insgesamt ergibt sich 0, 7, 6, 5, 4, 3, 2, 1, 0: ein Rückwärtszähler. Ein höheres Bit wechselt hier, wenn das Bit darunter von 0 auf 1 geht, wie beim Herunterzählen mit Borgen. Die Frequenzteilung bleibt: An $Q_2$ liegen $8\,\mathrm{MHz}/8 = 1\,\mathrm{MHz}$. b) Übergang 0 → 7: nach 10 ns 001 (1), nach 20 ns 011 (3), nach 30 ns 111 (7). Übergang 4 → 3: nach 10 ns 101 (5), nach 20 ns 111 (7), nach 30 ns 011 (3). c) Der Decoderausgang $Z$ ist 1 beim Stand 7. Gewollt ist $Z = 1$ ab 30 ns nach der Flanke 0 → 7 bis 10 ns nach der folgenden Flanke. Störimpulse entstehen beim Übergang 6 → 5 (110 über 111 nach 101) von 10 bis 20 ns nach der Flanke und beim Übergang 4 → 3 von 20 bis 30 ns nach der Flanke, jeweils 10 ns lang. Bei 7 → 6, 5 → 4, 3 → 2, 2 → 1 und 1 → 0 tritt der Zustand 7 nicht auf.
 
-*Typische Fehler:* in a) weiterhin vorwärts zählen; in b) alle Stufen gleichzeitig schalten lassen oder bei einer fallenden Flanke von $Q_{k-1}$ die nächste Stufe auslösen; in c) nur den Übergang 4 → 3 finden und 6 → 5 übersehen.
+*Typische Fehler:* in a) weiterhin vorwärts zählen oder die Frequenz von der Zählrichtung abhängig machen; in b) alle Stufen gleichzeitig schalten lassen oder bei einer fallenden Flanke von $Q_{k-1}$ die nächste Stufe auslösen; in c) nur den Übergang 4 → 3 finden und 6 → 5 übersehen.
 :::
 
-## Abschnitt 3: Synchronzähler
+## Abschnitt 3: Entwurf von Synchronzählern
 
 Bisher: Beim Asynchronzähler läuft der Übertrag von Stufe zu Stufe.
 
@@ -424,21 +424,21 @@ Vielleicht erinnert Sie die Struktur an Termin 6. Bildet man $T_k$ mit einer Ket
 ::: notes
 Vergleichen Sie mit dem Asynchronzähler beim selben Übergang von 3 nach 4. Vor der Flanke steht der Zähler auf 011, und das Schaltnetz liefert $T_0 = T_1 = T_2 = 1$. An der Flanke schalten alle drei Flip-Flops um, und zwar alle $t_\mathrm{co}$ nach derselben Flanke. Der Zähler springt bei 1 direkt von 3 auf 4.
 
-Der Zählerstand ist damit schon $t_\mathrm{co}$ nach der Flanke gültig, unabhängig von der Zahl der Stufen. Das ist der entscheidende Vorteil. Ganz frei von Zwischenzuständen ist der Synchronzähler allerdings nicht: Reale Flip-Flops haben nicht exakt dieselbe Verzögerung, und Unterschiede von Bruchteilen einer Nanosekunde können kurze Zwischenzustände erzeugen. Sie sind aber viel kürzer als beim Asynchronzähler und stören nicht, wenn der Stand wie üblich mit dem Takt ausgewertet wird.
+Der Zählerstand ist damit schon $t_\mathrm{co}$ nach der Flanke gültig, unabhängig von der Zahl der Stufen. Das ist der entscheidende Vorteil. Ganz frei von Zwischenzuständen ist der Synchronzähler allerdings nicht: Reale Flip-Flops haben nicht exakt dieselbe Verzögerung, und schon kleine Unterschiede können kurze Zwischenzustände erzeugen. Sie sind aber viel kürzer als beim Asynchronzähler und stören nicht, wenn der Stand wie üblich mit dem Takt ausgewertet wird.
 :::
 
 ## Entwurf in fünf Schritten
 
-1. Zählfolge festlegen; $n$ Flip-Flops mit $2^n \geq$ Anzahl der Zustände
+1. Zählfolge mit $m$ Zuständen festlegen; $n$ Flip-Flops mit $2^n \geq m$
 2. Zustandstabelle: Zustand → Folgezustand
-3. Flip-Flop-Typ wählen, Ansteuerwerte eintragen (D: $D_k = Q_k^+$)
+3. Flip-Flop-Typ wählen, Ansteuerwerte eintragen (D: $D_i = Q_i^+$)
 4. KV-Diagramm je Eingang, nicht vorgesehene Zustände als Don't Care
 5. Nicht vorgesehene Zustände prüfen, Schaltung zeichnen, testen
 
 ::: notes
-Für beliebige Zählfolgen gehen wir systematisch vor. Im ersten Schritt legen Sie fest, welche Zustände in welcher Reihenfolge durchlaufen werden und wie sie codiert sind; meist ist der Zählerstand selbst die Codierung. Daraus folgt die Zahl der Flip-Flops: Mit $n$ Flip-Flops lassen sich $2^n$ Zustände unterscheiden.
+Für beliebige Zählfolgen gehen wir systematisch vor. Im ersten Schritt legen Sie fest, welche Zustände in welcher Reihenfolge durchlaufen werden und wie sie codiert sind; meist ist der Zählerstand selbst die Codierung. Daraus folgt die Zahl der Flip-Flops: Mit $n$ Flip-Flops lassen sich $2^n$ Zustände unterscheiden, für $m$ Zustände braucht man also das kleinste $n$ mit $2^n \geq m$. Wie im ganzen Termin steht $n$ für die Zahl der Flip-Flops oder Stufen und $m$ für die Zahl der Zustände.
 
-Im zweiten Schritt stellen Sie die Zustandstabelle auf. Sie gibt für jeden Zustand den Folgezustand nach der nächsten Flanke an. Im dritten Schritt wählen Sie den Flip-Flop-Typ und tragen ein, welche Werte an den Eingängen anliegen müssen, damit der Folgezustand entsteht. Beim D-Flip-Flop ist das besonders einfach, denn $D_k$ muss gleich dem gewünschten $Q_k^+$ sein. Für andere Typen sehen Sie gleich eine Tabelle.
+Im zweiten Schritt stellen Sie die Zustandstabelle auf. Sie gibt für jeden Zustand den Folgezustand nach der nächsten Flanke an. Im dritten Schritt wählen Sie den Flip-Flop-Typ und tragen ein, welche Werte an den Eingängen anliegen müssen, damit der Folgezustand entsteht. Beim D-Flip-Flop ist das besonders einfach, denn $D_i$ muss gleich dem gewünschten $Q_i^+$ sein. Für andere Typen sehen Sie gleich eine Tabelle.
 
 Im vierten Schritt fasst je ein KV-Diagramm aus Termin 5 einen Eingang als Schaltfunktion des aktuellen Zustands zusammen. Zustände, die in der Zählfolge nicht vorkommen, dürfen Sie als Don't Care eintragen; das ergibt oft einfachere Gleichungen. Weil Sie damit aber über das Verhalten in diesen Zuständen nichts festgelegt haben, müssen Sie im fünften Schritt nachrechnen, wohin der Zähler aus ihnen gelangt. Dann zeichnen Sie die Schaltung und testen sie.
 
@@ -506,7 +506,7 @@ Diese Struktur ist typisch für alle Synchronzähler und, wie Sie in den nächst
 ::: notes
 Das Diagramm bestätigt die Zählfolge. Ab dem Anfangszustand 0 durchläuft der Zähler an den Flanken bei 1, 3, 5 und 7 die Stände 1, 2, 3 und 4. An der Flanke bei 9 springt er von 4 zurück auf 0: Vor dieser Flanke ist $Q_2\,Q_1\,Q_0 = 100$, also $D_2 = Q_1 \wedge Q_0 = 0$, $D_1 = Q_1 \oplus Q_0 = 0$ und $D_0 = \overline{Q}_2 \wedge \overline{Q}_0 = 0$.
 
-Beachten Sie die Frequenzen. $Q_2$ ist nur in einer von fünf Taktperioden 1; an $Q_2$ liegt also ein Signal mit einem Fünftel der Taktfrequenz, das aber kein symmetrisches Rechteck mehr ist. Ein Modulo-$n$-Zähler ist damit auch ein Frequenzteiler durch $n$ für Teilerfaktoren, die keine Zweierpotenz sind.
+Beachten Sie die Frequenzen. $Q_2$ ist nur in einer von fünf Taktperioden 1; an $Q_2$ liegt also ein Signal mit einem Fünftel der Taktfrequenz, das aber kein symmetrisches Rechteck mehr ist. Ein Modulo-$m$-Zähler ist damit auch ein Frequenzteiler durch $m$, auch für Teilerfaktoren, die keine Zweierpotenz sind.
 :::
 
 ## Nicht vorgesehene Zustände
@@ -529,7 +529,7 @@ Durch eine Störung beim Einschalten oder einen Fehler kann ein Zähler in einen
 
 Im Zustand 5, also 101, ist $D_2 = Q_1 \wedge Q_0 = 0$, $D_1 = Q_1 \oplus Q_0 = 1$ und $D_0 = \overline{Q}_2 \wedge \overline{Q}_0 = 0$; der Folgezustand ist 010, also 2. Im Zustand 6, also 110, erhalten wir ebenso 010, also 2. Im Zustand 7, also 111, ist $D_2 = 1$, $D_1 = 0$ und $D_0 = 0$; der Folgezustand ist 4. Aus jedem nicht vorgesehenen Zustand gelangt der Zähler nach einer Flanke in die Zählfolge. Einen solchen Zähler nennt man selbststartend. Der Graph zeigt die Zählfolge mit durchgezogenen Pfeilen, die nicht vorgesehenen Zustände gestrichelt.
 
-Das ist nicht selbstverständlich. Wäre ein Zähler nicht selbststartend, legt man für die nicht vorgesehenen Zustände feste Folgezustände fest, statt Don't Cares einzutragen. Hätte die Minimierung die Don't Cares anders belegt, könnte der Zähler zwischen nicht vorgesehenen Zuständen kreisen und nie mehr in die Zählfolge zurückfinden. Dann ersetzt man die Don't Cares durch feste Folgezustände, etwa durch den Folgezustand 0, und minimiert neu. Diese Prüfung ist fester Bestandteil des Entwurfs. Die Darstellung als Graph mit Zuständen und Pfeilen lernen Sie in Termin 11 als Zustandsgraph allgemein kennen.
+Das ist nicht selbstverständlich. Hätte die Minimierung die Don't Cares anders belegt, könnte der Zähler zwischen nicht vorgesehenen Zuständen kreisen und nie mehr in die Zählfolge zurückfinden. Dann ersetzt man die Don't Cares durch feste Folgezustände, etwa durch den Folgezustand 0, und minimiert neu. Diese Prüfung ist fester Bestandteil des Entwurfs. Die Darstellung als Graph mit Zuständen und Pfeilen lernen Sie in Termin 11 als Zustandsgraph allgemein kennen.
 :::
 
 ## Andere Flip-Flop-Typen: Ansteuertabelle
@@ -546,7 +546,7 @@ $D = Q^+$, $\quad T = Q \oplus Q^+$
 ::: notes
 Im dritten Entwurfsschritt brauchen Sie für jeden Flip-Flop-Typ die umgekehrte Frage wie in Termin 9: Nicht „Was folgt aus den Eingängen?“, sondern „Welche Eingänge erzeugen den gewünschten Übergang?“. Die Antwort gibt die Ansteuertabelle. Man liest sie aus der charakteristischen Gleichung ab.
 
-Beim D-Flip-Flop gilt einfach $D = Q^+$. Beim T-Flip-Flop muss $T = 1$ sein, wenn sich der Zustand ändern soll, und $T = 0$, wenn er bleiben soll; also $T = Q \oplus Q^+$. Beim JK-Flip-Flop gibt es für jeden Übergang zwei passende Eingangskombinationen. Für den Übergang von 0 nach 1 genügt zum Beispiel $J = 1$, gleich ob $K = 0$ (Setzen) oder $K = 1$ (Umschalten). Deshalb steht dort für $K$ ein Don't Care. Diese zusätzlichen Don't Cares machen die Ansteuergleichungen von JK-Flip-Flops oft besonders einfach; deshalb finden Sie in Lehrbüchern viele Zählerentwürfe mit JK-Flip-Flops.
+Beim D-Flip-Flop gilt einfach $D = Q^+$. Beim T-Flip-Flop muss $T = 1$ sein, wenn sich der Zustand ändern soll, und $T = 0$, wenn er bleiben soll; also $T = Q \oplus Q^+$. Beim JK-Flip-Flop gibt es für jeden Übergang zwei passende Eingangskombinationen. Für den Übergang von 0 nach 1 genügt zum Beispiel $J = 1$, gleich ob $K = 0$ (Setzen) oder $K = 1$ (Umschalten). Deshalb steht dort für $K$ ein Don't Care. Diese zusätzlichen Don't Cares machen die Ansteuergleichungen von JK-Flip-Flops oft besonders einfach.
 
 Der synchrone Binärzähler von vorhin ist ein Beispiel für T-Flip-Flops: Ein Bit wechselt, wenn alle niedrigeren 1 sind, also $T_k = 1$ genau dann. In Übung C entwerfen Sie einen Zähler mit T-Flip-Flops.
 :::
@@ -555,13 +555,13 @@ Der synchrone Binärzähler von vorhin ist ein Beispiel für T-Flip-Flops: Ein B
 
 - Setup-Bedingung aus Termin 9: $T \geq t_\mathrm{co} + t_\mathrm{SN,max} + t_\mathrm{su}$
 - $t_\mathrm{SN,max}$: längster Pfad durch das Schaltnetz vor den Flip-Flops
-- Binärzähler mit UND-Kette: $t_\mathrm{SN,max} = (n - 2)\,t_\mathrm{G}$ für $n \geq 3$
+- Binärzähler mit UND-Kette: $t_\mathrm{SN,max}$ wächst mit $n$
 - Ein UND-Gatter je Stufe: $t_\mathrm{SN,max} = t_\mathrm{G}$, unabhängig von $n$
 
 ::: notes
 Ein Synchronzähler ist ein Schaltnetz zwischen Flip-Flops am gemeinsamen Takt, genau die Anordnung, für die wir in Termin 9 die Setup-Bedingung hergeleitet haben. Die Taktperiode muss mindestens so lang sein wie die Takt-Ausgangs-Verzögerung plus die längste Laufzeit durch das Schaltnetz plus die Setup-Zeit.
 
-Für den Binärzähler hängt $t_\mathrm{SN,max}$ vom Aufbau des Schaltnetzes ab. Mit einer Kette aus UND-Gattern mit zwei Eingängen, $T_2 = Q_1 \wedge Q_0$, $T_3 = T_2 \wedge Q_2$ und so weiter, braucht $T_{n-1}$ genau $n - 2$ Gatter. Die Laufzeit wächst also wie beim Ripple-Carry-Addierer aus Termin 6 mit der Wortbreite. Bildet man jedes $T_k$ mit einem eigenen UND-Gatter mit $k$ Eingängen direkt aus den Ausgängen, bleibt es bei einer Gatterlaufzeit, wenn man vereinfachend annimmt, dass auch Gatter mit vielen Eingängen $t_\mathrm{G}$ brauchen. Das entspricht dem Gedanken des Carry-Lookahead.
+Für den Binärzähler hängt $t_\mathrm{SN,max}$ vom Aufbau des Schaltnetzes ab. Mit einer Kette aus UND-Gattern mit zwei Eingängen, $T_2 = Q_1 \wedge Q_0$, $T_3 = T_2 \wedge Q_2$ und so weiter, wird jedes weitere $T_k$ aus dem vorigen gebildet. Die Laufzeit wächst also wie beim Ripple-Carry-Addierer aus Termin 6 mit der Wortbreite; wie viele Gatter der längste Pfad bei acht Bit enthält, zählen Sie in Aufgabe 5 selbst ab. Bei Zeitmangel können Sie diese Folie kurz halten, Aufgabe 5 vertieft sie. Bildet man jedes $T_k$ mit einem eigenen UND-Gatter mit $k$ Eingängen direkt aus den Ausgängen, bleibt es bei einer Gatterlaufzeit, wenn man vereinfachend annimmt, dass auch Gatter mit vielen Eingängen $t_\mathrm{G}$ brauchen. Das entspricht dem Gedanken des Carry-Lookahead.
 
 Im Vergleich zum Asynchronzähler ist der Gewinn deutlich: Der Stand ist $t_\mathrm{co}$ nach der Flanke gültig, und die Taktperiode wächst höchstens mit der Laufzeit des Schaltnetzes, nicht mit $n \cdot t_\mathrm{co}$. In Aufgabe 5 des Übungsblatts vergleichen Sie beide Zähler mit Zahlen.
 :::
@@ -629,7 +629,7 @@ Schaltet man Frequenzteiler hintereinander, sodass jede Stufe von der vorigen ge
 
 Beim Synchronzähler hängen alle Flip-Flops am gemeinsamen Takt, und ein Schaltnetz berechnet aus dem aktuellen Stand ihre Eingänge. Für beliebige Zählfolgen entwerfen Sie ihn mit Zustandstabelle, Ansteuertabelle und KV-Diagrammen, wobei nicht vorgesehene Zustände als Don't Care dienen und danach geprüft werden müssen.
 
-Prüfen Sie sich anhand der Lernziele: Können Sie den Inhalt eines Schieberegisters über mehrere Takte bestimmen, Zählfolge und Zwischenzustände eines Asynchronzählers angeben und einen synchronen Modulo-$n$-Zähler entwerfen?
+Prüfen Sie sich anhand der Lernziele: Können Sie den Inhalt eines Schieberegisters über mehrere Takte bestimmen, Zählfolge und Zwischenzustände eines Asynchronzählers angeben und einen synchronen Modulo-$m$-Zähler entwerfen?
 :::
 
 ## Selbststudium bis Termin 11
@@ -643,7 +643,7 @@ Prüfen Sie sich anhand der Lernziele: Können Sie den Inhalt eines Schieberegis
 Formelsammlung: Ansteuertabelle, Entwurfsschritte, $T \geq n \cdot t_\mathrm{co} + t_\mathrm{su}$
 
 ::: notes
-Für das Selbststudium bis Termin 11 sind die Aufgaben 4 bis 6 des Übungsblatts 10 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Sie entwerfen einen Zähler, der den Gray-Code aus Termin 3 durchläuft, und beurteilen, warum hinter ihm keine Zwischenzustände entstehen. In Aufgabe 5 vergleichen Sie mit Zahlen, wie schnell ein Asynchron- und ein Synchronzähler getaktet werden dürfen, wenn ihr Stand in jedem Takt gebraucht wird. In Aufgabe 6 bauen Sie in Digital das Schieberegister mit Ladeeingang aus Flip-Flops und Multiplexern auf und prüfen es mit einem Testfall.
+Für das Selbststudium bis Termin 11 sind die Aufgaben 4 bis 6 des Übungsblatts 10 vorgesehen; planen Sie dafür etwa eine Stunde ein, dazu etwa eine Stunde für das Nacharbeiten des Handouts. Aufgabe 4 ist prüfungsnah: Sie entwerfen einen Zähler, der den Gray-Code aus Termin 3 durchläuft, und beurteilen, ob hinter ihm Störimpulse entstehen können. In Aufgabe 5 vergleichen Sie mit Zahlen, wie schnell ein Asynchron- und ein Synchronzähler getaktet werden dürfen, wenn ihr Stand in jedem Takt gebraucht wird, und wie viele Stufen ein Asynchronzähler dafür höchstens haben darf. In Aufgabe 6 bauen Sie in Digital das Schieberegister mit Ladeeingang aus Flip-Flops und Multiplexern auf und prüfen es mit einem Testfall.
 
 Die Musterlösung steht auf der Kurswebsite. Bearbeiten Sie die Aufgaben zuerst ohne sie. Zu Beginn von Termin 11 wiederholt ein Quiz in QuizAcademy die heutigen Inhalte. Ergänzen Sie Ihre Formelsammlung um die Ansteuertabelle für D-, T- und JK-Flip-Flops, die fünf Entwurfsschritte für Synchronzähler und die Bedingung für die Auswertung eines Asynchronzählers. Zum Nachlesen eignen sich bei Fricke die Kapitel „Digitale Zähler“ und „Schieberegister“, bei Gehrke/Winzker das Kapitel „Sequenzielle Schaltungen“.
 :::

@@ -348,6 +348,8 @@ check("Einstieg: 32 768 = 2^15", 2 ** 15, 32768)
 check("Einstieg: 15 Halbierungen ergeben 1 Hz", Fraction(32768, 2 ** 15), 1)
 check("Asynchron: 8 Stufen, t_co 2 ns, t_su 1 ns -> T_min", 8 * 2 + 1, 17)
 check("Asynchron: f_max in MHz (gerundet)", round(1000 / 17, 1), 58.8)
+check("Asynchron: 32 Stufen mit denselben Werten", 32 * 2 + 1, 65)
+check("Mod-5 ohne Don't Cares: D2 nur Minterm 3", minimale_formen(3, {3}), [["011"]])
 check("Kurzcheck: 10 Stufen teilen durch", 2 ** 10, 1024)
 check("Kurzcheck: SIPO 1010, s = 1", schieberegister([0, 1], [0, 0], [1, 1], None, (1, 0, 1, 0))[-1], (1, 1, 0, 1))
 q = asynchron([0, 1, 1, 1, 1], 3, 7, "qn", t_co=1)
@@ -378,6 +380,17 @@ piso, sipo = p8, (0,) * 8
 for _ in range(8):
     piso, sipo = (0,) + piso[:-1], (piso[-1],) + sipo[:-1]
 check("A1 c): nach dem Laden und acht Schiebeflanken steht das Wort in gleicher Reihenfolge im SIPO", sipo, p8)
+# A1 c): fortlaufende Übertragung, nächstes Laden an der neunten Flanke (acht Flanken nach dem ersten Laden)
+p8b = (0, 1, 1, 0, 1, 0, 0, 1)
+piso, sipo, empfangen = (0,) * 8, (0,) * 8, []
+for flanke in range(1, 18):
+    laden = flanke in (1, 9)
+    alt = piso[-1]                          # Ausgang unmittelbar vor der Flanke
+    piso = (p8 if flanke == 1 else p8b) if laden else (0,) + piso[:-1]
+    sipo = (alt,) + sipo[:-1]
+    if flanke in (9, 17):
+        empfangen.append(sipo)
+check("A1 c): Laden an Flanke 9 überträgt beide Wörter vollständig", empfangen, [p8, p8b])
 
 # Aufgabe 2 (Übung B): Asynchronzähler mit Q an den nächsten Takt (rückwärts);
 #    zwei Zeichen je t_co, Taktperiode 4 t_co
@@ -425,14 +438,18 @@ check("A4 d): mögliche Zwischenzustände eines Synchronzählers 3 -> 4 bei ungl
       [0, 1, 2, 5, 6, 7])
 
 # Aufgabe 5: Zeitverhalten
-check("A5 a): 8 Stufen je 4 ns", 8 * 4, 32)
-check("A5 b): T_min", 8 * 4 + 2, 34)
-check("A5 b): f_max in MHz (gerundet)", round(1000 / 34, 1), 29.4)
-check("A5 c): UND-Kette für T7 (T2 = Q0 UND Q1, ...)", 7 - 1, 6)
-check("A5 c): T_min synchron", 4 + 6 * 1 + 2, 12)
-check("A5 c): f_max synchron in MHz (gerundet)", round(1000 / 12, 1), 83.3)
-check("A5 d): ein UND-Gatter je Stufe", 4 + 1 + 2, 7)
-check("A5 d): f_max in MHz (gerundet)", round(1000 / 7, 1), 142.9)
+TCO, TSU = 3, 1
+check("A5 a): 8 Stufen je 3 ns", 8 * TCO, 24)
+check("A5 a): T_min und f_max", (8 * TCO + TSU, Fraction(1000, 8 * TCO + TSU)), (25, 40))
+check("A5 b): höchstens sechs Stufen bei 50 MHz", max(n for n in range(1, 20) if n * TCO + TSU <= 20), 6)
+gatter = {1: 0}
+for k in range(2, 8):
+    gatter[k] = gatter[k - 1] + 1          # T_k = T_(k-1) UND Q_(k-1); T_1 = Q_0 ohne Gatter
+check("A5 c): UND-Kette, Gatter bis T7", gatter[7], 6)
+check("A5 c): T_min und f_max synchron", (TCO + 6 + TSU, Fraction(1000, TCO + 6 + TSU)), (10, 100))
+check("A5 c): Register hinter dem Zähler", TCO + TSU, 4)
+check("A5 d): ein UND-Gatter je Stufe", (TCO + 1 + TSU, Fraction(1000, TCO + 1 + TSU)), (5, 200))
+check("A2 a): Frequenz an Q2 bei 8 MHz", Fraction(8_000_000, 2 ** 3), 1_000_000)
 
 
 # Testfälle für Digital
@@ -496,23 +513,30 @@ if QUIZ.exists():
     quiz = list(csv.reader(QUIZ.open(encoding="utf-8"), delimiter=";"))[1:]
     richtig = [r[2 + 2 * [r[k] for k in (3, 5, 7, 9)].index("correct")] for r in quiz]
     check("Quiz: sechs Fragen", len(quiz), 6)
-    q = schieberegister([0, 1, 0, 1, 0, 1], [0] * 6, [1, 1, 1, 1, 0, 0], None)
-    check("Quiz 1: SIPO nach s = 1, 1, 0", q[-1], (0, 1, 1, 0))
-    check("Quiz 1 Antwort", richtig[0], "0110")
+    q = schieberegister([0, 1, 0, 1, 0, 1], [0] * 6, [1, 1, 0, 0, 1, 1], None)
+    check("Quiz 1: SIPO nach s = 1, 0, 1", q[-1], (1, 0, 1, 0))
+    falsch = (0, 0, 0, 0)
+    for x in (1, 0, 1):
+        falsch = falsch[1:] + (x,)
+    check("Quiz 1: falsche Schieberichtung ergibt einen Distraktor", "".join(map(str, falsch)), "0101")
+    check("Quiz 1 Antwort", richtig[0], "1010")
     q = schieberegister([0, 1, 0, 1, 0, 1, 0, 1, 0, 1], [1, 1] + [0] * 8, [0] * 10, (1, 2, 3, 4))
     check("Quiz 2: PISO gibt P4, P3, P2, P1 aus", [q[i][3] for i in flanken([0, 1, 0, 1, 0, 1, 0, 1, 0, 1])[:4]],
           [4, 3, 2, 1])
     check("Quiz 2 Antwort", richtig[1], "P4, P3, P2, P1")
-    check("Quiz 3: 1,024 MHz / 2^10", Fraction(1_024_000, 2 ** 10), 1000)
-    check("Quiz 3 Antwort", richtig[2], "1 kHz")
-    q = asynchron([0, 1, 1, 1, 1], 3, 7, "qn", t_co=1)
-    check("Quiz 4: 7 -> 0 über 6 und 4", stand(q)[2:4], [6, 4])
-    check("Quiz 4 Antwort", richtig[3], "6, dann 4")
+    check("Quiz 3: 1,024 MHz / 1 kHz = 2^10", Fraction(1_024_000, 1000), 2 ** 10)
+    check("Quiz 3 Antwort", richtig[2], "10")
+    q = asynchron([0, 1, 1, 1, 1], 3, 5, "qn", t_co=1)
+    check("Quiz 4: 5 -> 6 über 4", stand(q)[1:], [5, 4, 6, 6])
+    check("Quiz 4 Antwort", richtig[3], "4")
     check("Quiz 5: Modulo-12 braucht 4 Flip-Flops", min(n for n in range(1, 9) if 2 ** n >= 12), 4)
     check("Quiz 5 Antwort", richtig[4], "4")
-    check("Quiz 6: T2 schaltet genau bei Q1 = Q0 = 1 um",
-          [((binaer_t(z) ^ z) >> 2) & 1 for z in range(8)], [int(z & 3 == 3) for z in range(8)])
-    check("Quiz 6 Antwort", richtig[5], "T2 = Q1 ∧ Q0")
+    d2 = [(binaer_t(z) >> 2) & 1 for z in range(8)]
+    kandidaten = {"D2 = Q2 ∨ (Q1 ∧ Q0)": lambda a, b, c: a | (b & c), "D2 = Q2 ⊕ Q1 ⊕ Q0": lambda a, b, c: a ^ b ^ c,
+                  "D2 = Q2 ⊕ (Q1 ∧ Q0)": lambda a, b, c: a ^ (b & c), "D2 = Q2 ∧ (Q1 ⊕ Q0)": lambda a, b, c: a & (b ^ c)}
+    check("Quiz 6: genau eine Gleichung liefert Q2+", [k for k, fn in kandidaten.items()
+                                                       if [fn(*qbits(z)) for z in range(8)] == d2], ["D2 = Q2 ⊕ (Q1 ∧ Q0)"])
+    check("Quiz 6 Antwort", richtig[5], "D2 = Q2 ⊕ (Q1 ∧ Q0)")
 else:
     FEHLER.append("Quiz-Datei fehlt")
 
